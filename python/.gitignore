@@ -1,0 +1,7 @@
+﻿# Environment files - may carry live provider API keys.
+# Ignore every .env variant, including templates (.env.example / .env.harness)
+# and backups (.env.bak_*).
+.env
+.env.*
+*.env
+*.env.*

@@ -1,0 +1,12 @@
+﻿# --- Environment files: real secrets, examples, backups, variants ---
+# Matches .env, .env.example, .env.harness, .env.bak_*, foo.env, foo.env.example
+.env
+.env.*
+*.env
+*.env.*
+
+__pycache__/
+*.py[cod]
+
+# Generated local MetaTrader validation terminals and their logs.
+.codex_validation/
