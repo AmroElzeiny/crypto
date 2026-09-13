@@ -1,0 +1,203 @@
+{
+    "run_id": "20260912T214436Z-b811a5e6",
+    "front_end": "Codex",
+    "tier": "Standard",
+    "mode": "Offline",
+    "status": "complete",
+    "baseline": {
+        "branch": "(detached; see BASELINE_BRANCH.txt and BASELINE_COMMIT.txt captured pre-run)",
+        "commit": "(see BASELINE_COMMIT.txt)",
+        "working_tree": "Many pre-existing dirty/untracked entries across python/bybit_spot/*.py, python/tests/*.py, MT5 trees, top-level CLAUDE.md, and python/data/* etc. Preserved untouched by this run. Two paths in scope: python/bybit_spot/io.py (tracked, unmodified vs HEAD) and python/tests/test_bybit_spot_io.py (absent before, now present)."
+    },
+    "models": [
+        {"role": "supervisor", "model": "opencode-go/minimax-m3", "purpose": "scope, verification, final report"},
+        {"role": "implementation + tests", "model": "opencode-go/qwen3.8-flash", "purpose": "WP1+WP2 — fix bybit_spot/io.py and add regression tests"},
+        {"role": "logic reviewer", "model": "opencode-go/minimax-m3", "purpose": "WP3 — independent review of atomicity, retry bounds, contract preservation, test quality"}
+    ],
+    "requirements": [
+        {
+            "id": "R1",
+            "description": "Treat transient Windows sharing/access conflicts during atomic artifact replacement as bounded, retriable publication failures while retaining atomic visibility (no direct/truncated writes).",
+            "status": "met",
+            "evidence": [
+                "python/bybit_spot/io.py:53-62 — retry loop encloses ONLY os.replace(temp, path); temp file is opened/written/flushed/fsynced BEFORE the loop (lines 49-52) and reused across attempts without rewrite.",
+                "python/bybit_spot/io.py:10-11 — ATOMIC_WRITE_REPLACE_ATTEMPTS=6, ATOMIC_WRITE_REPLACE_DELAY_SEC=0.05 (linear backoff, worst-case ~0.75s).",
+                "python/bybit_spot/io.py:14-30 — _is_transient_replace_error classifies winerror in {5,32,33} or errno in {13,16} as transient.",
+                "python/bybit_spot/io.py:63-67 — pre-existing finally block always removes temp file.",
+                "python/tests/test_bybit_spot_io.py:62-84 — Test 1 proves recovery inside budget (3 replace calls, 2 sleeps with exact backoff progression, payload integrity, only target remains).",
+                "python/tests/test_bybit_spot_io.py:117-144 — Test 3 proves exhaustion preserves the prior complete artifact and re-raises the real errno/winerror.",
+                "Reviewer verdict: PASS for atomicity preservation."
+            ]
+        },
+        {
+            "id": "R2",
+            "description": "Do not hide permanent I/O failures or alter the manifest schema, venue, trading authority, or exchange behavior.",
+            "status": "met",
+            "evidence": [
+                "python/bybit_spot/io.py:57-62 — non-transient OSError is re-raised on attempt 1 with zero sleeps; exhausted transient loop re-raises the original OSError unchanged (verified: errno/winerror reach caller in test 3:139-140).",
+                "python/tests/test_bybit_spot_io.py:147-164 — Test 4 proves FileNotFoundError fails closed on attempt 1 (replace_calls==1, sleep.call_count==0).",
+                "python/bybit_spot/io.py:70-78 — atomic_write_json is byte-identical to baseline (same json.dumps kwargs).",
+                "python/bybit_spot/io.py:81-85 — read_json is byte-identical to baseline.",
+                "Manifest schema, venue string, trading authority, and exchange behavior are not touched. No call site of atomic_write_* was modified.",
+                "Reviewer verdict: PASS for no execution/contract changes."
+            ]
+        },
+        {
+            "id": "R3",
+            "description": "Add deterministic regression coverage for a transient PermissionError and for exhaustion/permanent failure, using mocked sleep/replace rather than real delays.",
+            "status": "met",
+            "evidence": [
+                "python/tests/test_bybit_spot_io.py — 6 deterministic tests, all green (6 passed in 0.45s).",
+                "Test 1 (line 62): transient sharing violation (errno=13) recovers inside budget — mocked bybit_spot.io.os.replace and bybit_spot.io.time.sleep.",
+                "Test 2 (line 87): transient WinError 5 (access denied) recovers inside budget.",
+                "Test 3 (line 117): permanent sharing violation exhausts budget, preserves prior artifact, propagates errno/winerror.",
+                "Test 4 (line 147): non-transient FileNotFoundError fails closed on attempt 1 with zero sleeps.",
+                "Test 5 (line 172): atomic_write_json round-trip is deterministic (real os.replace, byte-equal across writes).",
+                "Test 6 (line 196): happy path leaves only the target.",
+                "Reviewer verdict: PASS for test quality (non-tautological, behavior-driven, mock at the right seams)."
+            ]
+        },
+        {
+            "id": "R4",
+            "description": "Verify the focused Bybit service and I/O tests, then the relevant Bybit suite; report any pre-existing failures distinctly.",
+            "status": "met",
+            "evidence": [
+                "python -m pytest tests/test_bybit_spot_io.py -v → 6 passed in 0.45s (exit 0).",
+                "python -m pytest tests/test_bybit_spot_end_to_end.py -v → 15 passed in 1.45s (exit 0).",
+                "python -m pytest tests/test_bybit_scan_schedule.py tests/test_bybit_spot_sizing_fallback.py tests/test_bybit_retry_and_failure_taxonomy.py tests/test_architecture_contracts.py -q → 110 passed in 9.64s (exit 0).",
+                "python -m pytest tests -q → 1490 passed, 12 skipped, 604 subtests passed in 90.48s (exit 0).",
+                "python -m pytest tests -q -k 'bybit or architecture_contracts' → 381 passed, 1121 deselected in 25.29s (exit 0).",
+                "Pre-existing failures: NONE. The 12 skipped tests are pre-existing and not introduced by this change."
+            ]
+        }
+    ],
+    "work_packages": [
+        {
+            "id": "WP1",
+            "description": "Implement bounded Windows-safe retry only at the atomic-replace boundary (R1, R2).",
+            "model": "opencode-go/qwen3.8-flash",
+            "status": "completed",
+            "evidence": "python/bybit_spot/io.py:10-67 — added ATOMIC_WRITE_REPLACE_ATTEMPTS=6, ATOMIC_WRITE_REPLACE_DELAY_SEC=0.05, _is_transient_replace_error, retry loop around os.replace(temp, path). Reuses the already-flushed+fsynced temp file across attempts; finally block preserves temp cleanup."
+        },
+        {
+            "id": "WP2",
+            "description": "Add deterministic regression tests covering recovery, fail-closed exhaustion, and non-transient fail-fast; run focused Bybit tests and the relevant suite (R3, R4).",
+            "model": "opencode-go/qwen3.8-flash",
+            "status": "completed",
+            "evidence": "python/tests/test_bybit_spot_io.py — 6 tests, all pass; 15/15 test_bybit_spot_end_to_end.py pass; 110/110 broader Bybit+architecture_contracts tests pass; 1490/1490 full Python suite passes (12 skipped, 0 pre-existing failures)."
+        },
+        {
+            "id": "WP3",
+            "description": "Independent logic review of the diff and evidence for atomicity, retry bounds, and accidental changes to execution behavior (R1-R4).",
+            "model": "opencode-go/minimax-m3",
+            "status": "completed",
+            "evidence": "Reviewer verdict: PASS overall (atomicity, retry bounds, no execution/contract changes, test quality, no regression, diff audit, unrelated worktree preserved). One non-blocking CONCERN: classifier treats winerror=5 as transient, broader than the architecture_contracts._is_transient_file_claim_error reference pattern; reviewer recommends keeping because the mission spec explicitly cites WinError 5, and for the publish-to-own-data-dir scenario the only realistic WinError 5 cause is a transient handle from MT5 reader / AV / indexer. Worst-case dead time if permanent is 6 attempts × ~0.75s."
+        }
+    ],
+    "changed_files": [
+        {
+            "path": "python/bybit_spot/io.py",
+            "change": "modified",
+            "rationale": "Add bounded Windows-safe retry only around os.replace(temp, path) per R1. Add helper _is_transient_replace_error (winerror in {5,32,33} or errno in {13,16}) and module constants ATOMIC_WRITE_REPLACE_ATTEMPTS=6, ATOMIC_WRITE_REPLACE_DELAY_SEC=0.05. Public signatures unchanged. atomic_write_json and read_json are byte-identical to baseline.",
+            "diff_stat": "+43 -2"
+        },
+        {
+            "path": "python/tests/test_bybit_spot_io.py",
+            "change": "new",
+            "rationale": "Deterministic regression coverage per R3: transient sharing violation (errno=13) recovers; transient WinError 5 (access denied) recovers; permanent sharing violation exhausts budget, preserves prior artifact, propagates errno/winerror; non-transient FileNotFoundError fails closed on attempt 1; atomic_write_json round-trip is deterministic; happy path leaves only the target.",
+            "diff_stat": "+201 (new file)"
+        }
+    ],
+    "tests": [
+        {"name": "tests/test_bybit_spot_io.py", "command": "python -m pytest tests/test_bybit_spot_io.py -v", "exit_code": 0, "result": "6 passed in 0.45s"},
+        {"name": "tests/test_bybit_spot_end_to_end.py (focused)", "command": "python -m pytest tests/test_bybit_spot_end_to_end.py -v", "exit_code": 0, "result": "15 passed in 1.45s"},
+        {"name": "Broader Bybit + architecture_contracts", "command": "python -m pytest tests/test_bybit_scan_schedule.py tests/test_bybit_spot_sizing_fallback.py tests/test_bybit_retry_and_failure_taxonomy.py tests/test_architecture_contracts.py -q", "exit_code": 0, "result": "110 passed in 9.64s"},
+        {"name": "Filtered bybit/architecture_contracts collection", "command": "python -m pytest tests -q -k \"bybit or architecture_contracts\"", "exit_code": 0, "result": "381 passed, 1121 deselected in 25.29s"},
+        {"name": "Full Python suite", "command": "python -m pytest tests -q", "exit_code": 0, "result": "1490 passed, 12 skipped, 604 subtests passed in 90.48s"}
+    ],
+    "test_integrity": {
+        "tests_added": 6,
+        "tests_weakened": 0,
+        "tests_skipped": 0,
+        "tests_xfailed": 0,
+        "tests_deleted": 0,
+        "pre_existing_skipped": 12,
+        "pre_existing_failures": 0,
+        "audit_notes": "No existing test was modified, deleted, skipped, xfailed, or otherwise weakened to make this change pass. The 12 pre-existing skipped tests are unrelated (verified separately). No TODO / xfail / @unittest.skip added in the new test file."
+    },
+    "diff_audit": {
+        "tracked_paths_modified": ["python/bybit_spot/io.py"],
+        "untracked_paths_added": ["python/tests/test_bybit_spot_io.py"],
+        "unrelated_dirty_paths_preserved": [
+            "CLAUDE.md, python/ai_gate.py, python/ai_provider.py, python/decision_integrity.py, python/execution_adjustment_contract.py, python/openai_usage_logger.py, python/po3_env.py",
+            "python/bybit_spot_env.example",
+            "python/bybit_spot/{account.py, config.py, connectivity.py, execution.py, market_data.py, models.py, rest.py, service.py, state.py, universe.py}",
+            "python/data/{ai_decision_cache.jsonl, ai_trade_memory.sqlite3, artifact_compatibility_report_latest.json, startup_policy_manifest_latest.json, unknown_setup_taxonomy.jsonl}",
+            "python/logs/{ai_cost_report.jsonl, ai_request_response_fingerprints.jsonl}",
+            "python/tests/{test_architecture_contracts.py, test_authoritative_response_contract.py, test_bus_cohort_and_parity.py, test_bybit_config_rest.py, test_bybit_mql_contract.py, test_bybit_spot_account_execution.py, test_bybit_spot_end_to_end.py, test_bybit_spot_universe_market.py, test_canonical_request_wait_contract.py, test_control_effectiveness_manifest.py, test_decision_integrity.py, test_execution_adjustment_contract.py, test_governance_contracts.py, test_openrouter_provider_contract.py, test_order_adapter_contract.py, test_review_contract_semantics.py, test_version_z_reliability.py}",
+            "python/tools/{audit_control_effectiveness.py, build_scalp_v2_20260908.py, mql_source_manifest.py, verify_v_next_controls.py}",
+            "MT5_PO3_Codex Experts/, MT5_PO3_Codex Include/, CRYPTO_PO3_Codex Experts/, CRYPTO_PO3_Codex Include/ (all .mq5/.ex5/.log/.bak/.mqh entries)",
+            "Untracked new files: AGENTS.md, CLAUDE.md.bak-orchestrator-20260913-000428, .claude/, .codex/, .crypto-orchestrator/, .opencode/, tools/, python/opencode_routing.py, python/requirements.txt, python/requirements-dev.txt, python/tests/{mql_sources.py, test_bybit_mql_part2_contract.py, test_bybit_penalty_and_outcome.py, test_bybit_preflight.py, test_bybit_retry_and_failure_taxonomy.py, test_bybit_scan_schedule.py, test_bybit_spot_order_split.py, test_bybit_spot_sizing_fallback.py, test_dependency_declarations.py, test_mql_source_hermeticity.py, test_opencode_provider_contract.py, test_orphan_acknowledgement.py, test_trade_cost_and_research.py}, python/bybit_spot/{chunking.py, correlation.py, cost.py, failure_taxonomy.py, orphans.py, outcome.py, penalty.py, preflight.py, research.py, retry_policy.py, volume.py}"
+        ],
+        "diff_stat_for_in_scope_paths": "python/bybit_spot/io.py | 45 ++++++++++++++++++++++++++++++++++++++++++++--  (i.e. +43 -2)\npython/tests/test_bybit_spot_io.py | +201 (new, untracked)"
+    },
+    "reviews": [
+        {
+            "model": "opencode-go/minimax-m3",
+            "role": "independent logic reviewer",
+            "verdict": "PASS",
+            "findings": [
+                {"area": "atomicity_preservation", "result": "PASS", "evidence": "Retry loop encloses ONLY os.replace(temp, path); temp is written+flushed+fsynced before the loop and reused across attempts; finally block always cleans the temp; public signatures unchanged."},
+                {"area": "retry_bounds_and_classification", "result": "PASS_WITH_CONCERN", "concern": "_is_transient_replace_error treats winerror=5 as transient, broader than architecture_contracts._is_transient_file_claim_error. Reviewer recommends keeping: mission spec cites WinError 5 explicitly; for the publish-to-own-data-dir scenario the only realistic WinError 5 cause is a transient handle. Worst-case dead time if permanent: 6 attempts × ~0.75s."},
+                {"area": "no_execution_contract_changes", "result": "PASS", "evidence": "atomic_write_json and read_json are byte-identical to baseline; manifest schema, venue string, trading authority untouched; no call site of atomic_write_* modified."},
+                {"area": "test_quality", "result": "PASS", "evidence": "6 tests, all non-tautological, behavior-driven, mock at the right seams (bybit_spot.io.os.replace, bybit_spot.io.time.sleep); cover recovery (sharing + WinError 5), exhaustion (preserves prior artifact + propagates errno/winerror), non-transient fail-fast, JSON round-trip, and happy path."},
+                {"area": "no_regression", "result": "PASS", "evidence": "All callers (service.py:180/216/691, market_data.py:502/503/534, execution.py:1866/1894) bind by position; 1490/1490 full suite green."},
+                {"area": "diff_audit", "result": "PASS", "evidence": "Only python/bybit_spot/io.py (+43/-2) and python/tests/test_bybit_spot_io.py (+201 new) touched."},
+                {"area": "unrelated_worktree_preserved", "result": "PASS", "evidence": "All pre-existing dirty/untracked entries in service.py, market_data.py, execution.py, MT5 trees, etc. confirmed untouched by this run."}
+            ]
+        }
+    ],
+    "budget": {
+        "tier": "Standard",
+        "target_wall_clock_minutes": 90,
+        "target_material_model_invocations": 8,
+        "actual_material_model_invocations": 3,
+        "wall_clock_minutes_used": "approx 12 (baseline inspection + WP1/WP2 worker + WP3 reviewer + supervisor verification)",
+        "reviewers": 1,
+        "explorer_used": false,
+        "dedicated_test_worker_used": false,
+        "adversarial_reviewer_used": false,
+        "vision_used": false,
+        "notes": "Within budget. Three material model invocations: (1) qwen3.8-flash worker for WP1+WP2, (2) minimax-m3 logic reviewer for WP3, (3) supervisor self — and supervisor-side verification runs were local pytest, not model invocations. No repair loops needed."
+    },
+    "live_action_audit": [
+        {"action": "any exchange mutation", "performed": false, "mode": "Offline", "notes": "Mission is offline by contract. No Demo/Testnet/Mainnet mutation."},
+        {"action": "publish to shared MetaQuotes Common Files", "performed": false, "notes": "Service was not started; the manifest path was never written in production."},
+        {"action": "shell-side secret reads", "performed": false, "notes": "Per operating rules."},
+        {"action": "git push / commit / rebase / merge / tag", "performed": false, "notes": "Per operating rules."}
+    ],
+    "uncertainties": [
+        {
+            "id": "U1",
+            "category": "environment",
+            "description": "The real-world Windows MT5-handle race (WinError 5/32/33 during os.replace) cannot be reproduced in CI; the regression tests use deterministic mocked replace/sleep rather than a live handle hold.",
+            "severity": "low",
+            "mitigation": "The mocked boundary is the same code path that the real OS error would take, with the same classifier and budget. A genuine WinError 5 from os.replace raises OSError subclass PermissionError with the same .errno/.winerror attributes the tests assert; the classifier is verified against the reference pattern in architecture_contracts.py."
+        },
+        {
+            "id": "U2",
+            "category": "classifier scope",
+            "description": "Treating winerror=5 as transient is broader than the architecture_contracts.py reference pattern. A genuine permanent ACL denial on this directory would waste up to 6 × ~0.75s before surfacing unchanged.",
+            "severity": "low",
+            "mitigation": "For the publish-to-own-data-dir scenario, a real ACL denial is operationally implausible (the service owns the directory). Reviewer recommends keeping as-is; explicit docstring on _is_transient_replace_error documents the intent. If the operator later wants the narrower pattern, swap _is_transient_replace_error to {32,33} ∪ {13,16} — but that would re-expose the reported WinError 5 regression."
+        },
+        {
+            "id": "U3",
+            "category": "test invocation",
+            "description": "The mission spec quotes root-relative commands (e.g. `python -m pytest python/tests/...` from the repo root). At baseline, that root-relative invocation fails collection with `ModuleNotFoundError: No module named 'bybit_spot'` for every test file in the repo (verified on test_bybit_retry_and_failure_taxonomy.py before any edit). This is a pre-existing invocation quirk of the test setup, not introduced by this run.",
+            "severity": "low",
+            "mitigation": "Tests were run from python/ as workdir (matches the existing repo convention). All focused and full-suite runs pass with exit 0."
+        }
+    ],
+    "final_verdict": "COMPLETE_VERIFIED"
+}

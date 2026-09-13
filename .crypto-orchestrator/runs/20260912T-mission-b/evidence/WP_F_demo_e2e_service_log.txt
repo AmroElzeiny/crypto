@@ -1,0 +1,24 @@
+2026-09-12 16:44:16,336 INFO po3.bybit bybit_environment_resolved environment=demo rest_url=https://api-demo.bybit.com public_ws_url=wss://stream.bybit.com/v5/public/spot private_ws_url=wss://stream-demo.bybit.com/v5/private
+2026-09-12 16:44:16,336 INFO po3.bybit bybit_demo_public_stream_split note=public_data_uses_mainnet_host private_session_uses_demo_host
+2026-09-12 16:44:16,343 INFO po3.bybit bybit_marketable_limit_attached_mode_active environment=demo market_entries=ioc_limit_at_max_entry_price protection=native_attached_tp_and_sl take_profit=native_attached unprotected_window=none evidence=wp2_limit_demo_20260912_l1x_l2x
+2026-09-12 16:44:16,345 INFO po3.bybit bybit_unprotected_dwell_flatten_armed unprotected_max_sec=300 action=market_sell_strategy_inventory_after_dwell
+2026-09-12 16:44:16,345 INFO po3.bybit bybit_correlation_filter_armed tf=60 lookback_bars=168 threshold=0.85 min_samples=30 basis=log_returns action=block_duplicated_same_direction_spot_exposure
+2026-09-12 16:44:16,345 INFO po3.bybit bybit_trade_cost_model fee_rate_source=v5_account_fee_rate fee_rate_refresh_sec=900 max_total_cost_r=0.24 exit_slippage_multiplier=1.5 fallback_taker_fee_rate=0.001 fallback_slippage_rate=0.001
+2026-09-12 16:44:16,345 INFO po3.bybit bybit_sizing_balance_fallback_armed max_balance_fallback_pct=0.99 rule=size_to_pct_of_free_quote_when_risk_sized_order_exceeds_it consequence=actual_risk_below_requested_never_above
+2026-09-12 16:44:16,346 INFO po3.bybit bybit_universe_turnover_filter_armed min_turnover_24h=1000000 basis=turnover24h_quote applied=before_gainer_loser_turnover_rankings managed_symbols=exempt
+2026-09-12 16:44:16,346 INFO po3.bybit bybit_order_split_armed max_child_orders=5 max_child_order_notional=7 rule=quantity_above_the_per_order_cap_is_placed_as_children_summing_to_it consequence=approved_risk_is_placed_in_full_instead_of_capped
+2026-09-12 16:44:16,346 INFO po3.bybit bybit_kline_bootstrap concurrency=4 rate_limit_per_sec=20 per_call_timeout_sec=8 cache=validated_history_csv_with_delta_fetch
+2026-09-12 16:44:18,626 INFO po3.bybit [universe_turnover_filter] min=1000000 excluded=325 sample=0GUSDT,1INCHUSDT,2ZUSDT,A8USDT,AAPLXUSDT,ACHUSDT,ACSUSDT,AEDZUSDT,AEVOUSDT,AGIUSDT
+2026-09-12 16:44:18,633 INFO po3.bybit kline_cache_absent symbol=BTCUSDT action=full_fetch
+2026-09-12 16:44:18,633 INFO po3.bybit kline_cache_absent symbol=ETHUSDT action=full_fetch
+2026-09-12 16:44:41,521 WARNING po3.bybit [execution_failure] schema=20260912_bybit_spot_failure_taxonomy_v1 method=GET path=/v5/market/kline category=TRANSPORT_TIMEOUT domain=transport retryable=true mapped=true ret_code=- http_status=- error_kind=timeout action=raise detail=URLError
+2026-09-12 16:44:41,525 WARNING po3.bybit [bybit_retry] schema=20260912_bybit_spot_retry_policy_v1 method=GET path=/v5/market/kline attempt=0/4 category=TRANSPORT_TIMEOUT domain=transport idempotent=true retry=false wait_sec=0.000 wait_source= reason=deadline_leaves_no_room_for_another_attempt
+2026-09-12 16:44:41,525 WARNING po3.bybit [kline_page_retry] symbol=ETHUSDT end_ms=1788080699999 attempt=1/3 error=BybitDeadlineExceeded action=refetch_page
+2026-09-12 16:44:49,865 WARNING po3.bybit [execution_failure] schema=20260912_bybit_spot_failure_taxonomy_v1 method=GET path=/v5/market/kline category=TRANSPORT_TIMEOUT domain=transport retryable=true mapped=true ret_code=- http_status=- error_kind=timeout action=raise detail=URLError
+2026-09-12 16:44:49,866 WARNING po3.bybit [bybit_retry] schema=20260912_bybit_spot_retry_policy_v1 method=GET path=/v5/market/kline attempt=0/4 category=TRANSPORT_TIMEOUT domain=transport idempotent=true retry=false wait_sec=0.000 wait_source= reason=deadline_leaves_no_room_for_another_attempt
+2026-09-12 16:44:49,867 WARNING po3.bybit [kline_page_retry] symbol=BTCUSDT end_ms=1787480699999 attempt=1/3 error=BybitDeadlineExceeded action=refetch_page
+2026-09-12 16:47:16,546 INFO po3.bybit history_bootstrap_complete symbol=ETHUSDT origin=rest_full bars=180000 rest_pages=180 elapsed_ms=177937
+2026-09-12 16:47:18,635 INFO po3.bybit history_bootstrap_complete symbol=BTCUSDT origin=rest_full bars=180000 rest_pages=180 elapsed_ms=180016
+2026-09-12 16:47:19,425 INFO po3.bybit bybit_fee_rates_refreshed symbols=553 fetched_at_ms=1789220839421 source=v5_account_fee_rate
+2026-09-12 16:47:19,676 INFO po3.bybit correlation_matrix_built symbols=2 measurable_pairs=1 unavailable_symbols=0 tf=60 lookback=168 min_samples=30 threshold=0.85
+2026-09-12 16:47:26,059 INFO po3.bybit bybit_foreign_activity_observed orders=30 executions=19 active_foreign_sells=0 encroached_bases=none blocking=false

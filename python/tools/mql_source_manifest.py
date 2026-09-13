@@ -33,10 +33,14 @@ MANIFEST_VERSION = "20260731_mql_source_manifest_v1"
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 MQL_TREES = {
-    "include": REPO_ROOT.parent / "MT5_PO3_Codex Include",
-    "experts": REPO_ROOT.parent / "MT5_PO3_Codex Experts",
+    "include": REPO_ROOT.parent / "CRYPTO_PO3_Codex Include",
+    "experts": REPO_ROOT.parent / "CRYPTO_PO3_Codex Experts",
 }
 TERMINAL_ID = "0148BD5691B65B0F2157627A4231F3DE"
+# This fork's deployment namespace inside the shared FxPro terminal.  The
+# terminal's MT5_PO3_Codex trees belong to the sibling MT5 fork; comparing
+# against them would report the other repository's build as this one's drift.
+TERMINAL_NAMESPACE = "CRYPTO_PO3_Codex"
 
 
 def terminal_trees() -> dict[str, Path]:
@@ -45,8 +49,8 @@ def terminal_trees() -> dict[str, Path]:
         return {}
     base = Path(appdata) / "MetaQuotes" / "Terminal" / TERMINAL_ID / "MQL5"
     return {
-        "include": base / "Include" / "MT5_PO3_Codex",
-        "experts": base / "Experts" / "MT5_PO3_Codex",
+        "include": base / "Include" / TERMINAL_NAMESPACE,
+        "experts": base / "Experts" / TERMINAL_NAMESPACE,
     }
 
 

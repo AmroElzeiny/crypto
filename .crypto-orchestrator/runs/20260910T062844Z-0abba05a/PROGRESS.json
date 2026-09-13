@@ -1,0 +1,10 @@
+﻿{
+  "run_id": "20260910T062844Z-0abba05a",
+  "status": "running",
+  "current_work_package": "WP1-verify",
+  "active_role": "supervisor",
+  "active_model": "opencode-go/glm-5.3-flash",
+  "completed_work_packages": ["WP1 (verified-from-tree + red-baseline repair)"],
+  "current_action": "WP1 green: 42/42 target tests pass after finishing R10 caller migration (test fixture -> environment=BybitEnvironment.TESTNET; startup_banner wired into BybitSpotService.__init__; bybit_spot_env.example updated). Running full-suite green baseline serially before WP2.",
+  "updated_at_utc": "2026-09-10T06:55:00.0000000Z"
+}

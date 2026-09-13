@@ -1,0 +1,18 @@
+[2026-09-10T07:00:06.357Z] === WP2 probe starting ===
+[2026-09-10T07:00:06.358Z] environment=demo rest_url=https://api-demo.bybit.com
+[2026-09-10T07:00:06.358Z] startup_banner:
+bybit_environment_resolved environment=demo rest_url=https://api-demo.bybit.com public_ws_url=wss://stream.bybit.com/v5/public/spot private_ws_url=wss://stream-demo.bybit.com/v5/private
+bybit_demo_public_stream_split note=public_data_uses_mainnet_host private_session_uses_demo_host
+[2026-09-10T07:00:07.116Z] instrument symbol=BTCUSDT status=Trading
+[2026-09-10T07:00:07.116Z] instrument_filters tick_size=0.1 qty_step=0.000001 min_qty=0.000001 min_notional=5 max_market_qty=120
+[2026-09-10T07:00:07.116Z] === preflight cleanup ===
+[2026-09-10T07:00:08.144Z] available_base coin=BTC available=0.000191
+[2026-09-10T07:00:08.144Z] preflight_sell_payload = {"category": "spot", "symbol": "BTCUSDT", "side": "Sell", "orderType": "Market", "marketUnit": "baseCoin", "qty": "0.000191", "orderLinkId": "wp2-preflight-sell-07f1b561"}
+[2026-09-10T07:00:08.645Z] preflight_sell_response = {"retCode": 0, "retMsg": "OK", "result": {"orderId": "2300891225018076416", "orderLinkId": "wp2-preflight-sell-07f1b561"}, "retExtInfo": {}, "time": 1789023608268}
+[2026-09-10T07:00:10.135Z] ticker last=78404 bid=78403.1 ask=78403.2
+[2026-09-10T07:00:10.135Z] buy_payload (redacted) = {"category": "spot", "symbol": "BTCUSDT", "side": "Buy", "orderType": "Market", "marketUnit": "quoteCoin", "qty": "15", "orderLinkId": "wp2-buy-7eab9565"}
+[2026-09-10T07:00:10.635Z] buy_response = {"retCode": 0, "retMsg": "OK", "result": {"orderId": "2300891241635908864", "orderLinkId": "wp2-buy-7eab9565"}, "retExtInfo": {}, "time": 1789023610249}
+[2026-09-10T07:00:12.199Z] fill_poll history orderLinkId=wp2-buy-7eab9565 orderStatus=Filled cumExecQty=0.000191316769552573
+[2026-09-10T07:00:13.285Z] filled_quantity_from_executions link=wp2-buy-7eab9565 qty=0
+[2026-09-10T07:00:13.285Z] market_buy_filled orderStatus=Filled qty=0
+[2026-09-10T07:00:13.286Z] FATAL AssertionError: market buy produced zero filled quantity

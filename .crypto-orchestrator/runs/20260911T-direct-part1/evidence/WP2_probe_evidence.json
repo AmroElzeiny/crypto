@@ -1,0 +1,988 @@
+{
+  "probe": "WP2",
+  "purpose": "settle MIGRATION_CONTRACT.md section 5 from live Bybit Demo API",
+  "symbol": "BTCUSDT",
+  "quote_notional": "15",
+  "tp_pct": "1.05",
+  "sl_pct": "0.95",
+  "started_at": "2026-09-11T18:24:18.462Z",
+  "config": {
+    "environment": "demo",
+    "rest_url": "https://api-demo.bybit.com",
+    "public_ws_url": "wss://stream.bybit.com/v5/public/spot",
+    "private_ws_url": "wss://stream-demo.bybit.com/v5/private",
+    "venue": "BYBIT"
+  },
+  "protection_attempts": [
+    {
+      "name": "P1",
+      "order_link_id": "wp2-p1-526061fe",
+      "request": {
+        "category": "spot",
+        "symbol": "BTCUSDT",
+        "side": "Sell",
+        "orderType": "Limit",
+        "price": "81000.7",
+        "qty": "0.000194",
+        "stopLoss": "73286.5",
+        "orderLinkId": "wp2-p1-526061fe"
+      },
+      "ret_code": 170003,
+      "ret_msg": "bybit_api_error:170003:An unknown parameter was sent.",
+      "rows_created": [],
+      "realtime_after": [],
+      "cancels": [],
+      "rows_remaining_after_cancel": []
+    },
+    {
+      "name": "P2",
+      "order_link_id": "wp2-p2-8b0b6c13",
+      "request": {
+        "category": "spot",
+        "symbol": "BTCUSDT",
+        "side": "Sell",
+        "orderFilter": "tpslOrder",
+        "orderType": "Limit",
+        "price": "81000.7",
+        "qty": "0.000194",
+        "takeProfit": "81000.7",
+        "stopLoss": "73286.5",
+        "orderLinkId": "wp2-p2-8b0b6c13"
+      },
+      "ret_code": 170202,
+      "ret_msg": "bybit_api_error:170202:Please enter the trigger price.",
+      "rows_created": [],
+      "realtime_after": [],
+      "cancels": [],
+      "rows_remaining_after_cancel": []
+    },
+    {
+      "name": "P2M",
+      "order_link_id": "wp2-p2m-6967f096",
+      "request": {
+        "category": "spot",
+        "symbol": "BTCUSDT",
+        "side": "Sell",
+        "orderFilter": "tpslOrder",
+        "orderType": "Market",
+        "marketUnit": "baseCoin",
+        "qty": "0.000194",
+        "takeProfit": "81000.7",
+        "stopLoss": "73286.5",
+        "tpOrderType": "Market",
+        "slOrderType": "Market",
+        "orderLinkId": "wp2-p2m-6967f096"
+      },
+      "ret_code": 170202,
+      "ret_msg": "bybit_api_error:170202:Please enter the trigger price.",
+      "rows_created": [],
+      "realtime_after": [],
+      "cancels": [],
+      "rows_remaining_after_cancel": []
+    },
+    {
+      "name": "P2T",
+      "order_link_id": "wp2-p2t-1c86ff70",
+      "request": {
+        "category": "spot",
+        "symbol": "BTCUSDT",
+        "side": "Sell",
+        "orderFilter": "tpslOrder",
+        "orderType": "Market",
+        "marketUnit": "baseCoin",
+        "qty": "0.000194",
+        "triggerPrice": "73286.5",
+        "takeProfit": "81000.7",
+        "stopLoss": "73286.5",
+        "tpOrderType": "Market",
+        "slOrderType": "Market",
+        "orderLinkId": "wp2-p2t-1c86ff70"
+      },
+      "ret_code": 170130,
+      "ret_msg": "bybit_api_error:170130:Data sent for paramter '' is not valid.",
+      "rows_created": [],
+      "realtime_after": [],
+      "cancels": [],
+      "rows_remaining_after_cancel": []
+    },
+    {
+      "name": "P2O",
+      "order_link_id": "wp2-p2o-c7541b6a",
+      "request": {
+        "category": "spot",
+        "symbol": "BTCUSDT",
+        "side": "Sell",
+        "orderFilter": "OcoOrder",
+        "orderType": "Limit",
+        "price": "81000.7",
+        "qty": "0.000194",
+        "triggerPrice": "73286.5",
+        "orderLinkId": "wp2-p2o-c7541b6a"
+      },
+      "response": {
+        "retCode": 0,
+        "retMsg": "OK",
+        "result": {
+          "orderId": "2301960888829349120",
+          "orderLinkId": "wp2-p2o-c7541b6a"
+        },
+        "retExtInfo": {},
+        "time": 1789151122131
+      },
+      "ret_code": 0,
+      "ret_msg": "OK",
+      "rows_created": [
+        {
+          "symbol": "BTCUSDT",
+          "orderType": "Limit",
+          "orderLinkId": "wp2-p2o-c7541b6a",
+          "slLimitPrice": "0",
+          "orderId": "2301960888829349120",
+          "cancelType": "UNKNOWN",
+          "avgPrice": "0.0",
+          "stopOrderType": "",
+          "lastPriceOnCreated": "",
+          "orderStatus": "New",
+          "takeProfit": "0",
+          "cumExecValue": "0.0000000",
+          "smpType": "None",
+          "triggerDirection": 0,
+          "blockTradeId": "",
+          "cumFeeDetail": {},
+          "isLeverage": "0",
+          "rejectReason": "EC_NoError",
+          "price": "81000.7",
+          "orderIv": "",
+          "createdTime": "1789151122131",
+          "tpTriggerBy": "",
+          "positionIdx": 0,
+          "trailingPercentage": "0",
+          "timeInForce": "GTC",
+          "leavesValue": "15.7141358",
+          "basePrice": "77162.4",
+          "updatedTime": "1789151122131",
+          "side": "Sell",
+          "smpGroup": "0",
+          "triggerPrice": "0.0",
+          "tpLimitPrice": "0",
+          "trailingValue": "0",
+          "cumExecFee": "0",
+          "leavesQty": "0.000194",
+          "slTriggerBy": "",
+          "closeOnTrigger": false,
+          "placeType": "",
+          "cumExecQty": "0",
+          "reduceOnly": false,
+          "activationPrice": "0",
+          "qty": "0.000194",
+          "stopLoss": "0",
+          "marketUnit": "",
+          "smpOrderId": "",
+          "triggerBy": "",
+          "_listed_under": "default"
+        }
+      ],
+      "realtime_after": [
+        {
+          "orderId": "2301960888829349120",
+          "orderLinkId": "wp2-p2o-c7541b6a",
+          "side": "Sell",
+          "orderType": "Limit",
+          "orderStatus": "New",
+          "stopOrderType": "",
+          "triggerDirection": 0,
+          "qty": "0.000194",
+          "price": "81000.7",
+          "triggerPrice": "0.0",
+          "takeProfit": "0",
+          "stopLoss": "0",
+          "tpLimitPrice": "0",
+          "slLimitPrice": "0",
+          "tpTriggerBy": "",
+          "slTriggerBy": "",
+          "isLeverage": "0",
+          "_listed_under": "default"
+        }
+      ],
+      "locked_after_create": "0.000194",
+      "cancels": [
+        {
+          "filter": "Order",
+          "response": {
+            "retCode": 0,
+            "retMsg": "OK",
+            "result": {
+              "orderId": "2301960888829349120",
+              "orderLinkId": "wp2-p2o-c7541b6a"
+            },
+            "retExtInfo": {},
+            "time": 1789151126278
+          }
+        }
+      ],
+      "rows_remaining_after_cancel": []
+    },
+    {
+      "name": "P2B",
+      "order_link_id": "wp2-p2b-b76e0c08",
+      "request": {
+        "category": "spot",
+        "symbol": "BTCUSDT",
+        "side": "Sell",
+        "orderFilter": "BidirectionalTpslOrder",
+        "orderType": "Limit",
+        "price": "81000.7",
+        "qty": "0.000194",
+        "takeProfit": "81000.7",
+        "stopLoss": "73286.5",
+        "orderLinkId": "wp2-p2b-b76e0c08"
+      },
+      "ret_code": 170003,
+      "ret_msg": "bybit_api_error:170003:An unknown parameter was sent.",
+      "rows_created": [],
+      "realtime_after": [],
+      "cancels": [],
+      "rows_remaining_after_cancel": []
+    },
+    {
+      "name": "P3",
+      "order_link_id": "wp2-p3-bf79ef0e",
+      "request": {
+        "category": "spot",
+        "symbol": "BTCUSDT",
+        "side": "Sell",
+        "orderFilter": "tpslOrder",
+        "orderType": "Limit",
+        "price": "73286.5",
+        "qty": "0.000194",
+        "triggerPrice": "73286.5",
+        "orderLinkId": "wp2-p3-bf79ef0e"
+      },
+      "response": {
+        "retCode": 0,
+        "retMsg": "OK",
+        "result": {
+          "orderId": "2301961027056831744",
+          "orderLinkId": "wp2-p3-bf79ef0e"
+        },
+        "retExtInfo": {},
+        "time": 1789151138609
+      },
+      "ret_code": 0,
+      "ret_msg": "OK",
+      "rows_created": [
+        {
+          "symbol": "BTCUSDT",
+          "orderType": "Limit",
+          "orderLinkId": "wp2-p3-bf79ef0e",
+          "slLimitPrice": "0",
+          "orderId": "2301961027056831744",
+          "cancelType": "UNKNOWN",
+          "avgPrice": "0.0",
+          "stopOrderType": "tpslOrder",
+          "lastPriceOnCreated": "",
+          "orderStatus": "Untriggered",
+          "takeProfit": "0",
+          "cumExecValue": "0.0000000",
+          "smpType": "None",
+          "triggerDirection": 0,
+          "blockTradeId": "",
+          "cumFeeDetail": {},
+          "isLeverage": "0",
+          "rejectReason": "EC_NoError",
+          "price": "73286.5",
+          "orderIv": "",
+          "createdTime": "1789151138609",
+          "tpTriggerBy": "",
+          "positionIdx": 0,
+          "trailingPercentage": "0",
+          "timeInForce": "GTC",
+          "leavesValue": "14.2175810",
+          "basePrice": "77154.3",
+          "updatedTime": "1789151138609",
+          "side": "Sell",
+          "smpGroup": "0",
+          "triggerPrice": "73286.5",
+          "tpLimitPrice": "0",
+          "trailingValue": "0",
+          "cumExecFee": "0",
+          "leavesQty": "0.000194",
+          "slTriggerBy": "",
+          "closeOnTrigger": false,
+          "placeType": "",
+          "cumExecQty": "0",
+          "reduceOnly": false,
+          "activationPrice": "0",
+          "qty": "0.000194",
+          "stopLoss": "0",
+          "marketUnit": "",
+          "smpOrderId": "",
+          "triggerBy": "",
+          "_listed_under": "default"
+        }
+      ],
+      "realtime_after": [
+        {
+          "orderId": "2301961027056831744",
+          "orderLinkId": "wp2-p3-bf79ef0e",
+          "side": "Sell",
+          "orderType": "Limit",
+          "orderStatus": "Untriggered",
+          "stopOrderType": "tpslOrder",
+          "triggerDirection": 0,
+          "qty": "0.000194",
+          "price": "73286.5",
+          "triggerPrice": "73286.5",
+          "takeProfit": "0",
+          "stopLoss": "0",
+          "tpLimitPrice": "0",
+          "slLimitPrice": "0",
+          "tpTriggerBy": "",
+          "slTriggerBy": "",
+          "isLeverage": "0",
+          "_listed_under": "default"
+        }
+      ],
+      "locked_after_create": "0.000194",
+      "cancels": [
+        {
+          "filter": "tpslOrder",
+          "response": {
+            "retCode": 0,
+            "retMsg": "OK",
+            "result": {
+              "orderId": "2301961027056831744",
+              "orderLinkId": "wp2-p3-bf79ef0e"
+            },
+            "retExtInfo": {},
+            "time": 1789151143116
+          }
+        }
+      ],
+      "rows_remaining_after_cancel": []
+    },
+    {
+      "name": "P3M",
+      "order_link_id": "wp2-p3m-dba45e6c",
+      "request": {
+        "category": "spot",
+        "symbol": "BTCUSDT",
+        "side": "Sell",
+        "orderFilter": "tpslOrder",
+        "orderType": "Market",
+        "marketUnit": "baseCoin",
+        "qty": "0.000194",
+        "triggerPrice": "73286.5",
+        "orderLinkId": "wp2-p3m-dba45e6c"
+      },
+      "response": {
+        "retCode": 0,
+        "retMsg": "OK",
+        "result": {
+          "orderId": "2301961102512360704",
+          "orderLinkId": "wp2-p3m-dba45e6c"
+        },
+        "retExtInfo": {},
+        "time": 1789151147605
+      },
+      "ret_code": 0,
+      "ret_msg": "OK",
+      "rows_created": [
+        {
+          "symbol": "BTCUSDT",
+          "orderType": "Market",
+          "orderLinkId": "wp2-p3m-dba45e6c",
+          "slLimitPrice": "0",
+          "orderId": "2301961102512360704",
+          "cancelType": "UNKNOWN",
+          "avgPrice": "0.0",
+          "stopOrderType": "tpslOrder",
+          "lastPriceOnCreated": "",
+          "orderStatus": "Untriggered",
+          "takeProfit": "0",
+          "cumExecValue": "0.0000000",
+          "smpType": "None",
+          "triggerDirection": 0,
+          "blockTradeId": "",
+          "cumFeeDetail": {},
+          "isLeverage": "0",
+          "rejectReason": "EC_NoError",
+          "price": "0",
+          "orderIv": "",
+          "createdTime": "1789151147604",
+          "tpTriggerBy": "",
+          "positionIdx": 0,
+          "trailingPercentage": "0",
+          "timeInForce": "IOC",
+          "leavesValue": "0.0000000",
+          "basePrice": "77165.4",
+          "updatedTime": "1789151147604",
+          "side": "Sell",
+          "smpGroup": "0",
+          "triggerPrice": "73286.5",
+          "tpLimitPrice": "0",
+          "trailingValue": "0",
+          "cumExecFee": "0",
+          "leavesQty": "0.000194",
+          "slTriggerBy": "",
+          "closeOnTrigger": false,
+          "placeType": "",
+          "cumExecQty": "0",
+          "reduceOnly": false,
+          "activationPrice": "0",
+          "qty": "0.000194",
+          "stopLoss": "0",
+          "marketUnit": "baseCoin",
+          "smpOrderId": "",
+          "triggerBy": "",
+          "_listed_under": "default"
+        }
+      ],
+      "realtime_after": [
+        {
+          "orderId": "2301961102512360704",
+          "orderLinkId": "wp2-p3m-dba45e6c",
+          "side": "Sell",
+          "orderType": "Market",
+          "orderStatus": "Untriggered",
+          "stopOrderType": "tpslOrder",
+          "triggerDirection": 0,
+          "qty": "0.000194",
+          "price": "0",
+          "triggerPrice": "73286.5",
+          "takeProfit": "0",
+          "stopLoss": "0",
+          "tpLimitPrice": "0",
+          "slLimitPrice": "0",
+          "tpTriggerBy": "",
+          "slTriggerBy": "",
+          "isLeverage": "0",
+          "_listed_under": "default"
+        }
+      ],
+      "locked_after_create": "0.000194",
+      "cancels": [
+        {
+          "filter": "tpslOrder",
+          "response": {
+            "retCode": 0,
+            "retMsg": "OK",
+            "result": {
+              "orderId": "2301961102512360704",
+              "orderLinkId": "wp2-p3m-dba45e6c"
+            },
+            "retExtInfo": {},
+            "time": 1789151152509
+          }
+        }
+      ],
+      "rows_remaining_after_cancel": []
+    },
+    {
+      "name": "CONTROL",
+      "order_link_id": "wp2-control-38068e5a",
+      "request": {
+        "category": "spot",
+        "symbol": "BTCUSDT",
+        "side": "Sell",
+        "orderType": "Limit",
+        "price": "81000.7",
+        "qty": "0.000194",
+        "orderLinkId": "wp2-control-38068e5a"
+      },
+      "response": {
+        "retCode": 0,
+        "retMsg": "OK",
+        "result": {
+          "orderId": "2301961183789583616",
+          "orderLinkId": "wp2-control-38068e5a"
+        },
+        "retExtInfo": {},
+        "time": 1789151157293
+      },
+      "ret_code": 0,
+      "ret_msg": "OK",
+      "rows_created": [
+        {
+          "symbol": "BTCUSDT",
+          "orderType": "Limit",
+          "orderLinkId": "wp2-control-38068e5a",
+          "slLimitPrice": "0",
+          "orderId": "2301961183789583616",
+          "cancelType": "UNKNOWN",
+          "avgPrice": "0.0",
+          "stopOrderType": "",
+          "lastPriceOnCreated": "",
+          "orderStatus": "New",
+          "takeProfit": "0",
+          "cumExecValue": "0.0000000",
+          "smpType": "None",
+          "triggerDirection": 0,
+          "blockTradeId": "",
+          "cumFeeDetail": {},
+          "isLeverage": "0",
+          "rejectReason": "EC_NoError",
+          "price": "81000.7",
+          "orderIv": "",
+          "createdTime": "1789151157293",
+          "tpTriggerBy": "",
+          "positionIdx": 0,
+          "trailingPercentage": "0",
+          "timeInForce": "GTC",
+          "leavesValue": "15.7141358",
+          "basePrice": "77156.3",
+          "updatedTime": "1789151157293",
+          "side": "Sell",
+          "smpGroup": "0",
+          "triggerPrice": "0.0",
+          "tpLimitPrice": "0",
+          "trailingValue": "0",
+          "cumExecFee": "0",
+          "leavesQty": "0.000194",
+          "slTriggerBy": "",
+          "closeOnTrigger": false,
+          "placeType": "",
+          "cumExecQty": "0",
+          "reduceOnly": false,
+          "activationPrice": "0",
+          "qty": "0.000194",
+          "stopLoss": "0",
+          "marketUnit": "",
+          "smpOrderId": "",
+          "triggerBy": "",
+          "_listed_under": "default"
+        }
+      ],
+      "realtime_after": [
+        {
+          "orderId": "2301961183789583616",
+          "orderLinkId": "wp2-control-38068e5a",
+          "side": "Sell",
+          "orderType": "Limit",
+          "orderStatus": "New",
+          "stopOrderType": "",
+          "triggerDirection": 0,
+          "qty": "0.000194",
+          "price": "81000.7",
+          "triggerPrice": "0.0",
+          "takeProfit": "0",
+          "stopLoss": "0",
+          "tpLimitPrice": "0",
+          "slLimitPrice": "0",
+          "tpTriggerBy": "",
+          "slTriggerBy": "",
+          "isLeverage": "0",
+          "_listed_under": "default"
+        }
+      ],
+      "locked_after_create": "0.000194",
+      "cancels": [
+        {
+          "filter": "Order",
+          "response": {
+            "retCode": 0,
+            "retMsg": "OK",
+            "result": {
+              "orderId": "2301961183789583616",
+              "orderLinkId": "wp2-control-38068e5a"
+            },
+            "retExtInfo": {},
+            "time": 1789151161571
+          }
+        }
+      ],
+      "rows_remaining_after_cancel": []
+    }
+  ],
+  "cleanup": {
+    "late_sweep_cancelled": [],
+    "sell": {
+      "order_link_id": "wp2-sell-37bacb65",
+      "request": {
+        "category": "spot",
+        "symbol": "BTCUSDT",
+        "side": "Sell",
+        "orderType": "Market",
+        "marketUnit": "baseCoin",
+        "qty": "0.000194",
+        "orderLinkId": "wp2-sell-37bacb65"
+      },
+      "response": {
+        "retCode": 0,
+        "retMsg": "OK",
+        "result": {
+          "orderId": "2301961262206291200",
+          "orderLinkId": "wp2-sell-37bacb65"
+        },
+        "retExtInfo": {},
+        "time": 1789151166642
+      }
+    },
+    "created_links": [
+      "wp2-buy-0e224109",
+      "wp2-p1-526061fe",
+      "wp2-p2-8b0b6c13",
+      "wp2-p2m-6967f096",
+      "wp2-p2t-1c86ff70",
+      "wp2-p2o-c7541b6a",
+      "wp2-p2b-b76e0c08",
+      "wp2-p3-bf79ef0e",
+      "wp2-p3m-dba45e6c",
+      "wp2-control-38068e5a"
+    ],
+    "probe_leftover_order_ids": [],
+    "final_available_base": "5.8E-7",
+    "final_locked_base": "0",
+    "base_delta_vs_baseline": "2.4E-7",
+    "clean": true
+  },
+  "verdict": {
+    "P1": {
+      "accepted": false,
+      "ret_code": 170003,
+      "ret_msg": "bybit_api_error:170003:An unknown parameter was sent.",
+      "rows_created": [],
+      "locked_after_create": null
+    },
+    "P2": {
+      "accepted": false,
+      "ret_code": 170202,
+      "ret_msg": "bybit_api_error:170202:Please enter the trigger price.",
+      "rows_created": [],
+      "locked_after_create": null
+    },
+    "P2M": {
+      "accepted": false,
+      "ret_code": 170202,
+      "ret_msg": "bybit_api_error:170202:Please enter the trigger price.",
+      "rows_created": [],
+      "locked_after_create": null
+    },
+    "P2T": {
+      "accepted": false,
+      "ret_code": 170130,
+      "ret_msg": "bybit_api_error:170130:Data sent for paramter '' is not valid.",
+      "rows_created": [],
+      "locked_after_create": null
+    },
+    "P2O": {
+      "accepted": true,
+      "ret_code": 0,
+      "ret_msg": "OK",
+      "rows_created": [
+        {
+          "orderId": "2301960888829349120",
+          "orderLinkId": "wp2-p2o-c7541b6a",
+          "side": "Sell",
+          "orderType": "Limit",
+          "orderStatus": "New",
+          "stopOrderType": "",
+          "triggerDirection": 0,
+          "qty": "0.000194",
+          "price": "81000.7",
+          "triggerPrice": "0.0",
+          "takeProfit": "0",
+          "stopLoss": "0",
+          "tpLimitPrice": "0",
+          "slLimitPrice": "0",
+          "tpTriggerBy": "",
+          "slTriggerBy": "",
+          "isLeverage": "0",
+          "_listed_under": "default"
+        }
+      ],
+      "locked_after_create": "0.000194"
+    },
+    "P2B": {
+      "accepted": false,
+      "ret_code": 170003,
+      "ret_msg": "bybit_api_error:170003:An unknown parameter was sent.",
+      "rows_created": [],
+      "locked_after_create": null
+    },
+    "P3": {
+      "accepted": true,
+      "ret_code": 0,
+      "ret_msg": "OK",
+      "rows_created": [
+        {
+          "orderId": "2301961027056831744",
+          "orderLinkId": "wp2-p3-bf79ef0e",
+          "side": "Sell",
+          "orderType": "Limit",
+          "orderStatus": "Untriggered",
+          "stopOrderType": "tpslOrder",
+          "triggerDirection": 0,
+          "qty": "0.000194",
+          "price": "73286.5",
+          "triggerPrice": "73286.5",
+          "takeProfit": "0",
+          "stopLoss": "0",
+          "tpLimitPrice": "0",
+          "slLimitPrice": "0",
+          "tpTriggerBy": "",
+          "slTriggerBy": "",
+          "isLeverage": "0",
+          "_listed_under": "default"
+        }
+      ],
+      "locked_after_create": "0.000194"
+    },
+    "P3M": {
+      "accepted": true,
+      "ret_code": 0,
+      "ret_msg": "OK",
+      "rows_created": [
+        {
+          "orderId": "2301961102512360704",
+          "orderLinkId": "wp2-p3m-dba45e6c",
+          "side": "Sell",
+          "orderType": "Market",
+          "orderStatus": "Untriggered",
+          "stopOrderType": "tpslOrder",
+          "triggerDirection": 0,
+          "qty": "0.000194",
+          "price": "0",
+          "triggerPrice": "73286.5",
+          "takeProfit": "0",
+          "stopLoss": "0",
+          "tpLimitPrice": "0",
+          "slLimitPrice": "0",
+          "tpTriggerBy": "",
+          "slTriggerBy": "",
+          "isLeverage": "0",
+          "_listed_under": "default"
+        }
+      ],
+      "locked_after_create": "0.000194"
+    },
+    "CONTROL": {
+      "accepted": true,
+      "ret_code": 0,
+      "ret_msg": "OK",
+      "rows_created": [
+        {
+          "orderId": "2301961183789583616",
+          "orderLinkId": "wp2-control-38068e5a",
+          "side": "Sell",
+          "orderType": "Limit",
+          "orderStatus": "New",
+          "stopOrderType": "",
+          "triggerDirection": 0,
+          "qty": "0.000194",
+          "price": "81000.7",
+          "triggerPrice": "0.0",
+          "takeProfit": "0",
+          "stopLoss": "0",
+          "tpLimitPrice": "0",
+          "slLimitPrice": "0",
+          "tpTriggerBy": "",
+          "slTriggerBy": "",
+          "isLeverage": "0",
+          "_listed_under": "default"
+        }
+      ],
+      "locked_after_create": "0.000194"
+    }
+  },
+  "instrument": {
+    "raw": {
+      "symbolId": 9,
+      "symbol": "BTCUSDT",
+      "baseCoin": "BTC",
+      "quoteCoin": "USDT",
+      "innovation": "0",
+      "status": "Trading",
+      "marginTrading": "utaOnly",
+      "stTag": "0",
+      "lotSizeFilter": {
+        "basePrecision": "0.000001",
+        "quotePrecision": "0.0000001",
+        "minOrderQty": "0.000001",
+        "maxOrderQty": "230",
+        "minOrderAmt": "5",
+        "maxOrderAmt": "8000000",
+        "maxLimitOrderQty": "230",
+        "maxMarketOrderQty": "120",
+        "postOnlyMaxLimitOrderSize": "1150"
+      },
+      "priceFilter": {
+        "tickSize": "0.1"
+      },
+      "riskParameters": {
+        "priceLimitRatioX": "0.005",
+        "priceLimitRatioY": "0.01"
+      },
+      "symbolType": "",
+      "xstockMultiplier": "1"
+    }
+  },
+  "preflight": {
+    "cancelled": [],
+    "sell": {
+      "order_link_id": "wp2-preflight-sell-4cbd0b08",
+      "request": {
+        "category": "spot",
+        "symbol": "BTCUSDT",
+        "side": "Sell",
+        "orderType": "Market",
+        "marketUnit": "baseCoin",
+        "qty": "0.000194",
+        "orderLinkId": "wp2-preflight-sell-4cbd0b08"
+      },
+      "response": {
+        "retCode": 0,
+        "retMsg": "OK",
+        "result": {
+          "orderId": "2301960384925666560",
+          "orderLinkId": "wp2-preflight-sell-4cbd0b08"
+        },
+        "retExtInfo": {},
+        "time": 1789151062061
+      }
+    }
+  },
+  "baseline": {
+    "open_order_ids": [],
+    "available_base": "3.4E-7"
+  },
+  "ticker": {
+    "symbol": "BTCUSDT",
+    "bid1Price": "77143.6",
+    "bid1Size": "0.073931",
+    "ask1Price": "77143.7",
+    "ask1Size": "0.201029",
+    "lastPrice": "77143.6",
+    "prevPrice24h": "77097.9",
+    "price24hPcnt": "0.0006",
+    "highPrice24h": "79900.7",
+    "lowPrice24h": "76000",
+    "turnover24h": "603421655.43318672",
+    "volume24h": "7788.343961",
+    "usdIndexPrice": "77127.853338"
+  },
+  "buy": {
+    "order_link_id": "wp2-buy-0e224109",
+    "request": {
+      "category": "spot",
+      "symbol": "BTCUSDT",
+      "side": "Buy",
+      "orderType": "Market",
+      "marketUnit": "quoteCoin",
+      "qty": "15",
+      "orderLinkId": "wp2-buy-0e224109"
+    },
+    "response": {
+      "retCode": 0,
+      "retMsg": "OK",
+      "result": {
+        "orderId": "2301960418966637824",
+        "orderLinkId": "wp2-buy-0e224109"
+      },
+      "retExtInfo": {},
+      "time": 1789151066120
+    },
+    "order_row": {
+      "symbol": "BTCUSDT",
+      "orderType": "Market",
+      "orderLinkId": "wp2-buy-0e224109",
+      "slLimitPrice": "0",
+      "orderId": "2301960418966637824",
+      "stopOrderType": "",
+      "takeProfit": "0",
+      "smpType": "None",
+      "rejectReason": "EC_NoError",
+      "price": "0",
+      "orderIv": "",
+      "rpiMatchedQty": "0",
+      "createdTime": "1789151066119",
+      "tpTriggerBy": "",
+      "positionIdx": 0,
+      "timeInForce": "IOC",
+      "leavesValue": "0.0000000",
+      "basePrice": "77143.6",
+      "updatedTime": "1789151066119",
+      "smpGroup": "0",
+      "tpLimitPrice": "0",
+      "trailingValue": "0",
+      "slTriggerBy": "",
+      "slippageToleranceType": "UNKNOWN",
+      "placeType": "",
+      "cumExecQty": "0.000194442572034491",
+      "reduceOnly": false,
+      "activationPrice": "0",
+      "qty": "15.0000000",
+      "smpOrderId": "",
+      "parentOrderLinkId": "",
+      "extraFees": "",
+      "cancelType": "UNKNOWN",
+      "avgPrice": "77143.6",
+      "lastPriceOnCreated": "",
+      "orderStatus": "Filled",
+      "cumExecValue": "15.0000000",
+      "triggerDirection": 0,
+      "blockTradeId": "",
+      "cumFeeDetail": {
+        "BTC": "0.000000194442"
+      },
+      "isLeverage": "0",
+      "trailingPercentage": "0",
+      "side": "Buy",
+      "triggerPrice": "0.0",
+      "cumExecFee": "0.000000194442572034",
+      "leavesQty": "0",
+      "closeOnTrigger": false,
+      "rpiTakerAccess": false,
+      "stopLoss": "0",
+      "marketUnit": "quoteCoin",
+      "slippageTolerance": "",
+      "triggerBy": ""
+    },
+    "executions": [
+      {
+        "symbol": "BTCUSDT",
+        "orderType": "Market",
+        "underlyingPrice": "",
+        "orderLinkId": "wp2-buy-0e224109",
+        "orderId": "2301960418966637824",
+        "stopOrderType": "",
+        "execTime": "1789151066119",
+        "feeCurrency": "BTC",
+        "execFeeV2": "0.000000194442572034",
+        "feeRate": "0.001",
+        "tradeIv": "",
+        "blockTradeId": "",
+        "markPrice": "",
+        "execPrice": "77143.6",
+        "markIv": "",
+        "orderQty": "0",
+        "orderPrice": "77530.3",
+        "execValue": "15",
+        "closedSize": "",
+        "execType": "Trade",
+        "seq": 140698606477592,
+        "side": "Buy",
+        "indexPrice": "",
+        "leavesQty": "0",
+        "isMaker": false,
+        "execFee": "0.000000194442572034",
+        "execId": "1788855852510016618",
+        "marketUnit": "quoteCoin",
+        "execQty": "0.000194442572034491",
+        "extraFees": ""
+      }
+    ],
+    "fill_authority_source": "execution_list"
+  },
+  "protection_inputs": {
+    "filled_qty_gross": "0.000194442572034491",
+    "base_fee": "1.94442572034E-7",
+    "net_acquired": "0.000194248129462457",
+    "wallet_delta": "0.00019424",
+    "protect_qty": "0.000194",
+    "avg_fill_price": "77143.6",
+    "tp_price": "81000.7",
+    "sl_price": "73286.5"
+  },
+  "finished_at": "2026-09-11T18:26:10.594Z"
+}

@@ -1,0 +1,266 @@
+{
+  "schema_version": "bybit_spot_preflight_v1",
+  "generated_at_utc": "2026-09-12T16:46:01Z",
+  "checks": [
+    {
+      "name": "runtime_dependencies",
+      "ok": true,
+      "blocking": true,
+      "detail": {
+        "declared": [
+          "websocket-client"
+        ],
+        "interpreter": "C:\\Users\\amroe\\Downloads\\NovaAIS_Systems\\Trading\\PO3_Codex\\crypto\\python\\.venv\\Scripts\\python.exe"
+      }
+    },
+    {
+      "name": "configuration",
+      "ok": true,
+      "blocking": true,
+      "detail": {
+        "environment": "demo",
+        "venue": "BYBIT",
+        "enabled": true,
+        "rest_url": "https://api-demo.bybit.com",
+        "public_ws_url": "wss://stream.bybit.com/v5/public/spot",
+        "private_ws_url": "wss://stream-demo.bybit.com/v5/private",
+        "rest_url_allowed": true,
+        "api_key_set": true,
+        "api_secret_set": true,
+        "quote": "USDT",
+        "bus_root": "C:\\Users\\amroe\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\PO3_AI_BUS",
+        "state_db": "C:\\Users\\amroe\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\PO3_AI_BUS\\bybit\\state\\bybit_spot.sqlite3",
+        "max_total_cost_r": "0.24",
+        "max_open_trades": 55,
+        "order_split_enabled": true,
+        "max_child_order_notional": "0",
+        "market_protection_mode": "MARKETABLE_LIMIT_ATTACHED",
+        "correlation_enabled": true
+      }
+    },
+    {
+      "name": "clock_drift",
+      "ok": true,
+      "blocking": true,
+      "detail": {
+        "server_ms": 1789231561934,
+        "local_ms": 1789231562016,
+        "drift_ms": -82,
+        "recv_window_ms": 5000,
+        "budget_ms": 2500,
+        "round_trip_ms": 523
+      }
+    },
+    {
+      "name": "instrument_catalog",
+      "ok": true,
+      "blocking": true,
+      "detail": {
+        "instruments_total": 538,
+        "quote": "USDT",
+        "quoted_total": 397,
+        "tradable_total": 397,
+        "sample": [
+          "0GUSDT",
+          "1INCHUSDT",
+          "2ZUSDT",
+          "A8USDT",
+          "AAPLXUSDT"
+        ]
+      }
+    },
+    {
+      "name": "account",
+      "ok": true,
+      "blocking": true,
+      "detail": {
+        "quote": "USDT",
+        "wallet_balance": "99999.35699857",
+        "coins_held": 26,
+        "taker_fee_rate_btcusdt": "0.001",
+        "fee_rate_source": "account_api",
+        "configured_fallback_taker": "0.001"
+      }
+    },
+    {
+      "name": "bus",
+      "ok": true,
+      "blocking": true,
+      "detail": {
+        "root": "C:\\Users\\amroe\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\PO3_AI_BUS",
+        "directories": {
+          "market": {
+            "path": "C:\\Users\\amroe\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\PO3_AI_BUS\\bybit\\market",
+            "exists": true,
+            "writable": true
+          },
+          "execution_requests": {
+            "path": "C:\\Users\\amroe\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\PO3_AI_BUS\\bybit\\execution_requests",
+            "exists": true,
+            "writable": true
+          },
+          "execution_processing": {
+            "path": "C:\\Users\\amroe\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\PO3_AI_BUS\\bybit\\execution_processing",
+            "exists": true,
+            "writable": true
+          },
+          "execution_responses": {
+            "path": "C:\\Users\\amroe\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\PO3_AI_BUS\\bybit\\execution_responses",
+            "exists": true,
+            "writable": true
+          },
+          "execution_rejected": {
+            "path": "C:\\Users\\amroe\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\PO3_AI_BUS\\bybit\\execution_rejected",
+            "exists": true,
+            "writable": true
+          },
+          "config": {
+            "path": "C:\\Users\\amroe\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\PO3_AI_BUS\\config",
+            "exists": true,
+            "writable": true
+          },
+          "logs": {
+            "path": "C:\\Users\\amroe\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\PO3_AI_BUS\\logs",
+            "exists": true,
+            "writable": true
+          }
+        },
+        "pending_execution_requests": [],
+        "missing_or_unwritable": []
+      }
+    },
+    {
+      "name": "state_database",
+      "ok": true,
+      "blocking": true,
+      "detail": {
+        "source": "C:\\Users\\amroe\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\PO3_AI_BUS\\bybit\\state\\bybit_spot.sqlite3",
+        "source_exists": true,
+        "open_trades": 0,
+        "has_ambiguity": false,
+        "trades": []
+      }
+    },
+    {
+      "name": "reconciliation",
+      "ok": true,
+      "blocking": true,
+      "detail": {
+        "observed_at_ms": 1789231564397,
+        "observed_at_utc": "2026-09-12T16:46:04Z",
+        "lookback_start_ms": 1789145164397,
+        "lookback_hours": 24.0,
+        "lookback_floor_hours": 24.0,
+        "lookback_floor_is_default": true,
+        "acknowledged_orphans": [
+          {
+            "identity": "p3probeSbfad981e75",
+            "kind": "order",
+            "symbol": "",
+            "created_ms": 1789216643596,
+            "acknowledged_ms": 1789231538926,
+            "operator": "amro",
+            "reason": "WP2 retry probe 2026-09-12T12:36-12:37Z, examined read-only: p3probeA Cancelled cumExec=0, p3probeC Buy filled 0.000155161 BTC, p3probeS Sell filled 0.000155 BTC flattening it, residue 1.6e-7 BTC below qty step, zero open orders under any p3 identity. Disowned on the operator's explicit instruction to remove the 24h wait.",
+            "evidence": {
+              "age_hours": 4.14,
+              "created_ms": 1789216643596,
+              "created_utc": "2026-09-12T12:37:23Z",
+              "observed_at_utc": "2026-09-12T16:45:32Z",
+              "source": "reconciliation_preview"
+            }
+          },
+          {
+            "identity": "p3probeCbfad981e75",
+            "kind": "order",
+            "symbol": "",
+            "created_ms": 1789216626717,
+            "acknowledged_ms": 1789231538927,
+            "operator": "amro",
+            "reason": "WP2 retry probe 2026-09-12T12:36-12:37Z, examined read-only: p3probeA Cancelled cumExec=0, p3probeC Buy filled 0.000155161 BTC, p3probeS Sell filled 0.000155 BTC flattening it, residue 1.6e-7 BTC below qty step, zero open orders under any p3 identity. Disowned on the operator's explicit instruction to remove the 24h wait.",
+            "evidence": {
+              "age_hours": 4.14,
+              "created_ms": 1789216626717,
+              "created_utc": "2026-09-12T12:37:06Z",
+              "observed_at_utc": "2026-09-12T16:45:32Z",
+              "source": "reconciliation_preview"
+            }
+          },
+          {
+            "identity": "p3probeAbfad981e75",
+            "kind": "order",
+            "symbol": "",
+            "created_ms": 1789216611733,
+            "acknowledged_ms": 1789231538929,
+            "operator": "amro",
+            "reason": "WP2 retry probe 2026-09-12T12:36-12:37Z, examined read-only: p3probeA Cancelled cumExec=0, p3probeC Buy filled 0.000155161 BTC, p3probeS Sell filled 0.000155 BTC flattening it, residue 1.6e-7 BTC below qty step, zero open orders under any p3 identity. Disowned on the operator's explicit instruction to remove the 24h wait.",
+            "evidence": {
+              "age_hours": 4.14,
+              "created_ms": 1789216611733,
+              "created_utc": "2026-09-12T12:36:51Z",
+              "observed_at_utc": "2026-09-12T16:45:32Z",
+              "source": "reconciliation_preview"
+            }
+          },
+          {
+            "identity": "execution:1788855852510017128",
+            "kind": "execution",
+            "symbol": "",
+            "created_ms": 1789216643596,
+            "acknowledged_ms": 1789231538930,
+            "operator": "amro",
+            "reason": "WP2 retry probe 2026-09-12T12:36-12:37Z, examined read-only: p3probeA Cancelled cumExec=0, p3probeC Buy filled 0.000155161 BTC, p3probeS Sell filled 0.000155 BTC flattening it, residue 1.6e-7 BTC below qty step, zero open orders under any p3 identity. Disowned on the operator's explicit instruction to remove the 24h wait.",
+            "evidence": {
+              "age_hours": 4.14,
+              "created_ms": 1789216643596,
+              "created_utc": "2026-09-12T12:37:23Z",
+              "observed_at_utc": "2026-09-12T16:45:32Z",
+              "source": "reconciliation_preview"
+            }
+          },
+          {
+            "identity": "execution:1788855852510017127",
+            "kind": "execution",
+            "symbol": "",
+            "created_ms": 1789216626718,
+            "acknowledged_ms": 1789231538932,
+            "operator": "amro",
+            "reason": "WP2 retry probe 2026-09-12T12:36-12:37Z, examined read-only: p3probeA Cancelled cumExec=0, p3probeC Buy filled 0.000155161 BTC, p3probeS Sell filled 0.000155 BTC flattening it, residue 1.6e-7 BTC below qty step, zero open orders under any p3 identity. Disowned on the operator's explicit instruction to remove the 24h wait.",
+            "evidence": {
+              "age_hours": 4.14,
+              "created_ms": 1789216626718,
+              "created_utc": "2026-09-12T12:37:06Z",
+              "observed_at_utc": "2026-09-12T16:45:32Z",
+              "source": "reconciliation_preview"
+            }
+          }
+        ],
+        "acknowledged_orphan_count": 5,
+        "complete": false,
+        "reason": "private_websocket_not_connected",
+        "orphaned": [],
+        "duplicates": [],
+        "unprotected": [],
+        "missing_orders": [],
+        "encroachment": [],
+        "foreign_activity": {
+          "orders": 33,
+          "executions": 21,
+          "active_foreign_sells": 0,
+          "acknowledged_orphans": 5
+        },
+        "acknowledged_applied": [
+          "execution:1788855852510017127",
+          "execution:1788855852510017128",
+          "p3probeAbfad981e75",
+          "p3probeCbfad981e75",
+          "p3probeSbfad981e75"
+        ],
+        "blocking_reason": "",
+        "trading_gate": "open"
+      }
+    }
+  ],
+  "blocking": [],
+  "verdict": "ready",
+  "state_db_copy": "C:\\Users\\amroe\\AppData\\Local\\Temp\\po3_preflight_gjvtop5d\\bybit_spot.sqlite3"
+}

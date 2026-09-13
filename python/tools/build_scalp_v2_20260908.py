@@ -35,7 +35,7 @@ header = '''; SCALP_V2 - EVIDENCE-BASED FORWARD-TEST CANDIDATE - 2026.09.08
 lines = [l for l in text.splitlines() if l.startswith('Inp')]
 for key,new in changes.items():
     lines = [re.sub(r'^(%s=)[^|\r\n]+'%key,lambda m:m.group(1)+new,l) if l.startswith(key+'=') else l for l in lines]
-config = PRESETS.parents[1]/'Include/MT5_PO3_Codex/Config.mqh'
+config = PRESETS.parents[1]/'Include/CRYPTO_PO3_Codex/Config.mqh'
 config_text = config.read_text('utf-8-sig')
 defaults = dict(re.findall(r'^input\s+\w+\s+(Inp\w+)\s*=\s*([^;]+);',config_text,re.M))
 added = {}

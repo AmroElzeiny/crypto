@@ -1,0 +1,553 @@
+﻿opencode.exe : 
+At C:\Users\amroe\AppData\Roaming\npm\opencode.ps1:14 char:3
++   & "$basedir/node_modules/opencode-ai/bin/opencode.exe"   $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+> crypto-supervisor · minimax-m3
+
+I'll start by reading the required policy and model files in parallel to establish the baseline.
+→ Read .crypto-orchestrator/policy/BUDGET_POLICY.md
+→ Read .crypto-orchestrator/policy/ROUTING_POLICY.md
+→ Read .crypto-orchestrator/models/ROLE_MODEL_MAP.md
+→ Read .crypto-orchestrator/models/LIVE_MODELS.md
+→ Read .crypto-orchestrator/policy/SUPERVISOR_REPORT_CONTRACT.md
+→ Read .crypto-orchestrator/models/LIVE_MODELS_VERBOSE.txt
+Now let me set up the todo list, inspect the repository, and locate the relevant files.
+
+# Todos
+[•] Read policies, models, mission; inspect repository baseline
+[ ] Inspect bybit_spot.io module and existing tests for atomic_write_bytes
+[ ] Create PROGRESS.json for the mission run
+[ ] Delegate WP1: bounded Windows-safe retry on atomic-replace boundary (R1, R2)
+[ ] Delegate WP2: deterministic regression tests + run focused suite (R3, R4)
+[ ] Delegate WP3: independent logic review of diff and evidence
+[ ] Write SUPERVISOR_REPORT.json and SUPERVISOR_REPORT.md
+
+✱ Glob "tests/**/test_bybit*.py" 0 matches
+✱ Glob "bybit_spot/**/*.py" 0 matches
+✱ Glob "tests/**/test_io*.py" 0 matches
+Let me check the actual structure of the repository.
+✱ Glob "**/bybit_spot*" 1 match
+
+$ Get-ChildItem -LiteralPath "C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto" -Directory | 
+Select-Object -ExpandProperty Name
+.claude
+.codex
+.crypto-orchestrator
+.opencode
+.pytest_cache
+AI_Research
+autonomous_ai_browser_bridge
+CRYPTO_PO3_Codex Experts
+CRYPTO_PO3_Codex Include
+python
+tools
+
+✱ Glob "python/bybit_spot/**/*.py" 23 matches
+
+$ Get-ChildItem -LiteralPath "C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python" 
+-Directory | Select-Object -ExpandProperty Name
+.codex_validation
+.git
+.pytest_cache
+.tmp_analytics_filter_18d6e0260122422da6a902cf123bee39
+.tmp_analytics_filter_5f1341881d2844de8a327ed619d88712
+.tmp_recs_f138ab468e5e431a96609777ffc3b654
+.tmp_virtual_ledger_7b975054067b4a42888c0634a0accc0d
+.venv
+bybit_spot
+config
+data
+docs
+ledger_repair_output
+logs
+tests
+tools
+_tmp_ledger_check
+__pycache__
+
+✱ Glob "python/tests/**/test_*.py" 59 matches
+→ Read python/bybit_spot/io.py
+Now let me look at how io.py is called and what tests exist for it.
+✗ Read python/.crypto-orchestrator failed
+Error: File not found: 
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\.crypto-orchestrator
+✱ Grep "from bybit_spot.io|from bybit_spot\.io|bybit_spot\.io" in python · 1 match
+✱ Grep "atomic_write_bytes|atomic_write_json|publish_manifest|active_universe\.json" in python · 74 
+matches
+→ Read python/bybit_spot/service.py [offset=560, limit=120]
+✱ Grep "bybit_spot\.io|bybit_spot/io|atomic_write_bytes|PermissionError|WinError" in python/tests · 2 
+matches
+→ Read .crypto-orchestrator/policy/supervisor-report.schema.json
+→ Read python/tests/test_architecture_contracts.py [offset=340, limit=100]
+→ Read python/bybit_spot/service.py [offset=680, limit=50]
+→ Read python/tests/test_bybit_spot_end_to_end.py [offset=1, limit=200]
+→ Read python/architecture_contracts.py [offset=225, limit=30]
+✱ Grep "atomic_write_bytes|atomic_write_json|os\.replace|sharing|PermissionError" in python/bybit_spot · 
+20 matches
+→ Read python/bybit_spot/service.py [offset=1, limit=50]
+Let me look at the existing retry pattern in architecture_contracts.py:
+→ Read python/tests/test_architecture_contracts.py [offset=200, limit=100]
+✱ Grep "def claim|def submit_request|def archive|sharing_violation|os\.replace|sharing" in python · 8 
+matches
+
+$ Get-ChildItem -LiteralPath "C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests" 
+-Filter "test_*.py" | Where-Object { $_.Name -like "*bybit*" -or $_.Name -like "*io*" -or $_.Name -like "*atomic*" } | 
+Select-Object -ExpandProperty Name
+test_admission_retry_contract.py
+test_bybit_config_rest.py
+test_bybit_mql_contract.py
+test_bybit_mql_part2_contract.py
+test_bybit_penalty_and_outcome.py
+test_bybit_preflight.py
+test_bybit_retry_and_failure_taxonomy.py
+test_bybit_scan_schedule.py
+test_bybit_spot_account_execution.py
+test_bybit_spot_end_to_end.py
+test_bybit_spot_order_split.py
+test_bybit_spot_sizing_fallback.py
+test_bybit_spot_universe_market.py
+test_decision_integrity.py
+test_dependency_declarations.py
+test_execution_adjustment_contract.py
+test_execution_contract_coherence.py
+test_harness_provider_integration.py
+test_infra_rejection_fixes.py
+test_provider_secret_isolation.py
+test_version_z_reliability.py
+
+→ Read python/architecture_contracts.py [offset=2340, limit=60]
+→ Read python/tests/test_bybit_retry_and_failure_taxonomy.py [limit=100]
+✱ Grep "_is_transient_file_claim_error|FILE_BUS_CLAIM_RETRY|sharing" in python · 8 matches
+→ Read python/architecture_contracts.py [offset=1, limit=90]
+Let me check Python availability and run a baseline test:
+→ Read python/bybit_spot/service.py [offset=170, limit=30]
+→ Read python/tests/test_bybit_spot_end_to_end.py [offset=200, limit=259]
+
+$ & "C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\.venv\Scripts\python.exe" 
+--version 2>&1
+Python 3.11.0
+
+Let me set up the progress tracking and inspect the directory structure:
+$ Get-ChildItem -LiteralPath "C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchest
+rator\runs\20260912T214436Z-b811a5e6" -ErrorAction SilentlyContinue | Select-Object Name
+Name                     
+----                     
+ARCHITECT_DECISION.md    
+BASELINE_BRANCH.txt      
+BASELINE_COMMIT.txt      
+BASELINE_DIFF.patch      
+BASELINE_STATUS.txt      
+LAUNCH_PROMPT.txt        
+MIGRATION_CONTRACT.md    
+MISSION.md               
+PROGRESS.json            
+SUPERVISOR_STDOUT_RAW.txt
+USAGE_BEFORE.txt
+
+$ & "C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\.venv\Scripts\python.exe" -c 
+"import sys; sys.path.insert(0, 'C:/Users/amroe/Downloads/NovaAIS_Systems/Trading/PO3_Codex/crypto/python'); from 
+bybit_spot.io import atomic_write_bytes, atomic_write_json; print('io module loaded ok')" 2>&1 | Select-Object -First 5
+io module loaded ok
+
+→ Read .crypto-orchestrator/runs/20260912T214436Z-b811a5e6/PROGRESS.json
+→ Read .crypto-orchestrator/runs/20260912T214436Z-b811a5e6/BASELINE_STATUS.txt
+→ Read .crypto-orchestrator/runs/20260912T214436Z-b811a5e6/BASELINE_DIFF.patch [limit=50]
+Let me update PROGRESS.json and delegate the implementation work:
+
+← Write .crypto-orchestrator/runs/20260912T214436Z-b811a5e6/PROGRESS.json
+Wrote file successfully.
+
+# Todos
+[✓] Read policies, models, mission; inspect repository baseline
+[✓] Inspect bybit_spot.io module and existing tests for atomic_write_bytes
+[✓] Create PROGRESS.json for the mission run
+[•] Delegate WP1: bounded Windows-safe retry on atomic-replace boundary (R1, R2)
+[ ] Delegate WP2: deterministic regression tests + run focused suite (R3, R4)
+[ ] Delegate WP3: independent logic review of diff and evidence
+[ ] Write SUPERVISOR_REPORT.json and SUPERVISOR_REPORT.md
+
+Now I'll delegate WP1 (implementation) and WP2 (tests) to a Qwen3.8-flash worker with full context:
+• Implement retry in bybit_spot.io Crypto-Worker-Strong Agent
+✓ Implement retry in bybit_spot.io Crypto-Worker-Strong Agent
+Excellent. Let me verify the changes by reading the actual files and running the tests myself:
+→ Read python/bybit_spot/io.py
+→ Read python/tests/test_bybit_spot_io.py
+Now let me independently verify the tests pass:
+
+$ & "C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\.venv\Scripts\python.exe" -m 
+pytest tests/test_bybit_spot_io.py -v 2>&1 | Select-Object -Last 30
+============================= test session starts =============================
+platform win32 -- Python 3.11.0, pytest-9.1.1, pluggy-1.6.0 -- 
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python
+plugins: anyio-4.12.1
+collecting ... collected 6 items
+
+tests/test_bybit_spot_io.py::test_transient_sharing_violation_recovers_within_budget PASSED [ 16%]
+tests/test_bybit_spot_io.py::test_transient_winerror_5_access_denied_recovers_within_budget PASSED [ 33%]
+tests/test_bybit_spot_io.py::test_permanent_sharing_violation_exhausts_budget_and_preserves_prior_artifact PASSED [ 
+50%]
+tests/test_bybit_spot_io.py::test_non_transient_error_is_not_retried PASSED [ 66%]
+tests/test_bybit_spot_io.py::test_atomic_write_json_round_trip_is_deterministic PASSED [ 83%]
+tests/test_bybit_spot_io.py::test_happy_path_publish_leaves_only_the_target PASSED [100%]
+
+============================== 6 passed in 0.45s ==============================
+
+$ & "C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\.venv\Scripts\python.exe" -m 
+pytest tests/test_bybit_spot_end_to_end.py -v 2>&1 | Select-Object -Last 30
+============================= test session starts =============================
+platform win32 -- Python 3.11.0, pytest-9.1.1, pluggy-1.6.0 -- 
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python
+plugins: anyio-4.12.1
+collecting ... collected 15 items
+
+tests/test_bybit_spot_end_to_end.py::test_manifest_plan_fill_protection_persistence_and_restart_recovery PASSED [  6%]
+tests/test_bybit_spot_end_to_end.py::test_failed_universe_refresh_keeps_management_rows_but_blocks_new_entries PASSED 
+[ 13%]
+tests/test_bybit_spot_end_to_end.py::test_service_subscribes_to_orderbook_and_only_it_can_quote_a_spot_symbol PASSED [ 
+20%]
+tests/test_bybit_spot_end_to_end.py::test_service_reconnect_requires_rest_resync_before_fresh_ws_readiness PASSED [ 
+26%]
+tests/test_bybit_spot_end_to_end.py::test_the_adapter_wake_hint_sets_the_service_wake_event PASSED [ 33%]
+tests/test_bybit_spot_end_to_end.py::test_the_kline_rate_limiter_puts_every_worker_on_one_shared_schedule PASSED [ 40%]
+tests/test_bybit_spot_end_to_end.py::test_the_rate_limited_kline_source_bounds_each_page_and_stops_with_the_service 
+PASSED [ 46%]
+tests/test_bybit_spot_end_to_end.py::test_a_failed_kline_page_is_refetched_with_a_fresh_deadline_and_admission[page_dea
+dline] PASSED [ 53%]
+tests/test_bybit_spot_end_to_end.py::test_a_failed_kline_page_is_refetched_with_a_fresh_deadline_and_admission[transpor
+t] PASSED [ 60%]
+tests/test_bybit_spot_end_to_end.py::test_a_failed_kline_page_is_refetched_with_a_fresh_deadline_and_admission[venue_re
+tryable] PASSED [ 66%]
+tests/test_bybit_spot_end_to_end.py::test_kline_page_retries_are_bounded_and_the_last_failure_propagates PASSED [ 73%]
+tests/test_bybit_spot_end_to_end.py::test_a_non_retryable_kline_refusal_is_not_repeated PASSED [ 80%]
+tests/test_bybit_spot_end_to_end.py::test_a_kline_retry_stops_with_the_service PASSED [ 86%]
+tests/test_bybit_spot_end_to_end.py::test_a_non_blocking_refresh_loads_history_off_the_main_thread_once PASSED [ 93%]
+tests/test_bybit_spot_end_to_end.py::test_a_failed_history_bootstrap_faults_the_symbol_and_never_escapes PASSED [100%]
+
+============================= 15 passed in 1.45s ==============================
+
+$ & "C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\.venv\Scripts\python.exe" -m 
+pytest tests/test_bybit_scan_schedule.py tests/test_bybit_spot_sizing_fallback.py 
+tests/test_bybit_retry_and_failure_taxonomy.py tests/test_architecture_contracts.py -q 2>&1 | Select-Object -Last 15
+........................................................................ [ 65%]
+......................................                                   [100%]
+110 passed in 9.64s
+
+$ & "C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\.venv\Scripts\python.exe" -m 
+pytest tests -q -k "bybit or architecture_contracts" 2>&1 | Select-Object -Last 10
+........................................................................ [ 18%]
+........................................................................ [ 37%]
+........................................................................ [ 56%]
+........................................................................ [ 75%]
+........................................................................ [ 94%]
+.....................                                                    [100%]
+381 passed, 1121 deselected in 25.29s
+
+$ & "C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\.venv\Scripts\python.exe" -m 
+pytest tests -q 2>&1 | Select-Object -Last 20
+....................................................... [ 14%]
+........................................................................ [ 19%]
+........................................................................ [ 23%]
+........................................................................ [ 28%]
+........................................................................ [ 33%]
+........................................................................ [ 38%]
+.....................................................................ssssss......................................... [ 
+46%]
+........................................................ [ 49%]
+........................................................................................................ [ 56%]
+........................................ [ 59%]
+.................................ss.s...................... [ 63%]
+..............................................................................................ss...................... 
+[ 71%]
+....................................... [ 73%]
+................................................................ [ 78%]
+............................................... [ 81%]
+................................................................. [ 85%]
+.......................................s......uuu [ 88%]
+u.uuu...........uuuuuu...uuu............................................ [ 92%]
+.................................................................................................................      
+                                                 [100%]
+1490 passed, 12 skipped, 604 subtests passed in 90.48s (0:01:30)
+
+Excellent. Full suite: **1490 passed, 12 skipped, 604 subtests passed**. Let me verify the diff is exactly the intended files:
+$ git diff --stat HEAD -- bybit_spot/io.py tests/test_bybit_spot_io.py 2>&1
+python/bybit_spot/io.py | 45 +++++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 43 insertions(+), 2 deletions(-)
+
+$ git status --short 2>&1 | Select-String -Pattern "bybit|io\.py|test_bybit_spot_io" | Select-Object -First 30
+D "../MT5_PO3_Codex Include/BybitBridge.mqh"
+ M bybit_spot/account.py
+ M bybit_spot/config.py
+ M bybit_spot/connectivity.py
+ M bybit_spot/execution.py
+ M bybit_spot/io.py
+ M bybit_spot/market_data.py
+ M bybit_spot/models.py
+ M bybit_spot/rest.py
+ M bybit_spot/service.py
+ M bybit_spot/state.py
+ M bybit_spot/universe.py
+ M bybit_spot_env.example
+ M tests/test_bybit_config_rest.py
+ M tests/test_bybit_mql_contract.py
+ M tests/test_bybit_spot_account_execution.py
+ M tests/test_bybit_spot_end_to_end.py
+ M tests/test_bybit_spot_universe_market.py
+?? bybit_spot/chunking.py
+?? bybit_spot/correlation.py
+?? bybit_spot/cost.py
+?? bybit_spot/failure_taxonomy.py
+?? bybit_spot/orphans.py
+?? bybit_spot/outcome.py
+?? bybit_spot/penalty.py
+?? bybit_spot/preflight.py
+?? bybit_spot/research.py
+?? bybit_spot/retry_policy.py
+?? bybit_spot/volume.py
+?? tests/test_bybit_mql_part2_contract.py
+
+$ git status --short -- bybit_spot/io.py tests/test_bybit_spot_io.py 2>&1
+M bybit_spot/io.py
+?? tests/test_bybit_spot_io.py
+
+$ git diff HEAD -- bybit_spot/io.py 2>&1 | Select-Object -First 80
+diff --git a/python/bybit_spot/io.py b/python/bybit_spot/io.py
+index 9d4abbc..ddeabad 100644
+--- a/python/bybit_spot/io.py
++++ b/python/bybit_spot/io.py
+@@ -3,12 +3,44 @@ from __future__ import annotations
+ import json
+ import os
+ import tempfile
++import time
+ from pathlib import Path
+ from typing import Any, Mapping
+ 
++ATOMIC_WRITE_REPLACE_ATTEMPTS = 6
++ATOMIC_WRITE_REPLACE_DELAY_SEC = 0.05
++
++
++def _is_transient_replace_error(exc: OSError) -> bool:
++    """True only for share/access races that clear without rewriting the payload.
++
++    On Windows a still-open reader handle on the destination (the MT5-side
++    reader or an antivirus/indexer scan) surfaces from ``os.replace`` as
++    ``WinError 5`` (access denied), ``WinError 32``/``33`` (sharing /
++    byte-range lock violation), typically with ``errno`` 13 (EACCES);
++    ``errno`` 16 (EBUSY) is the POSIX sibling of the same transient race.
++    Every other ``OSError`` (missing source, invalid path, full disk,
++    cross-device move, ...) is permanent for this call site and must fail
++    closed on the first attempt.
++    """
++
++    return (
++        getattr(exc, "winerror", None) in {5, 32, 33}
++        or getattr(exc, "errno", None) in {13, 16}
++    )
++
+ 
+ def atomic_write_bytes(path: Path, payload: bytes) -> None:
+-    """Durably replace *path* without exposing a partially written artifact."""
++    """Durably replace *path* without exposing a partially written artifact.
++
++    Atomicity is preserved under retry: readers of *path* always observe
++    either the previous complete artifact or the new one, never a partial
++    write. Only the final ``os.replace`` boundary is retried, reusing the
++    temp file that was already flushed and ``fsync``-ed; the payload is
++    never rewritten between attempts. On budget exhaustion the original
++    ``OSError`` is re-raised so callers see the real underlying failure,
++    and the temp file is still removed by the ``finally`` block.
++    """
+ 
+     path.parent.mkdir(parents=True, exist_ok=True)
+     fd, raw_temp = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=path.parent)
+@@ -18,7 +50,16 @@ def atomic_write_bytes(path: Path, payload: bytes) -> None:
+             handle.write(payload)
+             handle.flush()
+             os.fsync(handle.fileno())
+-        os.replace(temp, path)
++        for attempt in range(1, ATOMIC_WRITE_REPLACE_ATTEMPTS + 1):
++            try:
++                os.replace(temp, path)
++                return
++            except OSError as exc:
++                if not _is_transient_replace_error(exc):
++                    raise
++                if attempt >= ATOMIC_WRITE_REPLACE_ATTEMPTS:
++                    raise
++                time.sleep(ATOMIC_WRITE_REPLACE_DELAY_SEC * attempt)
+     finally:
+         try:
+             temp.unlink(missing_ok=True)
+
+Now let me update PROGRESS.json and delegate WP3 (logic review):
+← Write .crypto-orchestrator/runs/20260912T214436Z-b811a5e6/PROGRESS.json
+Wrote file successfully.
+
+# Todos
+[✓] Read policies, models, mission; inspect repository baseline
+[✓] Inspect bybit_spot.io module and existing tests for atomic_write_bytes
+[✓] Create PROGRESS.json for the mission run
+[✓] Delegate WP1: bounded Windows-safe retry on atomic-replace boundary (R1, R2)
+[✓] Delegate WP2: deterministic regression tests + run focused suite (R3, R4)
+[•] Delegate WP3: independent logic review of diff and evidence
+[ ] Write SUPERVISOR_REPORT.json and SUPERVISOR_REPORT.md
+
+• Logic review of bybit_spot.io fix Crypto-Reviewer-Logic Agent
+✓ Logic review of bybit_spot.io fix Crypto-Reviewer-Logic Agent
+Now let me write the final supervisor reports:
+
+← Write .crypto-orchestrator/runs/20260912T214436Z-b811a5e6/SUPERVISOR_REPORT.json
+Wrote file successfully.
+
+Let me validate the JSON against the schema, then write the MD report:
+$ & "C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\.venv\Scripts\python.exe" -c "
+import json, sys
+try:
+    import jsonschema
+except ImportError:
+    print('jsonschema not installed; performing manual structural validation only')
+    jsonschema = None
+
+with open(r'C:\\Users\\amroe\\Downloads\\NovaAIS_Systems\\Trading\\PO3_Codex\\crypto\\.crypto-orchestrator\\runs\\20260
+912T214436Z-b811a5e6\\SUPERVISOR_REPORT.json', encoding='utf-8') as f:
+    report = json.load(f)
+with open(r'C:\\Users\\amroe\\Downloads\\NovaAIS_Systems\\Trading\\PO3_Codex\\crypto\\.crypto-orchestrator\\policy\\sup
+ervisor-report.schema.json', encoding='utf-8') as f:
+    schema = json.load(f)
+
+if jsonschema:
+    jsonschema.validate(report, schema)
+    print('jsonschema.validate: PASS')
+else:
+    required = schema.get('required', [])
+    missing = [k for k in required if k not in report]
+    print('manual structural validation: missing keys =', missing or 'NONE')
+    print('verdict =', report.get('final_verdict'))
+    print('run_id =', report.get('run_id'))
+print('All required keys present:', sorted(report.keys()))
+" 2>&1
+jsonschema not installed; performing manual structural validation only
+manual structural validation: missing keys = NONE
+verdict = COMPLETE_VERIFIED
+run_id = 20260912T214436Z-b811a5e6
+All required keys present: ['baseline', 'budget', 'changed_files', 'diff_audit', 'final_verdict', 'front_end', 
+'live_action_audit', 'mode', 'models', 'requirements', 'reviews', 'run_id', 'status', 'test_integrity', 'tests', 
+'tier', 'uncertainties', 'work_packages']
+
+$ & "C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\.venv\Scripts\python.exe" -m pip 
+install jsonschema --quiet 2>&1 | Select-Object -Last 3
+python.exe : 
+At line:1 char:1
++ & "C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\ ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[notice] A new release of pip available: 22.3 -> 26.2.1
+[notice] To update, run: 
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\.venv\Scripts\python.exe -m pip install 
+--upgrade pip
+
+$ & "C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\.venv\Scripts\python.exe" -c "
+import json, jsonschema
+with open(r'C:\\Users\\amroe\\Downloads\\NovaAIS_Systems\\Trading\\PO3_Codex\\crypto\\.crypto-orchestrator\\runs\\20260
+912T214436Z-b811a5e6\\SUPERVISOR_REPORT.json', encoding='utf-8') as f:
+    report = json.load(f)
+with open(r'C:\\Users\\amroe\\Downloads\\NovaAIS_Systems\\Trading\\PO3_Codex\\crypto\\.crypto-orchestrator\\policy\\sup
+ervisor-report.schema.json', encoding='utf-8') as f:
+    schema = json.load(f)
+jsonschema.validate(report, schema)
+print('JSON schema validation: PASS')
+" 2>&1
+JSON schema validation: PASS
+
+JSON validates against the schema. Now let me write the MD report:
+← Write .crypto-orchestrator/runs/20260912T214436Z-b811a5e6/SUPERVISOR_REPORT.md
+Wrote file successfully.
+
+Let me do a final verification that both required files are in place and re-validate everything:
+$ Get-ChildItem -LiteralPath "C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchest
+rator\runs\20260912T214436Z-b811a5e6" -Filter "SUPERVISOR_*" -ErrorAction SilentlyContinue | Select-Object Name, Length
+Name                      Length
+----                      ------
+SUPERVISOR_REPORT.json     19352
+SUPERVISOR_REPORT.md       15605
+SUPERVISOR_STDOUT_RAW.txt  48646
+
+$ & "C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\.venv\Scripts\python.exe" -c "
+import json, jsonschema
+base = r'C:\\Users\\amroe\\Downloads\\NovaAIS_Systems\\Trading\\PO3_Codex\\crypto\\.crypto-orchestrator\\runs\\20260912
+T214436Z-b811a5e6'
+with open(base + r'\\SUPERVISOR_REPORT.json', encoding='utf-8') as f:
+    r = json.load(f)
+with open(r'C:\\Users\\amroe\\Downloads\\NovaAIS_Systems\\Trading\\PO3_Codex\\crypto\\.crypto-orchestrator\\policy\\sup
+ervisor-report.schema.json', encoding='utf-8') as f:
+    s = json.load(f)
+jsonschema.validate(r, s)
+print('Schema validation: PASS')
+print('Verdict:', r['final_verdict'])
+print('Requirements:', len(r['requirements']), 'all met:', all(x['status'] == 'met' for x in r['requirements']))
+print('Work packages:', len(r['work_packages']), 'completed:', sum(1 for x in r['work_packages'] if x['status'] == 
+'completed'))
+print('Reviews:', len(r['reviews']))
+print('Tests recorded:', len(r['tests']))
+print('Uncertainties:', len(r['uncertainties']))
+print('Models used:', ', '.join(m['model'] for m in r['models']))
+print('Budget invocations:', r['budget']['actual_material_model_invocations'], '/', 
+r['budget']['target_material_model_invocations'])
+" 2>&1
+Schema validation: PASS
+Verdict: COMPLETE_VERIFIED
+Requirements: 4 all met: True
+Work packages: 3 completed: 3
+Reviews: 1
+Tests recorded: 5
+Uncertainties: 3
+Models used: opencode-go/minimax-m3, opencode-go/qwen3.8-flash, opencode-go/minimax-m3
+Budget invocations: 3 / 8
+
+Let me finalize the PROGRESS.json and todos:
+← Write .crypto-orchestrator/runs/20260912T214436Z-b811a5e6/PROGRESS.json
+Wrote file successfully.
+
+# Todos
+[✓] Read policies, models, mission; inspect repository baseline
+[✓] Inspect bybit_spot.io module and existing tests for atomic_write_bytes
+[✓] Create PROGRESS.json for the mission run
+[✓] Delegate WP1: bounded Windows-safe retry on atomic-replace boundary (R1, R2)
+[✓] Delegate WP2: deterministic regression tests + run focused suite (R3, R4)
+[✓] Delegate WP3: independent logic review of diff and evidence
+[✓] Write SUPERVISOR_REPORT.json and SUPERVISOR_REPORT.md
+
+Mission complete. Final summary:
+
+**Verdict: `COMPLETE_VERIFIED`** — all 4 requirements (R1-R4) met.
+
+**Files changed (only two):**
+- `python/bybit_spot/io.py` (+43 / −2): added bounded Windows-safe retry only around `os.replace(temp, path)`, with module constants `ATOMIC_WRITE_REPLACE_ATTEMPTS=6`, `ATOMIC_WRITE_REPLACE_DELAY_SEC=0.05` (linear backoff, worst-case ~0.75s), and a classifier `_is_transient_replace_error` covering `winerror ∈ {5, 32, 33}` and `errno ∈ {13, 16}`. Public signatures of `atomic_write_bytes`, `atomic_write_json`, `read_json` are unchanged.
+- `python/tests/test_bybit_spot_io.py` (+201 new): 6 deterministic regression tests, all using mocked `time.sleep` and `os.replace` (no real delays).
+
+**Atomicity (R1):** retry loop encloses only `os.replace(temp, path)`; the temp payload is written + flushed + `os.fsync`-ed before the loop and reused across attempts; the `finally` block always cleans the temp; on exhaustion the prior complete artifact is left untouched (asserted by test 3).
+
+**Permanent-failure handling (R2):** non-transient `OSError` (e.g. `FileNotFoundError`) fails closed on attempt 1 with zero sleeps (test 4); exhausted transient retries re-raise the original `OSError` unchanged with `errno`/`winerror` intact (test 3 asserts `excinfo.value.errno == 13`, `excinfo.value.winerror == 32`). Manifest schema, venue string, trading authority untouched.
+
+**Deterministic regression (R3):** tests 1-6 cover transient sharing, transient `WinError 5`, exhaustion-with-prior-artifact-preserved, non-transient fail-fast, JSON round-trip determinism, and the happy path.
+
+**Test integrity (R4):** 6 new tests; 0 weakened, 0 deleted, 0 skipped, 0 `xfail`. Full Python suite: **1490 passed, 12 skipped, 604 subtests passed, 0 failures**. Focused Bybit suites: 6 + 15 + 110 + 381 all green. The 12 skips are pre-existing and unrelated.
+
+**Models used (3 invocations, target ≤ 8):** `qwen3.8-flash` for WP1+WP2, `minimax-m3` for WP3 independent logic review. Both in the normal low-cost set per `ROLE_MODEL_MAP.md`.
+
+**Independent logic reviewer verdict: PASS** with one non-blocking CONCERN about classifier breadth on `winerror=5` (broader than the `architecture_contracts._is_transient_file_claim_error` reference pattern); reviewer recommends keeping because the mission spec explicitly cites `WinError 5` and the only realistic cause in this scenario is a transient handle.
+
+**Final evidence:**
+- `.crypto-orchestrator/runs/20260912T214436Z-b811a5e6/SUPERVISOR_REPORT.json` (19352 bytes, schema-validated)
+- `.crypto-orchestrator/runs/20260912T214436Z-b811a5e6/SUPERVISOR_REPORT.md` (15605 bytes)
+- `.crypto-orchestrator/runs/20260912T214436Z-b811a5e6/PROGRESS.json` (final state recorded)
+- All other unrelated dirty worktree entries preserved untouched.

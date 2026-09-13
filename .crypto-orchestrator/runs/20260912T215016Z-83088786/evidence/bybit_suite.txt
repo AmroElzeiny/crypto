@@ -1,0 +1,27 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.0, pytest-9.1.0, pluggy-1.6.0
+rootdir: C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python
+plugins: anyio-4.9.0
+collected 379 items
+
+tests\test_bybit_spot_io.py ......                                       [  1%]
+tests\test_bybit_spot_universe_market.py ...................             [  6%]
+tests\test_bybit_spot_end_to_end.py ...............                      [ 10%]
+tests\test_bybit_spot_account_execution.py ............................. [ 18%]
+............................................................             [ 34%]
+tests\test_bybit_spot_order_split.py ...........................         [ 41%]
+tests\test_bybit_spot_sizing_fallback.py ......................          [ 46%]
+tests\test_bybit_config_rest.py ...............                          [ 50%]
+tests\test_bybit_mql_contract.py .......                                 [ 52%]
+tests\test_bybit_mql_part2_contract.py ................................. [ 61%]
+.                                                                        [ 61%]
+tests\test_bybit_penalty_and_outcome.py ................................ [ 70%]
+....                                                                     [ 71%]
+tests\test_bybit_preflight.py .....................                      [ 76%]
+tests\test_bybit_retry_and_failure_taxonomy.py ......................... [ 83%]
+.........                                                                [ 85%]
+tests\test_bybit_scan_schedule.py ............................           [ 93%]
+tests\test_architecture_contracts.py ..........................          [100%]
+
+============================ 379 passed in 22.74s =============================
+

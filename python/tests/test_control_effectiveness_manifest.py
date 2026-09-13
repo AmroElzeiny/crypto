@@ -58,8 +58,8 @@ class ControlEffectivenessManifestTests(unittest.TestCase):
     def test_mql_discovery_scopes_a_terminal_root_to_po3_projects(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            include = root / "Include" / "MT5_PO3_Codex"
-            expert = root / "Experts" / "MT5_PO3_Codex"
+            include = root / "Include" / "CRYPTO_PO3_Codex"
+            expert = root / "Experts" / "CRYPTO_PO3_Codex"
             unrelated = root / "Experts" / "Examples"
             include.mkdir(parents=True)
             expert.mkdir(parents=True)
@@ -70,7 +70,7 @@ class ControlEffectivenessManifestTests(unittest.TestCase):
             found = sorted(path.relative_to(root).as_posix() for path in _mql_project_text_files(root))
             self.assertEqual(
                 found,
-                ["Experts/MT5_PO3_Codex/EA.mq5", "Include/MT5_PO3_Codex/Config.mqh"],
+                ["Experts/CRYPTO_PO3_Codex/EA.mq5", "Include/CRYPTO_PO3_Codex/Config.mqh"],
             )
 
 

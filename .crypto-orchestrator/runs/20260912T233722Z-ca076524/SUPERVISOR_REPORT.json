@@ -1,0 +1,141 @@
+{
+  "run_id": "20260912T233722Z-ca076524",
+  "front_end": "Claude",
+  "tier": "Deep",
+  "exchange_mode": "Offline",
+  "baseline": {
+    "commit": "a61feec2a46571213b5f9961d90d656c6a4eca19",
+    "branch": "main",
+    "working_tree": "dirty at start (124 entries in BASELINE_STATUS.txt: deleted MT5_PO3_Codex* folders, many modified Python/Part-2 files, untracked CRYPTO_PO3_Codex Include/Experts, .crypto-orchestrator/, tools/). Unrelated changes preserved; only mission files touched.",
+    "repo_root": "C:\\Users\\amroe\\Downloads\\NovaAIS_Systems\\Trading\\PO3_Codex\\crypto"
+  },
+  "models_used_by_role": [
+    {"role": "deep_supervisor", "model": "opencode-go/deepseek-v4.1-flash"},
+    {"role": "worker_wp1_mql", "model": "opencode-go/qwen3.8-flash"},
+    {"role": "worker_wp2_python", "model": "opencode-go/qwen3.8-flash"},
+    {"role": "test_debug_wp4", "model": "opencode-go/qwen3.8-flash"},
+    {"role": "worker_wp1b_repair", "model": "opencode-go/qwen3.8-flash"},
+    {"role": "logic_reviewer", "model": "opencode-go/minimax-m3"},
+    {"role": "adversarial_reviewer", "model": "opencode-go/deepseek-v4.1-flash"}
+  ],
+  "material_model_invocations": 7,
+  "requirement_status": {
+    "R1_manifest_reads_top_level_only": {
+      "status": "DONE_VERIFIED",
+      "evidence": "BybitBridge.mqh _ReadManifest/_IndexManifestItems/_EnsurePairIndex/CorrelationPolicy now use JsonGetStringStrict/JsonGetNumberStrict/JsonGetBoolStrict/JsonGetObjectStrict/JsonGetArrayStrict/JsonTopLevelKeyCount('symbols')!=1 -> bybit_manifest_symbols_missing. Audit: live file's only nested object is 'bar' (no key collision); execution_venue.json is flat; manifest row objects are flat. Tests: test_bybit_mql_part2_contract.py::test_read_manifest_reads_every_manifest_key_strictly, ::test_manifest_symbols_and_correlation_indexing_are_strict, ::test_correlation_policy_reads_are_strict_and_top_level; test_bybit_scan_schedule.py::test_manifest_rows_and_correlation_pairs_are_indexed_once_per_read.",
+      "python_side_unchanged": "sort_keys=True deliberately kept; shadowing reproduced by test_bybit_spot_io.py::test_sort_keys_writes_nested_duplicate_keys_before_the_top_level_ones."
+    },
+    "R2_minute_rollover_kline": {
+      "status": "DONE_VERIFIED",
+      "evidence": "market_data.py::on_kline accepts equal event_ms only when prior is not None, prior.confirmed and bar.start_ms == prior.start_ms + 60_000; exact duplicates stay duplicate_kline, older/other equal-ts stay out_of_order_kline. Tests: test_bybit_spot_universe_market.py::test_equal_timestamp_rollover_successor_after_confirmed_prior_is_accepted, ::test_exact_duplicate_bar_at_the_same_timestamp_is_still_duplicate, ::test_older_bars_are_rejected_as_out_of_order, ::test_equal_timestamp_without_the_rollover_shape_is_out_of_order."
+    },
+    "R3_kline_clock_bound": {
+      "status": "DONE_VERIFIED",
+      "evidence": "Python: config.kline_stale_after_sec (BYBIT_KLINE_STALE_AFTER_SEC default 75 min 60) -> service.py -> MarketDataBridge.kline_stale_after_ms=max(60s,...); _healthy checks last_event_ms vs kline bound and ticker/quote vs unchanged stale_after_sec. Banner line bybit_market_clock_bounds. Env example documented. EA: Config.mqh InpBybitKlineMaxAgeSec=75; _ApplyLive splits event_ms (live_market_kline_stale_or_clock_invalid) from ticker/quote (live_market_data_stale_or_clock_invalid); 120s live-bar boundary kept. Tests pin that ticker 16s fails while kline 50s passes."
+    },
+    "R4_bootstrap_diagnosable": {
+      "status": "DONE_VERIFIED",
+      "evidence": "service.py::_bootstrap_symbol now logs history_bootstrap_excluded at WARNING with reason=insufficient_history:N<M (fault history_bootstrap_excluded:...) and history_bootstrap_failed:{Type}:{message} at ERROR carrying the message. 180000-bar requirement (config floor 180000) and the symbol exclusion unchanged. Tests: test_bybit_spot_end_to_end.py::test_an_insufficient_history_bootstrap_is_a_warning_exclusion_not_an_error, ::test_a_transport_history_bootstrap_failure_logs_an_error_that_carries_its_message, ::test_the_180000_bar_history_requirement_is_untouched."
+    },
+    "R5_acknowledgement_loss": {
+      "status": "DONE_VERIFIED_READ_ONLY",
+      "finding": "Only DELETE FROM acknowledged_orphans in the code base is state.py:328 inside BybitStateStore.forget_orphan. Only production caller is orphans.py:247 cmd_forget, reached only by the operator CLI 'python -m bybit_spot.orphans forget'; main() (orphans.py:289) resolves the DEPLOYED state DB via BybitConfig.from_env() -> po3_env.load_dotenv reading python/.env. No test constructs a non-tmp BybitStateStore and no test calls bare BybitConfig.from_env(); probes that call from_env() (penalty_demo_e2e.py:186-215, wpf_demo_e2e.py:200-215) override COMMON_FILES_DIR/BYBIT_STATE_DB to probe-local dirs and guard _inside_run_dir; write_penalty_reports.py:89-91 documents the deployed acknowledgement rows and the forget undo. The exact invoker of the historical forget is NOT determinable from repo evidence (no shell-history reads; no probe log shows the call).",
+      "isolation_fix": "python/tests/conftest.py pins load_dotenv to a no-op and COMMON_FILES_DIR/BYBIT_STATE_DB to a per-test temp dir, and refuses any BybitStateStore path outside the system temp root. AST guards in test_orphan_acknowledgement.py pin the single DELETE site, the single caller, and that no test module reaches the forget entry point.",
+      "residual": "Three pre-existing read-only fixture readers (test_bus_cohort_and_parity.py:133-140, test_evidence_catalog_contract.py:25-27, test_infra_rejection_fixes.py:26-28) still resolve the deployed BUS path to decode config/rejected JSON; they never open the state DB and cannot delete. State-DB access is now impossible from tests."
+    },
+    "R6_build_deployment_integrity": {
+      "status": "DONE_VERIFIED",
+      "evidence": "Deployed Include/CRYPTO_PO3_Codex/{BybitBridge,JsonLite,Config}.mqh byte-identical to repo (SHA256 A8189AE02524708E, A98BE23271A961EE, E7AC956B22E61E3B). FxPro metaeditor64 /compile on the deployed PO3_AIGate_ScannerEA.mq5: 'Result: 0 errors, 0 warnings'. .ex5 mtime 2026-09-13 04:31:22, 0 deployed .mqh newer. Deployed Bybit_Spot_Demo.set gained InpBybitKlineMaxAgeSec=75. MT5_PO3_Codex terminal path never used."
+    },
+    "R7_tests": {
+      "status": "DONE_VERIFIED",
+      "evidence": "5 deliberate pins updated; new tests for manifest serialization ordering, MQL strict/encoded source contracts, on_kline rollover, per-clock health, bootstrap logging, R5 isolation. Full suite 1511 passed / 12 skipped / 604 subtests passed / 0 failed (independently reproduced). Falsification matrix in WP4_TESTS_EVIDENCE.md (each new behavioral test fails against the pre-fix hunk or is a labelled non-regression guard with injected sensitivity)."
+    },
+    "R8_discovered_blocker_string_encoded_decimals": {
+      "status": "DONE_VERIFIED_SUPERVISOR_AUTHORIZED",
+      "rationale": "Python atomic_write_json emits every Decimal as a JSON string; MQL JsonGetNumber/JsonGetNumberStrict only accept literal JSON numbers, so _EnsureCustomSymbol/_ApplyLive/CostModel/VolumeContext failed closed on valid deployed artifacts and the EA would still scan 0 symbols after R1. Discovered by the supervisor from the real deployed active_universe.json/<SYM>.live.json.",
+      "fix": "New JsonDecodeNumberText/JsonGetNumberEncoded/JsonGetNumberEncodedStrict in JsonLite.mqh; BybitBridge uses the encoded strict reader for Python string-encoded Decimals only. JsonGetNumber/JsonGetNumberStrict left byte-unchanged so provider/AI documents still reject a quoted number.",
+      "evidence": "test_bybit_mql_part2_contract.py::test_python_encoded_decimal_artifact_fields_use_the_encoded_reader, ::test_provider_number_reader_still_refuses_a_quoted_value, ::test_encoded_number_decoder_requires_a_digit_in_the_exponent."
+    }
+  },
+  "work_package_ledger": [
+    {"wp": "WP1", "owner": "qwen3.8-flash worker", "result": "MQL R1 + R3-EA + R8; deploy/compile/hash proof", "evidence": "WP1_MQL_EVIDENCE.md, WP1_compile_PO3_AIGate_ScannerEA.log"},
+    {"wp": "WP2", "owner": "qwen3.8-flash worker", "result": "Python R2 + R3-Py + R4 + conftest load_dotenv/env isolation", "evidence": "WP2_PYTHON_EVIDENCE.md"},
+    {"wp": "WP3", "owner": "supervisor (read-only)", "result": "R5 finding: only forget_orphan via the operator CLI can delete; no test can reach it", "evidence": "this report R5"},
+    {"wp": "WP4", "owner": "qwen3.8-flash test/debug worker", "result": "5 pinned tests updated, 20 new tests, falsification matrix, full suite green", "evidence": "WP4_TESTS_EVIDENCE.md, WP4_full_suite_after.txt"},
+    {"wp": "WP1b", "owner": "qwen3.8-flash worker", "result": "fixed reviewer F1 (decoder exponent), added state-DB isolation guard, re-deploy/recompile, full suite green", "evidence": "WP1b_REPAIR_EVIDENCE.md, WP1b_compile.log, WP1b_full_suite_after.txt"},
+    {"wp": "WP5", "owner": "minimax-m3 + deepseek-v4.1-flash reviewers", "result": "logic PASS_WITH_FINDINGS; adversarial ACCEPT_WITH_CAVEATS", "evidence": "reviewer reports captured in this supervisor report"}
+  ],
+  "changed_files": [
+    {"file": "CRYPTO_PO3_Codex Include/JsonLite.mqh", "change": "new JsonDecodeNumberText/JsonGetNumberEncoded/JsonGetNumberEncodedStrict; exponent must carry a digit. JsonGetNumber/JsonGetNumberStrict byte-unchanged.", "sha256_prefix": "A98BE232"},
+    {"file": "CRYPTO_PO3_Codex Include/BybitBridge.mqh", "change": "_ReadManifest/_IndexManifestItems/_EnsurePairIndex/CorrelationPolicy strict top-level reads; _EnsureCustomSymbol/_ApplyLive/CostModel/VolumeContext encoded readers; _ApplyLive per-clock split.", "sha256_prefix": "A8189AE0"},
+    {"file": "CRYPTO_PO3_Codex Include/Config.mqh", "change": "input InpBybitKlineMaxAgeSec = 75.", "sha256_prefix": "E7AC956B"},
+    {"file": "python/bybit_spot/market_data.py", "change": "on_kline rollover acceptance; kline_stale_after_sec + per-clock _healthy."},
+    {"file": "python/bybit_spot/config.py", "change": "kline_stale_after_sec field/env(min 60, default 75); bybit_market_clock_bounds banner."},
+    {"file": "python/bybit_spot/service.py", "change": "pass kline bound; R4 bootstrap WARNING/ERROR classification with message."},
+    {"file": "python/bybit_spot_env.example", "change": "BYBIT_KLINE_STALE_AFTER_SEC=75 documented."},
+    {"file": "python/tests/conftest.py", "change": "load_dotenv no-op; COMMON_FILES_DIR/BYBIT_STATE_DB pinned to temp; refuse non-temp BybitStateStore."},
+    {"file": "python/tests/test_bybit_scan_schedule.py", "change": "A1 pin updated to strict symbols/pairs indexing."},
+    {"file": "python/tests/test_bybit_mql_contract.py", "change": "A2 pin updated to the split clocks."},
+    {"file": "python/tests/test_bybit_mql_part2_contract.py", "change": "A3/A4 pins updated; new R1/R8/clock source contracts incl. exponent guard."},
+    {"file": "python/tests/test_bybit_spot_end_to_end.py", "change": "A5 fault pin updated; new R4 warning/error/180000 tests."},
+    {"file": "python/tests/test_bybit_spot_universe_market.py", "change": "new R2 rollover and R3 per-clock health tests."},
+    {"file": "python/tests/test_bybit_spot_io.py", "change": "new sort_keys nested-duplicate ordering reproduction."},
+    {"file": "python/tests/test_orphan_acknowledgement.py", "change": "new R5 AST guards + bare-from_env isolation test."},
+    {"file": "deployed MQL5/Include/CRYPTO_PO3_Codex/*.mqh", "change": "byte-identical copies of the three changed MQL files."},
+    {"file": "deployed MQL5/Profiles/Presets/Bybit_Spot_Demo.set", "change": "InpBybitKlineMaxAgeSec=75."}
+  ],
+  "tests": {
+    "commands": [
+      "python/.venv/Scripts/python.exe -m pytest -q -p no:cacheprovider (from python/)",
+      "metaeditor64.exe /compile:<deployed EA> /log:<log>"
+    ],
+    "pre_wp4": "5 failed, 1485 passed, 12 skipped, 604 subtests (5 = deliberate pins)",
+    "after_wp4": "1510 passed, 12 skipped, 604 subtests, 0 failed",
+    "after_wp1b_final": "1511 passed, 12 skipped, 604 subtests, 0 failed (supervisor-reproduced, PRETEST_full_suite.txt / SUPERVISOR_full_suite_verify.txt / SUPERVISOR_full_suite_final.txt)",
+    "mql_compile": "0 errors, 0 warnings"
+  },
+  "test_integrity_audit": "No test deleted, skipped, xfailed, or loosened. grep for pytest.skip/xfail/TODO/FIXME in all touched test files returned nothing. The only edits are: 5 pins updated to the intended new behavior with equal-or-stronger assertions, and 20 new tests. Falsification matrix recorded per new test (WP4_TESTS_EVIDENCE.md). MQL reader behavior is pinned by source contracts + clean compile, not by EA execution (Offline scope).",
+  "final_diff_audit": "Every changed file reviewed function-by-function by the supervisor: JsonLite encoded readers + exponent guard; BybitBridge strict reads/encoded call sites/clock split; Config input; market_data on_kline/_healthy; config/service/env; tests. No unrelated file touched; no wrapper-owned transcript written; pre-existing dirty tree changes left intact. Repo==deployed for all three changed MQL files; deployed .ex5 newer than every .mqh.",
+  "independent_reviews": {
+    "logic_minimax_m3": {
+      "verdict": "PASS_WITH_FINDINGS",
+      "findings": [
+        {"id": "F1", "severity": "LOW", "text": "JsonDecodeNumberText accepted malformed exponent tokens (\"1e\", \"1.0e\", \"1e+\") because no digit was required after e/E and StringToDouble partial-parses them.", "closure": "FIXED in WP1b: exponent branch now requires a digit; source pin test added; JsonLite re-deployed and EA recompiled 0/0."},
+        {"id": "F2", "severity": "MEDIUM", "text": "MQL _ApplyLive imports a custom M1 bar only when event_ms strictly increases, so the Python-accepted equal-ts rollover successor is not written into MT5 rates until the next push.", "closure": "NOT FIXED by design: pre-existing guard; R2 explicitly says no other ordering rule changes. Recorded as unresolved uncertainty."}
+      ]
+    },
+    "adversarial_deepseek_v41_flash": {
+      "verdict": "ACCEPT_WITH_CAVEATS",
+      "findings": [
+        {"id": "A1", "severity": "HIGH", "text": "Deployed manifest has allow_new_entries=false on 29/29 rows (block_reason=orphan_orders), so LoadScanSnapshot still yields 0 symbols regardless of the code fix. Owner: service.py:622/689-698, execution.py orphan gate, BybitBridge.mqh:719-720,763.", "closure": "Out of code scope (orphan acknowledgement is operator authority; mission R5 read-only). Reported as the gating item for the front-end runtime acceptance."},
+        {"id": "A2", "severity": "HIGH", "text": "Manifest stale at review and no evident publisher; no post-fix EA runtime evidence.", "closure": "Expected: front-end performs live runtime verification after the service is republishing."},
+        {"id": "A3", "severity": "MEDIUM", "text": "Python/MQL rollover alignment gap (same as logic F2).", "closure": "Recorded; out of R2 scope."},
+        {"id": "A4", "severity": "MEDIUM", "text": "No behavioral MQL test; JsonLite top-level semantics unpinned by execution.", "closure": "Inherent Offline limitation; static contracts + compile only. Recorded."},
+        {"id": "A5", "severity": "LOW", "text": "R2 admits same-ts chains of >=3 confirmed +60s bars (real Bybit reuses ts at most twice).", "closure": "The mission rule is implemented literally; recorded."},
+        {"id": "A6", "severity": "LOW", "text": "Decoder also accepted .5 / +.5 (same StringToDouble laxness); exponent part fixed.", "closure": "Exponent fixed; .5 remains accepted (valid decimal), recorded."},
+        {"id": "A7", "severity": "LOW", "text": "Producer-only ordering test proves nothing about the MQL reader.", "closure": "R7 mandated it; separate reader source-contract tests exist."},
+        {"id": "A8", "severity": "LOW", "text": "Three pre-existing tests resolve the deployed BUS path read-only.", "closure": "State-DB access now impossible from tests (conftest guard); the bus readers never open the DB."}
+      ]
+    }
+  },
+  "budget_and_time": {
+    "wall_clock_target_minutes": 180,
+    "wall_clock_actual_minutes_approx": 115,
+    "material_model_invocation_target": 12,
+    "material_model_invocations_actual": 7,
+    "repair_loops": "one bounded repair (WP1b) after review; no repeated same-approach loop"
+  },
+  "live_demo_action_audit": "ExchangeMode Offline. No authenticated exchange call, no order/cancel/amend, no Demo/Testnet/mainnet mutation. No bybit_spot.service / ai_gate.py / MT5 terminal start/stop/restart, no EA attach/detach. No orphan acknowledge/forget; deployed state DB never opened for writing. Only read-only inspection of deployed artifacts/logs and a metaeditor64 compile. No secret value read or printed.",
+  "unresolved_uncertainty": [
+    "Live runtime acceptance (EA scan symbols>0, no errors) is explicitly the front-end's verification and was not executed here.",
+    "Deployed manifest currently blocks new entries (block_reason=orphan_orders, allow_new_entries=false on 29/29 rows); the acceptance depends on an operator acknowledgement act outside code scope.",
+    "Manifest was stale at review time; the market-data service must be republishing before runtime verification is meaningful.",
+    "MQL _ApplyLive skips the rollover minute's custom-bar update until the next push (pre-existing strict > guard; R2 forbade other ordering changes).",
+    "MQL reader behavior is proven by static contracts + clean compile, not by running the EA (Offline).",
+    "The invoker of the historical deployed-DB forget is not determinable from repo evidence (consistent with the operator CLI; exact actor unknown).",
+    "JsonDecodeNumberText still accepts .5/+.5 (valid for StringToDouble); malformed exponent tokens are now rejected."
+  ],
+  "final_verdict": "COMPLETE_WITH_EXPLICIT_UNVERIFIED_ITEM",
+  "final_verdict_reason": "R1-R7 and the supervisor-authorized R8 are implemented, independently reviewed, deployed and hash/compile-verified; the full Python suite is 1511 passed / 0 failed. The only unverified item is the mission's live acceptance (EA scan symbols>0), which the mission assigns to the front-end and which is additionally gated by the deployed operator orphan block outside this run's authorized scope."
+}

@@ -1,0 +1,142 @@
+﻿# Part 2 section 11 -- the nine negative/edge proofs
+# generated 2026-09-12T16:58:54.9066382+03:00
+
+## proof 1 correlated duplicate blocked, no duplicate exposure
+  tests/test_bybit_mql_part2_contract.py::test_correlation_filter_runs_before_any_candidate_group_is_queued
+  tests/test_bybit_mql_part2_contract.py::test_correlation_filter_mirrors_evaluate_exposure_reasons_and_order
+  tests/test_bybit_mql_part2_contract.py::test_held_block_reports_the_strongest_counterpart_cluster_block_the_first
+  tests/test_bybit_mql_part2_contract.py::test_correlation_filter_fails_closed_when_the_policy_is_armed_but_unmeasurable
+  tests/test_bybit_mql_part2_contract.py::test_absent_correlation_pair_is_unknown_and_never_reads_as_low
+  tests/test_bybit_mql_part2_contract.py::test_correlation_filter_evaluates_one_manifest_snapshot
+  tests/test_bybit_mql_part2_contract.py::test_manifest_row_claiming_ok_below_min_samples_blocks_rather_than_relaxes
+
+## proof 2 short signal cannot open a Spot short
+  tests/test_bybit_mql_part2_contract.py::test_spot_short_signal_ends_before_any_identity_or_provider_call
+  tests/test_bybit_mql_part2_contract.py::test_spot_short_signal_is_recorded_with_its_exposure_not_silently_dropped
+  tests/test_bybit_mql_part2_contract.py::test_placement_still_refuses_a_spot_short_as_defence_in_depth
+
+## proof 3 high-cost setup rejected
+  tests/test_bybit_spot_sizing_fallback.py::test_cost_gate_refuses_plans_whose_friction_exceeds_the_r_ceiling
+  tests/test_bybit_mql_part2_contract.py::test_cost_ceiling_is_the_stricter_of_the_ea_input_and_the_manifest
+
+## proof 4 stale market data cannot trade
+  tests/test_bybit_spot_universe_market.py::test_custom_symbol_files_live_updates_staleness_duplicates_and_reconnect
+  tests/test_bybit_spot_universe_market.py::test_fresh_ticker_never_vouches_for_a_stale_orderbook
+  tests/test_bybit_spot_universe_market.py::test_resync_clears_the_quote_clock_so_a_stale_book_cannot_survive_a_reconnect
+  tests/test_bybit_spot_end_to_end.py::test_service_reconnect_requires_rest_resync_before_fresh_ws_readiness
+  tests/test_bybit_mql_contract.py::test_custom_symbol_bridge_has_history_ticks_metadata_and_fail_closed_checks
+  tests/test_bybit_spot_account_execution.py::test_a_stale_or_future_rest_book_never_triggers_a_take_profit
+
+## proof 5 insufficient balance cannot trade
+  tests/test_bybit_spot_account_execution.py::test_insufficient_funds_minimums_and_borrowing_fail_closed
+  tests/test_bybit_retry_and_failure_taxonomy.py::test_insufficient_balance_is_terminal_and_classified
+  tests/test_bybit_spot_sizing_fallback.py::test_disabled_fallback_refuses_a_shortfall_but_sizes_a_funded_plan
+
+## proof 6 AI rejection produces no order
+  tests/test_bybit_mql_part2_contract.py::test_no_bybit_order_request_is_reachable_without_the_final_ai_allow
+  tests/test_decision_integrity.py::DecisionIntegrityTests::test_abstain_cannot_trade_market_or_pending
+  tests/test_decision_integrity.py::DecisionIntegrityTests::test_degraded_fallback_cannot_trade
+  tests/test_harness_provider_integration.py::HarnessDecisionTests::test_rejected_candidates_carry_veto_and_zero_risk
+  tests/test_ai_gate_logic.py::AIGateLogicTests::test_model_rejection_codes_have_no_implicit_trade_authority
+
+## proof 7 infrastructure failure not labelled as AI judgement
+  tests/test_infra_rejection_fixes.py::LocalErrorLabellingTests::test_local_validation_is_not_labelled_as_provider_call_failure
+  tests/test_harness_provider_integration.py::SchemaFailureCategoryTests::test_any_transport_failure_keeps_the_transport_category
+  tests/test_bybit_retry_and_failure_taxonomy.py::test_only_transport_and_admission_failures_are_retryable
+  tests/test_shadow_outcome_lifecycle.py::ShadowDecisionAttributionTests::test_a_degraded_envelope_is_not_counted_as_an_ai_decision
+  tests/test_shadow_outcome_lifecycle.py::ShadowDecisionAttributionTests::test_a_degraded_envelope_never_reaches_abstain_evidence
+  tests/test_canonical_request_wait_contract.py::ErrorEnvelopeAndLineageTests::test_explicit_error_envelope_retains_transport_identity
+
+## proof 8 session rollover does not flatten valid Spot exposure
+  tests/test_bybit_mql_part2_contract.py::test_rollover_and_market_close_protection_are_exempt_on_a_continuous_venue
+  tests/test_bybit_mql_part2_contract.py::test_broker_session_table_is_not_entry_authority_on_a_continuous_venue
+  tests/test_bybit_mql_part2_contract.py::test_shadow_horizon_is_not_clamped_to_a_broker_session_close_on_bybit
+  tests/test_bybit_mql_contract.py::test_mt5_order_position_rollover_and_account_recovery_are_disabled_for_bybit
+
+## proof 9 restart does not duplicate orders or protection
+  tests/test_bybit_spot_account_execution.py::test_restart_reconciliation_uses_identities_and_recovers_protection
+  tests/test_bybit_spot_account_execution.py::test_restart_reinstalls_the_missing_native_stop_from_persisted_identity
+  tests/test_bybit_spot_account_execution.py::test_limit_buy_attaches_native_spot_protection_and_is_idempotent
+  tests/test_bybit_spot_order_split.py::test_a_restart_rebinds_every_child_protection_row_from_the_listing
+  tests/test_bybit_spot_end_to_end.py::test_manifest_plan_fill_protection_persistence_and_restart_recovery
+  tests/test_bybit_spot_universe_market.py::test_restart_reuses_the_validated_history_cache_and_fetches_only_the_delta
+
+=== pytest -rA ===
+...........................................                              [100%]
+=================================== PASSES ====================================
+____ test_service_reconnect_requires_rest_resync_before_fresh_ws_readiness ____
+------------------------------ Captured log call ------------------------------
+WARNING  po3.bybit:service.py:202 bybit_degraded_protection_mode_active environment=testnet market_entries=native_stop_loss_only take_profit=strategy_managed protection_deadline_sec=15 reason=combined_native_tp_sl_unavailable_for_spot_market_fills
+WARNING  po3.bybit:service.py:445 bybit_fee_rate_unavailable reason=fee_rate_unavailable:AttributeError
+____ test_a_stale_or_future_rest_book_never_triggers_a_take_profit[-6000] _____
+------------------------------ Captured log call ------------------------------
+WARNING  po3.bybit:execution.py:682 bybit_degraded_protection_engaged execution_id=0acc0c10b827d8c12e187e1b2303054b6a6d5b60d47dc323b52d0c474d8ec5e9 symbol=BTCUSDT qty=0.501 stop_loss=native_tpsl_order_after_fill trigger_price=90 take_profit=strategy_managed target=120 deadline_ms=15000
+WARNING  po3.bybit:execution.py:2596 bybit_native_stop_submitted execution_id=0acc0c10b827d8c12e187e1b2303054b6a6d5b60d47dc323b52d0c474d8ec5e9 symbol=BTCUSDT order_link_id=p3s155e55a63dd2bcd793fca97a1035e7 qty=0.500 trigger_price=90 mode=degraded_sl_only take_profit=strategy_managed
+WARNING  po3.bybit:execution.py:2274 bybit_native_stop_verified execution_id=0acc0c10b827d8c12e187e1b2303054b6a6d5b60d47dc323b52d0c474d8ec5e9 symbol=BTCUSDT managed_qty=0.5005 protected_qty=0.500 unprotectable_residual_qty=0 trigger_price=90 mode=degraded_sl_only take_profit=strategy_managed source=exchange_reported
+ERROR    po3.bybit:execution.py:3022 bybit_take_profit_quote_unavailable execution_id=0acc0c10b827d8c12e187e1b2303054b6a6d5b60d47dc323b52d0c474d8ec5e9 symbol=BTCUSDT sources=public_ws,rest_orderbook
+_____ test_a_stale_or_future_rest_book_never_triggers_a_take_profit[6000] _____
+------------------------------ Captured log call ------------------------------
+WARNING  po3.bybit:execution.py:682 bybit_degraded_protection_engaged execution_id=0acc0c10b827d8c12e187e1b2303054b6a6d5b60d47dc323b52d0c474d8ec5e9 symbol=BTCUSDT qty=0.501 stop_loss=native_tpsl_order_after_fill trigger_price=90 take_profit=strategy_managed target=120 deadline_ms=15000
+WARNING  po3.bybit:execution.py:2596 bybit_native_stop_submitted execution_id=0acc0c10b827d8c12e187e1b2303054b6a6d5b60d47dc323b52d0c474d8ec5e9 symbol=BTCUSDT order_link_id=p3s155e55a63dd2bcd793fca97a1035e7 qty=0.500 trigger_price=90 mode=degraded_sl_only take_profit=strategy_managed
+WARNING  po3.bybit:execution.py:2274 bybit_native_stop_verified execution_id=0acc0c10b827d8c12e187e1b2303054b6a6d5b60d47dc323b52d0c474d8ec5e9 symbol=BTCUSDT managed_qty=0.5005 protected_qty=0.500 unprotectable_residual_qty=0 trigger_price=90 mode=degraded_sl_only take_profit=strategy_managed source=exchange_reported
+ERROR    po3.bybit:execution.py:3022 bybit_take_profit_quote_unavailable execution_id=0acc0c10b827d8c12e187e1b2303054b6a6d5b60d47dc323b52d0c474d8ec5e9 symbol=BTCUSDT sources=public_ws,rest_orderbook
+____________ test_insufficient_balance_is_terminal_and_classified _____________
+------------------------------ Captured log call ------------------------------
+WARNING  po3.bybit:rest.py:257 [execution_failure] schema=20260912_bybit_spot_failure_taxonomy_v1 method=POST path=/v5/order/create category=INSUFFICIENT_BALANCE domain=venue_rejection retryable=false mapped=true ret_code=170131 http_status=200 error_kind=- action=raise detail=Insufficient balance.
+WARNING  po3.bybit:rest.py:260 [bybit_retry] schema=20260912_bybit_spot_retry_policy_v1 method=POST path=/v5/order/create attempt=0/4 category=INSUFFICIENT_BALANCE domain=venue_rejection idempotent=true retry=false wait_sec=0.000 wait_source= reason=failure_is_not_retryable
+___ test_restart_reinstalls_the_missing_native_stop_from_persisted_identity ___
+------------------------------ Captured log call ------------------------------
+WARNING  po3.bybit:execution.py:682 bybit_degraded_protection_engaged execution_id=0acc0c10b827d8c12e187e1b2303054b6a6d5b60d47dc323b52d0c474d8ec5e9 symbol=BTCUSDT qty=0.501 stop_loss=native_tpsl_order_after_fill trigger_price=90 take_profit=strategy_managed target=120 deadline_ms=15000
+WARNING  po3.bybit:execution.py:2596 bybit_native_stop_submitted execution_id=0acc0c10b827d8c12e187e1b2303054b6a6d5b60d47dc323b52d0c474d8ec5e9 symbol=BTCUSDT order_link_id=p3s155e55a63dd2bcd793fca97a1035e7 qty=0.500 trigger_price=90 mode=degraded_sl_only take_profit=strategy_managed
+WARNING  po3.bybit:execution.py:2274 bybit_native_stop_verified execution_id=0acc0c10b827d8c12e187e1b2303054b6a6d5b60d47dc323b52d0c474d8ec5e9 symbol=BTCUSDT managed_qty=0.5005 protected_qty=0.500 unprotectable_residual_qty=0 trigger_price=90 mode=degraded_sl_only take_profit=strategy_managed source=exchange_reported
+_____ test_manifest_plan_fill_protection_persistence_and_restart_recovery _____
+------------------------------ Captured log call ------------------------------
+WARNING  po3.bybit:service.py:202 bybit_degraded_protection_mode_active environment=testnet market_entries=native_stop_loss_only take_profit=strategy_managed protection_deadline_sec=15 reason=combined_native_tp_sl_unavailable_for_spot_market_fills
+WARNING  po3.bybit:service.py:445 bybit_fee_rate_unavailable reason=fee_rate_unavailable:AttributeError
+WARNING  po3.bybit:service.py:202 bybit_degraded_protection_mode_active environment=testnet market_entries=native_stop_loss_only take_profit=strategy_managed protection_deadline_sec=15 reason=combined_native_tp_sl_unavailable_for_spot_market_fills
+WARNING  po3.bybit:service.py:445 bybit_fee_rate_unavailable reason=fee_rate_unavailable:AttributeError
+=========================== short test summary info ===========================
+PASSED tests/test_bybit_mql_part2_contract.py::test_correlation_filter_runs_before_any_candidate_group_is_queued
+PASSED tests/test_bybit_mql_part2_contract.py::test_correlation_filter_mirrors_evaluate_exposure_reasons_and_order
+PASSED tests/test_bybit_mql_part2_contract.py::test_held_block_reports_the_strongest_counterpart_cluster_block_the_first
+PASSED tests/test_bybit_mql_part2_contract.py::test_correlation_filter_fails_closed_when_the_policy_is_armed_but_unmeasurable
+PASSED tests/test_bybit_mql_part2_contract.py::test_absent_correlation_pair_is_unknown_and_never_reads_as_low
+PASSED tests/test_bybit_mql_part2_contract.py::test_correlation_filter_evaluates_one_manifest_snapshot
+PASSED tests/test_bybit_mql_part2_contract.py::test_manifest_row_claiming_ok_below_min_samples_blocks_rather_than_relaxes
+PASSED tests/test_bybit_mql_part2_contract.py::test_spot_short_signal_ends_before_any_identity_or_provider_call
+PASSED tests/test_bybit_mql_part2_contract.py::test_spot_short_signal_is_recorded_with_its_exposure_not_silently_dropped
+PASSED tests/test_bybit_mql_part2_contract.py::test_placement_still_refuses_a_spot_short_as_defence_in_depth
+PASSED tests/test_bybit_spot_sizing_fallback.py::test_cost_gate_refuses_plans_whose_friction_exceeds_the_r_ceiling
+PASSED tests/test_bybit_mql_part2_contract.py::test_cost_ceiling_is_the_stricter_of_the_ea_input_and_the_manifest
+PASSED tests/test_bybit_spot_universe_market.py::test_custom_symbol_files_live_updates_staleness_duplicates_and_reconnect
+PASSED tests/test_bybit_spot_universe_market.py::test_fresh_ticker_never_vouches_for_a_stale_orderbook
+PASSED tests/test_bybit_spot_universe_market.py::test_resync_clears_the_quote_clock_so_a_stale_book_cannot_survive_a_reconnect
+PASSED tests/test_bybit_spot_end_to_end.py::test_service_reconnect_requires_rest_resync_before_fresh_ws_readiness
+PASSED tests/test_bybit_mql_contract.py::test_custom_symbol_bridge_has_history_ticks_metadata_and_fail_closed_checks
+PASSED tests/test_bybit_spot_account_execution.py::test_a_stale_or_future_rest_book_never_triggers_a_take_profit[-6000]
+PASSED tests/test_bybit_spot_account_execution.py::test_a_stale_or_future_rest_book_never_triggers_a_take_profit[6000]
+PASSED tests/test_bybit_spot_account_execution.py::test_insufficient_funds_minimums_and_borrowing_fail_closed
+PASSED tests/test_bybit_retry_and_failure_taxonomy.py::test_insufficient_balance_is_terminal_and_classified
+PASSED tests/test_bybit_spot_sizing_fallback.py::test_disabled_fallback_refuses_a_shortfall_but_sizes_a_funded_plan
+PASSED tests/test_bybit_mql_part2_contract.py::test_no_bybit_order_request_is_reachable_without_the_final_ai_allow
+PASSED tests/test_decision_integrity.py::DecisionIntegrityTests::test_abstain_cannot_trade_market_or_pending
+PASSED tests/test_decision_integrity.py::DecisionIntegrityTests::test_degraded_fallback_cannot_trade
+PASSED tests/test_harness_provider_integration.py::HarnessDecisionTests::test_rejected_candidates_carry_veto_and_zero_risk
+PASSED tests/test_ai_gate_logic.py::AIGateLogicTests::test_model_rejection_codes_have_no_implicit_trade_authority
+PASSED tests/test_infra_rejection_fixes.py::LocalErrorLabellingTests::test_local_validation_is_not_labelled_as_provider_call_failure
+PASSED tests/test_harness_provider_integration.py::SchemaFailureCategoryTests::test_any_transport_failure_keeps_the_transport_category
+PASSED tests/test_bybit_retry_and_failure_taxonomy.py::test_only_transport_and_admission_failures_are_retryable
+PASSED tests/test_shadow_outcome_lifecycle.py::ShadowDecisionAttributionTests::test_a_degraded_envelope_is_not_counted_as_an_ai_decision
+PASSED tests/test_shadow_outcome_lifecycle.py::ShadowDecisionAttributionTests::test_a_degraded_envelope_never_reaches_abstain_evidence
+PASSED tests/test_canonical_request_wait_contract.py::ErrorEnvelopeAndLineageTests::test_explicit_error_envelope_retains_transport_identity
+PASSED tests/test_bybit_mql_part2_contract.py::test_rollover_and_market_close_protection_are_exempt_on_a_continuous_venue
+PASSED tests/test_bybit_mql_part2_contract.py::test_broker_session_table_is_not_entry_authority_on_a_continuous_venue
+PASSED tests/test_bybit_mql_part2_contract.py::test_shadow_horizon_is_not_clamped_to_a_broker_session_close_on_bybit
+PASSED tests/test_bybit_mql_contract.py::test_mt5_order_position_rollover_and_account_recovery_are_disabled_for_bybit
+PASSED tests/test_bybit_spot_account_execution.py::test_restart_reconciliation_uses_identities_and_recovers_protection
+PASSED tests/test_bybit_spot_account_execution.py::test_restart_reinstalls_the_missing_native_stop_from_persisted_identity
+PASSED tests/test_bybit_spot_account_execution.py::test_limit_buy_attaches_native_spot_protection_and_is_idempotent
+PASSED tests/test_bybit_spot_order_split.py::test_a_restart_rebinds_every_child_protection_row_from_the_listing
+PASSED tests/test_bybit_spot_end_to_end.py::test_manifest_plan_fill_protection_persistence_and_restart_recovery
+PASSED tests/test_bybit_spot_universe_market.py::test_restart_reuses_the_validated_history_cache_and_fetches_only_the_delta
+43 passed in 5.86s

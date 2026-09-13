@@ -1,0 +1,36 @@
+﻿RUN_ID: 20260913T014753Z-80ccc16c
+RUN_DIR: .crypto-orchestrator/runs/20260913T014753Z-80ccc16c
+FRONT_END: Claude
+TIER: Deep
+ExchangeMode: Offline
+TARGET_WALL_CLOCK_MINUTES: 180
+TARGET_MATERIAL_MODEL_INVOCATIONS: 12
+
+Execute the attached mission under the repository and orchestration policies.
+
+The front-end (Claude) owns architecture and final judgment.
+You own delegated execution between event-based checkpoints.
+
+Read:
+- CLAUDE.md
+- AGENTS.md when present
+- .crypto-orchestrator/policy/ROUTING_POLICY.md
+- .crypto-orchestrator/policy/BUDGET_POLICY.md
+- .crypto-orchestrator/policy/SUPERVISOR_REPORT_CONTRACT.md
+- .crypto-orchestrator/models/ROLE_MODEL_MAP.md
+- .crypto-orchestrator/models/LIVE_MODELS.md
+- .crypto-orchestrator/models/LIVE_MODELS_VERBOSE.txt
+
+Update PROGRESS.json at material role/work-package handoffs.
+
+Use the normal low-cost model set only.
+Do not loop past the mission budget to avoid escalation.
+
+Required final evidence:
+- .crypto-orchestrator/runs/20260913T014753Z-80ccc16c/SUPERVISOR_REPORT.json
+- .crypto-orchestrator/runs/20260913T014753Z-80ccc16c/SUPERVISOR_REPORT.md
+
+If front-end help is required:
+- .crypto-orchestrator/runs/20260913T014753Z-80ccc16c/ESCALATION.json
+
+Do not claim completion without evidence.

@@ -39,16 +39,9 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 
-def _resolve_mql_include_root() -> Path:
-    """Staged or active terminal includes, without binding tests to one layout."""
+from mql_sources import mql_include_root  # noqa: E402
 
-    override = os.environ.get("PO3_MQL_INCLUDE_ROOT", "").strip()
-    if override:
-        return Path(override)
-    return REPO_ROOT.parent / "MT5_PO3_Codex Include"
-
-
-MQL_INCLUDE_ROOT = _resolve_mql_include_root()
+MQL_INCLUDE_ROOT = mql_include_root()
 
 from execution_adjustment_contract import (  # noqa: E402
     OBSTACLE_CROSSING_PREFIX,

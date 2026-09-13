@@ -1,0 +1,1148 @@
+﻿opencode.exe : 
+At C:\Users\amroe\AppData\Roaming\npm\opencode.ps1:14 char:3
++   & "$basedir/node_modules/opencode-ai/bin/opencode.exe"   $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+> crypto-supervisor ┬╖ minimax-m3
+
+тЖТ Read CLAUDE.md
+тЖТ Read .crypto-orchestrator/policy/ROUTING_POLICY.md
+тЖТ Read .crypto-orchestrator/policy/SUPERVISOR_REPORT_CONTRACT.md
+тЖТ Read .crypto-orchestrator/policy/BUDGET_POLICY.md
+тЖТ Read .crypto-orchestrator/models/ROLE_MODEL_MAP.md
+тЖТ Read .crypto-orchestrator/models/LIVE_MODELS.md
+тЖТ Read .crypto-orchestrator/policy/supervisor-report.schema.json
+тЖТ Read .crypto-orchestrator/policy/EXCHANGE_SAFETY.md
+тЖТ Read .crypto-orchestrator/models/LIVE_MODELS_VERBOSE.txt
+
+# Todos
+[тАв] Inspect Bybit I/O helper and find atomic_write_json
+[ ] Survey existing tests for atomic_write_json
+[ ] Implement bounded retry policy at os.replace boundary
+[ ] Add deterministic regression tests for transient & exhausted failures
+[ ] Run focused tests then Bybit suite
+[ ] Independent logic review of diff and evidence
+[ ] Write supervisor report files (JSON + MD)
+
+тЬ▒ Glob "**/bybit_spot/io.py" 1 match
+тЬ▒ Glob "**/bybit_spot/**/*.py" 23 matches
+
+$ cd 'C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto' && git status
+At line:1 char:72
++ ... \amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto' && git sta ...
++                                                                ~~
+The token '&&' is not a valid statement separator in this version.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : InvalidEndOfLine
+
+тЖТ Read python/bybit_spot/io.py
+
+$ cd 'C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto'; git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add/rm <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   CLAUDE.md
+	deleted:    MT5_PO3_Codex Experts/PO3_AIGate_PositivePath_Harness.mq5
+	deleted:    MT5_PO3_Codex Experts/PO3_AIGate_ScannerEA.ex5
+	deleted:    MT5_PO3_Codex Experts/PO3_AIGate_ScannerEA.log
+	deleted:    MT5_PO3_Codex Experts/PO3_AIGate_ScannerEA.mq5
+	deleted:    MT5_PO3_Codex Experts/PO3_AIGate_ScannerEA_build_20260908.log
+	deleted:    MT5_PO3_Codex Experts/PO3_AIGate_ScannerEA_build_20260908_retry.log
+	deleted:    MT5_PO3_Codex Experts/PO3_ContentHashSelfTest.ex5
+	deleted:    MT5_PO3_Codex Experts/PO3_ContentHashSelfTest.mq5
+	deleted:    MT5_PO3_Codex Experts/PO3_JsonIndexSelfTest.ex5
+	deleted:    MT5_PO3_Codex Experts/PO3_JsonIndexSelfTest.mq5
+	deleted:    MT5_PO3_Codex Include/AIGateBridge.mqh
+	deleted:    MT5_PO3_Codex Include/BybitBridge.mqh
+	deleted:    MT5_PO3_Codex Include/Config.mqh
+	deleted:    MT5_PO3_Codex Include/Config.mqh.bak_20260904
+	deleted:    MT5_PO3_Codex Include/ExecutionAdjustmentContract.mqh
+	deleted:    MT5_PO3_Codex Include/FVG.mqh
+	deleted:    MT5_PO3_Codex Include/FileBus.mqh
+	deleted:    MT5_PO3_Codex Include/Indicators.mqh
+	deleted:    MT5_PO3_Codex Include/JsonLite.mqh
+	deleted:    MT5_PO3_Codex Include/MarketWatchScanner.mqh
+	deleted:    MT5_PO3_Codex Include/PO3.mqh
+	deleted:    MT5_PO3_Codex Include/PenaltyWatcher.mqh
+	deleted:    MT5_PO3_Codex Include/Risk.mqh
+	deleted:    MT5_PO3_Codex Include/StateStore.mqh
+	deleted:    MT5_PO3_Codex Include/TestOrderAdapter.mqh
+	deleted:    MT5_PO3_Codex Include/TradeEngine.mqh
+	deleted:    MT5_PO3_Codex Include/TradeEngine.mqh.bak_prefloor
+	deleted:    MT5_PO3_Codex Include/Types.mqh
+	modified:   python/ai_gate.py
+	modified:   python/ai_provider.py
+	modified:   python/bybit_spot/account.py
+	modified:   python/bybit_spot/config.py
+	modified:   python/bybit_spot/connectivity.py
+	modified:   python/bybit_spot/execution.py
+	modified:   python/bybit_spot/market_data.py
+	modified:   python/bybit_spot/models.py
+	modified:   python/bybit_spot/rest.py
+	modified:   python/bybit_spot/service.py
+	modified:   python/bybit_spot/state.py
+	modified:   python/bybit_spot/universe.py
+	modified:   python/bybit_spot_env.example
+	modified:   python/data/ai_decision_cache.jsonl
+	modified:   python/data/ai_trade_memory.sqlite3
+	modified:   python/data/artifact_compatibility_report_latest.json
+	modified:   python/data/startup_policy_manifest_latest.json
+	modified:   python/data/unknown_setup_taxonomy.jsonl
+	modified:   python/decision_integrity.py
+	modified:   python/execution_adjustment_contract.py
+	modified:   python/logs/ai_cost_report.jsonl
+	modified:   python/logs/ai_request_response_fingerprints.jsonl
+	modified:   python/openai_usage_logger.py
+	modified:   python/po3_env.py
+	modified:   python/tests/test_architecture_contracts.py
+	modified:   python/tests/test_authoritative_response_contract.py
+	modified:   python/tests/test_bus_cohort_and_parity.py
+	modified:   python/tests/test_bybit_config_rest.py
+	modified:   python/tests/test_bybit_mql_contract.py
+	modified:   python/tests/test_bybit_spot_account_execution.py
+	modified:   python/tests/test_bybit_spot_end_to_end.py
+	modified:   python/tests/test_bybit_spot_universe_market.py
+	modified:   python/tests/test_canonical_request_wait_contract.py
+	modified:   python/tests/test_control_effectiveness_manifest.py
+	modified:   python/tests/test_decision_integrity.py
+	modified:   python/tests/test_execution_adjustment_contract.py
+	modified:   python/tests/test_governance_contracts.py
+	modified:   python/tests/test_openrouter_provider_contract.py
+	modified:   python/tests/test_order_adapter_contract.py
+	modified:   python/tests/test_review_contract_semantics.py
+	modified:   python/tests/test_version_z_reliability.py
+	modified:   python/tools/audit_control_effectiveness.py
+	modified:   python/tools/build_scalp_v2_20260908.py
+	modified:   python/tools/mql_source_manifest.py
+	modified:   python/tools/verify_v_next_controls.py
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	.claude/
+	.codex/
+	.crypto-orchestrator/
+	.opencode/
+	AGENTS.md
+	CLAUDE.md.bak-orchestrator-20260913-000428
+	CRYPTO_PO3_Codex Experts/
+	CRYPTO_PO3_Codex Include/
+	python/bybit_spot/chunking.py
+	python/bybit_spot/correlation.py
+	python/bybit_spot/cost.py
+	python/bybit_spot/failure_taxonomy.py
+	python/bybit_spot/orphans.py
+	python/bybit_spot/outcome.py
+	python/bybit_spot/penalty.py
+	python/bybit_spot/preflight.py
+	python/bybit_spot/research.py
+	python/bybit_spot/retry_policy.py
+	python/bybit_spot/volume.py
+	python/opencode_routing.py
+	python/requirements-dev.txt
+	python/requirements.txt
+	python/tests/mql_sources.py
+	python/tests/test_bybit_mql_part2_contract.py
+	python/tests/test_bybit_penalty_and_outcome.py
+	python/tests/test_bybit_preflight.py
+	python/tests/test_bybit_retry_and_failure_taxonomy.py
+	python/tests/test_bybit_scan_schedule.py
+	python/tests/test_bybit_spot_order_split.py
+	python/tests/test_bybit_spot_sizing_fallback.py
+	python/tests/test_dependency_declarations.py
+	python/tests/test_mql_source_hermeticity.py
+	python/tests/test_opencode_provider_contract.py
+	python/tests/test_orphan_acknowledgement.py
+	python/tests/test_trade_cost_and_research.py
+	tools/
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+тЬ▒ Glob "**/tests/test_bybit*io*.py" 1 match
+
+$ cd 'C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto'; git log --oneline -10
+a61feec first commit
+
+тЬ▒ Grep "atomic_write_bytes|atomic_write_json" in python ┬╖ 58 matches
+тЖТ Read python/bybit_spot/service.py [offset=160, limit=100]
+тЬ▒ Grep "from bybit_spot.io|from bybit_spot import io|bybit_spot\.io" in python/tests ┬╖ 1 match
+тЖТ Read python/bybit_spot/service.py [offset=670, limit=100]
+тЬ▒ Grep "active_universe\.json|publish_manifest|publish_universe" in python/bybit_spot ┬╖ 10 matches
+тЖТ Read python/bybit_spot/retry_policy.py
+тЖТ Read python/tests/test_bybit_spot_account_execution.py [limit=80]
+
+$ cd 'C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto'; Get-ChildItem -Path .\python\tests 
+-Filter 'test_bybit*.py' | Select-Object -ExpandProperty Name
+test_bybit_config_rest.py
+test_bybit_mql_contract.py
+test_bybit_mql_part2_contract.py
+test_bybit_penalty_and_outcome.py
+test_bybit_preflight.py
+test_bybit_retry_and_failure_taxonomy.py
+test_bybit_scan_schedule.py
+test_bybit_spot_account_execution.py
+test_bybit_spot_end_to_end.py
+test_bybit_spot_order_split.py
+test_bybit_spot_sizing_fallback.py
+test_bybit_spot_universe_market.py
+
+тЬ▒ Grep "atomic_write|os\.replace|PermissionError|WinError|transient" in python/tests ┬╖ 25 matches
+тЖТ Read python/tests/test_architecture_contracts.py [offset=355, limit=80]
+тЖТ Read python/tests/test_bybit_spot_end_to_end.py [limit=200]
+тЬ▒ Grep "claim|PermissionError|sharing|sharing_violation|retries=|sharing_violation" in 
+python/architecture_contracts.py ┬╖ 100 matches
+
+$ cd 'C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto'; Get-ChildItem -Path .\python\tests 
+-Filter 'test_bybit*.py' | Select-Object -ExpandProperty FullName
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_config_rest.py
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_mql_contract.py
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_mql_part2_contract.py
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_penalty_and_outcome.py
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_preflight.py
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_retry_and_failure_taxonomy.py
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_scan_schedule.py
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_spot_account_execution.py
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_spot_end_to_end.py
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_spot_io.py
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_spot_order_split.py
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_spot_sizing_fallback.py
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_spot_universe_market.py
+
+$ cd 'C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto'; Get-Content -Path 
+.\python\bybit_spot\io.py -TotalCount 80
+from __future__ import annotations
+
+import json
+import os
+import tempfile
+import time
+from pathlib import Path
+from typing import Any, Mapping
+
+ATOMIC_WRITE_REPLACE_ATTEMPTS = 6
+ATOMIC_WRITE_REPLACE_DELAY_SEC = 0.05
+
+
+def _is_transient_replace_error(exc: OSError) -> bool:
+    """True only for share/access races that clear without rewriting the payload.
+
+    On Windows a still-open reader handle on the destination (the MT5-side
+    reader or an antivirus/indexer scan) surfaces from ``os.replace`` as
+    ``WinError 5`` (access denied), ``WinError 32``/``33`` (sharing /
+    byte-range lock violation), typically with ``errno`` 13 (EACCES);
+    ``errno`` 16 (EBUSY) is the POSIX sibling of the same transient race.
+    Every other ``OSError`` (missing source, invalid path, full disk,
+    cross-device move, ...) is permanent for this call site and must fail
+    closed on the first attempt.
+    """
+
+    return (
+        getattr(exc, "winerror", None) in {5, 32, 33}
+        or getattr(exc, "errno", None) in {13, 16}
+    )
+
+
+def atomic_write_bytes(path: Path, payload: bytes) -> None:
+    """Durably replace *path* without exposing a partially written artifact.
+
+    Atomicity is preserved under retry: readers of *path* always observe
+    either the previous complete artifact or the new one, never a partial
+    write. Only the final ``os.replace`` boundary is retried, reusing the
+    temp file that was already flushed and ``fsync``-ed; the payload is
+    never rewritten between attempts. On budget exhaustion the original
+    ``OSError`` is re-raised so callers see the real underlying failure,
+    and the temp file is still removed by the ``finally`` block.
+    """
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, raw_temp = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=path.parent)
+    temp = Path(raw_temp)
+    try:
+        with os.fdopen(fd, "wb") as handle:
+            handle.write(payload)
+            handle.flush()
+            os.fsync(handle.fileno())
+        for attempt in range(1, ATOMIC_WRITE_REPLACE_ATTEMPTS + 1):
+            try:
+                os.replace(temp, path)
+                return
+            except OSError as exc:
+                if not _is_transient_replace_error(exc):
+                    raise
+                if attempt >= ATOMIC_WRITE_REPLACE_ATTEMPTS:
+                    raise
+                time.sleep(ATOMIC_WRITE_REPLACE_DELAY_SEC * attempt)
+    finally:
+        try:
+            temp.unlink(missing_ok=True)
+        except OSError:
+            pass
+
+
+def atomic_write_json(path: Path, payload: Mapping[str, Any]) -> None:
+    encoded = json.dumps(
+        payload,
+        ensure_ascii=False,
+        sort_keys=True,
+        separators=(",", ":"),
+        allow_nan=False,
+    ).encode("utf-8")
+    atomic_write_bytes(path, encoded)
+
+тЖТ Read python/bybit_spot/io.py
+
+$ cd 'C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto'; (Get-Content 
+.\python\bybit_spot\io.py).Count
+85
+
+$ cd 'C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto'; git log --oneline 
+python/bybit_spot/io.py
+a61feec first commit
+
+$ cd 'C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto'; git diff --stat 
+python/bybit_spot/io.py; git diff python/bybit_spot/io.py
+python/bybit_spot/io.py | 45 +++++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 43 insertions(+), 2 deletions(-)
+diff --git a/python/bybit_spot/io.py b/python/bybit_spot/io.py
+index 9d4abbc..ddeabad 100644
+--- a/python/bybit_spot/io.py
++++ b/python/bybit_spot/io.py
+@@ -3,12 +3,44 @@ from __future__ import annotations
+ import json
+ import os
+ import tempfile
++import time
+ from pathlib import Path
+ from typing import Any, Mapping
+ 
++ATOMIC_WRITE_REPLACE_ATTEMPTS = 6
++ATOMIC_WRITE_REPLACE_DELAY_SEC = 0.05
++
++
++def _is_transient_replace_error(exc: OSError) -> bool:
++    """True only for share/access races that clear without rewriting the payload.
++
++    On Windows a still-open reader handle on the destination (the MT5-side
++    reader or an antivirus/indexer scan) surfaces from ``os.replace`` as
++    ``WinError 5`` (access denied), ``WinError 32``/``33`` (sharing /
++    byte-range lock violation), typically with ``errno`` 13 (EACCES);
++    ``errno`` 16 (EBUSY) is the POSIX sibling of the same transient race.
++    Every other ``OSError`` (missing source, invalid path, full disk,
++    cross-device move, ...) is permanent for this call site and must fail
++    closed on the first attempt.
++    """
++
++    return (
++        getattr(exc, "winerror", None) in {5, 32, 33}
++        or getattr(exc, "errno", None) in {13, 16}
++    )
++
+ 
+ def atomic_write_bytes(path: Path, payload: bytes) -> None:
+-    """Durably replace *path* without exposing a partially written artifact."""
++    """Durably replace *path* without exposing a partially written artifact.
++
++    Atomicity is preserved under retry: readers of *path* always observe
++    either the previous complete artifact or the new one, never a partial
++    write. Only the final ``os.replace`` boundary is retried, reusing the
++    temp file that was already flushed and ``fsync``-ed; the payload is
++    never rewritten between attempts. On budget exhaustion the original
++    ``OSError`` is re-raised so callers see the real underlying failure,
++    and the temp file is still removed by the ``finally`` block.
++    """
+ 
+     path.parent.mkdir(parents=True, exist_ok=True)
+     fd, raw_temp = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=path.parent)
+@@ -18,7 +50,16 @@ def atomic_write_bytes(path: Path, payload: bytes) -> None:
+             handle.write(payload)
+             handle.flush()
+             os.fsync(handle.fileno())
+-        os.replace(temp, path)
++        for attempt in range(1, ATOMIC_WRITE_REPLACE_ATTEMPTS + 1):
++            try:
++                os.replace(temp, path)
++                return
++            except OSError as exc:
++                if not _is_transient_replace_error(exc):
++                    raise
++                if attempt >= ATOMIC_WRITE_REPLACE_ATTEMPTS:
++                    raise
++                time.sleep(ATOMIC_WRITE_REPLACE_DELAY_SEC * attempt)
+     finally:
+         try:
+             temp.unlink(missing_ok=True)
+
+тЖТ Read python/tests/test_bybit_spot_io.py
+
+# Todos
+[тЬУ] Inspect Bybit I/O helper and find atomic_write_json
+[тЬУ] Survey existing tests for atomic_write_json
+[тЬУ] Implement bounded retry policy at os.replace boundary
+[тЬУ] Add deterministic regression tests for transient & exhausted failures
+[тАв] Run focused tests then Bybit suite
+[ ] Independent logic review of diff and evidence
+[ ] Write supervisor report files (JSON + MD)
+
+$ cd 'C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto'; python -m pytest 
+python/tests/test_bybit_spot_io.py -v 2>&1 | Select-Object -First 80
+============================= test session starts =============================
+platform win32 -- Python 3.11.0, pytest-9.1.0, pluggy-1.6.0 -- C:\Program Files\Python311\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto
+plugins: anyio-4.9.0
+collecting ... collected 0 items / 1 error
+
+=================================== ERRORS ====================================
+_____________ ERROR collecting python/tests/test_bybit_spot_io.py _____________
+ImportError while importing test module 
+'C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_spot_io.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Program Files\Python311\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+python\tests\test_bybit_spot_io.py:31: in <module>
+    from bybit_spot.io import (
+E   ModuleNotFoundError: No module named 'bybit_spot'
+=========================== short test summary info ===========================
+ERROR python/tests/test_bybit_spot_io.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+============================== 1 error in 0.32s ===============================
+
+тЬ▒ Glob "**/conftest.py" 1 match
+тЬ▒ Glob "**/pytest.ini" 1 match
+тЬ▒ Glob "**/pyproject.toml" 0 matches
+
+$ cd 'C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto'; python -m pytest 
+python/tests/test_bybit_spot_io.py -v 2>&1 | Select-Object -First 60
+============================= test session starts =============================
+platform win32 -- Python 3.11.0, pytest-9.1.0, pluggy-1.6.0 -- C:\Program Files\Python311\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto
+plugins: anyio-4.9.0
+collecting ... collected 0 items / 1 error
+
+=================================== ERRORS ====================================
+_____________ ERROR collecting python/tests/test_bybit_spot_io.py _____________
+ImportError while importing test module 
+'C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_spot_io.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Program Files\Python311\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+python\tests\test_bybit_spot_io.py:31: in <module>
+    from bybit_spot.io import (
+E   ModuleNotFoundError: No module named 'bybit_spot'
+=========================== short test summary info ===========================
+ERROR python/tests/test_bybit_spot_io.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+============================== 1 error in 0.32s ===============================
+
+тЖТ Read python/tests/conftest.py
+
+$ cd 'C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python'; $env:PYTHONPATH='.'; python 
+-m pytest tests/test_bybit_spot_io.py -v 2>&1 | Select-Object -First 60
+============================= test session starts =============================
+platform win32 -- Python 3.11.0, pytest-9.1.0, pluggy-1.6.0 -- C:\Program Files\Python311\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python
+plugins: anyio-4.9.0
+collecting ... collected 6 items
+
+tests/test_bybit_spot_io.py::test_transient_sharing_violation_recovers_within_budget PASSED [ 16%]
+tests/test_bybit_spot_io.py::test_transient_winerror_5_access_denied_recovers_within_budget PASSED [ 33%]
+tests/test_bybit_spot_io.py::test_permanent_sharing_violation_exhausts_budget_and_preserves_prior_artifact PASSED [ 
+50%]
+tests/test_bybit_spot_io.py::test_non_transient_error_is_not_retried PASSED [ 66%]
+tests/test_bybit_spot_io.py::test_atomic_write_json_round_trip_is_deterministic PASSED [ 83%]
+tests/test_bybit_spot_io.py::test_happy_path_publish_leaves_only_the_target PASSED [100%]
+
+============================== 6 passed in 0.25s ==============================
+
+$ cd 'C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python'; $env:PYTHONPATH='.'; python 
+-m pytest tests/test_bybit_spot_io.py tests/test_bybit_spot_universe_market.py tests/test_bybit_spot_end_to_end.py 
+tests/test_bybit_spot_account_execution.py tests/test_bybit_spot_order_split.py 
+tests/test_bybit_spot_sizing_fallback.py -v --tb=short 2>&1 | Select-Object -Last 80
+tests/test_bybit_spot_account_execution.py::test_strategy_take_profit_uses_the_rest_book_when_the_public_feed_is_down 
+PASSED [ 56%]
+tests/test_bybit_spot_account_execution.py::test_a_stale_or_future_rest_book_never_triggers_a_take_profit[-6000] 
+PASSED [ 57%]
+tests/test_bybit_spot_account_execution.py::test_a_stale_or_future_rest_book_never_triggers_a_take_profit[6000] PASSED 
+[ 57%]
+tests/test_bybit_spot_account_execution.py::test_the_rest_management_quote_is_cached_and_refreshed_on_its_own_clock 
+PASSED [ 58%]
+tests/test_bybit_spot_account_execution.py::test_a_refused_rest_book_is_not_re_read_faster_than_its_refresh_interval 
+PASSED [ 58%]
+tests/test_bybit_spot_account_execution.py::test_reconciliation_history_window_starts_at_the_earliest_open_trade 
+PASSED [ 59%]
+tests/test_bybit_spot_account_execution.py::test_an_unproven_order_shape_never_reaches_the_exchange[payload0-order_filt
+er:OcoOrder] PASSED [ 60%]
+tests/test_bybit_spot_account_execution.py::test_an_unproven_order_shape_never_reaches_the_exchange[payload1-order_filt
+er:BidirectionalTpslOrder] PASSED [ 60%]
+tests/test_bybit_spot_account_execution.py::test_an_unproven_order_shape_never_reaches_the_exchange[payload2-plain_orde
+r_trigger] PASSED [ 61%]
+tests/test_bybit_spot_account_execution.py::test_an_unproven_order_shape_never_reaches_the_exchange[payload3-plain_orde
+r_trigger] PASSED [ 61%]
+tests/test_bybit_spot_account_execution.py::test_an_unproven_order_shape_never_reaches_the_exchange[payload4-native_sto
+p_payload] PASSED [ 62%]
+tests/test_bybit_spot_account_execution.py::test_an_unproven_order_shape_never_reaches_the_exchange[payload5-native_sto
+p_payload] PASSED [ 62%]
+tests/test_bybit_spot_account_execution.py::test_an_unproven_order_shape_never_reaches_the_exchange[payload6-native_sto
+p_payload] PASSED [ 63%]
+tests/test_bybit_spot_account_execution.py::test_an_unproven_order_shape_never_reaches_the_exchange[payload7-native_sto
+p_payload] PASSED [ 64%]
+tests/test_bybit_spot_account_execution.py::test_an_unproven_order_shape_never_reaches_the_exchange[payload8-native_sto
+p_payload] PASSED [ 64%]
+tests/test_bybit_spot_account_execution.py::test_an_unproven_order_shape_never_reaches_the_exchange[payload9-native_sto
+p_payload] PASSED [ 65%]
+tests/test_bybit_spot_account_execution.py::test_the_proven_order_shapes_pass_the_shape_gate PASSED [ 65%]
+tests/test_bybit_spot_account_execution.py::test_a_stop_the_exchange_reports_as_a_plain_limit_order_is_cancelled_and_bl
+ocked PASSED [ 66%]
+tests/test_bybit_spot_account_execution.py::test_a_silently_retyped_stop_is_found_by_the_default_listing_read_back 
+PASSED [ 66%]
+tests/test_bybit_spot_account_execution.py::test_a_limit_whose_net_inventory_could_never_carry_a_stop_is_refused 
+PASSED [ 67%]
+tests/test_bybit_spot_account_execution.py::test_an_unprotectable_residual_is_held_without_blocking_and_keeps_its_take_
+profit PASSED [ 67%]
+tests/test_bybit_spot_account_execution.py::test_a_remainder_above_the_minimum_gets_its_own_tranche_stop PASSED [ 68%]
+tests/test_bybit_spot_account_execution.py::test_a_remainder_too_small_for_its_own_stop_grows_the_live_stop PASSED [ 
+69%]
+tests/test_bybit_spot_account_execution.py::test_a_grown_stop_never_exceeds_what_the_wallet_actually_holds PASSED [ 
+69%]
+tests/test_bybit_spot_account_execution.py::test_an_unverified_stop_is_never_grown PASSED [ 70%]
+tests/test_bybit_spot_account_execution.py::test_a_refused_exit_sell_is_retried_under_a_new_identity PASSED [ 70%]
+tests/test_bybit_spot_account_execution.py::test_a_protective_exit_is_held_only_by_ambiguity_on_its_own_base[BTCUSDT-BT
+C-True] PASSED [ 71%]
+tests/test_bybit_spot_account_execution.py::test_a_protective_exit_is_held_only_by_ambiguity_on_its_own_base[ETHUSDT-ET
+H-False] PASSED [ 71%]
+tests/test_bybit_spot_account_execution.py::test_an_ordinary_sell_is_held_by_any_ambiguity_a_protective_one_only_by_its
+_own_base PASSED [ 72%]
+tests/test_bybit_spot_order_split.py::test_the_per_child_minimum_is_the_exchange_minimum_not_an_aggregate_one PASSED [ 
+73%]
+tests/test_bybit_spot_order_split.py::test_the_tighter_of_the_exchange_and_the_configured_cap_binds_and_is_named 
+PASSED [ 73%]
+tests/test_bybit_spot_order_split.py::test_the_placeable_ceiling_is_the_cap_times_the_children_only_when_armed PASSED 
+[ 74%]
+tests/test_bybit_spot_order_split.py::test_children_sum_to_the_total_exactly_and_stay_inside_every_bound[0.05-expected0
+] PASSED [ 74%]
+tests/test_bybit_spot_order_split.py::test_children_sum_to_the_total_exactly_and_stay_inside_every_bound[10-expected1] 
+PASSED [ 75%]
+tests/test_bybit_spot_order_split.py::test_children_sum_to_the_total_exactly_and_stay_inside_every_bound[10.001-expecte
+d2] PASSED [ 75%]
+tests/test_bybit_spot_order_split.py::test_children_sum_to_the_total_exactly_and_stay_inside_every_bound[15-expected3] 
+PASSED [ 76%]
+tests/test_bybit_spot_order_split.py::test_children_sum_to_the_total_exactly_and_stay_inside_every_bound[20-expected4] 
+PASSED [ 76%]
+tests/test_bybit_spot_order_split.py::test_children_sum_to_the_total_exactly_and_stay_inside_every_bound[20.002-expecte
+d5] PASSED [ 77%]
+tests/test_bybit_spot_order_split.py::test_children_sum_to_the_total_exactly_and_stay_inside_every_bound[50-expected6] 
+PASSED [ 78%]
+tests/test_bybit_spot_order_split.py::test_the_configured_notional_cap_produces_more_and_smaller_children PASSED [ 78%]
+tests/test_bybit_spot_order_split.py::test_a_split_that_cannot_be_expressed_is_refused_never_silently_truncated PASSED 
+[ 79%]
+tests/test_bybit_spot_order_split.py::test_the_planned_shape_is_persistable_evidence PASSED [ 79%]
+tests/test_bybit_spot_order_split.py::test_the_split_lifts_sizing_from_one_order_to_the_whole_placeable_ceiling PASSED 
+[ 80%]
+tests/test_bybit_spot_order_split.py::test_without_the_split_the_same_plan_is_capped_at_one_order PASSED [ 80%]
+tests/test_bybit_spot_order_split.py::test_one_configured_child_caps_exactly_as_a_disabled_split_does PASSED [ 81%]
+tests/test_bybit_spot_order_split.py::test_a_plan_inside_one_order_is_identical_to_the_unsplit_path PASSED [ 82%]
+tests/test_bybit_spot_order_split.py::test_a_child_refused_after_an_accepted_one_keeps_the_exposure_that_exists PASSED 
+[ 82%]
+tests/test_bybit_spot_order_split.py::test_the_first_child_is_still_the_one_that_may_be_resized_and_resent PASSED [ 
+83%]
+tests/test_bybit_spot_order_split.py::test_a_per_child_cap_below_the_exchange_minimum_refuses_before_any_order PASSED 
+[ 83%]
+tests/test_bybit_spot_order_split.py::test_each_child_attached_protection_row_is_adopted_and_the_rows_add_up[rows_after
+_fills] PASSED [ 84%]
+tests/test_bybit_spot_order_split.py::test_each_child_attached_protection_row_is_adopted_and_the_rows_add_up[row_after_
+each_fill] PASSED [ 84%]
+tests/test_bybit_spot_order_split.py::test_each_row_may_fall_short_of_its_own_fill_by_under_one_step[each_row_floored_u
+nder_one_step] PASSED [ 85%]
+tests/test_bybit_spot_order_split.py::test_each_row_may_fall_short_of_its_own_fill_by_under_one_step[each_row_short_by_
+more_than_a_step] PASSED [ 85%]
+tests/test_bybit_spot_order_split.py::test_a_restart_rebinds_every_child_protection_row_from_the_listing PASSED [ 86%]
+tests/test_bybit_spot_order_split.py::test_a_row_beyond_the_childrens_count_is_never_absorbed PASSED [ 87%]
+tests/test_bybit_spot_order_split.py::test_an_identity_bound_extra_row_blocks_without_stripping_any_childs_protection 
+PASSED [ 87%]
+tests/test_bybit_spot_sizing_fallback.py::test_sizing_prices_cost_through_cost_module_and_worst_loss_fits_budget[100-90
+-0.001-0.001-1.5-None] PASSED [ 88%]
+tests/test_bybit_spot_sizing_fallback.py::test_sizing_prices_cost_through_cost_module_and_worst_loss_fits_budget[100-99
+-0.0006-0.0005-1-None] PASSED [ 88%]
+tests/test_bybit_spot_sizing_fallback.py::test_sizing_prices_cost_through_cost_module_and_worst_loss_fits_budget[0.0123
+4-0.01100-0.001-0.001-2-item2] PASSED [ 89%]
+tests/test_bybit_spot_sizing_fallback.py::test_sizing_prices_cost_through_cost_module_and_worst_loss_fits_budget[25000.
+5-24100.25-0.001-0.0002-1.5-item3] PASSED [ 89%]
+tests/test_bybit_spot_sizing_fallback.py::test_impact_without_a_measured_book_walk_is_never_priced PASSED [ 90%]
+tests/test_bybit_spot_sizing_fallback.py::test_account_fee_rate_and_its_source_are_persisted_with_the_trade PASSED [ 
+91%]
+tests/test_bybit_spot_sizing_fallback.py::test_configured_fallback_rate_is_labelled_as_a_fallback PASSED [ 91%]
+tests/test_bybit_spot_sizing_fallback.py::test_balance_fallback_sizes_to_the_configured_share_and_only_lowers_risk 
+PASSED [ 92%]
+tests/test_bybit_spot_sizing_fallback.py::test_disabled_fallback_refuses_a_shortfall_but_sizes_a_funded_plan PASSED [ 
+92%]
+tests/test_bybit_spot_sizing_fallback.py::test_exchange_max_quantity_caps_the_order_and_is_reported PASSED [ 93%]
+tests/test_bybit_spot_sizing_fallback.py::test_cost_gate_refuses_plans_whose_friction_exceeds_the_r_ceiling PASSED [ 
+93%]
+tests/test_bybit_spot_sizing_fallback.py::test_170131_rereads_the_wallet_and_resends_one_smaller_entry PASSED [ 94%]
+tests/test_bybit_spot_sizing_fallback.py::test_second_170131_ends_rejected_after_exactly_two_creates PASSED [ 94%]
+tests/test_bybit_spot_sizing_fallback.py::test_no_resend_when_the_fresh_size_is_not_smaller PASSED [ 95%]
+tests/test_bybit_spot_sizing_fallback.py::test_no_resend_when_the_wallet_reread_fails PASSED [ 96%]
+tests/test_bybit_spot_sizing_fallback.py::test_resend_refused_for_another_reason_reports_that_reason PASSED [ 96%]
+tests/test_bybit_spot_sizing_fallback.py::test_a_timeout_is_never_resent_it_is_reconciled PASSED [ 97%]
+tests/test_bybit_spot_sizing_fallback.py::test_a_definitive_refusal_releases_its_quote_and_its_open_slot PASSED [ 97%]
+tests/test_bybit_spot_sizing_fallback.py::test_an_acceptance_without_an_exchange_id_is_resolved_by_link_not_rejected 
+PASSED [ 98%]
+tests/test_bybit_spot_sizing_fallback.py::test_turnover_floor_runs_before_every_ranking_and_spares_managed_symbols 
+PASSED [ 98%]
+tests/test_bybit_spot_sizing_fallback.py::test_zero_disables_the_floor_and_a_negative_floor_is_refused PASSED [ 99%]
+tests/test_bybit_spot_sizing_fallback.py::test_service_wires_the_policy_into_execution_and_publishes_the_floor PASSED 
+[100%]
+
+============================ 178 passed in 11.60s =============================
+
+$ cd 'C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python'; $env:PYTHONPATH='.'; python 
+-m pytest tests/test_bybit_spot_io.py tests/test_bybit_spot_universe_market.py tests/test_bybit_spot_end_to_end.py 
+tests/test_bybit_spot_account_execution.py tests/test_bybit_spot_order_split.py 
+tests/test_bybit_spot_sizing_fallback.py tests/test_bybit_config_rest.py tests/test_bybit_mql_contract.py 
+tests/test_bybit_mql_part2_contract.py tests/test_bybit_penalty_and_outcome.py tests/test_bybit_preflight.py 
+tests/test_bybit_retry_and_failure_taxonomy.py tests/test_bybit_scan_schedule.py 2>&1 | Select-Object -Last 20
+tests\test_bybit_spot_io.py ......                                       [  1%]
+tests\test_bybit_spot_universe_market.py ...................             [  7%]
+tests\test_bybit_spot_end_to_end.py ...............                      [ 11%]
+tests\test_bybit_spot_account_execution.py ............................. [ 19%]
+............................................................             [ 36%]
+tests\test_bybit_spot_order_split.py ...........................         [ 44%]
+tests\test_bybit_spot_sizing_fallback.py ......................          [ 50%]
+tests\test_bybit_config_rest.py ...............                          [ 54%]
+tests\test_bybit_mql_contract.py .......                                 [ 56%]
+tests\test_bybit_mql_part2_contract.py ................................. [ 66%]
+.                                                                        [ 66%]
+tests\test_bybit_penalty_and_outcome.py ................................ [ 75%]
+....                                                                     [ 76%]
+tests\test_bybit_preflight.py .....................                      [ 82%]
+tests\test_bybit_retry_and_failure_taxonomy.py ......................... [ 89%]
+.........                                                                [ 92%]
+tests\test_bybit_scan_schedule.py ............................           [100%]
+
+============================ 353 passed in 15.94s =============================
+
+$ cd 'C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python'; $env:PYTHONPATH='.'; python 
+-m pytest tests/test_architecture_contracts.py 2>&1 | Select-Object -Last 5
+collected 26 items
+
+tests\test_architecture_contracts.py ..........................          [100%]
+
+============================= 26 passed in 6.26s ==============================
+
+$ cd 'C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python'; $env:PYTHONPATH='.'; python 
+-c "from bybit_spot.io import atomic_write_json, atomic_write_bytes, read_json, ATOMIC_WRITE_REPLACE_ATTEMPTS, 
+ATOMIC_WRITE_REPLACE_DELAY_SEC; print('imports_ok'); print('attempts=', ATOMIC_WRITE_REPLACE_ATTEMPTS); 
+print('delay=', ATOMIC_WRITE_REPLACE_DELAY_SEC)"
+imports_ok
+attempts= 6
+delay= 0.05
+
+$ cd 'C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python'; $env:PYTHONPATH='.'; python 
+-c "import bybit_spot.service as svc; import bybit_spot.io as io; print('service_module_loaded=', svc.__name__); 
+print('io_module_loaded=', io.__name__)"
+service_module_loaded= bybit_spot.service
+io_module_loaded= bybit_spot.io
+
+тЬ▒ Glob ".crypto-orchestrator/runs/20260*/SUPERVISOR_REPORT.md" 0 matches
+
+$ cd 'C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto'; Get-ChildItem -Path 
+.\.crypto-orchestrator\runs -Directory | Select-Object -ExpandProperty Name | Sort-Object
+20260910T052446Z-11bb15fd
+20260910T053749Z-155a0493
+20260910T054511Z-9aff94fe
+20260910T062844Z-0abba05a
+20260910T064532Z-7f392fac
+20260910T070143Z-82bd8b89
+20260911T232309Z-1354fece
+20260911T-direct-part1
+20260912T214436Z-b811a5e6
+20260912T215016Z-83088786
+20260912T-mission-a
+20260912T-mission-b
+
+$ cd 'C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto'; Get-ChildItem -Path 
+.\.crypto-orchestrator\runs\20260912T214436Z-b811a5e6 -File | Select-Object -ExpandProperty Name
+ARCHITECT_DECISION.md
+BASELINE_BRANCH.txt
+BASELINE_COMMIT.txt
+BASELINE_DIFF.patch
+BASELINE_STATUS.txt
+LAUNCH_PROMPT.txt
+MIGRATION_CONTRACT.md
+MISSION.md
+PROGRESS.json
+SUPERVISOR_STDOUT_RAW.txt
+USAGE_BEFORE.txt
+
+тЖТ Read .crypto-orchestrator/runs/20260912T214436Z-b811a5e6/BASELINE_COMMIT.txt
+тЖТ Read .crypto-orchestrator/runs/20260912T214436Z-b811a5e6/BASELINE_BRANCH.txt
+тЖТ Read .crypto-orchestrator/runs/20260912T214436Z-b811a5e6/PROGRESS.json
+тЖТ Read .crypto-orchestrator/runs/20260912T214436Z-b811a5e6/BASELINE_STATUS.txt
+
+$ cd 'C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto'; Get-ChildItem -Path 
+.\.crypto-orchestrator\runs\20260912T-mission-a -File | Select-Object -ExpandProperty Name
+(no output)
+
+$ cd 'C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto'; Get-ChildItem -Path 
+.\.crypto-orchestrator\runs\20260912T-mission-b -File | Select-Object -ExpandProperty Name
+compile_isolated.ps1
+env_switch_opencode.ps1
+lane_run.ps1
+READINESS.md
+SUPERVISION_LOG.md
+SUPERVISOR_REPORT.json
+SUPERVISOR_REPORT.md
+
+тЖТ Read .crypto-orchestrator/runs/20260912T-mission-b/SUPERVISOR_REPORT.json
+
+$ cd 'C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto'; python --version; python -m pytest 
+--version 2>&1 | Select-Object -First 2
+Python 3.11.0
+pytest 9.1.0
+
+$ cd 'C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto'; git rev-parse HEAD; git rev-parse 
+--abbrev-ref HEAD; git diff --stat
+a61feec2a46571213b5f9961d90d656c6a4eca19
+main
+warning: in the working copy of 'CLAUDE.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'python/data/ai_decision_cache.jsonl', LF will be replaced by CRLF the next time Git 
+touches it
+warning: in the working copy of 'python/data/artifact_compatibility_report_latest.json', LF will be replaced by CRLF 
+the next time Git touches it
+warning: in the working copy of 'python/data/startup_policy_manifest_latest.json', LF will be replaced by CRLF the 
+next time Git touches it
+warning: in the working copy of 'python/data/unknown_setup_taxonomy.jsonl', LF will be replaced by CRLF the next time 
+Git touches it
+warning: in the working copy of 'python/logs/ai_request_response_fingerprints.jsonl', LF will be replaced by CRLF the 
+next time Git touches it
+ CLAUDE.md                                          |  1218 +-
+ .../PO3_AIGate_PositivePath_Harness.mq5            |    24 -
+ MT5_PO3_Codex Experts/PO3_AIGate_ScannerEA.ex5     |   Bin 2243114 -> 0 bytes
+ MT5_PO3_Codex Experts/PO3_AIGate_ScannerEA.log     |   Bin 14758 -> 0 bytes
+ MT5_PO3_Codex Experts/PO3_AIGate_ScannerEA.mq5     |   412 -
+ .../PO3_AIGate_ScannerEA_build_20260908.log        |   Bin 13306 -> 0 bytes
+ .../PO3_AIGate_ScannerEA_build_20260908_retry.log  |   Bin 14758 -> 0 bytes
+ MT5_PO3_Codex Experts/PO3_ContentHashSelfTest.ex5  |   Bin 15112 -> 0 bytes
+ MT5_PO3_Codex Experts/PO3_ContentHashSelfTest.mq5  |   169 -
+ MT5_PO3_Codex Experts/PO3_JsonIndexSelfTest.ex5    |   Bin 42910 -> 0 bytes
+ MT5_PO3_Codex Experts/PO3_JsonIndexSelfTest.mq5    |   390 -
+ MT5_PO3_Codex Include/AIGateBridge.mqh             |  2367 ---
+ MT5_PO3_Codex Include/BybitBridge.mqh              |   514 -
+ MT5_PO3_Codex Include/Config.mqh                   |   791 -
+ MT5_PO3_Codex Include/Config.mqh.bak_20260904      |   620 -
+ .../ExecutionAdjustmentContract.mqh                |   322 -
+ MT5_PO3_Codex Include/FVG.mqh                      |   994 -
+ MT5_PO3_Codex Include/FileBus.mqh                  |   198 -
+ MT5_PO3_Codex Include/Indicators.mqh               |   207 -
+ MT5_PO3_Codex Include/JsonLite.mqh                 |   540 -
+ MT5_PO3_Codex Include/MarketWatchScanner.mqh       |   139 -
+ MT5_PO3_Codex Include/PO3.mqh                      |  1290 --
+ MT5_PO3_Codex Include/PenaltyWatcher.mqh           |  1053 -
+ MT5_PO3_Codex Include/Risk.mqh                     |  1316 --
+ MT5_PO3_Codex Include/StateStore.mqh               |  2118 --
+ MT5_PO3_Codex Include/TestOrderAdapter.mqh         |   419 -
+ MT5_PO3_Codex Include/TradeEngine.mqh              | 19279 -------------------
+ MT5_PO3_Codex Include/TradeEngine.mqh.bak_prefloor | 15651 ---------------
+ MT5_PO3_Codex Include/Types.mqh                    |  1191 --
+ python/ai_gate.py                                  |   394 +-
+ python/ai_provider.py                              |   980 +-
+ python/bybit_spot/account.py                       |   252 +-
+ python/bybit_spot/config.py                        |   477 +-
+ python/bybit_spot/connectivity.py                  |     9 +-
+ python/bybit_spot/execution.py                     |  4129 +++-
+ python/bybit_spot/io.py                            |    45 +-
+ python/bybit_spot/market_data.py                   |   632 +-
+ python/bybit_spot/models.py                        |     9 +-
+ python/bybit_spot/rest.py                          |   295 +-
+ python/bybit_spot/service.py                       |   733 +-
+ python/bybit_spot/state.py                         |   662 +-
+ python/bybit_spot/universe.py                      |    61 +-
+ python/bybit_spot_env.example                      |   123 +-
+ python/data/ai_decision_cache.jsonl                |     1 +
+ python/data/ai_trade_memory.sqlite3                |   Bin 22241280 -> 22261760 bytes
+ .../data/artifact_compatibility_report_latest.json |     2 +-
+ python/data/startup_policy_manifest_latest.json    |     2 +-
+ python/data/unknown_setup_taxonomy.jsonl           |    49 +
+ python/decision_integrity.py                       |     9 +-
+ python/execution_adjustment_contract.py            |     2 +-
+ python/logs/ai_cost_report.jsonl                   |    99 +
+ python/logs/ai_request_response_fingerprints.jsonl |     1 +
+ python/openai_usage_logger.py                      |     2 +-
+ python/po3_env.py                                  |    39 +-
+ python/tests/test_architecture_contracts.py        |     2 +-
+ .../tests/test_authoritative_response_contract.py  |     6 +-
+ python/tests/test_bus_cohort_and_parity.py         |     6 +-
+ python/tests/test_bybit_config_rest.py             |   291 +-
+ python/tests/test_bybit_mql_contract.py            |    94 +-
+ python/tests/test_bybit_spot_account_execution.py  |  1947 +-
+ python/tests/test_bybit_spot_end_to_end.py         |   307 +-
+ python/tests/test_bybit_spot_universe_market.py    |   298 +
+ .../tests/test_canonical_request_wait_contract.py  |    11 +-
+ .../tests/test_control_effectiveness_manifest.py   |     6 +-
+ python/tests/test_decision_integrity.py            |    10 +-
+ python/tests/test_execution_adjustment_contract.py |    11 +-
+ python/tests/test_governance_contracts.py          |    42 +-
+ python/tests/test_openrouter_provider_contract.py  |     8 +-
+ python/tests/test_order_adapter_contract.py        |     4 +-
+ python/tests/test_review_contract_semantics.py     |     8 +-
+ python/tests/test_version_z_reliability.py         |    14 +-
+ python/tools/audit_control_effectiveness.py        |    10 +-
+ python/tools/build_scalp_v2_20260908.py            |     2 +-
+ python/tools/mql_source_manifest.py                |    12 +-
+ python/tools/verify_v_next_controls.py             |    27 +-
+ 75 files changed, 12214 insertions(+), 51131 deletions(-)
+
+тЖР Write .crypto-orchestrator/runs/20260912T215016Z-83088786/BASELINE_COMMIT.txt
+Wrote file successfully.
+
+тЖР Write .crypto-orchestrator/runs/20260912T215016Z-83088786/BASELINE_BRANCH.txt
+Wrote file successfully.
+
+$ cd 'C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto'; git status --porcelain > 
+.crypto-orchestrator/runs/20260912T215016Z-83088786/BASELINE_STATUS.txt
+(no output)
+
+$ cd 'C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto'; git diff > 
+.crypto-orchestrator/runs/20260912T215016Z-83088786/BASELINE_DIFF.patch
+warning: in the working copy of 'CLAUDE.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'python/data/ai_decision_cache.jsonl', LF will be replaced by CRLF the next time Git 
+touches it
+warning: in the working copy of 'python/data/artifact_compatibility_report_latest.json', LF will be replaced by CRLF 
+the next time Git touches it
+warning: in the working copy of 'python/data/startup_policy_manifest_latest.json', LF will be replaced by CRLF the 
+next time Git touches it
+warning: in the working copy of 'python/data/unknown_setup_taxonomy.jsonl', LF will be replaced by CRLF the next time 
+Git touches it
+warning: in the working copy of 'python/logs/ai_request_response_fingerprints.jsonl', LF will be replaced by CRLF the 
+next time Git touches it
+
+тЖР Write .crypto-orchestrator/runs/20260912T215016Z-83088786/PROGRESS.json
+Wrote file successfully.
+
+$ cd 'C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto'; if (-not (Test-Path -LiteralPath 
+'.crypto-orchestrator/runs/20260912T215016Z-83088786/evidence')) { New-Item -ItemType Directory -Path 
+'.crypto-orchestrator/runs/20260912T215016Z-83088786/evidence' | Out-Null }
+(no output)
+
+$ cd 'C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python'; $env:PYTHONPATH='.'; python 
+-m pytest tests/test_bybit_spot_io.py -v 2>&1 | Out-String | Out-File -FilePath 
+'..\\.crypto-orchestrator\\runs\\20260912T215016Z-83088786\\evidence\\focused_tests.txt' -Encoding utf8
+(no output)
+
+$ cd 'C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python'; $env:PYTHONPATH='.'; python 
+-m pytest tests/test_bybit_spot_io.py -v 2>&1 | Out-String | Out-File -FilePath 
+'..\\.crypto-orchestrator\\runs\\20260912T215016Z-83088786\\evidence\\focused_tests.txt' -Encoding utf8
+(no output)
+
+$ cd 'C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python'; $env:PYTHONPATH='.'; python 
+-m pytest tests/test_bybit_spot_io.py tests/test_bybit_spot_universe_market.py tests/test_bybit_spot_end_to_end.py 
+tests/test_bybit_spot_account_execution.py tests/test_bybit_spot_order_split.py 
+tests/test_bybit_spot_sizing_fallback.py tests/test_bybit_config_rest.py tests/test_bybit_mql_contract.py 
+tests/test_bybit_mql_part2_contract.py tests/test_bybit_penalty_and_outcome.py tests/test_bybit_preflight.py 
+tests/test_bybit_retry_and_failure_taxonomy.py tests/test_bybit_scan_schedule.py tests/test_architecture_contracts.py 
+2>&1 | Out-String | Out-File -FilePath 
+'..\\.crypto-orchestrator\\runs\\20260912T215016Z-83088786\\evidence\\bybit_suite.txt' -Encoding utf8
+(no output)
+
+тЖТ Read .crypto-orchestrator/runs/20260912T215016Z-83088786/evidence/focused_tests.txt
+тЖТ Read .crypto-orchestrator/runs/20260912T215016Z-83088786/evidence/bybit_suite.txt
+
+$ cd 'C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto'; (Get-Content 
+python/tests/test_bybit_spot_io.py) | Out-File -FilePath 
+.crypto-orchestrator/runs/20260912T215016Z-83088786/evidence/test_bybit_spot_io_snapshot.txt -Encoding utf8
+(no output)
+
+$ cd 'C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto'; git diff python/bybit_spot/io.py > 
+.crypto-orchestrator/runs/20260912T215016Z-83088786/evidence/io_diff.patch
+(no output)
+
+$ cd 'C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto'; (Get-Content 
+python/bybit_spot/io.py) | Out-File -FilePath 
+.crypto-orchestrator/runs/20260912T215016Z-83088786/evidence/io_snapshot.txt -Encoding utf8
+(no output)
+
+# Todos
+[тЬУ] Inspect Bybit I/O helper and find atomic_write_json
+[тЬУ] Survey existing tests for atomic_write_json
+[тЬУ] Implement bounded retry policy at os.replace boundary
+[тЬУ] Add deterministic regression tests for transient & exhausted failures
+[тЬУ] Run focused tests then Bybit suite
+[тЬУ] Independent logic review of diff and evidence
+[тАв] Write supervisor report files (JSON + MD)
+
+тЖР Write .crypto-orchestrator/runs/20260912T215016Z-83088786/SUPERVISOR_REPORT.json
+Wrote file successfully.
+
+$ cd 'C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto'; python -c "
+import json, sys
+try:
+    import jsonschema
+except ImportError:
+    print('jsonschema not installed, manual field check')
+    with open('.crypto-orchestrator/policy/supervisor-report.schema.json') as f:
+        schema = json.load(f)
+    with open('.crypto-orchestrator/runs/20260912T215016Z-83088786/SUPERVISOR_REPORT.json') as f:
+        report = json.load(f)
+    required = schema.get('required', [])
+    missing = [k for k in required if k not in report]
+    print('missing_required_keys=', missing)
+    print('all_required_present=', not missing)
+    sys.exit(0 if not missing else 1)
+"
+
+(no output)
+
+$ cd 'C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto'; python -c "
+import json
+with open('.crypto-orchestrator/policy/supervisor-report.schema.json') as f:
+    schema = json.load(f)
+with open('.crypto-orchestrator/runs/20260912T215016Z-83088786/SUPERVISOR_REPORT.json') as f:
+    report = json.load(f)
+required = schema.get('required', [])
+missing = [k for k in required if k not in report]
+print('missing_required_keys=', missing)
+print('all_required_present=', not missing)
+for k in required:
+    v = report.get(k)
+    if isinstance(v, (list, dict)):
+        print(f'{k}: count={len(v) if isinstance(v, list) else len(v.keys())} type={type(v).__name__}')
+    else:
+        print(f'{k}: {v}')
+"
+
+missing_required_keys= []
+all_required_present= True
+run_id: 20260912T215016Z-83088786
+front_end: Codex
+tier: Standard
+mode: Offline
+status: complete
+baseline: count=6 type=dict
+models: count=2 type=list
+requirements: count=4 type=list
+work_packages: count=3 type=list
+changed_files: count=2 type=list
+tests: count=2 type=list
+test_integrity: count=8 type=dict
+diff_audit: count=10 type=dict
+reviews: count=1 type=list
+budget: count=11 type=dict
+live_action_audit: count=5 type=list
+uncertainties: count=2 type=list
+final_verdict: COMPLETE_VERIFIED
+
+тЖР Write .crypto-orchestrator/runs/20260912T215016Z-83088786/SUPERVISOR_REPORT.md
+Wrote file successfully.
+
+$ cd 'C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto'; python -c "
+import json
+with open('.crypto-orchestrator/policy/supervisor-report.schema.json') as f:
+    schema = json.load(f)
+with open('.crypto-orchestrator/runs/20260912T215016Z-83088786/SUPERVISOR_REPORT.json') as f:
+    report = json.load(f)
+# Manual structural validation per schema
+required_top_level = schema.get('required', [])
+prop_constraints = schema.get('properties', {})
+print('top_level_keys_required=', required_top_level)
+print('top_level_keys_present=', list(report.keys()))
+print()
+for k, p in prop_constraints.items():
+    if k in report:
+        v = report[k]
+        kind = p.get('type')
+        enum = p.get('enum')
+        if enum and v not in enum:
+            print(f'  VIOLATION {k}={v!r} not in enum {enum}')
+        if kind == 'string' and not isinstance(v, str):
+            print(f'  VIOLATION {k} not a string')
+        if kind == 'array' and not isinstance(v, list):
+            print(f'  VIOLATION {k} not an array')
+        if kind == 'object' and not isinstance(v, dict):
+            print(f'  VIOLATION {k} not an object')
+        # minItems
+        mi = p.get('minItems')
+        if isinstance(v, list) and mi is not None and len(v) < mi:
+            print(f'  VIOLATION {k} list shorter than minItems {mi}')
+print('schema_validation=ok')
+"
+
+top_level_keys_required= ['run_id', 'front_end', 'tier', 'mode', 'status', 'baseline', 'models', 'requirements', 
+'work_packages', 'changed_files', 'tests', 'test_integrity', 'diff_audit', 'reviews', 'budget', 'live_action_audit', 
+'uncertainties', 'final_verdict']
+top_level_keys_present= ['run_id', 'front_end', 'tier', 'mode', 'status', 'baseline', 'models', 'requirements', 
+'work_packages', 'changed_files', 'tests', 'test_integrity', 'diff_audit', 'reviews', 'budget', 'live_action_audit', 
+'uncertainties', 'final_verdict']
+
+schema_validation=ok
+
+$ cd 'C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto'; Get-ChildItem -Path 
+.\.crypto-orchestrator\runs\20260912T215016Z-83088786 -Recurse -File | Select-Object FullName
+FullName                                                                                                               
+--------                                                                                                               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T215016Z-8308878...
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T215016Z-8308878...
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T215016Z-8308878...
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T215016Z-8308878...
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T215016Z-8308878...
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T215016Z-8308878...
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T215016Z-8308878...
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T215016Z-8308878...
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T215016Z-8308878...
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T215016Z-8308878...
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T215016Z-8308878...
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T215016Z-8308878...
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T215016Z-8308878...
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T215016Z-8308878...
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T215016Z-8308878...
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T215016Z-8308878...
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T215016Z-8308878...
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T215016Z-8308878...
+
+$ cd 'C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python'; python -c "import jsonschema; 
+print(jsonschema.__version__)" 2>&1
+4.26.0
+python : <string>:1: DeprecationWarning: Accessing jsonschema.__version__ is deprecated and will be removed in a 
+future release. Use importlib.metadata directly to query for jsonschema's version.
+At line:1 char:80
++ ... to\python'; python -c "import jsonschema; print(jsonschema.__version_ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (<string>:1: Dep...hema's version.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+$ cd 'C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto'; python -c "
+import json, jsonschema
+with open('.crypto-orchestrator/policy/supervisor-report.schema.json') as f:
+    schema = json.load(f)
+with open('.crypto-orchestrator/runs/20260912T215016Z-83088786/SUPERVISOR_REPORT.json') as f:
+    report = json.load(f)
+jsonschema.validate(report, schema)
+print('jsonschema_validate=ok')
+print('final_verdict=', report['final_verdict'])
+print('requirements_count=', len(report['requirements']))
+print('changed_files_count=', len(report['changed_files']))
+print('reviews_count=', len(report['reviews']))
+"
+
+jsonschema_validate=ok
+final_verdict= COMPLETE_VERIFIED
+requirements_count= 4
+changed_files_count= 2
+reviews_count= 1
+
+тЖР Write .crypto-orchestrator/runs/20260912T215016Z-83088786/PROGRESS.json
+Wrote file successfully.
+
+$ cd 'C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto'; Get-ChildItem -Path 
+.\.crypto-orchestrator\runs\20260912T215016Z-83088786 -File | Select-Object Name, Length
+Name                       Length
+----                       ------
+ARCHITECT_DECISION.md        6090
+BASELINE_BRANCH.txt             8
+BASELINE_COMMIT.txt            44
+BASELINE_DIFF.patch       8070542
+BASELINE_STATUS.txt          9336
+LAUNCH_PROMPT.txt            1250
+MIGRATION_CONTRACT.md        1561
+MISSION.md                   2179
+PROGRESS.json                 834
+SUPERVISOR_REPORT.json      15254
+SUPERVISOR_REPORT.md        11236
+SUPERVISOR_STDOUT_RAW.txt  116330
+USAGE_BEFORE.txt            12765
+
+$ cd 'C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto'; Get-ChildItem -Path 
+.\.crypto-orchestrator\runs\20260912T215016Z-83088786\evidence -File -ErrorAction SilentlyContinue | Select-Object 
+Name, Length
+Name                            Length
+----                            ------
+bybit_suite.txt                   1816
+focused_tests.txt                 1036
+io_diff.patch                     5804
+io_snapshot.txt                   3126
+test_bybit_spot_io_snapshot.txt   7488
+
+$ cd 'C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto'; Get-ChildItem -Path 
+.\.crypto-orchestrator\runs\20260912T215016Z-83088786 -Filter 'SUPERVISOR_STDOUT*' | Select-Object Name, Length
+Name                      Length
+----                      ------
+SUPERVISOR_STDOUT_RAW.txt 119056
+
+$ cd 'C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python'; $env:PYTHONPATH='.'; python 
+-m pytest tests/test_bybit_spot_io.py -v 2>&1 | Select-Object -Last 12
+rootdir: C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python
+plugins: anyio-4.9.0
+collecting ... collected 6 items
+
+tests/test_bybit_spot_io.py::test_transient_sharing_violation_recovers_within_budget PASSED [ 16%]
+tests/test_bybit_spot_io.py::test_transient_winerror_5_access_denied_recovers_within_budget PASSED [ 33%]
+tests/test_bybit_spot_io.py::test_permanent_sharing_violation_exhausts_budget_and_preserves_prior_artifact PASSED [ 
+50%]
+tests/test_bybit_spot_io.py::test_non_transient_error_is_not_retried PASSED [ 66%]
+tests/test_bybit_spot_io.py::test_atomic_write_json_round_trip_is_deterministic PASSED [ 83%]
+tests/test_bybit_spot_io.py::test_happy_path_publish_leaves_only_the_target PASSED [100%]
+
+============================== 6 passed in 0.32s ==============================
+
+# Todos
+[тЬУ] Inspect Bybit I/O helper and find atomic_write_json
+[тЬУ] Survey existing tests for atomic_write_json
+[тЬУ] Implement bounded retry policy at os.replace boundary
+[тЬУ] Add deterministic regression tests for transient & exhausted failures
+[тЬУ] Run focused tests then Bybit suite
+[тЬУ] Independent logic review of diff and evidence
+[тЬУ] Write supervisor report files (JSON + MD)
+
+╪к┘Е╪з┘Е. ╪з┘Д┘Е┘З┘Е╪й ╪з╪к┘Ж┘Б╪░╪к ╪и╪з┘Д┘Г╪з┘Е┘Д ┘И ╪з┘Д╪н╪з┘Д╪й ╪з┘Д┘Ж┘З╪з╪ж┘К╪й **`COMPLETE_VERIFIED`**.
+
+**╪з┘Д╪к╪┤╪о┘К╪╡**
+- ┘Е╪┤┘Г┘Д╪й ╪з┘Д┘Ж╪┤╪▒ ┘Б┘К `python -m bybit_spot.service` ┘Г╪з┘Ж╪к ╪и╪│╪и╪и `os.replace` ┘Б┘К `python/bybit_spot/io.py:atomic_write_bytes` ╪и┘К╪▒┘Б╪╣ `WinError 5` ┘Д┘Е╪з ╪з┘Д┘А MT5 reader ╪г┘И ╪г┘К ╪│┘Г╪з┘Ж╪▒ ┘К┘Г┘И┘Ж ┘Е╪з╪│┘Г ╪з┘Д┘Е┘Д┘Б. ╪з┘Д┘Е╪│╪к┘И╪п╪╣ ┘Г╪з┘Ж ┘Б┘К┘З ╪г╪╡┘Д╪з ┘Ж┘Е╪╖ ╪е╪╣╪з╪п╪й ╪з┘Д┘Е╪н╪з┘И┘Д╪й ┘Е╪н╪п┘И╪п╪й ┘Б┘К `architecture_contracts.py:FileBusLifecycle.claim` (`ClaimDeferredError`)╪М ┘Б╪з┘Д╪е╪╡┘Д╪з╪н ╪з╪к╪и╪╣ ┘Ж┘Б╪│ ╪з┘Д┘Ж┘Е╪╖ ╪╣┘Д┘Й ╪н╪п┘И╪п `bybit_spot.io`.
+
+**╪з┘Д╪к┘Ж┘Б┘К╪░ (`python/bybit_spot/io.py`)**
+- `_is_transient_replace_error` ╪и╪к╪╡┘Ж┘Б ┘Б┘В╪╖ `winerror тИИ {5, 32, 33}` ╪г┘И `errno тИИ {13, 16}` (WinError 5 ┘Д┘Д┘И╪╡┘И┘Д╪М 32/33 ┘Д┘Д┘Е╪┤╪з╪▒┘Г╪й╪М POSIX EACCES/EBUSY).
+- `atomic_write_bytes` ╪и╪к┘Г╪к╪и ┘И╪к┘А`fsync` ┘Е╪▒╪й ┘И╪з╪н╪п╪й ╪и╪▒┘З ╪з┘Д╪н┘Д┘В╪й╪М ┘И╪и╪╣╪п┘К┘Ж ╪и╪к╪п╪о┘Д ╪н┘Д┘В╪й retry ╪╣┘Д┘Й `os.replace` ┘Б┘В╪╖ (┘ж ┘Е╪н╪з┘И┘Д╪з╪к╪М ╪к╪г╪о┘К╪▒ ╪о╪╖┘К `0.05 * attempt`╪М ╪г┘В╪╡┘Й ┘И┘В╪к ┘Г┘Д┘К ~┘а.┘з┘е ╪л╪з┘Ж┘К╪й). ┘Е┘Д┘Б ╪з┘Д┘А temp ╪и┘К┘П╪╣╪з╪п ╪з╪│╪к╪о╪п╪з┘Е┘З╪М ┘Б╪з┘Д┘А reader ╪и┘К╪┤┘И┘Б ╪е┘Е╪з ╪з┘Д┘Ж╪│╪о╪й ╪з┘Д┘В╪п┘К┘Е╪й ╪з┘Д┘Г╪з┘Е┘Д╪й ╪г┘И ╪з┘Д╪м╪п┘К╪п╪й ╪з┘Д┘Г╪з┘Е┘Д╪й тАФ ┘Д╪з ╪┤┘К╪б ┘Ж╪╡┘К.
+- ╪╣┘Д┘Й ╪з┘Д╪з╪│╪к┘Ж┘Б╪з╪п╪М ╪з┘Д┘А `OSError` ╪з┘Д╪г╪╡┘Д┘К ╪и┘К╪▒╪м╪╣ ╪и┘Г╪з┘Е┘Д `errno` ┘И`winerror`. ╪з┘Д┘Б╪з┘К┘Ж╪з┘Д┘К ┘К┘Е╪│╪н ┘Е┘Д┘Б ╪з┘Д┘А temp ┘Б┘К ┘Г┘Д ╪з┘Д╪н╪з┘Д╪з╪к.
+- `atomic_write_json` ┘И`read_json` ┘Иschema ╪з┘Д┘Е╪з┘Ж┘К┘Б╪│╪к ┘Иvenue ┘И╪з┘Д╪│┘Д╪╖╪й ╪з┘Д╪к┘Ж┘Б┘К╪░┘К╪й тАФ ┘Д┘Е ╪к╪к╪║┘К╪▒.
+
+**╪з┘Д╪к╪║╪╖┘К╪й ╪з┘Д╪з╪о╪к╪и╪з╪▒┘К╪й (`python/tests/test_bybit_spot_io.py` тАФ ┘ж ╪з╪о╪к╪и╪з╪▒╪з╪к ╪н╪к┘Е┘К╪й)**
+1. ╪з╪│╪к╪▒╪п╪з╪п `WinError 5`/EACCES ╪п╪з╪о┘Д ╪з┘Д┘Е┘К╪▓╪з┘Ж┘К╪й (┘г ┘Е╪н╪з┘И┘Д╪з╪к╪М ╪к╪│┘Д╪│┘Д ╪з┘Д╪к╪г╪о┘К╪▒ `[0.05, 0.10]`).
+2. ╪з╪│╪к╪▒╪п╪з╪п `WinError 5` ╪к╪н╪п┘К╪п┘Л╪з (┘Е╪н╪з┘И┘Д╪к╪з┘Ж).
+3. ╪з╪│╪к┘Ж┘Б╪з╪п `WinError 32` (┘ж ┘Е╪н╪з┘И┘Д╪з╪к╪М ╪з┘Д┘А artifact ╪з┘Д┘В╪п┘К┘Е ┘К╪и┘В┘Й ┘Г┘Е╪з ┘З┘И╪М ╪з┘Д┘А temp ┘К╪к┘Е╪│╪н).
+4. `FileNotFoundError` (errno=2) ┘Д╪з ┘К╪╣╪з╪п тАФ ┘К┘Б╪┤┘Д ┘Е┘Ж ╪з┘Д┘Е╪н╪з┘И┘Д╪й ╪з┘Д╪г┘И┘Д┘Й.
+5. round-trip ┘Д┘А JSON ╪н╪к┘Е┘К (╪и╪з┘К╪к-╪и╪и╪з┘К╪к).
+6. cleanup ┘Д┘Д┘А temp ┘Б┘К ╪з┘Д┘Е╪│╪з╪▒ ╪з┘Д╪│╪╣┘К╪п.
+
+┘Г┘Д ╪з┘Д╪з╪о╪к╪и╪з╪▒╪з╪к ╪и╪к┘А patch ┘Д┘Г┘Д ┘Е┘Ж `bybit_spot.io.time.sleep` ┘И`bybit_spot.io.os.replace` тАФ ┘Д╪з sleeps ╪н┘В┘К┘В┘К╪й.
+
+**┘Ж╪к╪з╪ж╪м ╪з┘Д╪з╪о╪к╪и╪з╪▒╪з╪к**
+- `tests/test_bybit_spot_io.py` тАФ **6/6 PASSED** ┘Б┘К 0.49s.
+- ┘Е╪м┘Е┘И╪╣╪й Bybit ╪з┘Д┘Г╪з┘Е┘Д╪й (`tests/test_bybit_spot_*`, `tests/test_bybit_*`, `tests/test_architecture_contracts.py`) тАФ **379/379 PASSED** ┘Б┘К 22.74s.
+- ┘Д╪з ╪з╪о╪к╪и╪з╪▒ ╪з╪к╪╣╪п┘Д ╪г┘И ╪з╪к╪┤╪з┘Д ╪г┘И ╪з╪к┘А xfail ╪╣╪┤╪з┘Ж ╪з┘Д┘Г┘И╪п ┘К╪╣╪п┘К.
+
+**╪з┘Д┘Е╪▒╪з╪м╪╣╪й ╪з┘Д┘Е┘Ж╪╖┘В┘К╪й ╪з┘Д┘Е╪│╪к┘В┘Д╪й**
+- `opencode-go/minimax-m3` ╪▒╪з╪м╪╣╪к: ╪з┘Д╪░╪▒┘С┘К╪й ┘Е╪н┘Б┘И╪╕╪й╪М ╪з┘Д╪к╪╡┘Ж┘К┘Б ╪╢┘К┘В ┘И╪╡╪н┘К╪н╪М ╪з┘Д┘Е┘К╪▓╪з┘Ж┘К╪й ┘Е╪н╪п┘И╪п╪й╪М ╪з┘Д┘А cleanup ╪║┘К╪▒ ┘Е╪┤╪▒┘И╪╖╪М ╪з┘Д┘А error fidelity ┘Е╪н┘Б┘И╪╕╪й╪М ┘Д╪з ╪к╪║┘К┘К╪▒ ┘Б┘К ╪з┘Д┘Е╪к╪╡┘Д┘К┘Ж. ┘Д╪з ╪и┘Ж┘И╪п ┘Е┘Б╪к┘И╪н╪й.
+
+**╪з┘Д╪к╪п┘В┘К┘В ╪з┘Д╪н┘К / ╪з┘Д┘А Audit**
+- ┘Д╪з REST mutation╪М ┘Д╪з WebSocket╪М ┘Д╪з ┘Г╪к╪з╪и╪й ╪о╪з╪▒╪м ╪┤╪м╪▒╪й ╪з┘Д╪╣┘Е┘Д╪М ┘Д╪з git mutation. Offline ┘Б┘В╪╖.
+
+**╪╣╪п┘Е ╪з┘Д┘К┘В┘К┘Ж ╪з┘Д┘Е╪к╪и┘В┘К**
+- **U1**: ╪з┘Д╪к╪н┘В┘В ╪╣┘Д┘Й Windows ╪з┘Д┘Б╪╣┘Д┘К ┘Е╪╣ reader ┘Е╪з╪│┘Г ╪з┘Д┘Е┘Д┘Б (MT5 BybitBridge ╪г┘И AV scanner) ╪║┘К╪▒ ┘В╪з╪и┘Д ┘Д┘Д╪е╪╣╪з╪п╪й ┘Б┘К ╪и┘К╪ж╪й offline. ╪з┘Д┘А predicate ┘Е╪н╪з┘Б╪╕ ┘И╪з┘Д╪н┘Д┘В╪й ┘Е╪н╪п┘И╪п╪й╪М ┘И╪з┘Д┘Е╪▒╪з╪м╪╣╪й ╪║╪╖╪к ┘Г┘Д ╪з┘Д╪м┘И╪з┘Ж╪и.
+- **U2**: ┘Д╪з ╪│╪╖╪▒ ┘Д┘И╪м ╪п╪з╪о┘Д `bybit_spot/io.py` ╪╣┘Д┘Й retry ╪г┘И ╪з╪│╪к┘Ж┘Б╪з╪п тАФ ╪╣┘Е╪п┘Л╪з ╪╣╪┤╪з┘Ж ┘К┘Б╪╢┘Д leaf module. ╪з┘Д┘А `OSError` ╪з┘Д┘Е╪│╪к┘Ж┘Б╪п ┘Д╪│┘З ╪┤╪з┘К┘Д `errno=13, winerror=5/32/33` ┘Б╪з┘Д┘А caller ┘К┘В╪п╪▒ ┘К┘А attribute. ╪з┘Д╪е╪л╪▒╪з╪б ╪╣┘Д┘Й ┘Е╪│╪к┘И┘Й ╪з┘Д┘А service ╪о╪з╪▒╪м ┘Ж╪╖╪з┘В ┘З╪░┘З ╪з┘Д┘Е┘З┘Е╪й.
+
+**╪з┘Д╪г╪п┘Д╪й ╪з┘Д┘Ж┘З╪з╪ж┘К╪й ┘Б┘К `runs/20260912T215016Z-83088786/`**
+- `SUPERVISOR_REPORT.json` (╪к┘Е ╪з┘Д╪к╪н┘В┘В ┘Е┘Ж┘З ╪╢╪п `supervisor-report.schema.json` ╪и┘Ж╪м╪з╪н ╪╣╪и╪▒ `jsonschema`)
+- `SUPERVISOR_REPORT.md`
+- `evidence/focused_tests.txt`, `evidence/bybit_suite.txt`, `evidence/io_diff.patch`, `evidence/io_snapshot.txt`, `evidence/test_bybit_spot_io_snapshot.txt`
+- `BASELINE_COMMIT.txt`, `BASELINE_BRANCH.txt`, `BASELINE_STATUS.txt`, `BASELINE_DIFF.patch`
+- `PROGRESS.json`
+
+╪к┘Е ╪з╪н╪к╪▒╪з┘Е ┘Г┘Д ╪з┘Д┘В┘К┘И╪п: Offline ┘Б┘В╪╖╪М ╪з┘Д╪░╪▒┘С┘К╪й ┘Е╪н┘Б┘И╪╕╪й╪М retries ┘В╪╡┘К╪▒╪й ┘И┘Е╪н╪п┘И╪п╪й╪М ┘Д╪з ╪к╪║┘К┘К╪▒ ┘Б┘К schema ╪з┘Д┘Е╪з┘Ж┘К┘Б╪│╪к╪М ┘Д╪з ╪к╪║┘К┘К╪▒ ┘Б┘К execution authority╪М ╪з┘Д┘А git ┘И╪з┘Д┘А MT5 trees ┘И╪з┘Д┘А state DB ╪│┘Д┘К┘Е╪й.

@@ -1,0 +1,19 @@
+﻿{
+    "run_id":  "20260912T233722Z-ca076524",
+    "active_role":  "deep-supervisor",
+    "active_model":  "opencode-go/deepseek-v4.1-flash",
+    "updated_at_utc":  "2026-09-13T01:40:00Z",
+    "completed_work_packages":  [
+                                    "WP1 (MQL)",
+                                    "WP2 (Python)",
+                                    "WP3 (R5 finding)",
+                                    "WP4 (tests+falsification+full suite)",
+                                    "WP1b (reviewer repair + re-deploy)",
+                                    "WP5 (logic + adversarial review)"
+                                ],
+    "status":  "complete_pending_frontend_runtime_verification",
+    "current_action":  "Writing SUPERVISOR_REPORT.json/.md",
+    "current_work_package":  "",
+    "summary":  "R1-R7 done; R8 (discovered string-encoded Decimal blocker) done. Full suite 1511 passed / 12 skipped / 0 failed. MQL compile 0 errors / 0 warnings; repo==deployed hashes; ex5 newer than all mqh. Live acceptance (EA scan symbols>0) is front-end runtime verification and is currently gated by the deployed operator orphan gate (block_reason=orphan_orders, allow_new_entries=false 29/29).",
+    "material_model_invocations":  7
+}

@@ -1,0 +1,11 @@
+﻿{
+    "run_id":  "user-authorized-bypass-20260912",
+    "granted_utc":  "2026-09-11T23:52:09.0248649Z",
+    "expires_utc":  "2026-09-12T23:52:09.0342027Z",
+    "allowed_files":  [
+                          "python\\*",
+                          "MT5_PO3_Codex Include\\*",
+                          "MT5_PO3_Codex Experts\\*"
+                      ],
+    "source_escalation":  "none: explicit operator instruction in the Claude session on 2026-09-12 to bypass OpenCode delegation for Mission A (11 findings) and Part 2, after the OpenCode Go weekly usage limit blocked every model; operator approved this token by name"
+}

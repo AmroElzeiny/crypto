@@ -1,0 +1,38 @@
+{
+  "source": "C:\\Users\\amroe\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\PO3_AI_BUS\\shutdown\\request__903871_1789062748_87542921_1789092968_US30_4642.json",
+  "target": "C:\\Users\\amroe\\Downloads\\NovaAIS_Systems\\Trading\\PO3_Codex\\crypto\\.crypto-orchestrator\\runs\\20260912T-mission-b\\o4_bus\\PO3_AI_BUS\\requests\\request__903871_1789062748_87542921_1789092968_US30_4642.json",
+  "request_id": "903871_1789062748_87542921_1789092968_US30_4642",
+  "restamped_fields": {
+    "contract_manifest.prompt_contract_version": [
+      "20260724_canonical_frozen_request_v12",
+      "20260912_bybit_spot_context_v13"
+    ],
+    "runtime_inputs.ai_prompt_contract_version": [
+      "20260724_canonical_frozen_request_v12",
+      "20260912_bybit_spot_context_v13"
+    ],
+    "contract_manifest_hash": [
+      "1068509530",
+      "2073548590"
+    ],
+    "request_created_wall_time": [
+      117764734,
+      256087953
+    ]
+  },
+  "validate_before": {
+    "compatible": false,
+    "mismatches": [
+      "prompt_contract_version",
+      "contract_manifest_hash"
+    ],
+    "actual_hash": "1068509530",
+    "expected_hash": "2073548590"
+  },
+  "validate_after": {
+    "compatible": true,
+    "mismatches": [],
+    "actual_hash": "2073548590"
+  },
+  "method": "section 4ab: re-stamp only the fields the current build emits differently; request_created_wall_time is the boot-relative clock reference the gate backdates its deadline from"
+}

@@ -27,6 +27,7 @@ from unittest.mock import patch
 
 import ai_gate
 from ai_provider import ProviderHealth
+from mql_sources import mql_include_root
 from decision_evidence import build_decision_evidence_envelope
 from evidence_catalog import build_evidence_catalog
 from architecture_contracts import (
@@ -1871,10 +1872,7 @@ class DeploymentManifestTests(unittest.TestCase):
 class MqlParityTests(unittest.TestCase):
     """Python and MQL must agree on the same authoritative constants."""
 
-    MQL_INCLUDE = Path(
-        r"C:\Users\amroe\AppData\Roaming\MetaQuotes\Terminal"
-        r"\0148BD5691B65B0F2157627A4231F3DE\MQL5\Include\MT5_PO3_Codex"
-    )
+    MQL_INCLUDE = mql_include_root()
 
     def _read(self, name: str) -> str:
         path = self.MQL_INCLUDE / name

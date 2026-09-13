@@ -1,0 +1,7 @@
+﻿{
+    "start_utc":  "2026-09-12T04:46:29.0586309Z",
+    "state":  "running",
+    "pid":  11352,
+    "model":  "qwen3.8-max",
+    "lane":  "WP-C1"
+}

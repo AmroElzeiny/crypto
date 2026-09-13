@@ -1,0 +1,201 @@
+﻿"""Windows-safe bounded retry at the atomic-publish ``os.replace`` boundary.
+
+The Bybit service publishes ``bybit/active_universe.json`` through the
+shared MetaQuotes Common Files bus. On Windows the MT5-side reader (or a
+scanner) can momentarily hold the target open, so ``os.replace`` fails
+with a transient sharing violation / access denial even though the
+payload is already flushed and durable in the temp file. These tests pin
+that:
+
+* only transient share/access races are retried, inside the declared
+  attempt budget, reusing the already-written temp file;
+* budget exhaustion re-raises the real underlying ``OSError`` and leaves
+  the previous complete artifact untouched;
+* non-transient I/O errors fail closed on the first attempt;
+* the temp file is always cleaned up, and the happy path / deterministic
+  JSON round-trip are unchanged.
+
+All delays and replacements are mocked; no test sleeps for real.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+from typing import Any
+from unittest.mock import patch
+
+import pytest
+
+from bybit_spot.io import (
+    ATOMIC_WRITE_REPLACE_ATTEMPTS,
+    ATOMIC_WRITE_REPLACE_DELAY_SEC,
+    atomic_write_bytes,
+    atomic_write_json,
+    read_json,
+)
+
+MANIFEST = {
+    "schema_version": "bybit.active_universe.v1",
+    "venue": "bybit_spot",
+    "symbols": [{"symbol": "BTCUSDT", "status": "TRADING"}],
+}
+PAYLOAD = json.dumps(
+    MANIFEST,
+    ensure_ascii=False,
+    sort_keys=True,
+    separators=(",", ":"),
+    allow_nan=False,
+).encode("utf-8")
+
+
+def _patch_replace(side_effect: Any):
+    return patch("bybit_spot.io.os.replace", side_effect=side_effect)
+
+
+# --------------------------------------------------------------------------
+# transient failures that recover inside the budget
+# --------------------------------------------------------------------------
+
+
+def test_transient_sharing_violation_recovers_within_budget(tmp_path: Path) -> None:
+    target = tmp_path / "active_universe.json"
+    real_replace = os.replace
+    replace_calls = 0
+
+    def sharing_violation_then_replace(src: Path, dst: Path) -> None:
+        nonlocal replace_calls
+        replace_calls += 1
+        if replace_calls < 3:
+            raise PermissionError(13, "sharing violation", str(src))
+        real_replace(src, dst)
+
+    with _patch_replace(sharing_violation_then_replace), \
+            patch("bybit_spot.io.time.sleep") as sleep:
+        atomic_write_bytes(target, PAYLOAD)
+
+    assert replace_calls == 3
+    assert target.read_bytes() == PAYLOAD
+    assert read_json(target) == MANIFEST
+    delays = [call.args[0] for call in sleep.call_args_list]
+    assert delays == [pytest.approx(ATOMIC_WRITE_REPLACE_DELAY_SEC * step) for step in (1, 2)]
+    assert all(delay > 0 for delay in delays)
+    assert [entry.name for entry in tmp_path.iterdir()] == ["active_universe.json"]
+
+
+def test_transient_winerror_5_access_denied_recovers_within_budget(tmp_path: Path) -> None:
+    target = tmp_path / "active_universe.json"
+    real_replace = os.replace
+    replace_calls = 0
+
+    def access_denied_then_replace(src: Path, dst: Path) -> None:
+        nonlocal replace_calls
+        replace_calls += 1
+        if replace_calls < 2:
+            # WinError 5 surfaces from os.replace with errno EACCES bound to it.
+            raise PermissionError(13, "Access is denied", str(src), 5)
+        real_replace(src, dst)
+
+    with _patch_replace(access_denied_then_replace), \
+            patch("bybit_spot.io.time.sleep") as sleep:
+        atomic_write_bytes(target, PAYLOAD)
+
+    assert replace_calls == 2
+    assert target.read_bytes() == PAYLOAD
+    assert read_json(target) == MANIFEST
+    delays = [call.args[0] for call in sleep.call_args_list]
+    assert delays == [pytest.approx(ATOMIC_WRITE_REPLACE_DELAY_SEC)]
+    assert [entry.name for entry in tmp_path.iterdir()] == ["active_universe.json"]
+
+
+# --------------------------------------------------------------------------
+# permanent / non-retryable failures
+# --------------------------------------------------------------------------
+
+
+def test_permanent_sharing_violation_exhausts_budget_and_preserves_prior_artifact(
+    tmp_path: Path,
+) -> None:
+    target = tmp_path / "active_universe.json"
+    previous = b'{"schema_version":"bybit.active_universe.v1","stale":true}'
+    target.write_bytes(previous)
+    replace_calls = 0
+
+    def always_denied(src: Path, _dst: Path) -> None:
+        nonlocal replace_calls
+        replace_calls += 1
+        raise PermissionError(13, "sharing violation", str(src), 32)
+
+    with _patch_replace(always_denied), \
+            patch("bybit_spot.io.time.sleep") as sleep:
+        with pytest.raises(PermissionError) as excinfo:
+            atomic_write_bytes(target, PAYLOAD)
+
+    assert replace_calls == ATOMIC_WRITE_REPLACE_ATTEMPTS
+    assert sleep.call_count == ATOMIC_WRITE_REPLACE_ATTEMPTS - 1
+    assert all(call.args[0] > 0 for call in sleep.call_args_list)
+    # The real underlying error reaches the caller with its codes intact.
+    assert excinfo.value.errno == 13
+    assert excinfo.value.winerror == 32
+    # Target still holds the previous complete artifact, never the partial attempt.
+    assert target.read_bytes() == previous
+    # The temp file was cleaned despite the failure.
+    assert [entry.name for entry in tmp_path.iterdir()] == ["active_universe.json"]
+
+
+def test_non_transient_error_is_not_retried(tmp_path: Path) -> None:
+    target = tmp_path / "active_universe.json"
+    replace_calls = 0
+
+    def missing_source(src: Path, _dst: Path) -> None:
+        nonlocal replace_calls
+        replace_calls += 1
+        raise FileNotFoundError(2, "no such file or directory", str(src))
+
+    with _patch_replace(missing_source), \
+            patch("bybit_spot.io.time.sleep") as sleep:
+        with pytest.raises(FileNotFoundError):
+            atomic_write_bytes(target, PAYLOAD)
+
+    assert replace_calls == 1
+    assert sleep.call_count == 0
+    assert not target.exists()
+    assert [entry.name for entry in tmp_path.iterdir()] == []
+
+
+# --------------------------------------------------------------------------
+# unchanged durable-publish behavior
+# --------------------------------------------------------------------------
+
+
+def test_atomic_write_json_round_trip_is_deterministic(tmp_path: Path) -> None:
+    target = tmp_path / "active_universe.json"
+    payload = {
+        "schema_version": "bybit.active_universe.v1",
+        "venue": "bybit_spot",
+        "nested": {"zebra": 1, "alpha": {"two": 2, "one": [1, 2]}},
+        "symbols": [{"symbol": "BTCUSDT"}, {"symbol": "ETHUSDT"}],
+    }
+    atomic_write_json(target, payload)
+    first = target.read_bytes()
+    atomic_write_json(target, payload)
+
+    expected = json.dumps(
+        payload,
+        ensure_ascii=False,
+        sort_keys=True,
+        separators=(",", ":"),
+        allow_nan=False,
+    ).encode("utf-8")
+    assert first == expected
+    assert target.read_bytes() == first
+    assert read_json(target) == payload
+
+
+def test_happy_path_publish_leaves_only_the_target(tmp_path: Path) -> None:
+    target = tmp_path / "active_universe.json"
+    atomic_write_bytes(target, PAYLOAD)
+
+    assert target.read_bytes() == PAYLOAD
+    assert [entry.name for entry in tmp_path.iterdir()] == ["active_universe.json"]

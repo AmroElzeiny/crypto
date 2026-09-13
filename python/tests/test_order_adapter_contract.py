@@ -19,8 +19,8 @@ import re
 import unittest
 from pathlib import Path
 
-MQL_ROOT = Path(__file__).resolve().parents[2] / "MT5_PO3_Codex Include"
-EA_ROOT = Path(__file__).resolve().parents[2] / "MT5_PO3_Codex Experts"
+MQL_ROOT = Path(__file__).resolve().parents[2] / "CRYPTO_PO3_Codex Include"
+EA_ROOT = Path(__file__).resolve().parents[2] / "CRYPTO_PO3_Codex Experts"
 
 TRADE_ENGINE = MQL_ROOT / "TradeEngine.mqh"
 ADAPTER = MQL_ROOT / "TestOrderAdapter.mqh"

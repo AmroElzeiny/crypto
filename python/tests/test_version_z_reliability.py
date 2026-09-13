@@ -25,17 +25,11 @@ from runtime_governance import (
 )
 
 
+from mql_sources import mql_expert_root, mql_include_root
+
 ROOT = Path(__file__).resolve().parents[1]
-_STAGED_MQL_ROOT = ROOT.parent
-if (_STAGED_MQL_ROOT / "mql_include").is_dir():
-    MQL_INCLUDE = _STAGED_MQL_ROOT / "mql_include"
-    MQL_EXPERT = _STAGED_MQL_ROOT / "mql_expert"
-else:
-    _ACTIVE_MQL_ROOT = Path(
-        r"C:\Users\amroe\AppData\Roaming\MetaQuotes\Terminal\0148BD5691B65B0F2157627A4231F3DE\MQL5"
-    )
-    MQL_INCLUDE = _ACTIVE_MQL_ROOT / "Include" / "MT5_PO3_Codex"
-    MQL_EXPERT = _ACTIVE_MQL_ROOT / "Experts" / "MT5_PO3_Codex"
+MQL_INCLUDE = mql_include_root()
+MQL_EXPERT = mql_expert_root()
 
 
 def approving_decision(*, decision_id: str = "decision-primary", score: float = 8.0) -> ai_gate.Decision:

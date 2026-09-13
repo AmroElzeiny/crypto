@@ -1,0 +1,24 @@
+﻿{
+    "hooks":  {
+                  "PreToolUse":  [
+                                     {
+                                         "matcher":  "^(apply_patch|Write|Edit)$",
+                                         "hooks":  [
+                                                       {
+                                                           "type":  "command",
+                                                           "command":  "powershell -NoProfile -ExecutionPolicy Bypass -File \".codex\\\\hooks\\\\crypto-delegation-gate.ps1\""
+                                                       }
+                                                   ]
+                                     },
+                                     {
+                                         "matcher":  "^(Bash|shell|shell_command|exec_command|powershell)$",
+                                         "hooks":  [
+                                                       {
+                                                           "type":  "command",
+                                                           "command":  "powershell -NoProfile -ExecutionPolicy Bypass -File \".codex\\\\hooks\\\\crypto-shell-gate.ps1\""
+                                                       }
+                                                   ]
+                                     }
+                                 ]
+              }
+}

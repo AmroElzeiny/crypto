@@ -26,6 +26,7 @@ from ai_gate import (  # noqa: E402
     AIGateRuntimeConfig,
     PROVIDER_SELECT_LOCAL,
     PROVIDER_SELECT_OPENAI,
+    PROVIDER_SELECT_OPENCODE,
     PROVIDER_SELECT_OPENROUTER,
     resolve_provider_select,
 )
@@ -281,7 +282,12 @@ class OpenRouterWireContractTests(unittest.TestCase):
         self.assertEqual(error, "")
         self.assertIn(
             selection,
-            (PROVIDER_SELECT_OPENAI, PROVIDER_SELECT_LOCAL, PROVIDER_SELECT_OPENROUTER),
+            (
+                PROVIDER_SELECT_OPENAI,
+                PROVIDER_SELECT_LOCAL,
+                PROVIDER_SELECT_OPENROUTER,
+                PROVIDER_SELECT_OPENCODE,
+            ),
         )
 
     def test_checked_in_runtime_env_openai_block_is_whole_when_selected(self):

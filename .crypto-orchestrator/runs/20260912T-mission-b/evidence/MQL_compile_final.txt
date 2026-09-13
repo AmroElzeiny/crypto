@@ -1,0 +1,4 @@
+﻿[compile] ea=PO3_AIGate_PositivePath_Harness.mq5 errors=0 warnings=0 ex5_exists=True elapsed_ms=120048 log=C:\Users\amroe\AppData\Local\Temp\po3_crypto_mql_build_20260912_165620\PO3_AIGate_PositivePath_Harness.compile.log
+[compile] ea=PO3_AIGate_ScannerEA.mq5 errors=0 warnings=0 ex5_exists=True elapsed_ms=122892 log=C:\Users\amroe\AppData\Local\Temp\po3_crypto_mql_build_20260912_165620\PO3_AIGate_ScannerEA.compile.log
+[compile] ea=PO3_ContentHashSelfTest.mq5 errors=0 warnings=0 ex5_exists=True elapsed_ms=2029 log=C:\Users\amroe\AppData\Local\Temp\po3_crypto_mql_build_20260912_165620\PO3_ContentHashSelfTest.compile.log
+[compile] ea=PO3_JsonIndexSelfTest.mq5 errors=0 warnings=0 ex5_exists=True elapsed_ms=3028 log=C:\Users\amroe\AppData\Local\Temp\po3_crypto_mql_build_20260912_165620\PO3_JsonIndexSelfTest.compile.log

@@ -18,10 +18,10 @@ from tests.test_python_owned_identity_lifecycle import _payload
 
 
 ROOT = Path(__file__).resolve().parents[2]
-BRIDGE = ROOT / "MT5_PO3_Codex Include" / "AIGateBridge.mqh"
-ENGINE = ROOT / "MT5_PO3_Codex Include" / "TradeEngine.mqh"
-FVG = ROOT / "MT5_PO3_Codex Include" / "FVG.mqh"
-RISK = ROOT / "MT5_PO3_Codex Include" / "Risk.mqh"
+BRIDGE = ROOT / "CRYPTO_PO3_Codex Include" / "AIGateBridge.mqh"
+ENGINE = ROOT / "CRYPTO_PO3_Codex Include" / "TradeEngine.mqh"
+FVG = ROOT / "CRYPTO_PO3_Codex Include" / "FVG.mqh"
+RISK = ROOT / "CRYPTO_PO3_Codex Include" / "Risk.mqh"
 
 
 def _review_payload(*, symbol: str = "EURGBP", taxonomy: str = "MICRO_BREAKER_RETEST") -> dict:

@@ -1,0 +1,124 @@
+﻿ M CLAUDE.md
+ D "MT5_PO3_Codex Experts/PO3_AIGate_PositivePath_Harness.mq5"
+ D "MT5_PO3_Codex Experts/PO3_AIGate_ScannerEA.ex5"
+ D "MT5_PO3_Codex Experts/PO3_AIGate_ScannerEA.log"
+ D "MT5_PO3_Codex Experts/PO3_AIGate_ScannerEA.mq5"
+ D "MT5_PO3_Codex Experts/PO3_AIGate_ScannerEA_build_20260908.log"
+ D "MT5_PO3_Codex Experts/PO3_AIGate_ScannerEA_build_20260908_retry.log"
+ D "MT5_PO3_Codex Experts/PO3_ContentHashSelfTest.ex5"
+ D "MT5_PO3_Codex Experts/PO3_ContentHashSelfTest.mq5"
+ D "MT5_PO3_Codex Experts/PO3_JsonIndexSelfTest.ex5"
+ D "MT5_PO3_Codex Experts/PO3_JsonIndexSelfTest.mq5"
+ D "MT5_PO3_Codex Include/AIGateBridge.mqh"
+ D "MT5_PO3_Codex Include/BybitBridge.mqh"
+ D "MT5_PO3_Codex Include/Config.mqh"
+ D "MT5_PO3_Codex Include/Config.mqh.bak_20260904"
+ D "MT5_PO3_Codex Include/ExecutionAdjustmentContract.mqh"
+ D "MT5_PO3_Codex Include/FVG.mqh"
+ D "MT5_PO3_Codex Include/FileBus.mqh"
+ D "MT5_PO3_Codex Include/Indicators.mqh"
+ D "MT5_PO3_Codex Include/JsonLite.mqh"
+ D "MT5_PO3_Codex Include/MarketWatchScanner.mqh"
+ D "MT5_PO3_Codex Include/PO3.mqh"
+ D "MT5_PO3_Codex Include/PenaltyWatcher.mqh"
+ D "MT5_PO3_Codex Include/Risk.mqh"
+ D "MT5_PO3_Codex Include/StateStore.mqh"
+ D "MT5_PO3_Codex Include/TestOrderAdapter.mqh"
+ D "MT5_PO3_Codex Include/TradeEngine.mqh"
+ D "MT5_PO3_Codex Include/TradeEngine.mqh.bak_prefloor"
+ D "MT5_PO3_Codex Include/Types.mqh"
+ M python/ai_gate.py
+ M python/ai_provider.py
+ M python/bybit_spot/account.py
+ M python/bybit_spot/config.py
+ M python/bybit_spot/connectivity.py
+ M python/bybit_spot/execution.py
+ M python/bybit_spot/io.py
+ M python/bybit_spot/market_data.py
+ M python/bybit_spot/models.py
+ M python/bybit_spot/rest.py
+ M python/bybit_spot/service.py
+ M python/bybit_spot/state.py
+ M python/bybit_spot/universe.py
+ M python/bybit_spot_env.example
+ M python/data/ai_decision_cache.jsonl
+ M python/data/ai_trade_memory.sqlite3
+ M python/data/artifact_compatibility_report_latest.json
+ M python/data/startup_policy_manifest_latest.json
+ M python/data/unknown_setup_taxonomy.jsonl
+ M python/decision_integrity.py
+ M python/execution_adjustment_contract.py
+ M python/logs/ai_cost_report.jsonl
+ M python/logs/ai_request_response_fingerprints.jsonl
+ M python/openai_usage_logger.py
+ M python/po3_env.py
+ M python/tests/test_architecture_contracts.py
+ M python/tests/test_authoritative_response_contract.py
+ M python/tests/test_bus_cohort_and_parity.py
+ M python/tests/test_bybit_config_rest.py
+ M python/tests/test_bybit_mql_contract.py
+ M python/tests/test_bybit_spot_account_execution.py
+ M python/tests/test_bybit_spot_end_to_end.py
+ M python/tests/test_bybit_spot_universe_market.py
+ M python/tests/test_canonical_request_wait_contract.py
+ M python/tests/test_control_effectiveness_manifest.py
+ M python/tests/test_decision_integrity.py
+ M python/tests/test_execution_adjustment_contract.py
+ M python/tests/test_governance_contracts.py
+ M python/tests/test_openrouter_provider_contract.py
+ M python/tests/test_order_adapter_contract.py
+ M python/tests/test_review_contract_semantics.py
+ M python/tests/test_version_z_reliability.py
+ M python/tools/audit_control_effectiveness.py
+ M python/tools/build_scalp_v2_20260908.py
+ M python/tools/mql_source_manifest.py
+ M python/tools/verify_v_next_controls.py
+?? .claude/
+?? .codex/
+?? .crypto-orchestrator/
+?? .opencode/
+?? AGENTS.md
+?? CLAUDE.md.bak-orchestrator-20260913-000428
+?? "CRYPTO_PO3_Codex Experts/"
+?? "CRYPTO_PO3_Codex Include/"
+?? python/.venv/Lib/site-packages/attr/
+?? python/.venv/Lib/site-packages/attrs-26.1.0.dist-info/
+?? python/.venv/Lib/site-packages/attrs/
+?? python/.venv/Lib/site-packages/jsonschema-4.26.0.dist-info/
+?? python/.venv/Lib/site-packages/jsonschema/
+?? python/.venv/Lib/site-packages/jsonschema_specifications-2025.9.1.dist-info/
+?? python/.venv/Lib/site-packages/jsonschema_specifications/
+?? python/.venv/Lib/site-packages/referencing-0.37.0.dist-info/
+?? python/.venv/Lib/site-packages/referencing/
+?? python/.venv/Lib/site-packages/rpds/
+?? python/.venv/Lib/site-packages/rpds_py-2026.6.3.dist-info/
+?? python/.venv/Scripts/jsonschema.exe
+?? python/bybit_spot/chunking.py
+?? python/bybit_spot/correlation.py
+?? python/bybit_spot/cost.py
+?? python/bybit_spot/failure_taxonomy.py
+?? python/bybit_spot/orphans.py
+?? python/bybit_spot/outcome.py
+?? python/bybit_spot/penalty.py
+?? python/bybit_spot/preflight.py
+?? python/bybit_spot/research.py
+?? python/bybit_spot/retry_policy.py
+?? python/bybit_spot/volume.py
+?? python/opencode_routing.py
+?? python/requirements-dev.txt
+?? python/requirements.txt
+?? python/tests/mql_sources.py
+?? python/tests/test_bybit_mql_part2_contract.py
+?? python/tests/test_bybit_penalty_and_outcome.py
+?? python/tests/test_bybit_preflight.py
+?? python/tests/test_bybit_retry_and_failure_taxonomy.py
+?? python/tests/test_bybit_scan_schedule.py
+?? python/tests/test_bybit_spot_io.py
+?? python/tests/test_bybit_spot_order_split.py
+?? python/tests/test_bybit_spot_sizing_fallback.py
+?? python/tests/test_dependency_declarations.py
+?? python/tests/test_mql_source_hermeticity.py
+?? python/tests/test_opencode_provider_contract.py
+?? python/tests/test_orphan_acknowledgement.py
+?? python/tests/test_trade_cost_and_research.py
+?? tools/

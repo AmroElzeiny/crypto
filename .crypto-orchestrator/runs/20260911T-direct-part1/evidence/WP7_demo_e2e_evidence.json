@@ -1,0 +1,450 @@
+{
+  "work_package": "WP7",
+  "run_id": "20260911T-direct-part1",
+  "purpose": "prove the Part 1 chain end to end on live Bybit Demo",
+  "started_at": "2026-09-11T20:56:10.572Z",
+  "stages": {
+    "01_environment": {
+      "venue": "BYBIT",
+      "environment": "demo",
+      "rest_url": "https://api-demo.bybit.com",
+      "private_ws_url": "wss://stream-demo.bybit.com/v5/private",
+      "public_ws_url": "wss://stream.bybit.com/v5/public/spot",
+      "public_data_host_is_mainnet": true,
+      "public_split_note": "Demo Trading publishes no public stream; public market data is read unauthenticated from the mainnet public host, while every authenticated and every mutating call goes to the demo host.",
+      "market_protection_mode": "DEGRADED_SL_ONLY",
+      "protection_deadline_sec": 15,
+      "history_m1_bars": 180000,
+      "universe_overrides_for_this_probe": {
+        "BYBIT_TOP_GAINERS": "0",
+        "BYBIT_TOP_LOSERS": "0",
+        "BYBIT_TOP_VOLUME": "2",
+        "BYBIT_REST_TIMEOUT_SEC": "30"
+      },
+      "startup_banner": "bybit_environment_resolved environment=demo rest_url=https://api-demo.bybit.com public_ws_url=wss://stream.bybit.com/v5/public/spot private_ws_url=wss://stream-demo.bybit.com/v5/private\nbybit_demo_public_stream_split note=public_data_uses_mainnet_host private_session_uses_demo_host\nbybit_degraded_protection_mode_active environment=demo market_entries=native_stop_loss_only take_profit=strategy_managed protection_deadline_sec=15 reason=combined_native_tp_sl_unavailable_for_spot_market_fills"
+    },
+    "02_universe": {
+      "rows": [
+        {
+          "symbol": "BTCUSDT",
+          "rank_sources": [
+            "turnover"
+          ],
+          "active_universe": true,
+          "allow_new_entries": false,
+          "history_ready": true,
+          "tick_size": "0.1",
+          "qty_step": "0.000001",
+          "min_qty": "0.000001",
+          "min_notional": "5"
+        },
+        {
+          "symbol": "ETHUSDT",
+          "rank_sources": [
+            "turnover"
+          ],
+          "active_universe": true,
+          "allow_new_entries": false,
+          "history_ready": true,
+          "tick_size": "0.01",
+          "qty_step": "0.00001",
+          "min_qty": "0.00001",
+          "min_notional": "5"
+        }
+      ],
+      "instrument_catalog_size": 538,
+      "history_bars_required": 180000,
+      "instrument_metadata_source": "https://api-demo.bybit.com",
+      "public_kline_source": "https://api-demo.bybit.com"
+    },
+    "03_private_stream_and_reconciliation": {
+      "private_connected": true,
+      "reconciliation": {
+        "complete": true,
+        "reason": ""
+      },
+      "reconciliation_complete": true,
+      "reconciliation_reason": ""
+    },
+    "04_market_data": {
+      "symbol": "BTCUSDT",
+      "bid": "77335.5",
+      "ask": "77335.6",
+      "readiness": [
+        true,
+        "ok"
+      ],
+      "history_bars": 180000,
+      "quote_authority": "public_websocket_ticker_gated_on_history_and_freshness"
+    },
+    "05_approved_plan": {
+      "request": {
+        "schema_version": "bybit_spot_execution_request_v1",
+        "venue": "BYBIT",
+        "category": "spot",
+        "request_id": "wp7-20260911T-direct-part1-1789160487",
+        "system_request_id": "wp7-system-1789160487",
+        "candidate_hash": "wp7-candidate-BTCUSDT",
+        "execution_fingerprint": "wp7-fingerprint-BTCUSDT-1789160487",
+        "action": "OPEN",
+        "side": "BUY",
+        "order_type": "MARKET",
+        "bybit_symbol": "BTCUSDT",
+        "mt5_symbol": "BYBIT_BTCUSDT",
+        "entry": "77335.6",
+        "stop_loss": "75788.8",
+        "take_profit": "81202.4",
+        "max_entry_price": "77490.3",
+        "expires_at_ms": 1789160607167,
+        "risk": {
+          "money": "0.30001707",
+          "percent": "0",
+          "max_percent": "2.5",
+          "multipliers": {
+            "strategy": "1",
+            "ai": "1"
+          }
+        }
+      },
+      "live_ask_at_build": "77335.6"
+    },
+    "06_market_buy": {
+      "response": {
+        "schema_version": "bybit_spot_execution_response_v1",
+        "venue": "BYBIT",
+        "category": "spot",
+        "request_id": "wp7-20260911T-direct-part1-1789160487",
+        "execution_id": "87afbea3568839102f9a0cf1305cbd99a9dcabbef10f9021c4133802b1a4e6d9",
+        "order_link_id": "p3e3fee7aa23b8950c93e68db3f45c150",
+        "order_id": "2302039450005540096",
+        "state": "REST_ACK",
+        "rest_acceptance_is_execution": false,
+        "idempotent_replay": false,
+        "protection_mode": "DEGRADED_SL_ONLY_NATIVE",
+        "take_profit_mode": "STRATEGY_MANAGED",
+        "protection_state": "PENDING_ENTRY_FILL",
+        "reconciliation_state": "PENDING",
+        "protection_notice": "degraded_native_stop_loss_only_take_profit_strategy_managed"
+      },
+      "entry_order_snapshot": [
+        {
+          "order_link_id": "p3e3fee7aa23b8950c93e68db3f45c150",
+          "execution_id": "87afbea3568839102f9a0cf1305cbd99a9dcabbef10f9021c4133802b1a4e6d9",
+          "role": "entry",
+          "order_id": "2302039450005540096",
+          "parent_order_link_id": "",
+          "side": "Buy",
+          "status": "REST_ACK",
+          "qty": "0.000161",
+          "cum_exec_qty": "0",
+          "raw_json": "{\"cumExecQty\":\"0\",\"orderId\":\"2302039450005540096\",\"orderLinkId\":\"p3e3fee7aa23b8950c93e68db3f45c150\",\"orderStatus\":\"REST_ACK\",\"orderType\":\"Market\",\"price\":\"77490.3\",\"qty\":\"0.000161\",\"side\":\"Buy\"}",
+          "updated_ms": 1789160487714
+        }
+      ],
+      "sent_payload": [
+        {
+          "at": "2026-09-11T21:01:27.173Z",
+          "operation": "place",
+          "base_url": "https://api-demo.bybit.com",
+          "payload": {
+            "category": "spot",
+            "symbol": "BTCUSDT",
+            "isLeverage": 0,
+            "side": "Buy",
+            "orderType": "Market",
+            "qty": "0.000161",
+            "marketUnit": "baseCoin",
+            "timeInForce": "IOC",
+            "orderLinkId": "p3e3fee7aa23b8950c93e68db3f45c150",
+            "orderFilter": "Order",
+            "slippageToleranceType": "TickSize",
+            "slippageTolerance": "1547"
+          }
+        }
+      ]
+    },
+    "07_authoritative_fill": {
+      "fill_observed": true,
+      "fill_authority": "private_websocket_execution_events",
+      "trade": {
+        "execution_id": "87afbea3568839102f9a0cf1305cbd99a9dcabbef10f9021c4133802b1a4e6d9",
+        "request_id": "wp7-20260911T-direct-part1-1789160487",
+        "request_hash": "459918ee8cd746f27a0d9be1336e6e25a65d7249a9dca57e42284b16ece2cc0e",
+        "symbol": "BTCUSDT",
+        "base_coin": "BTC",
+        "quote_coin": "USDT",
+        "order_type": "MARKET",
+        "status": "REST_ACK",
+        "entry_order_link": "p3e3fee7aa23b8950c93e68db3f45c150",
+        "entry_order_id": "2302039450005540096",
+        "tp_order_link": "p3t9ed3cff70cb606d2442c1a43658f22",
+        "sl_order_link": "p3saa6f84e942dd59b41ff9ace1969e4a",
+        "tp_order_id": "",
+        "sl_order_id": "",
+        "requested_qty": "0.000161",
+        "filled_qty": "0.000161",
+        "average_fill_price": "77335.6",
+        "managed_open_qty": "0.000160839",
+        "protected_qty": "0",
+        "total_fees_json": "{\"BTC\":\"1.61E-7\"}",
+        "protection_mode": "DEGRADED_SL_ONLY_NATIVE",
+        "protection_state": "PROTECTION_PENDING",
+        "reconciliation_state": "PENDING",
+        "ambiguity_reason": "",
+        "created_ms": 1789160487170,
+        "updated_ms": 1789160487732,
+        "take_profit_mode": "STRATEGY_MANAGED",
+        "protection_deadline_ms": 1789160502170,
+        "exit_state": ""
+      },
+      "entry_orders": [
+        {
+          "order_link_id": "p3e3fee7aa23b8950c93e68db3f45c150",
+          "execution_id": "87afbea3568839102f9a0cf1305cbd99a9dcabbef10f9021c4133802b1a4e6d9",
+          "role": "entry",
+          "order_id": "2302039450005540096",
+          "parent_order_link_id": "",
+          "side": "Buy",
+          "status": "REST_ACK",
+          "qty": "0.000161",
+          "cum_exec_qty": "0",
+          "raw_json": "{\"cumExecQty\":\"0\",\"orderId\":\"2302039450005540096\",\"orderLinkId\":\"p3e3fee7aa23b8950c93e68db3f45c150\",\"orderStatus\":\"REST_ACK\",\"orderType\":\"Market\",\"price\":\"77490.3\",\"qty\":\"0.000161\",\"side\":\"Buy\"}",
+          "updated_ms": 1789160487714
+        }
+      ]
+    },
+    "08_native_protection": {
+      "verified": true,
+      "protection_state": "VERIFIED_NATIVE_SL_ONLY",
+      "protection_mode": "DEGRADED_SL_ONLY_NATIVE",
+      "protected_qty": "0.000160",
+      "managed_open_qty": "0.000160839",
+      "stop_rows_read_back_from_bybit": [
+        {
+          "orderId": "2302039479231450368",
+          "orderLinkId": "p3saa6f84e942dd59b41ff9ace1969e4a",
+          "side": "Sell",
+          "orderType": "Market",
+          "orderStatus": "Untriggered",
+          "stopOrderType": "tpslOrder",
+          "qty": "0.000160",
+          "leavesQty": "0.00016",
+          "price": "0",
+          "triggerPrice": "75788.8",
+          "isLeverage": "0"
+        }
+      ],
+      "protection_order_rows": [
+        {
+          "order_link_id": "p3saa6f84e942dd59b41ff9ace1969e4a",
+          "execution_id": "87afbea3568839102f9a0cf1305cbd99a9dcabbef10f9021c4133802b1a4e6d9",
+          "role": "sl",
+          "order_id": "2302039479231450368",
+          "parent_order_link_id": "",
+          "side": "Sell",
+          "status": "Untriggered",
+          "qty": "0.000160",
+          "cum_exec_qty": "0",
+          "raw_json": "{\"activationPrice\":\"0\",\"avgPrice\":\"0.0\",\"basePrice\":\"77335.6\",\"blockTradeId\":\"\",\"cancelType\":\"UNKNOWN\",\"closeOnTrigger\":false,\"createdTime\":\"1789160490837\",\"cumExecFee\":\"0\",\"cumExecQty\":\"0\",\"cumExecValue\":\"0.0000000\",\"cumFeeDetail\":{},\"isLeverage\":\"0\",\"lastPriceOnCreated\":\"\",\"leavesQty\":\"0.00016\",\"leavesValue\":\"0.0000000\",\"localTriggerPrice\":\"75788.8\",\"marketUnit\":\"baseCoin\",\"orderFilter\":\"tpslOrder\",\"orderId\":\"2302039479231450368\",\"orderIv\":\"\",\"orderLinkId\":\"p3saa6f84e942dd59b41ff9ace1969e4a\",\"orderStatus\":\"Untriggered\",\"orderType\":\"Market\",\"placeType\":\"\",\"positionIdx\":0,\"price\":\"0\",\"qty\":\"0.000160\",\"reduceOnly\":false,\"rejectReason\":\"EC_NoError\",\"side\":\"Sell\",\"slLimitPrice\":\"0\",\"slTriggerBy\":\"\",\"smpGroup\":\"0\",\"smpOrderId\":\"\",\"smpType\":\"None\",\"stopLoss\":\"0\",\"stopOrderType\":\"tpslOrder\",\"symbol\":\"BTCUSDT\",\"takeProfit\":\"0\",\"timeInForce\":\"IOC\",\"tpLimitPrice\":\"0\",\"tpTriggerBy\":\"\",\"trailingPercentage\":\"0\",\"trailingValue\":\"0\",\"triggerBy\":\"\",\"triggerDirection\":0,\"triggerPrice\":\"75788.8\",\"updatedTime\":\"1789160490837\"}",
+          "updated_ms": 1789160492243
+        }
+      ],
+      "open_protection_obligations": []
+    },
+    "09_persisted_state": {
+      "state_db": "C:\\Users\\amroe\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\PO3_AI_BUS\\bybit\\state\\bybit_spot.sqlite3",
+      "trade": {
+        "execution_id": "87afbea3568839102f9a0cf1305cbd99a9dcabbef10f9021c4133802b1a4e6d9",
+        "request_id": "wp7-20260911T-direct-part1-1789160487",
+        "request_hash": "459918ee8cd746f27a0d9be1336e6e25a65d7249a9dca57e42284b16ece2cc0e",
+        "symbol": "BTCUSDT",
+        "base_coin": "BTC",
+        "quote_coin": "USDT",
+        "order_type": "MARKET",
+        "status": "Filled",
+        "entry_order_link": "p3e3fee7aa23b8950c93e68db3f45c150",
+        "entry_order_id": "2302039450005540096",
+        "tp_order_link": "p3t9ed3cff70cb606d2442c1a43658f22",
+        "sl_order_link": "p3saa6f84e942dd59b41ff9ace1969e4a",
+        "tp_order_id": "",
+        "sl_order_id": "2302039479231450368",
+        "requested_qty": "0.000161",
+        "filled_qty": "0.000161",
+        "average_fill_price": "77335.6",
+        "managed_open_qty": "0.000160839",
+        "protected_qty": "0.000160",
+        "total_fees_json": "{\"BTC\":\"1.61E-7\"}",
+        "protection_mode": "DEGRADED_SL_ONLY_NATIVE",
+        "protection_state": "VERIFIED_NATIVE_SL_ONLY",
+        "reconciliation_state": "RECONCILED",
+        "ambiguity_reason": "",
+        "created_ms": 1789160487170,
+        "updated_ms": 1789160492258,
+        "take_profit_mode": "STRATEGY_MANAGED",
+        "protection_deadline_ms": 0,
+        "exit_state": ""
+      },
+      "orders": [
+        {
+          "order_link_id": "p3e3fee7aa23b8950c93e68db3f45c150",
+          "execution_id": "87afbea3568839102f9a0cf1305cbd99a9dcabbef10f9021c4133802b1a4e6d9",
+          "role": "entry",
+          "order_id": "2302039450005540096",
+          "parent_order_link_id": "",
+          "side": "Buy",
+          "status": "Filled",
+          "qty": "0.000161",
+          "cum_exec_qty": "0.000161",
+          "raw_json": "{\"activationPrice\":\"0\",\"avgPrice\":\"77335.6\",\"basePrice\":\"77335.6\",\"blockTradeId\":\"\",\"cancelType\":\"UNKNOWN\",\"closeOnTrigger\":false,\"createdTime\":\"1789160487353\",\"cumExecFee\":\"0.000000161\",\"cumExecQty\":\"0.000161\",\"cumExecValue\":\"12.4510316\",\"cumFeeDetail\":{\"BTC\":\"0.000000161\"},\"extraFees\":\"\",\"isLeverage\":\"0\",\"lastPriceOnCreated\":\"\",\"leavesQty\":\"0\",\"leavesValue\":\"0.0000000\",\"marketUnit\":\"baseCoin\",\"orderId\":\"2302039450005540096\",\"orderIv\":\"\",\"orderLinkId\":\"p3e3fee7aa23b8950c93e68db3f45c150\",\"orderStatus\":\"Filled\",\"orderType\":\"Market\",\"parentOrderLinkId\":\"\",\"placeType\":\"\",\"positionIdx\":0,\"price\":\"0\",\"qty\":\"0.000161\",\"reduceOnly\":false,\"rejectReason\":\"EC_NoError\",\"rpiMatchedQty\":\"0\",\"rpiTakerAccess\":false,\"side\":\"Buy\",\"slLimitPrice\":\"0\",\"slTriggerBy\":\"\",\"slippageTolerance\":\"1547\",\"slippageToleranceType\":\"TickSize\",\"smpGroup\":\"0\",\"smpOrderId\":\"\",\"smpType\":\"None\",\"stopLoss\":\"0\",\"stopOrderType\":\"\",\"symbol\":\"BTCUSDT\",\"takeProfit\":\"0\",\"timeInForce\":\"IOC\",\"tpLimitPrice\":\"0\",\"tpTriggerBy\":\"\",\"trailingPercentage\":\"0\",\"trailingValue\":\"0\",\"triggerBy\":\"\",\"triggerDirection\":0,\"triggerPrice\":\"0.0\",\"updatedTime\":\"1789160487354\"}",
+          "updated_ms": 1789160489585
+        },
+        {
+          "order_link_id": "p3saa6f84e942dd59b41ff9ace1969e4a",
+          "execution_id": "87afbea3568839102f9a0cf1305cbd99a9dcabbef10f9021c4133802b1a4e6d9",
+          "role": "sl",
+          "order_id": "2302039479231450368",
+          "parent_order_link_id": "",
+          "side": "Sell",
+          "status": "Untriggered",
+          "qty": "0.000160",
+          "cum_exec_qty": "0",
+          "raw_json": "{\"activationPrice\":\"0\",\"avgPrice\":\"0.0\",\"basePrice\":\"77335.6\",\"blockTradeId\":\"\",\"cancelType\":\"UNKNOWN\",\"closeOnTrigger\":false,\"createdTime\":\"1789160490837\",\"cumExecFee\":\"0\",\"cumExecQty\":\"0\",\"cumExecValue\":\"0.0000000\",\"cumFeeDetail\":{},\"isLeverage\":\"0\",\"lastPriceOnCreated\":\"\",\"leavesQty\":\"0.00016\",\"leavesValue\":\"0.0000000\",\"localTriggerPrice\":\"75788.8\",\"marketUnit\":\"baseCoin\",\"orderFilter\":\"tpslOrder\",\"orderId\":\"2302039479231450368\",\"orderIv\":\"\",\"orderLinkId\":\"p3saa6f84e942dd59b41ff9ace1969e4a\",\"orderStatus\":\"Untriggered\",\"orderType\":\"Market\",\"placeType\":\"\",\"positionIdx\":0,\"price\":\"0\",\"qty\":\"0.000160\",\"reduceOnly\":false,\"rejectReason\":\"EC_NoError\",\"side\":\"Sell\",\"slLimitPrice\":\"0\",\"slTriggerBy\":\"\",\"smpGroup\":\"0\",\"smpOrderId\":\"\",\"smpType\":\"None\",\"stopLoss\":\"0\",\"stopOrderType\":\"tpslOrder\",\"symbol\":\"BTCUSDT\",\"takeProfit\":\"0\",\"timeInForce\":\"IOC\",\"tpLimitPrice\":\"0\",\"tpTriggerBy\":\"\",\"trailingPercentage\":\"0\",\"trailingValue\":\"0\",\"triggerBy\":\"\",\"triggerDirection\":0,\"triggerPrice\":\"75788.8\",\"updatedTime\":\"1789160490837\"}",
+          "updated_ms": 1789160492243
+        }
+      ],
+      "managed_symbols": [
+        "BTCUSDT"
+      ],
+      "managed_open_quantity": "0.000161678",
+      "manifest": "C:\\Users\\amroe\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\PO3_AI_BUS\\bybit\\active_universe.json"
+    },
+    "10_teardown": {
+      "qty_step_tolerance": "0.000001",
+      "native_rows_before_exit": [
+        {
+          "orderId": "2302039479231450368",
+          "orderLinkId": "p3saa6f84e942dd59b41ff9ace1969e4a",
+          "side": "Sell",
+          "orderType": "Market",
+          "orderStatus": "Untriggered",
+          "stopOrderType": "tpslOrder",
+          "qty": "0.000160",
+          "leavesQty": "0.00016",
+          "price": "0",
+          "triggerPrice": "75788.8",
+          "isLeverage": "0"
+        }
+      ],
+      "managed_open_qty_before_exit": "0.000160839",
+      "exit_state_after_begin": "wp7_teardown:SELL_PENDING",
+      "inventory_closed": true,
+      "final_trade": {
+        "execution_id": "87afbea3568839102f9a0cf1305cbd99a9dcabbef10f9021c4133802b1a4e6d9",
+        "request_id": "wp7-20260911T-direct-part1-1789160487",
+        "request_hash": "459918ee8cd746f27a0d9be1336e6e25a65d7249a9dca57e42284b16ece2cc0e",
+        "symbol": "BTCUSDT",
+        "base_coin": "BTC",
+        "quote_coin": "USDT",
+        "order_type": "MARKET",
+        "status": "EXIT_PARTIAL",
+        "entry_order_link": "p3e3fee7aa23b8950c93e68db3f45c150",
+        "entry_order_id": "2302039450005540096",
+        "tp_order_link": "p3t9ed3cff70cb606d2442c1a43658f22",
+        "sl_order_link": "p3saa6f84e942dd59b41ff9ace1969e4a",
+        "tp_order_id": "",
+        "sl_order_id": "2302039479231450368",
+        "requested_qty": "0.000161",
+        "filled_qty": "0.000161",
+        "average_fill_price": "77335.6",
+        "managed_open_qty": "8.39E-7",
+        "protected_qty": "0",
+        "total_fees_json": "{\"BTC\":\"1.61E-7\",\"USDT\":\"0.01237368\"}",
+        "protection_mode": "DEGRADED_SL_ONLY_NATIVE",
+        "protection_state": "DUST_BELOW_QTY_STEP",
+        "reconciliation_state": "RECONCILED",
+        "ambiguity_reason": "",
+        "created_ms": 1789160487170,
+        "updated_ms": 1789160499703,
+        "take_profit_mode": "STRATEGY_MANAGED",
+        "protection_deadline_ms": 0,
+        "exit_state": ""
+      },
+      "final_native_rows": [],
+      "final_open_protection_obligations": [],
+      "clean": true
+    }
+  },
+  "mutation_ledger": [
+    {
+      "at": "2026-09-11T21:01:27.173Z",
+      "operation": "place",
+      "base_url": "https://api-demo.bybit.com",
+      "payload": {
+        "category": "spot",
+        "symbol": "BTCUSDT",
+        "isLeverage": 0,
+        "side": "Buy",
+        "orderType": "Market",
+        "qty": "0.000161",
+        "marketUnit": "baseCoin",
+        "timeInForce": "IOC",
+        "orderLinkId": "p3e3fee7aa23b8950c93e68db3f45c150",
+        "orderFilter": "Order",
+        "slippageToleranceType": "TickSize",
+        "slippageTolerance": "1547"
+      }
+    },
+    {
+      "at": "2026-09-11T21:01:30.647Z",
+      "operation": "place",
+      "base_url": "https://api-demo.bybit.com",
+      "payload": {
+        "category": "spot",
+        "symbol": "BTCUSDT",
+        "isLeverage": 0,
+        "side": "Sell",
+        "orderType": "Market",
+        "marketUnit": "baseCoin",
+        "qty": "0.000160",
+        "triggerPrice": "75788.8",
+        "orderFilter": "tpslOrder",
+        "orderLinkId": "p3saa6f84e942dd59b41ff9ace1969e4a"
+      }
+    },
+    {
+      "at": "2026-09-11T21:01:34.786Z",
+      "operation": "cancel",
+      "base_url": "https://api-demo.bybit.com",
+      "payload": {
+        "category": "spot",
+        "symbol": "BTCUSDT",
+        "orderId": "2302039479231450368",
+        "orderLinkId": null,
+        "orderFilter": "tpslOrder"
+      }
+    },
+    {
+      "at": "2026-09-11T21:01:36.512Z",
+      "operation": "place",
+      "base_url": "https://api-demo.bybit.com",
+      "payload": {
+        "category": "spot",
+        "symbol": "BTCUSDT",
+        "isLeverage": 0,
+        "side": "Sell",
+        "orderType": "Market",
+        "qty": "0.000160",
+        "marketUnit": "baseCoin",
+        "price": null,
+        "timeInForce": "IOC",
+        "orderLinkId": "p3x7ecdd11073dd3dd4608741d2d291d0",
+        "orderFilter": "Order"
+      }
+    }
+  ],
+  "mutation_hosts": [
+    "https://api-demo.bybit.com"
+  ],
+  "verdict": "chain_proven_on_demo",
+  "finished_at": "2026-09-11T21:01:41.328Z"
+}

@@ -566,7 +566,7 @@ def derive_live_target(
 
 _MQL_HEADER = (
     Path(__file__).resolve().parent.parent
-    / "MT5_PO3_Codex Include"
+    / "CRYPTO_PO3_Codex Include"
     / "ExecutionAdjustmentContract.mqh"
 )
 

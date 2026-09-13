@@ -1,0 +1,37 @@
+﻿RUN_ID: 20260910T064532Z-7f392fac
+RUN_DIR: .crypto-orchestrator/runs/20260910T064532Z-7f392fac
+MISSION_FILE: .crypto-orchestrator/runs/20260910T064532Z-7f392fac/MISSION.md
+EXCHANGE_MODE: Testnet
+TIER: Deep
+
+Execute this mission under the Crypto / Bybit orchestration policies.
+
+Claude Code is architect and final judge. You own delegated execution.
+Update PROGRESS.json at every material work-package or model handoff.
+
+Read:
+- CLAUDE.md
+- .crypto-orchestrator/policy/EXCHANGE_SAFETY.md
+- .crypto-orchestrator/policy/SECURITY_LIMITS.md
+- .crypto-orchestrator/policy/MT5_BYBIT_MIGRATION_CONTRACT.md
+- .crypto-orchestrator/policy/ROUTING_POLICY.md
+- .crypto-orchestrator/policy/PROGRESS_CONTRACT.md
+- .crypto-orchestrator/policy/REPORT_CONTRACT.md
+- .crypto-orchestrator/models/LIVE_MODELS.md
+- .crypto-orchestrator/models/LIVE_MODELS_VERBOSE.txt
+- .crypto-orchestrator/models/LIVE_MODEL_RULES.md
+- .crypto-orchestrator/models/ROLE_MODEL_MAP.md
+
+If AGENTS.md exists, read it too.
+If MIGRATION_CONTRACT.md exists in this run, read it.
+If UI_CONTRACT.md exists in this run, read it.
+
+Required final evidence:
+- .crypto-orchestrator/runs/20260910T064532Z-7f392fac/SUPERVISOR_REPORT.json
+- .crypto-orchestrator/runs/20260910T064532Z-7f392fac/SUPERVISOR_REPORT.md
+
+If escalation is required:
+- .crypto-orchestrator/runs/20260910T064532Z-7f392fac/ESCALATION.json
+
+Mainnet exchange mutation is forbidden.
+Do not claim completion without evidence.

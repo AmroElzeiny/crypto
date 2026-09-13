@@ -1,0 +1,4 @@
+# Test-only dependencies.  The suite is run from python/ with:
+#     python\.venv\Scripts\python.exe -m pytest -q -p no:randomly
+-r requirements.txt
+pytest==9.1.1

@@ -1,0 +1,26 @@
+﻿ M CLAUDE.md
+ M "MT5_PO3_Codex Include/AIGateBridge.mqh"
+ M "MT5_PO3_Codex Include/BybitBridge.mqh"
+ M "MT5_PO3_Codex Include/Config.mqh"
+ M "MT5_PO3_Codex Include/MarketWatchScanner.mqh"
+ M "MT5_PO3_Codex Include/TradeEngine.mqh"
+ M python/bybit_spot/account.py
+ M python/bybit_spot/config.py
+ M python/bybit_spot/connectivity.py
+ M python/bybit_spot/execution.py
+ M python/bybit_spot/market_data.py
+ M python/bybit_spot/models.py
+ M python/bybit_spot/rest.py
+ M python/bybit_spot/service.py
+ M python/bybit_spot/state.py
+ M python/bybit_spot/universe.py
+ M python/bybit_spot_env.example
+ M python/tests/test_bybit_config_rest.py
+ M python/tests/test_bybit_mql_contract.py
+ M python/tests/test_bybit_spot_account_execution.py
+ M python/tests/test_bybit_spot_end_to_end.py
+ M python/tests/test_bybit_spot_universe_market.py
+?? .claude/
+?? .crypto-orchestrator/
+?? .opencode/
+?? tools/

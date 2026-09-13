@@ -10,7 +10,14 @@ from typing import Any, Mapping, Sequence
 
 AI_DECISION_SCHEMA_VERSION = "20260724_canonical_frozen_request_v10"
 AI_TARGET_ARBITRATION_SCHEMA_VERSION = "20260717_target_fingerprint_authority_v6"
-AI_PROMPT_CONTRACT_VERSION = "20260724_canonical_frozen_request_v12"
+# v13 adds ``bybit_context`` to the request and to every candidate: the venue's
+# cost model with its excluded terms named, the volume features with the state
+# that produced each number, the correlation verdict, the managed-exposure flags
+# and the Spot direction authority.  One bump, both sides -- Config.mqh carries
+# the identical constant, and it is hashed into the contract manifest, so a
+# one-sided edit is refused before any provider call rather than silently
+# changing what the model was told.
+AI_PROMPT_CONTRACT_VERSION = "20260912_bybit_spot_context_v13"
 AI_ROLE_CONTRACT_VERSION = "20260724_python_bound_roles_v3"
 AI_REQUEST_IDENTITY_VERSION = "20260724_ai_request_identity_v3"
 AI_IDENTITY_CANONICALIZATION_VERSION = "20260724_canonical_json_ticks_v1"

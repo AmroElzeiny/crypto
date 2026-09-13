@@ -1,0 +1,250 @@
+{
+  "run_id": "20260911T-direct-part1",
+  "mission": ".crypto-orchestrator/current/MISSION.md",
+  "tier": "Deep",
+  "exchange_mode": "Demo",
+  "implementation_authority": {
+    "mode": "direct_claude_implementation",
+    "basis": "explicit user instruction to bypass delegation (CLAUDE.md Default ownership rule 7)",
+    "takeover_token": ".crypto-orchestrator/current/CLAUDE_TAKEOVER.ok",
+    "token_scope": [
+      "python\\bybit_spot\\*",
+      "python\\tests\\*",
+      "python\\bybit_spot_env.example",
+      "MT5_PO3_Codex Include\\*",
+      ".crypto-orchestrator\\runs\\*"
+    ],
+    "token_revoked_at_end_of_run": true
+  },
+  "verdict": "chain_proven_on_demo",
+  "chain": [
+    "bybit_universe",
+    "bybit_market_data",
+    "mt5_custom_symbol",
+    "strategy_candidate",
+    "approved_plan",
+    "bybit_spot_order",
+    "authoritative_fill",
+    "verified_exchange_side_protection",
+    "persisted_managed_exposure",
+    "clean_strategy_owned_exit"
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "status": "met",
+      "summary": "Five failing Bybit test files green; isLeverage=0 retained as the correct contract per the user's ruling, the remaining four decided against live V5 payloads.",
+      "evidence": "72 passed across the five Bybit test files"
+    },
+    {
+      "id": "R2",
+      "status": "met",
+      "summary": "Protection contract established from live demo responses. P1 170003, P2/P2M 170202, P2T 170130, P2B 170003 refused; P2O, P3, P3M, CONTROL accepted. Only P3M is usable for held inventory.",
+      "evidence": "evidence/WP2_probe_evidence.json"
+    },
+    {
+      "id": "R3",
+      "status": "met",
+      "summary": "MARKET BUY placed; fill taken from private execution events, not REST acceptance; protection sized to the acquired quantity and read back from Bybit.",
+      "evidence": "WP7 sections 06, 07, 08"
+    },
+    {
+      "id": "R4",
+      "status": "met",
+      "summary": "protected_quantity >= managed_open_quantity within one qty_step; managed 0.000160839 vs protected 0.000160, gap 8.39e-7 < qty_step 1e-6.",
+      "evidence": "WP7 section 08; tests/test_bybit_spot_account_execution.py"
+    },
+    {
+      "id": "R5",
+      "status": "met",
+      "summary": "DEGRADED_SL_ONLY_NATIVE with STRATEGY_MANAGED take profit, recorded in state, in the response and in the startup banner.",
+      "evidence": "protection_notice=degraded_native_stop_loss_only_take_profit_strategy_managed"
+    },
+    {
+      "id": "R6",
+      "status": "met",
+      "summary": "MT5 forwards genuine MARKET intent; the drift guard stays limit-only.",
+      "evidence": "test_bybit_entry_intent_mirrors_the_mt5_market_ok_rule"
+    },
+    {
+      "id": "R7",
+      "status": "met",
+      "summary": "Restart and reconciliation proven offline for every protection mode and live on demo.",
+      "evidence": "WP7 section 03 reconciliation.complete=true; restart recovery tests"
+    },
+    {
+      "id": "R8",
+      "status": "met",
+      "summary": "MT5 mode unchanged; no CTrade call, no leverage, margin, positionIdx, reduceOnly or MT5 sizing reachable in Bybit mode.",
+      "evidence": "test_bybit_execution_branch_cannot_reach_ctrade_or_mt5_account_sizing"
+    },
+    {
+      "id": "R9",
+      "status": "met",
+      "summary": "bybit_spot_env.example documents every variable the Bybit path reads. python/.env was never opened.",
+      "evidence": "python/bybit_spot_env.example"
+    },
+    {
+      "id": "R10",
+      "status": "met",
+      "summary": "Three-way BYBIT_ENV; mainnet unselectable by omission, typo or falsey value; the demo public-stream asymmetry is logged in the startup banner.",
+      "evidence": "WP7 section 01; tests/test_bybit_config_rest.py"
+    },
+    {
+      "id": "R11",
+      "status": "met",
+      "summary": "Mainnet is a first-class product mode gated on BYBIT_ALLOW_MAINNET=true, proven only by offline mocked tests. No authenticated mainnet call was made.",
+      "evidence": "tests/test_bybit_config_rest.py"
+    }
+  ],
+  "work_packages": [
+    {"id": "WP1", "status": "complete", "outcome": "Five target Bybit test files green."},
+    {"id": "WP2", "status": "complete", "outcome": "Live demo protection probe; P3M is the only usable native shape for held spot inventory."},
+    {"id": "WP3", "status": "complete", "outcome": "Execution adapter: market and limit BUY, SELL, cancel, amend, idempotency, fills, fees, partial fills, restart recovery."},
+    {"id": "WP4", "status": "complete", "outcome": "Protection invariant, deadline, sibling cancel, no oversell, fail-closed."},
+    {"id": "WP5", "status": "complete", "outcome": "MQL venue switch and custom-symbol bridge; compile 0 errors 0 warnings."},
+    {"id": "WP6", "status": "complete", "outcome": "Python test matrix."},
+    {"id": "WP7", "status": "complete", "outcome": "Live demo end-to-end, chain_proven_on_demo, clean teardown."},
+    {"id": "WP8", "status": "complete", "outcome": "This report."}
+  ],
+  "defects_fixed_in_this_run": [
+    {
+      "id": "D1",
+      "severity": "blocking",
+      "title": "Bybit Spot publishes no best bid/ask on the tickers topic",
+      "impact": "state.bid stayed 0 for every Spot symbol, readiness reported invalid_ticker for ever, live_quote never returned, allow_new_entries was false everywhere - every Bybit entry was impossible.",
+      "root_cause": "MarketDataBridge.on_ticker required bid1Price/ask1Price, which Spot carries only on orderbook.1 and on the REST tickers row.",
+      "fix": "The quote gets its own clock (last_quote_ms) and its own source (on_orderbook); _healthy takes the minimum of event, ticker and quote clocks; service subscribes and routes orderbook.1; BybitBridge.mqh caches the quote clock and stamps the MT5 tick with it.",
+      "files": ["python/bybit_spot/market_data.py", "python/bybit_spot/service.py", "MT5_PO3_Codex Include/BybitBridge.mqh"],
+      "regression_tests": 6,
+      "falsified_against_pre_fix_tree": true
+    },
+    {
+      "id": "D2",
+      "severity": "blocking",
+      "title": "Unsellable dust kept a symbol managed for ever and blocked every future entry",
+      "impact": "reconcile returned complete=false reason=orphan_orders; allow_new_entries requires reconciliation_complete, so one probe trade would have blocked every Bybit entry on the account for seven days.",
+      "root_cause": "open_trades() and managed_symbols() keyed on managed_open_qty > 0, so a DUST_BELOW_QTY_STEP residue below qty_step - unsellable and unprotectable by exchange rule - never left the open set.",
+      "fix": "One shared OPEN_TRADE_WHERE clause retires a trade only when the exchange has settled every claim on it. managed_open_qty still holds the residue, so it is still owned and still caps a sell.",
+      "files": ["python/bybit_spot/state.py"],
+      "regression_tests": 2,
+      "falsified_against_pre_fix_tree": true
+    },
+    {
+      "id": "D3",
+      "severity": "probe_only",
+      "title": "WP7 teardown raced the fail-closed rules it was meant to prove",
+      "impact": "Teardown deadlocked; a manual cancel made the maintainer re-arm a stop and sell_exit then refused correctly.",
+      "fix": "The teardown now drives the adapter's own exit sequence, and performs the two per-iteration duties BybitSpotService.run owns. No product behaviour changed.",
+      "files": ["python/bybit_spot/wp7_demo_e2e.py"]
+    }
+  ],
+  "findings_accepted_not_fixed": [
+    {"id": "F1", "title": "No auto-flatten on protection failure", "rationale": "A forced market exit is itself a trade. Exposure is marked UNPROTECTED and all new exposure is blocked."},
+    {"id": "F2", "title": "Bounded unprotected window during the strategy take-profit exit", "rationale": "Between stop cancel and sell fill; deadline-bounded, re-arms if abandoned."},
+    {"id": "F3", "title": "Strategy take profit depends on the public feed", "rationale": "No fresh quote means no TP evaluation; the native stop still protects the downside."},
+    {"id": "F4", "title": "Native attached TP/SL for limit entries is not live-proven on demo", "rationale": "WP2 proved the market path only; the limit path is covered by offline tests."},
+    {"id": "F5", "title": "Foreign activity on a managed symbol holds reconciliation incomplete for up to 7 days", "rationale": "Deliberate fail-closed behaviour, not weakened. Mitigation is operational: a dedicated key or sub-account."},
+    {"id": "F6", "title": "P2O is a silent downgrade", "rationale": "Bybit accepts the OCO-shaped payload and returns a plain limit SELL with no stop; never used."},
+    {"id": "F7", "title": "Cold-start cost", "rationale": "180000 M1 bars is 184 sequential kline pages per symbol; the demo host serves them at about half mainnet's rate. Needs a REST deadline well above the 8s default; no validation was changed."},
+    {"id": "F8", "title": "With default MT5 inputs nearly every Bybit entry becomes MARKET", "rationale": "Hence degraded SL-only protection with a strategy-managed take profit. Operators must know this."},
+    {"id": "F9", "title": "A sub-minimum protection gap fails closed", "rationale": "If the required stop quantity is below minOrderQty, protection cannot be installed and new exposure is blocked."},
+    {"id": "F10", "title": "Pre-existing out-of-scope failure: OPENCODE_API provider-mode contract", "rationale": "tests/test_openrouter_provider_contract.py::PythonMqlProviderModeAgreementTests::test_mql_accepts_every_python_trading_provider_mode. The mission forbids both adding OPENCODE_API to ai_provider.py and weakening the test. Neither fixed nor skipped."},
+    {"id": "F11", "title": "websocket-client was declared but not installed", "rationale": "Installed to restore the declared environment."}
+  ],
+  "test_results": {
+    "command": "python -m pytest -q -p no:randomly",
+    "cwd": "python/",
+    "passed": 1053,
+    "failed": 1,
+    "skipped": 11,
+    "subtests_passed": 584,
+    "duration_sec": 57.3,
+    "failures": [
+      "tests/test_openrouter_provider_contract.py::PythonMqlProviderModeAgreementTests::test_mql_accepts_every_python_trading_provider_mode"
+    ],
+    "failure_classification": "pre_existing_out_of_scope",
+    "regression_tests_added_this_run": 15,
+    "all_new_tests_falsified_against_pre_fix_tree": true
+  },
+  "mql_build": {
+    "compiler": "C:\\Program Files\\FxPro - MetaTrader 5\\metaeditor64.exe",
+    "errors": 0,
+    "warnings": 0,
+    "duration_ms": 192815,
+    "recompile_needed_after_last_edit": false,
+    "note": "No .mqh changed after the clean compile; the dust fix was Python-only.",
+    "fxpro_terminal_directory_modified": false
+  },
+  "live_demo_evidence": {
+    "file": "evidence/WP7_demo_e2e_evidence.json",
+    "rest_base_url": "https://api-demo.bybit.com",
+    "private_ws": "wss://stream-demo.bybit.com/v5/private",
+    "public_ws": "wss://stream.bybit.com/v5/public/spot",
+    "public_ws_note": "mainnet, unauthenticated, read-only - Bybit Demo publishes no public stream",
+    "protection_mode": "DEGRADED_SL_ONLY",
+    "instruments_loaded": 538,
+    "universe": ["BTCUSDT", "ETHUSDT"],
+    "history_m1_bars": 180000,
+    "market_data": {"bid": "77335.5", "ask": "77335.6", "readiness": "ok"},
+    "entry": {
+      "order_link_id_prefix": "p3e3fee7aa",
+      "order_id": "2302039450005540096",
+      "state_after_rest": "REST_ACK",
+      "rest_acceptance_is_execution": false
+    },
+    "fill": {
+      "quantity": "0.000161",
+      "price": "77335.6",
+      "fee_base": "1.61e-7",
+      "managed_open_qty": "0.000160839",
+      "authority": "private_websocket_execution_events"
+    },
+    "protection": {
+      "order_filter": "tpslOrder",
+      "side": "Sell",
+      "order_type": "Market",
+      "order_status": "Untriggered",
+      "qty": "0.000160",
+      "trigger_price": "75788.8",
+      "is_leverage": "0",
+      "state": "VERIFIED_NATIVE_SL_ONLY"
+    },
+    "persistence": {
+      "status": "Filled",
+      "reconciliation_state": "RECONCILED",
+      "store": "PO3_AI_BUS\\bybit\\state\\bybit_spot.sqlite3"
+    },
+    "teardown": {
+      "clean": true,
+      "final_native_rows": [],
+      "final_open_protection_obligations": [],
+      "residual_dust": "8.39E-7"
+    },
+    "mutation_ledger": {
+      "count": 4,
+      "operations": ["place", "place", "cancel", "place"],
+      "hosts": ["https://api-demo.bybit.com"]
+    }
+  },
+  "safety_attestation": {
+    "authenticated_mainnet_calls": 0,
+    "mainnet_traffic": "unauthenticated public market data only (/v5/market/*, wss://stream.bybit.com/v5/public/spot)",
+    "demo_host_asserted_before_every_mutation": true,
+    "secrets_read_or_printed": false,
+    "dotenv_opened": false,
+    "demo_mutations_cleaned_up": true,
+    "fxpro_terminal_files_modified": false,
+    "validations_bypassed": false,
+    "fail_closed_branches_weakened": false,
+    "todos_or_placeholders_left": false,
+    "sizing_formula_changed": false,
+    "risk_semantics_changed": false,
+    "mt5_mode_behaviour_changed": false
+  },
+  "references": [
+    "https://bybit-exchange.github.io/docs/v5/order/create-order",
+    "https://bybit-exchange.github.io/docs/changelog/v5",
+    "https://bybit-exchange.github.io/docs/v5/order/open-order"
+  ]
+}

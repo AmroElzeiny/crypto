@@ -1,0 +1,1744 @@
+﻿[0m
+> crypto-direct-write ┬╖ qwen3.8-max
+[0m
+[0m$ [0mGet-Location; Get-ChildItem -Force | Select-Object Mode, Name | Format-Table -AutoSize
+Path                                                             
+----                                                             
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+Mode   Name                        
+----   ----                        
+d----- .claude                     
+d----- .crypto-orchestrator        
+d--h-- .git                        
+d----- .opencode                   
+d----- .pytest_cache               
+d----- AI_Research                 
+d----- autonomous_ai_browser_bridge
+d----- MT5_PO3_Codex Experts       
+d----- MT5_PO3_Codex Include       
+d----- python                      
+d----- tools                       
+-a---- .gitignore                  
+-a---- CLAUDE.md
+[0m
+[0m$ [0mgit status --porcelain | Select-Object -First 100; git log --oneline -5
+M CLAUDE.md
+ M "MT5_PO3_Codex Experts/PO3_AIGate_ScannerEA.mq5"
+ M "MT5_PO3_Codex Experts/PO3_JsonIndexSelfTest.mq5"
+ M "MT5_PO3_Codex Include/AIGateBridge.mqh"
+ M "MT5_PO3_Codex Include/BybitBridge.mqh"
+ M "MT5_PO3_Codex Include/Config.mqh"
+ M "MT5_PO3_Codex Include/MarketWatchScanner.mqh"
+ M "MT5_PO3_Codex Include/TradeEngine.mqh"
+ M python/ai_gate.py
+ M python/bybit_spot/account.py
+ M python/bybit_spot/config.py
+ M python/bybit_spot/connectivity.py
+ M python/bybit_spot/execution.py
+ M python/bybit_spot/market_data.py
+ M python/bybit_spot/models.py
+ M python/bybit_spot/rest.py
+ M python/bybit_spot/service.py
+ M python/bybit_spot/state.py
+ M python/bybit_spot/universe.py
+ M python/bybit_spot_env.example
+ M python/data/unknown_setup_taxonomy.jsonl
+ M python/logs/ai_cost_report.jsonl
+ M python/tests/test_authoritative_response_contract.py
+ M python/tests/test_bus_cohort_and_parity.py
+ M python/tests/test_bybit_config_rest.py
+ M python/tests/test_bybit_mql_contract.py
+ M python/tests/test_bybit_spot_account_execution.py
+ M python/tests/test_bybit_spot_end_to_end.py
+ M python/tests/test_bybit_spot_universe_market.py
+ M python/tests/test_canonical_request_wait_contract.py
+ M python/tests/test_decision_integrity.py
+ M python/tests/test_execution_adjustment_contract.py
+ M python/tests/test_governance_contracts.py
+ M python/tests/test_version_z_reliability.py
+ M python/tools/mql_source_manifest.py
+ M python/tools/verify_v_next_controls.py
+?? .claude/
+?? .crypto-orchestrator/
+?? .opencode/
+?? python/bybit_spot/correlation.py
+?? python/bybit_spot/cost.py
+?? python/bybit_spot/volume.py
+?? python/requirements-dev.txt
+?? python/requirements.txt
+?? python/tests/mql_sources.py
+?? python/tests/test_dependency_declarations.py
+?? python/tests/test_mql_source_hermeticity.py
+?? tools/
+a61feec first commit
+[0m
+[0m$ [0mGet-ChildItem -Recurse -Force .crypto-orchestrator\current | Select-Object FullName, Length
+FullName                                                                                                             Le
+                                                                                                                     ng
+                                                                                                                     th
+--------                                                                                                             --
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\current\ARCHITECT_DECISION.md 90
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\current\CLAUDE_TAKEOVER.ok    36
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\current\MEMORY_GUARD.log      18
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\current\MIGRATION_CONTRACT.md 07
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\current\MISSION.md            24
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\current\RUN.json              34
+[0m
+[0mтЖТ [0mRead .crypto-orchestrator/current/MIGRATION_CONTRACT.md
+[0m
+[0m$ [0mGet-Content .crypto-orchestrator\current\MISSION.md -Raw
+# Mission B я┐╜?" Bybit Spot Part 2, reference-system parity, OpenCode provider port
+System.Management.Automation.RemoteException
+Run ID: 20260912T-mission-b (architect-supervised lanes launched with OpenCode Go)
+Exchange mode: Testnet
+Testnet authorization: YES
+Risk tier: Deep
+Deadline: 8 hours from the operator's instruction of 2026-09-12 (night)
+System.Management.Automation.RemoteException
+Read `.crypto-orchestrator/current/MIGRATION_CONTRACT.md` я┐╜4 (exchange facts proven
+on Bybit Demo), я┐╜6 (Mission B ownership split and rules) and я┐╜7 (reference-system
+findings) before touching any file. Mission A is complete; its eleven fixes are in the
+tree and must not regress.
+System.Management.Automation.RemoteException
+## Operator authority
+System.Management.Automation.RemoteException
+1. Part 2, sections 1-12 (volume, correlation, total cost, cost-aware sizing, sessions,
+   AI contract extension, Spot lifecycle, research records, failure taxonomy, test
+   matrix, verification, final report).
+2. 2026-09-12 instruction, verbatim in substance:
+   - continue on the OpenCode path; the architect plans and supervises the models;
+   - add how `..\bybit_spot_python` handles TP/SL placement, splitting one order into
+     several when the quantity is too large, falling back to the maximum available
+     balance when the requested risk exceeds the balance, the 24h-volume filter that
+     drops low-volume coins, the correlation filter, retries of all failed actions, and
+     AI prompt depth (adopt it if better);
+   - always test implementations with real calls; demo trades are authorized;
+   - port the OpenCode call logic, models and settings from `..\MT5\python` and its
+     `.env` without changing any MT5 code, with a fallback to gpt-5.6-luna, reasoning
+     effort low, service tier flex;
+   - a sub-model that fails more than 70% of its task or stalls loses the task to
+     another model; if that one fails too, the architect implements it directly;
+   - no questions, no stopping.
+System.Management.Automation.RemoteException
+## Non-negotiables
+System.Management.Automation.RemoteException
+- No trade forcing. No weakening of validation, risk caps or fail-closed behaviour to
+  make a demo trade succeed. No TODOs, placeholders, mock production execution, hidden
+  fallbacks or unverified claims.
+- Authenticated Bybit calls go only to `https://api-demo.bybit.com` (or the testnet
+  host). Every mutation asserts the resolved base URL first. Every demo order and
+  inventory created by a proof is torn down. Never mainnet.
+- No secret value is read, printed, summarized or attached. Key presence only.
+- Nothing under `..\MT5` or `%APPDATA%\MetaQuotes` is written. MQL compiles only in an
+  isolated scratch tree (`runs/20260912T-mission-b/compile_isolated.ps1`).
+- MT5-venue behaviour is unchanged; every new MQL branch is Bybit-guarded.
+- One AI-contract version bump, synchronized across MQL and Python. The old replay
+  cohort is not re-keyable; the cost is stated, never worked around.
+- No git mutation (commit, reset, checkout, stash, clean, push).
+System.Management.Automation.RemoteException
+## Requirements
+System.Management.Automation.RemoteException
+| ID | Requirement | Acceptance evidence | Lane |
+|---|---|---|---|
+| B1 | Volume is a first-class deterministic feature: Python 24h volume/turnover/ranks in the manifest (done); MQL bar-relative volume per candidate; carried to the provider as compact features; never supplied by the model | tests, manifest sample, payload sample | C1, C2 |
+| B2 | Returns-based correlation filter (`BYBIT_CORRELATION_ENABLED/TF/LOOKBACK/THRESHOLD/MIN_SAMPLES`): Python matrix (done); MQL applies it before the AI request я┐╜?" existing-exposure block, same-scan cluster with a deterministic winner, full `[correlation_filter]` log; insufficient samples allow with the state logged | tests, journal line | C1 |
+| B3 | One total round-trip cost model from real fee rates: quote, %, bps and R; no double counting; legacy spread gate diagnostic-only in Bybit mode; gate is `total_r <= max_total_cost_r` from the manifest; MQL formula equals `cost.per_base_cost` | parity test on a fixture, tests | C1 |
+| B4 | Cost-aware sizing: worst-case loss = price risk + expected cost <= risk budget; persist expected cost, realized cost, cost error, slippage, commission | tests, demo evidence | B (sizing), E (realized) |
+| B5 | Sessions are analytical context only in Bybit mode: no exchange-closed, flatten, cancel-on-rollover or session-close exit reachable | audit table, governance test | C1 |
+| B6 | Minimal AI contract extension (volume, correlation, cost, exposure, 24h market), one synchronized bump | compatibility test, real request replay | C2 |
+| B7 | Spot managed-exposure lifecycle; a short signal ends non-trading with an explicit reason | tests, demo | E |
+| B8 | Research records: every field classified authoritative / derived / diagnostic / research_only | schema test | E |
+| B9 | Precise failure categories; infrastructure never labelled as an AI decision | tests | E |
+| B10 | Full test matrix for B1-B9, R2-R6, O1-O3 | test list with counts | all |
+| B11 | Full suite green; MQL 0 errors; end-to-end demo chain proven; the nine negative/edge proofs | evidence files | F |
+| B12 | Final report | report | architect |
+| R1 | TP/SL placement parity with the reference (Market TP/SL attached to the Limit entry; post-fill protection for held inventory) | demo read-back | F |
+| R2 | Split one entry into several child orders when the quantity exceeds the exchange per-order maximum or the operator per-child notional cap; aggregate risk <= budget; every child protected | tests, demo with a small per-child cap | D |
+| R3 | Maximum-balance fallback when the risk-sized order costs more than the free quote balance; insufficient-balance reject refreshes the wallet and retries once, smaller, under a new link | tests, demo | B |
+| R4 | 24h turnover minimum excludes low-liquidity coins from the scan set; managed symbols exempt | tests, manifest | B |
+| R5 | Correlation filter parity with the reference (covered by B2) | я┐╜?" | C1 |
+| R6 | Retry policy for every failed action, each proven safe to resubmit; ambiguous order creation reconciles by link id, never blind resubmission | retry matrix, tests for every gap | E |
+| R7 | AI prompt depth: keep ours (deeper), adopt the reference's portfolio / correlation / 24h / cost fields through B6 | payload sample | C2 |
+| O1 | `AI_PROVIDER_SELECT=opencode` ported from MT5: routing, three legs, one fallback | ported contract tests green | A |
+| O2 | Fallback leg is gpt-5.6-luna, reasoning effort low, service tier flex, on the OpenAI key | tests, banner | A |
+| O3 | MT5 non-secret settings as defaults and in `.env.example`; the crypto `.env` switched to opencode with the key present (value never shown) | banner, validate-runtime | A, architect |
+| O4 | A real routed call on a real request | `ai_gate.log` lines | F |
+System.Management.Automation.RemoteException
+## Lanes
+System.Management.Automation.RemoteException
+| Lane | Requirements | Files | Model | Starts |
+|---|---|---|---|---|
+| WP-A | O1-O3 | `ai_provider.py`, `opencode_routing.py` (new), `po3_env.py`, `ai_gate.py` (provider sections only), `openai_usage_logger.py`, `tests/test_opencode_provider_contract.py` (new) | kimi-k2.7-code | now |
+| WP-B | B4 sizing, R3, R4 | `bybit_spot/account.py`, `config.py`, `universe.py`, `service.py` (not `UNIVERSE_SCHEMA`), `execution.py` (sizing call site, entry-reject path), `bybit_spot_env.example`, new tests | glm-5.3 | now |
+| WP-C1 | B1 (MQL), B2, B3, B5 | `BybitBridge.mqh`, `TradeEngine.mqh`, `Types.mqh`, `Config.mqh` inputs, new tests | kimi-k3 | now |
+| WP-C2 | B6, R7 | `AIGateBridge.mqh`, `Config.mqh` versions, `decision_integrity.py`, `decision_evidence.py`, `evidence_catalog.py`, `compatibility_manifest.py`, `ai_gate.py` whitelists, fixtures | best of A/C1 | after A and C1 |
+| WP-D | R2 | `bybit_spot/execution.py`, `state.py`, `config.py` | best of B | after B |
+| WP-E | B4 realized, B7, B8, B9, R6 | `bybit_spot/*`, `ai_gate.py` taxonomy | independent family | after D |
+| WP-F | B10, B11, R1, O4 | evidence only | architect + qwen3.7-plus | last |
+System.Management.Automation.RemoteException
+Lanes that run together never share a file. The architect performs the one-line
+`service.UNIVERSE_SCHEMA` bump when C1 lands, and edits `python/.env.example` and the
+crypto `.env` (workers cannot read them).
+System.Management.Automation.RemoteException
+## Supervision rule
+System.Management.Automation.RemoteException
+- A lane fails when its targeted tests are red after it reports done, when more than
+  70% of its checklist is missing, when it touches a forbidden file, or when it makes
+  no file progress for 45 minutes.
+- A failed lane is reassigned to a different model family with the failure evidence.
+  A second failure means the architect implements it directly under the operator's
+  explicit permission (takeover token scope: `python\*`, MQL directories).
+- Model claims are not evidence. The architect re-runs every test and reads every diff.
+[0m
+[0m$ [0mGet-Content .crypto-orchestrator\policy\EXCHANGE_SAFETY.md -Raw
+# Exchange safety policy
+System.Management.Automation.RemoteException
+## Supported orchestration exchange modes
+System.Management.Automation.RemoteException
+### Offline
+Default. No authenticated exchange mutation. Use mocks, fixtures, recorded schemas, local simulation and read-only public market metadata.
+System.Management.Automation.RemoteException
+### Testnet
+Allowed only when the user explicitly requested testnet verification and the mission includes the exact line:
+System.Management.Automation.RemoteException
+`Testnet authorization: YES`
+System.Management.Automation.RemoteException
+Before any testnet mutation, the worker must prove from runtime configuration that the destination is a Bybit testnet endpoint/environment. Never copy secret values into reports or prompts.
+System.Management.Automation.RemoteException
+### Mainnet mutation
+Not supported by this orchestrator.
+System.Management.Automation.RemoteException
+The orchestrator and its agents must never automatically:
+- place, amend, cancel or close a real-money order;
+- change leverage;
+- change margin mode;
+- change position mode;
+- change collateral/account configuration;
+- transfer or withdraw assets;
+- rotate or change API permissions/keys;
+- deploy or activate automatic live trading.
+System.Management.Automation.RemoteException
+If a requirement needs one of these actions for proof, mark the item unverified and escalate to the user/Claude for a manual decision.
+System.Management.Automation.RemoteException
+## Credentials
+System.Management.Automation.RemoteException
+Never read, print, summarize, copy or attach credential values.
+System.Management.Automation.RemoteException
+Do not open `.env`, `.env.production`, secret files, credential stores or terminal history containing secrets.
+System.Management.Automation.RemoteException
+A mission may verify only variable names and set/unset state through a purpose-built safe command if the user requires that check. Never emit values.
+System.Management.Automation.RemoteException
+## Network verification
+System.Management.Automation.RemoteException
+Public, unauthenticated metadata may be used when needed.
+System.Management.Automation.RemoteException
+Authenticated testnet calls require Testnet mode and explicit mission authorization.
+System.Management.Automation.RemoteException
+Mainnet mutation remains forbidden even if credentials are available.
+System.Management.Automation.RemoteException
+## Evidence rule
+System.Management.Automation.RemoteException
+A successful request/HTTP status is not enough to prove execution correctness. For order paths, evidence must distinguish:
+- request accepted;
+- order created/rejected;
+- order state updates;
+- execution/fill updates;
+- partial fills;
+- final position/account state;
+- retries or duplicate events.
+System.Management.Automation.RemoteException
+For offline work, prove contracts with unit/integration tests using deterministic fixtures or mocks and label external provider behavior not exercised as unverified.
+[0m
+[0m$ [0mGet-Content python\bybit_spot\cost.py -Raw
+"""Total expected and realized round-trip Spot trade cost.
+System.Management.Automation.RemoteException
+Part 2 я┐╜3 replaces the legacy broker-spread authority with **one** total cost
+model.  Everything the strategy calls "execution friction" is a term in the
+single expression below, which is why nothing here is double counted:
+System.Management.Automation.RemoteException
+    per-base cost = entry_fee + entry_slippage + entry_impact
+                  + exit_fee  + exit_slippage
+System.Management.Automation.RemoteException
+* **Fees** come from the account's real `/v5/account/fee-rate` table.  They are
+  never hardcoded, and when the table has not been read the model says so
+  (``FEE_SOURCE_FALLBACK``) instead of presenting the configured guess as fact.
+* **Slippage** is the expected distance between the decision price and the
+  executable price.  Bid/ask feeds this term я┐╜?" which is the only way a quote is
+  allowed to influence approval я┐╜?" rather than acting as an independent gate.
+* **Impact** is measured from real order-book depth for the quantity actually
+  being sent.  When the book is too thin to answer, the impact term is marked
+  unavailable and excluded; it is never estimated.
+System.Management.Automation.RemoteException
+Part 2 я┐╜4 then defines the sizing identity this module exists to serve:
+System.Management.Automation.RemoteException
+    worst-case planned loss = price-risk loss + expected total execution cost
+System.Management.Automation.RemoteException
+so ``per_base_loss`` below is ``(entry - stop) + per_base_cost`` and the risk
+budget is divided by it.  Cost is inside the risk limit, not beside it.
+System.Management.Automation.RemoteException
+The same numbers are published four ways я┐╜?" quote currency, percent of notional,
+basis points, and ``R`` я┐╜?" because different call sites compare against
+different units and a conversion done at the call site is a conversion that can
+disagree.
+"""
+System.Management.Automation.RemoteException
+from __future__ import annotations
+System.Management.Automation.RemoteException
+import time
+from dataclasses import dataclass
+from decimal import Decimal, InvalidOperation
+from typing import Any, Callable, Iterable, Mapping, Sequence
+System.Management.Automation.RemoteException
+from .models import dec
+System.Management.Automation.RemoteException
+TRADE_COST_MODEL_VERSION = "20260912_bybit_spot_total_trade_cost_v1"
+System.Management.Automation.RemoteException
+ZERO = Decimal("0")
+ONE = Decimal("1")
+BPS = Decimal("10000")
+System.Management.Automation.RemoteException
+#: Where a fee rate came from.  This travels with every cost figure: a cost
+#: computed from the configured fallback is a *diagnostic*, not the account's
+#: real cost, and я┐╜8 requires the distinction to survive into the ledger.
+FEE_SOURCE_ACCOUNT = "account_fee_rate"
+FEE_SOURCE_FALLBACK = "configured_fallback"
+System.Management.Automation.RemoteException
+#: Impact availability.  ``IMPACT_UNAVAILABLE`` means the book could not answer
+#: for this size; the term is then excluded and the state recorded, never
+#: replaced by a guess (я┐╜1's "reliable and consistently available" rule and
+#: я┐╜9's `correlation_data_insufficient`-style honesty applied to depth).
+IMPACT_ORDERBOOK = "orderbook_walk"
+IMPACT_UNAVAILABLE = "unavailable_insufficient_depth"
+IMPACT_NOT_REQUESTED = "not_requested"
+System.Management.Automation.RemoteException
+_RATE_Q = Decimal("0.00000001")
+_MONEY_Q = Decimal("0.00000001")
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+def _q(value: Decimal, quantum: Decimal) -> Decimal:
+    try:
+        return value.quantize(quantum)
+    except (InvalidOperation, ValueError):
+        return value
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+@dataclass(frozen=True)
+class FeeRates:
+    """One symbol's actual maker/taker rates, with their provenance."""
+System.Management.Automation.RemoteException
+    symbol: str
+    maker: Decimal
+    taker: Decimal
+    source: str
+    fetched_at_ms: int = 0
+System.Management.Automation.RemoteException
+    @property
+    def available(self) -> bool:
+        return self.source == FEE_SOURCE_ACCOUNT
+System.Management.Automation.RemoteException
+    def manifest_fields(self) -> dict[str, Any]:
+        return {
+            "maker_fee_rate": str(self.maker),
+            "taker_fee_rate": str(self.taker),
+            "fee_rate_source": self.source,
+            "fee_rate_fetched_at_ms": self.fetched_at_ms,
+        }
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+class FeeRateBook:
+    """Cache of the account's Spot fee table, refreshed on an interval.
+System.Management.Automation.RemoteException
+    The whole table is fetched in one authenticated call and indexed by symbol,
+    because a per-symbol call inside the sizing path would put a network round
+    trip between the approval and the order.
+System.Management.Automation.RemoteException
+    A failed refresh does **not** clear what was already read: a stale-but-real
+    rate is a better basis than the configured guess, and ``fault`` records the
+    failure so the caller can report it rather than discover it.
+    """
+System.Management.Automation.RemoteException
+    def __init__(
+        self,
+        rest: Any,
+        *,
+        fallback_taker: Decimal,
+        fallback_maker: Decimal | None = None,
+        refresh_sec: int = 900,
+        clock: Callable[[], float] = time.time,
+    ) -> None:
+        self.rest = rest
+        self.fallback_taker = Decimal(fallback_taker)
+        self.fallback_maker = Decimal(fallback_maker if fallback_maker is not None else fallback_taker)
+        self.refresh_sec = max(1, int(refresh_sec))
+        self._clock = clock
+        self._rates: dict[str, FeeRates] = {}
+        self._fetched_at_ms = 0
+        self.fault = "fee_rate_never_fetched"
+System.Management.Automation.RemoteException
+    @property
+    def fetched_at_ms(self) -> int:
+        return self._fetched_at_ms
+System.Management.Automation.RemoteException
+    @property
+    def available(self) -> bool:
+        return bool(self._rates)
+System.Management.Automation.RemoteException
+    @property
+    def symbol_count(self) -> int:
+        return len(self._rates)
+System.Management.Automation.RemoteException
+    def due(self) -> bool:
+        if not self._rates:
+            return True
+        return (int(self._clock() * 1000) - self._fetched_at_ms) >= self.refresh_sec * 1000
+System.Management.Automation.RemoteException
+    def refresh(self, *, force: bool = False) -> bool:
+        """Read the fee table.  Returns True when rates were updated."""
+System.Management.Automation.RemoteException
+        if not force and not self.due():
+            return False
+        try:
+            rows = self.rest.fee_rates()
+        except Exception as exc:
+            self.fault = f"fee_rate_unavailable:{type(exc).__name__}"
+            return False
+        parsed: dict[str, FeeRates] = {}
+        now_ms = int(self._clock() * 1000)
+        for row in rows:
+            if not isinstance(row, Mapping):
+                continue
+            symbol = str(row.get("symbol", "")).upper()
+            maker = dec(row.get("makerFeeRate"), "-1")
+            taker = dec(row.get("takerFeeRate"), "-1")
+            # A negative rate is a maker rebate on some venues, but Bybit Spot
+            # publishes none; treating an unparseable field as a rebate would
+            # under-price every trade, so it is dropped instead.
+            if not symbol or maker < ZERO or taker < ZERO:
+                continue
+            parsed[symbol] = FeeRates(
+                symbol=symbol,
+                maker=maker,
+                taker=taker,
+                source=FEE_SOURCE_ACCOUNT,
+                fetched_at_ms=now_ms,
+            )
+        if not parsed:
+            self.fault = "fee_rate_unavailable:empty_table"
+            return False
+        self._rates = parsed
+        self._fetched_at_ms = now_ms
+        self.fault = ""
+        return True
+System.Management.Automation.RemoteException
+    def rates(self, symbol: str) -> FeeRates:
+        key = str(symbol).upper()
+        found = self._rates.get(key)
+        if found is not None:
+            return found
+        return FeeRates(
+            symbol=key,
+            maker=self.fallback_maker,
+            taker=self.fallback_taker,
+            source=FEE_SOURCE_FALLBACK,
+            fetched_at_ms=0,
+        )
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+def orderbook_impact_rate(
+    levels: Sequence[Sequence[Any]],
+    quantity: Decimal,
+) -> tuple[Decimal, str]:
+    """Walk one side of the book and return ``(impact_rate, source)``.
+System.Management.Automation.RemoteException
+    ``impact_rate`` is the fractional distance between the size-weighted
+    execution price and the touch.  When the visible depth cannot fill
+    ``quantity`` the answer is ``(0, IMPACT_UNAVAILABLE)``: a partially walked
+    book understates impact precisely when impact matters most, so reporting
+    the shortfall is the only honest option.
+    """
+System.Management.Automation.RemoteException
+    if quantity <= ZERO:
+        return ZERO, IMPACT_NOT_REQUESTED
+    remaining = quantity
+    notional = ZERO
+    touch = ZERO
+    for level in levels or ():
+        try:
+            price = dec(level[0], "-1")
+            size = dec(level[1], "-1")
+        except (IndexError, TypeError):
+            return ZERO, IMPACT_UNAVAILABLE
+        if price <= ZERO or size < ZERO:
+            return ZERO, IMPACT_UNAVAILABLE
+        if touch <= ZERO:
+            touch = price
+        take = min(remaining, size)
+        notional += take * price
+        remaining -= take
+        if remaining <= ZERO:
+            break
+    if remaining > ZERO or touch <= ZERO or notional <= ZERO:
+        return ZERO, IMPACT_UNAVAILABLE
+    vwap = notional / quantity
+    return _q(max(ZERO, (vwap - touch) / touch), _RATE_Q), IMPACT_ORDERBOOK
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+@dataclass(frozen=True)
+class ExpectedTradeCost:
+    """The total expected round-trip cost of one planned Spot trade.
+System.Management.Automation.RemoteException
+    Field classification (я┐╜8): every money/rate field here is **derived** from
+    authoritative inputs (fee table, plan prices, instrument metadata).
+    ``fee_rate_source`` and ``impact_source`` are **diagnostic** я┐╜?" they say how
+    much to trust the rest, and no authority path may read a cost figure
+    without also reading them.
+    """
+System.Management.Automation.RemoteException
+    symbol: str
+    model_version: str
+    quantity: Decimal
+    entry_price: Decimal
+    stop_price: Decimal
+    notional_quote: Decimal
+    entry_fee_quote: Decimal
+    exit_fee_quote: Decimal
+    entry_slippage_quote: Decimal
+    exit_slippage_quote: Decimal
+    impact_quote: Decimal
+    total_quote: Decimal
+    total_pct_of_notional: Decimal
+    total_bps: Decimal
+    total_r: Decimal
+    per_base_cost: Decimal
+    per_base_loss: Decimal
+    maker_fee_rate: Decimal
+    taker_fee_rate: Decimal
+    slippage_rate: Decimal
+    exit_slippage_multiplier: Decimal
+    impact_rate: Decimal
+    fee_rate_source: str
+    impact_source: str
+System.Management.Automation.RemoteException
+    @property
+    def fee_rate_available(self) -> bool:
+        return self.fee_rate_source == FEE_SOURCE_ACCOUNT
+System.Management.Automation.RemoteException
+    def as_row(self) -> dict[str, Any]:
+        """Flat, string-valued row for the manifest, the bus and the ledger."""
+System.Management.Automation.RemoteException
+        return {
+            "cost_model_version": self.model_version,
+            "expected_notional_quote": str(self.notional_quote),
+            "expected_entry_fee_quote": str(self.entry_fee_quote),
+            "expected_exit_fee_quote": str(self.exit_fee_quote),
+            "expected_entry_slippage_quote": str(self.entry_slippage_quote),
+            "expected_exit_slippage_quote": str(self.exit_slippage_quote),
+            "expected_impact_quote": str(self.impact_quote),
+            "expected_total_cost_quote": str(self.total_quote),
+            "expected_total_cost_pct": str(self.total_pct_of_notional),
+            "expected_total_cost_bps": str(self.total_bps),
+            "expected_total_cost_r": str(self.total_r),
+            "maker_fee_rate": str(self.maker_fee_rate),
+            "taker_fee_rate": str(self.taker_fee_rate),
+            "expected_slippage_rate": str(self.slippage_rate),
+            "exit_slippage_multiplier": str(self.exit_slippage_multiplier),
+            "expected_impact_rate": str(self.impact_rate),
+            "fee_rate_source": self.fee_rate_source,
+            "impact_source": self.impact_source,
+        }
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+def per_base_cost(
+    *,
+    entry: Decimal,
+    stop: Decimal,
+    taker_fee_rate: Decimal,
+    slippage_rate: Decimal,
+    exit_slippage_multiplier: Decimal = ONE,
+    impact_rate: Decimal = ZERO,
+) -> Decimal:
+    """Expected round-trip cost of **one base unit**, in quote currency.
+System.Management.Automation.RemoteException
+    The exit leg is priced at the stop, not at the target: sizing must survive
+    the worst planned outcome, and the stop is that outcome.  Both legs cross
+    the book (the entry is a marketable IOC limit, the exit is a native stop
+    that triggers to market), so both pay the taker rate.
+    """
+System.Management.Automation.RemoteException
+    entry_leg = entry * (taker_fee_rate + slippage_rate + impact_rate)
+    exit_leg = stop * (taker_fee_rate + slippage_rate * exit_slippage_multiplier)
+    return entry_leg + exit_leg
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+def expected_trade_cost(
+    *,
+    symbol: str,
+    quantity: Decimal,
+    entry: Decimal,
+    stop: Decimal,
+    rates: FeeRates,
+    slippage_rate: Decimal,
+    exit_slippage_multiplier: Decimal = ONE,
+    impact_rate: Decimal = ZERO,
+    impact_source: str = IMPACT_NOT_REQUESTED,
+) -> ExpectedTradeCost:
+    if entry <= ZERO or stop <= ZERO or stop >= entry:
+        raise ValueError("spot_cost_geometry_invalid")
+    if quantity < ZERO:
+        raise ValueError("spot_cost_quantity_invalid")
+    if impact_source != IMPACT_ORDERBOOK:
+        # Only a measured walk may contribute impact.  Anything else is zero
+        # *and labelled*, so a consumer can tell "no impact" from "not known".
+        impact_rate = ZERO
+    notional = quantity * entry
+    entry_fee = notional * rates.taker
+    exit_fee = quantity * stop * rates.taker
+    entry_slip = notional * slippage_rate
+    exit_slip = quantity * stop * slippage_rate * exit_slippage_multiplier
+    impact = notional * impact_rate
+    total = entry_fee + exit_fee + entry_slip + exit_slip + impact
+    unit_cost = per_base_cost(
+        entry=entry,
+        stop=stop,
+        taker_fee_rate=rates.taker,
+        slippage_rate=slippage_rate,
+        exit_slippage_multiplier=exit_slippage_multiplier,
+        impact_rate=impact_rate,
+    )
+    price_risk = entry - stop
+    return ExpectedTradeCost(
+        symbol=str(symbol).upper(),
+        model_version=TRADE_COST_MODEL_VERSION,
+        quantity=quantity,
+        entry_price=entry,
+        stop_price=stop,
+        notional_quote=_q(notional, _MONEY_Q),
+        entry_fee_quote=_q(entry_fee, _MONEY_Q),
+        exit_fee_quote=_q(exit_fee, _MONEY_Q),
+        entry_slippage_quote=_q(entry_slip, _MONEY_Q),
+        exit_slippage_quote=_q(exit_slip, _MONEY_Q),
+        impact_quote=_q(impact, _MONEY_Q),
+        total_quote=_q(total, _MONEY_Q),
+        total_pct_of_notional=_q(total / notional * Decimal(100), _RATE_Q) if notional > ZERO else ZERO,
+        total_bps=_q(total / notional * BPS, _RATE_Q) if notional > ZERO else ZERO,
+        # Cost in R is the cost expressed in the strategy's own risk unit: one
+        # R is the price-risk distance, so this is directly comparable with the
+        # R-denominated gates the engine already applies.
+        total_r=_q(unit_cost / price_risk, _RATE_Q) if price_risk > ZERO else ZERO,
+        per_base_cost=unit_cost,
+        per_base_loss=price_risk + unit_cost,
+        maker_fee_rate=rates.maker,
+        taker_fee_rate=rates.taker,
+        slippage_rate=slippage_rate,
+        exit_slippage_multiplier=exit_slippage_multiplier,
+        impact_rate=impact_rate,
+        fee_rate_source=rates.source,
+        impact_source=impact_source,
+    )
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+@dataclass(frozen=True)
+class RealizedTradeCost:
+    """What the round trip actually cost, measured from fills and fee rows.
+System.Management.Automation.RemoteException
+    Research and calibration only (я┐╜4, я┐╜8).  Nothing here may silently change
+    trading authority; the comparison against the expectation is recorded so a
+    human can retune the model, not so the model can retune itself.
+    """
+System.Management.Automation.RemoteException
+    symbol: str
+    model_version: str
+    entry_quantity: Decimal
+    exit_quantity: Decimal
+    entry_avg_price: Decimal
+    exit_avg_price: Decimal
+    entry_fee_quote: Decimal
+    exit_fee_quote: Decimal
+    entry_slippage_quote: Decimal
+    exit_slippage_quote: Decimal
+    total_quote: Decimal
+    total_bps: Decimal
+    total_r: Decimal
+    fee_currencies: tuple[str, ...]
+    complete: bool
+    incomplete_reason: str
+System.Management.Automation.RemoteException
+    def as_row(self) -> dict[str, Any]:
+        return {
+            "cost_model_version": self.model_version,
+            "realized_entry_qty": str(self.entry_quantity),
+            "realized_exit_qty": str(self.exit_quantity),
+            "realized_entry_avg_price": str(self.entry_avg_price),
+            "realized_exit_avg_price": str(self.exit_avg_price),
+            "realized_entry_fee_quote": str(self.entry_fee_quote),
+            "realized_exit_fee_quote": str(self.exit_fee_quote),
+            "realized_entry_slippage_quote": str(self.entry_slippage_quote),
+            "realized_exit_slippage_quote": str(self.exit_slippage_quote),
+            "realized_total_cost_quote": str(self.total_quote),
+            "realized_total_cost_bps": str(self.total_bps),
+            "realized_total_cost_r": str(self.total_r),
+            "realized_fee_currencies": ",".join(self.fee_currencies),
+            "realized_cost_complete": self.complete,
+            "realized_cost_incomplete_reason": self.incomplete_reason,
+        }
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+def _aggregate_fills(fills: Iterable[Mapping[str, Any]]) -> tuple[Decimal, Decimal, list[tuple[Decimal, str]]]:
+    qty = ZERO
+    notional = ZERO
+    fees: list[tuple[Decimal, str]] = []
+    for fill in fills or ():
+        if not isinstance(fill, Mapping):
+            continue
+        fill_qty = dec(fill.get("qty") or fill.get("execQty"))
+        fill_price = dec(fill.get("price") or fill.get("execPrice"))
+        if fill_qty <= ZERO or fill_price <= ZERO:
+            continue
+        qty += fill_qty
+        notional += fill_qty * fill_price
+        fee = dec(fill.get("fee") or fill.get("execFee"))
+        currency = str(fill.get("fee_currency") or fill.get("feeCurrency") or "").upper()
+        if fee != ZERO:
+            fees.append((fee, currency))
+    return qty, notional, fees
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+def realized_trade_cost(
+    *,
+    symbol: str,
+    base_coin: str,
+    quote_coin: str,
+    entry_fills: Iterable[Mapping[str, Any]],
+    exit_fills: Iterable[Mapping[str, Any]],
+    planned_entry: Decimal,
+    planned_stop: Decimal,
+    planned_exit: Decimal | None = None,
+) -> RealizedTradeCost:
+    """Measure the actual cost from actual fills and actual Bybit fee rows.
+System.Management.Automation.RemoteException
+    Spot charges a BUY's fee in the **base** coin and a SELL's fee in the
+    **quote** coin (proven on demo, MIGRATION_CONTRACT я┐╜4.1).  A base-coin fee
+    is therefore converted at that leg's own average fill price; converting it
+    at any other price would mix two different exchange rates into one number.
+    """
+System.Management.Automation.RemoteException
+    base = str(base_coin).upper()
+    quote = str(quote_coin).upper()
+    entry_qty, entry_notional, entry_fees = _aggregate_fills(entry_fills)
+    exit_qty, exit_notional, exit_fees = _aggregate_fills(exit_fills)
+    entry_avg = entry_notional / entry_qty if entry_qty > ZERO else ZERO
+    exit_avg = exit_notional / exit_qty if exit_qty > ZERO else ZERO
+System.Management.Automation.RemoteException
+    def _fee_quote(rows: list[tuple[Decimal, str]], price: Decimal) -> tuple[Decimal, list[str]]:
+        total = ZERO
+        currencies: list[str] = []
+        for amount, currency in rows:
+            currencies.append(currency or quote)
+            if currency == base:
+                total += amount * price
+            else:
+                total += amount
+        return total, currencies
+System.Management.Automation.RemoteException
+    entry_fee_quote, entry_currencies = _fee_quote(entry_fees, entry_avg)
+    exit_fee_quote, exit_currencies = _fee_quote(exit_fees, exit_avg)
+System.Management.Automation.RemoteException
+    # Adverse-positive convention: a BUY filled above its plan and a SELL
+    # filled below its reference both produce a positive cost.
+    entry_slip = (entry_avg - planned_entry) * entry_qty if entry_qty > ZERO and planned_entry > ZERO else ZERO
+    exit_reference = planned_exit if planned_exit and planned_exit > ZERO else planned_stop
+    exit_slip = (exit_reference - exit_avg) * exit_qty if exit_qty > ZERO and exit_reference > ZERO else ZERO
+System.Management.Automation.RemoteException
+    total = entry_fee_quote + exit_fee_quote + entry_slip + exit_slip
+    price_risk = planned_entry - planned_stop
+    notional = entry_notional
+System.Management.Automation.RemoteException
+    incomplete = ""
+    if entry_qty <= ZERO:
+        incomplete = "no_entry_fill"
+    elif exit_qty <= ZERO:
+        incomplete = "exit_not_filled"
+    elif exit_qty < entry_qty:
+        incomplete = "exit_partial"
+System.Management.Automation.RemoteException
+    return RealizedTradeCost(
+        symbol=str(symbol).upper(),
+        model_version=TRADE_COST_MODEL_VERSION,
+        entry_quantity=entry_qty,
+        exit_quantity=exit_qty,
+        entry_avg_price=_q(entry_avg, _MONEY_Q),
+        exit_avg_price=_q(exit_avg, _MONEY_Q),
+        entry_fee_quote=_q(entry_fee_quote, _MONEY_Q),
+        exit_fee_quote=_q(exit_fee_quote, _MONEY_Q),
+        entry_slippage_quote=_q(entry_slip, _MONEY_Q),
+        exit_slippage_quote=_q(exit_slip, _MONEY_Q),
+        total_quote=_q(total, _MONEY_Q),
+        total_bps=_q(total / notional * BPS, _RATE_Q) if notional > ZERO else ZERO,
+        total_r=_q(total / (price_risk * entry_qty), _RATE_Q)
+        if price_risk > ZERO and entry_qty > ZERO
+        else ZERO,
+        fee_currencies=tuple(sorted({c for c in entry_currencies + exit_currencies if c})),
+        complete=not incomplete,
+        incomplete_reason=incomplete,
+    )
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+def cost_prediction_error(expected: ExpectedTradeCost, realized: RealizedTradeCost) -> dict[str, Any]:
+    """Signed error, research-only.  Positive means the trade cost more than planned."""
+System.Management.Automation.RemoteException
+    error_quote = realized.total_quote - expected.total_quote
+    return {
+        "cost_error_quote": str(error_quote),
+        "cost_error_bps": str(realized.total_bps - expected.total_bps),
+        "cost_error_r": str(realized.total_r - expected.total_r),
+        "cost_error_ratio": str(
+            _q(realized.total_quote / expected.total_quote, _RATE_Q)
+            if expected.total_quote > ZERO
+            else ZERO
+        ),
+        "cost_error_classification": "research_only",
+        "cost_error_complete": realized.complete,
+    }
+[0m
+[0m$ [0mGet-Content python\bybit_spot\correlation.py -Raw
+"""Returns-based correlation for duplicated-exposure control (Part 2 я┐╜2).
+System.Management.Automation.RemoteException
+Two rules decide the whole design:
+System.Management.Automation.RemoteException
+1. **Returns, never prices.** Two assets that both trend up are ~1.0 correlated
+   on raw prices whatever their actual co-movement, so a price correlation
+   measures the trend and calls it duplication.  Log returns of *synchronized*
+   bars measure co-movement.
+2. **Insufficient history is a state, not a zero.** A pair that cannot be
+   measured is reported ``INSUFFICIENT_SAMPLES``; the filter then treats it as
+   *unknown*, which is neither "safe to add" nor "block".  Fabricating 0.0
+   would silently approve exactly the duplicated exposure the filter exists to
+   prevent.
+System.Management.Automation.RemoteException
+Ownership (MIGRATION_CONTRACT я┐╜6.1): the *statistic* is computed here, once,
+over the whole active universe я┐╜?" the same reason ranks are Python-owned, since
+only the service holds every symbol's bars.  The *decision* (clustering, winner
+selection, rejection) is applied in the EA, which is the only place that knows
+the same-scan candidate set, the watchlist and the plan's direction.  The EA
+never recomputes a correlation; it reads the published one.
+"""
+System.Management.Automation.RemoteException
+from __future__ import annotations
+System.Management.Automation.RemoteException
+from dataclasses import dataclass
+from decimal import Decimal, InvalidOperation, localcontext
+from typing import Any, Iterable, Mapping, Sequence
+System.Management.Automation.RemoteException
+from .models import Kline
+System.Management.Automation.RemoteException
+CORRELATION_SCHEMA_VERSION = "20260912_bybit_spot_correlation_matrix_v1"
+System.Management.Automation.RemoteException
+ZERO = Decimal("0")
+ONE = Decimal("1")
+System.Management.Automation.RemoteException
+STATE_OK = "OK"
+STATE_INSUFFICIENT_SAMPLES = "INSUFFICIENT_SAMPLES"
+STATE_UNAVAILABLE = "UNAVAILABLE"
+System.Management.Automation.RemoteException
+_CORR_Q = Decimal("0.0001")
+System.Management.Automation.RemoteException
+#: Bybit kline interval token -> minutes.  ``D``/``W``/``M`` are accepted by the
+#: config for completeness but cannot be aggregated from an M1 cache of the
+#: size this service keeps, so they resolve to their true minute counts and the
+#: sample check then reports the shortfall honestly.
+_TF_MINUTES: dict[str, int] = {
+    "1": 1, "3": 3, "5": 5, "15": 15, "30": 30,
+    "60": 60, "120": 120, "240": 240, "360": 360, "720": 720,
+    "D": 1440, "W": 10080, "M": 43200,
+}
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+def timeframe_minutes(timeframe: str) -> int:
+    try:
+        return _TF_MINUTES[str(timeframe).strip().upper()]
+    except KeyError as exc:
+        raise ValueError(f"unsupported_correlation_timeframe:{timeframe}") from exc
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+def aggregate_closes(history: Sequence[Kline], timeframe: str) -> dict[int, Decimal]:
+    """Fold confirmed M1 bars into ``{bucket_start_ms: close}`` on ``timeframe``.
+System.Management.Automation.RemoteException
+    The bucket key is the aggregated bar's start, so two symbols align on the
+    key itself я┐╜?" no tolerance window, no nearest-neighbour matching.  The close
+    of a bucket is the close of its last observed M1 bar, and an incomplete
+    bucket is dropped: a bucket built from three minutes of an hour is not the
+    same observation as one built from sixty.
+    """
+System.Management.Automation.RemoteException
+    minutes = timeframe_minutes(timeframe)
+    span_ms = minutes * 60_000
+    buckets: dict[int, tuple[int, Decimal, int]] = {}
+    for bar in history or ():
+        if not bar.confirmed or bar.close <= ZERO or bar.start_ms <= 0:
+            continue
+        key = (bar.start_ms // span_ms) * span_ms
+        seen = buckets.get(key)
+        if seen is None or bar.start_ms > seen[0]:
+            count = (seen[2] if seen else 0) + 1
+            buckets[key] = (bar.start_ms, bar.close, count)
+        else:
+            buckets[key] = (seen[0], seen[1], seen[2] + 1)
+    complete = {}
+    for key, (_, close, count) in buckets.items():
+        if count >= minutes:
+            complete[key] = close
+    return complete
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+def log_returns(closes: Mapping[int, Decimal]) -> dict[int, Decimal]:
+    """``{bar_start_ms: ln(close/prev_close)}``, keyed by the *later* bar.
+System.Management.Automation.RemoteException
+    Only consecutive buckets produce a return: a gap means the two closes are
+    not one period apart, and pretending otherwise injects a multi-period move
+    into a single-period series.
+    """
+System.Management.Automation.RemoteException
+    keys = sorted(closes)
+    if len(keys) < 2:
+        return {}
+    span = min((keys[i + 1] - keys[i] for i in range(len(keys) - 1)), default=0)
+    out: dict[int, Decimal] = {}
+    if span <= 0:
+        return out
+    with localcontext() as ctx:
+        ctx.prec = 28
+        for index in range(1, len(keys)):
+            previous, current = keys[index - 1], keys[index]
+            if current - previous != span:
+                continue
+            prior_close, close = closes[previous], closes[current]
+            if prior_close <= ZERO or close <= ZERO:
+                continue
+            try:
+                out[current] = (close / prior_close).ln()
+            except (InvalidOperation, ValueError):
+                continue
+    return out
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+def pearson(xs: Sequence[Decimal], ys: Sequence[Decimal]) -> Decimal | None:
+    """Sample Pearson correlation, or ``None`` when it is undefined.
+System.Management.Automation.RemoteException
+    A zero-variance series (a symbol that did not move for the whole window)
+    has no correlation я┐╜?" not a correlation of zero я┐╜?" so the answer is ``None``
+    and the caller records ``INSUFFICIENT_SAMPLES`` rather than inventing
+    independence.
+    """
+System.Management.Automation.RemoteException
+    count = len(xs)
+    if count < 2 or count != len(ys):
+        return None
+    n = Decimal(count)
+    mean_x = sum(xs, ZERO) / n
+    mean_y = sum(ys, ZERO) / n
+    cov = ZERO
+    var_x = ZERO
+    var_y = ZERO
+    for x, y in zip(xs, ys):
+        dx = x - mean_x
+        dy = y - mean_y
+        cov += dx * dy
+        var_x += dx * dx
+        var_y += dy * dy
+    if var_x <= ZERO or var_y <= ZERO:
+        return None
+    with localcontext() as ctx:
+        ctx.prec = 28
+        denominator = (var_x * var_y).sqrt()
+        if denominator <= ZERO:
+            return None
+        value = cov / denominator
+    # Rounding can push a perfect correlation a hair past the unit bound.
+    return max(-ONE, min(ONE, value))
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+@dataclass(frozen=True)
+class CorrelationPair:
+    symbol_a: str
+    symbol_b: str
+    correlation: Decimal
+    samples: int
+    state: str
+System.Management.Automation.RemoteException
+    def as_row(self) -> dict[str, Any]:
+        return {
+            "a": self.symbol_a,
+            "b": self.symbol_b,
+            "correlation": str(self.correlation),
+            "samples": self.samples,
+            "state": self.state,
+        }
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+@dataclass(frozen=True)
+class CorrelationMatrix:
+    schema_version: str
+    timeframe: str
+    lookback_bars: int
+    min_samples: int
+    threshold: Decimal
+    generated_at_ms: int
+    pairs: tuple[CorrelationPair, ...]
+    symbols: tuple[str, ...]
+    unavailable_symbols: tuple[str, ...]
+System.Management.Automation.RemoteException
+    def lookup(self, symbol_a: str, symbol_b: str) -> CorrelationPair | None:
+        a, b = sorted((str(symbol_a).upper(), str(symbol_b).upper()))
+        for pair in self.pairs:
+            if pair.symbol_a == a and pair.symbol_b == b:
+                return pair
+        return None
+System.Management.Automation.RemoteException
+    def as_payload(self) -> dict[str, Any]:
+        """Compact upper-triangle payload for the manifest.
+System.Management.Automation.RemoteException
+        Only measurable pairs are emitted.  A pair that is absent is *unknown*,
+        which the EA must treat as unknown; emitting an ``INSUFFICIENT_SAMPLES``
+        row for every unmeasurable pair would make the manifest quadratic in
+        the universe size for no added information.
+        """
+System.Management.Automation.RemoteException
+        return {
+            "schema_version": self.schema_version,
+            "timeframe": self.timeframe,
+            "lookback_bars": self.lookback_bars,
+            "min_samples": self.min_samples,
+            "threshold": str(self.threshold),
+            "generated_at_ms": self.generated_at_ms,
+            "basis": "log_returns",
+            "symbols": list(self.symbols),
+            "unavailable_symbols": list(self.unavailable_symbols),
+            "pairs": [pair.as_row() for pair in self.pairs if pair.state == STATE_OK],
+        }
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+def build_matrix(
+    returns_by_symbol: Mapping[str, Mapping[int, Decimal]],
+    *,
+    timeframe: str,
+    lookback_bars: int,
+    min_samples: int,
+    threshold: Decimal,
+    generated_at_ms: int = 0,
+) -> CorrelationMatrix:
+    """Pairwise correlations over synchronized observations only.
+System.Management.Automation.RemoteException
+    Each pair is measured on the intersection of its two series' bar keys and
+    on the **most recent** ``lookback_bars`` of that intersection, so a symbol
+    listed for two days does not drag a mature pair's window back in time.
+    """
+System.Management.Automation.RemoteException
+    symbols = sorted(str(symbol).upper() for symbol in returns_by_symbol)
+    normalized = {str(symbol).upper(): dict(series) for symbol, series in returns_by_symbol.items()}
+    unavailable = tuple(
+        symbol for symbol in symbols if len(normalized[symbol]) < max(1, int(min_samples))
+    )
+    pairs: list[CorrelationPair] = []
+    for index, symbol_a in enumerate(symbols):
+        for symbol_b in symbols[index + 1 :]:
+            series_a = normalized[symbol_a]
+            series_b = normalized[symbol_b]
+            shared = sorted(set(series_a) & set(series_b))
+            if lookback_bars > 0:
+                shared = shared[-int(lookback_bars) :]
+            if len(shared) < max(2, int(min_samples)):
+                pairs.append(
+                    CorrelationPair(
+                        symbol_a, symbol_b, ZERO, len(shared), STATE_INSUFFICIENT_SAMPLES
+                    )
+                )
+                continue
+            value = pearson([series_a[key] for key in shared], [series_b[key] for key in shared])
+            if value is None:
+                pairs.append(
+                    CorrelationPair(symbol_a, symbol_b, ZERO, len(shared), STATE_UNAVAILABLE)
+                )
+                continue
+            pairs.append(
+                CorrelationPair(
+                    symbol_a,
+                    symbol_b,
+                    value.quantize(_CORR_Q),
+                    len(shared),
+                    STATE_OK,
+                )
+            )
+    return CorrelationMatrix(
+        schema_version=CORRELATION_SCHEMA_VERSION,
+        timeframe=str(timeframe),
+        lookback_bars=int(lookback_bars),
+        min_samples=int(min_samples),
+        threshold=Decimal(threshold),
+        generated_at_ms=int(generated_at_ms),
+        pairs=tuple(pairs),
+        symbols=tuple(symbols),
+        unavailable_symbols=unavailable,
+    )
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+def returns_from_histories(
+    histories: Mapping[str, Sequence[Kline]],
+    *,
+    timeframe: str,
+) -> dict[str, dict[int, Decimal]]:
+    return {
+        str(symbol).upper(): log_returns(aggregate_closes(history, timeframe))
+        for symbol, history in histories.items()
+    }
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+# ---------------------------------------------------------------------------
+# Clustering and winner selection
+#
+# This is the *decision* half.  It lives here so the research ledger, the tests
+# and the MQL filter all describe one algorithm; the EA mirrors it exactly and
+# the governance tests pin the two together.
+# ---------------------------------------------------------------------------
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+@dataclass(frozen=True)
+class ExposureVerdict:
+    symbol: str
+    action: str  # "allow" | "block_existing_exposure" | "block_cluster_duplicate"
+    reason: str
+    counterpart: str
+    correlation: Decimal
+    samples: int
+    cluster_id: int
+    cluster_members: tuple[str, ...]
+    cluster_winner: str
+    correlation_state: str
+System.Management.Automation.RemoteException
+    def as_row(self) -> dict[str, Any]:
+        return {
+            "symbol": self.symbol,
+            "action": self.action,
+            "reason": self.reason,
+            "counterpart": self.counterpart,
+            "correlation": str(self.correlation),
+            "samples": self.samples,
+            "cluster_id": self.cluster_id,
+            "cluster_members": list(self.cluster_members),
+            "cluster_winner": self.cluster_winner,
+            "correlation_state": self.correlation_state,
+        }
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+def evaluate_exposure(
+    candidates: Sequence[tuple[str, Decimal]],
+    *,
+    matrix: CorrelationMatrix,
+    held_symbols: Iterable[str],
+    threshold: Decimal | None = None,
+) -> list[ExposureVerdict]:
+    """Decide which same-direction candidates may add exposure.
+System.Management.Automation.RemoteException
+    ``candidates`` is ``(symbol, strength)`` in the engine's own deterministic
+    ranking order, strongest first; ``strength`` breaks ties inside a cluster
+    and is the engine's existing setup ranking blended with liquidity quality я┐╜?"
+    never symbol order, which would make the winner an artifact of the alphabet.
+System.Management.Automation.RemoteException
+    Held symbols win unconditionally: exposure that already exists is not
+    re-litigated against a candidate, because closing it is an exit decision,
+    not an admission decision.
+    """
+System.Management.Automation.RemoteException
+    limit = Decimal(threshold if threshold is not None else matrix.threshold)
+    held = sorted({str(symbol).upper() for symbol in held_symbols})
+    verdicts: list[ExposureVerdict] = []
+    clusters: dict[str, int] = {}
+    cluster_members: dict[int, list[str]] = {}
+    cluster_winner: dict[int, str] = {}
+    next_cluster = 1
+System.Management.Automation.RemoteException
+    for symbol, _strength in candidates:
+        name = str(symbol).upper()
+        blocking = None
+        for existing in held:
+            pair = matrix.lookup(name, existing)
+            if pair and pair.state == STATE_OK and pair.correlation >= limit:
+                if blocking is None or pair.correlation > blocking.correlation:
+                    blocking = pair
+        if blocking is not None:
+            counterpart = blocking.symbol_b if blocking.symbol_a == name else blocking.symbol_a
+            verdicts.append(
+                ExposureVerdict(
+                    symbol=name,
+                    action="block_existing_exposure",
+                    reason="correlated_with_open_spot_exposure",
+                    counterpart=counterpart,
+                    correlation=blocking.correlation,
+                    samples=blocking.samples,
+                    cluster_id=0,
+                    cluster_members=(counterpart, name),
+                    cluster_winner=counterpart,
+                    correlation_state=STATE_OK,
+                )
+            )
+            continue
+System.Management.Automation.RemoteException
+        # Same-scan clustering: join the cluster of the first already-admitted
+        # candidate this one is correlated with.  Iterating in ranking order
+        # means the cluster's winner is always the one admitted first.
+        joined = None
+        joined_pair = None
+        for admitted in (v.symbol for v in verdicts if v.action == "allow"):
+            pair = matrix.lookup(name, admitted)
+            if pair and pair.state == STATE_OK and pair.correlation >= limit:
+                joined = admitted
+                joined_pair = pair
+                break
+        if joined is not None and joined_pair is not None:
+            cluster_id = clusters.get(joined)
+            if cluster_id is None:
+                cluster_id = next_cluster
+                next_cluster += 1
+                clusters[joined] = cluster_id
+                cluster_members[cluster_id] = [joined]
+                cluster_winner[cluster_id] = joined
+            clusters[name] = cluster_id
+            cluster_members[cluster_id].append(name)
+            verdicts.append(
+                ExposureVerdict(
+                    symbol=name,
+                    action="block_cluster_duplicate",
+                    reason="duplicate_of_stronger_same_scan_candidate",
+                    counterpart=joined,
+                    correlation=joined_pair.correlation,
+                    samples=joined_pair.samples,
+                    cluster_id=cluster_id,
+                    cluster_members=tuple(cluster_members[cluster_id]),
+                    cluster_winner=cluster_winner[cluster_id],
+                    correlation_state=STATE_OK,
+                )
+            )
+            continue
+System.Management.Automation.RemoteException
+        verdicts.append(
+            ExposureVerdict(
+                symbol=name,
+                action="allow",
+                reason="no_correlated_duplicate_exposure",
+                counterpart="",
+                correlation=ZERO,
+                samples=0,
+                cluster_id=clusters.get(name, 0),
+                cluster_members=(name,),
+                cluster_winner=name,
+                correlation_state=(
+                    STATE_OK if name in matrix.symbols and name not in matrix.unavailable_symbols
+                    else STATE_INSUFFICIENT_SAMPLES
+                ),
+            )
+        )
+    return verdicts
+[0m
+[0m$ [0mGet-Content python\bybit_spot\volume.py -Raw
+"""Deterministic Bybit Spot volume features.
+System.Management.Automation.RemoteException
+Part 2 я┐╜1 makes volume a first-class decision feature.  The split of ownership
+is recorded in `.crypto-orchestrator/current/MIGRATION_CONTRACT.md` я┐╜6.1 and is
+not an aesthetic choice:
+System.Management.Automation.RemoteException
+* **This module owns the universe-wide facts** я┐╜?" 24h base volume, 24h quote
+  turnover, and the *ranks* of both across the active scan set.  Only the
+  service sees the whole universe, so only the service can rank it.
+* **The EA owns the bar-relative facts** я┐╜?" relative volume, rolling mean and
+  median, acceleration and the abnormal-volume score on the candidate's own
+  timeframe.  The EA already holds the authoritative bar series; recomputing it
+  here would create a second copy that drifts.
+System.Management.Automation.RemoteException
+Everything published here is a *deterministic, code-owned* number.  The model
+may interpret it and may never supply it.  No raw series crosses the boundary:
+the manifest carries scalars only.
+System.Management.Automation.RemoteException
+`turnover24h` is quote notional and is the only cross-pair-comparable liquidity
+measure for symbols sharing a quote coin; `volume24h` is base units and is
+comparable only against the same symbol's own history.  Both are published,
+and the *rank* that matters for liquidity is the turnover rank.
+"""
+System.Management.Automation.RemoteException
+from __future__ import annotations
+System.Management.Automation.RemoteException
+from dataclasses import dataclass
+from decimal import Decimal, InvalidOperation
+from typing import Any, Iterable, Mapping, Sequence
+System.Management.Automation.RemoteException
+from .models import Kline, Ticker, dec
+System.Management.Automation.RemoteException
+VOLUME_FEATURE_SCHEMA_VERSION = "20260912_bybit_spot_volume_features_v1"
+System.Management.Automation.RemoteException
+ZERO = Decimal("0")
+System.Management.Automation.RemoteException
+#: Feature states.  A feature set is never partially true: either every derived
+#: number is backed by enough observations, or the state says so and the
+#: consumer treats the numbers as absent rather than as zero.
+STATE_OK = "OK"
+STATE_INSUFFICIENT_HISTORY = "INSUFFICIENT_HISTORY"
+STATE_UNAVAILABLE = "UNAVAILABLE"
+System.Management.Automation.RemoteException
+#: Closed bars required before any rolling statistic is published.  Below this
+#: the mean/median/z-score of a handful of bars says more about the sample than
+#: about the market.
+MIN_SAMPLE_BARS = 30
+System.Management.Automation.RemoteException
+#: Rolling window for the mean/median baseline, and the short/long windows the
+#: acceleration ratio compares.  All in bars of the published aggregation.
+DEFAULT_WINDOW_BARS = 60
+ACCEL_FAST_BARS = 5
+ACCEL_SLOW_BARS = 30
+System.Management.Automation.RemoteException
+#: The z-score is clamped: an unclamped ratio on an illiquid symbol produces
+#: five-digit "evidence" that dominates every other feature by magnitude alone.
+ABNORMAL_SCORE_CLAMP = Decimal("10")
+System.Management.Automation.RemoteException
+#: Published decimal places.  Ratios are dimensionless, so a fixed quantum is
+#: both stable across symbols and stable across a replay.
+_RATIO_Q = Decimal("0.000001")
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+def _q(value: Decimal, quantum: Decimal = _RATIO_Q) -> Decimal:
+    try:
+        return value.quantize(quantum)
+    except (InvalidOperation, ValueError):
+        return ZERO
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+def _median(values: Sequence[Decimal]) -> Decimal:
+    if not values:
+        return ZERO
+    ordered = sorted(values)
+    mid = len(ordered) // 2
+    if len(ordered) % 2:
+        return ordered[mid]
+    return (ordered[mid - 1] + ordered[mid]) / Decimal(2)
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+def _mean(values: Sequence[Decimal]) -> Decimal:
+    if not values:
+        return ZERO
+    return sum(values, ZERO) / Decimal(len(values))
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+def _stdev(values: Sequence[Decimal], mean: Decimal) -> Decimal:
+    if len(values) < 2:
+        return ZERO
+    variance = sum(((value - mean) ** 2 for value in values), ZERO) / Decimal(len(values) - 1)
+    if variance <= ZERO:
+        return ZERO
+    # Decimal has no sqrt on the context-free path; Decimal.sqrt() is exact
+    # enough and keeps the whole pipeline off binary floats.
+    return variance.sqrt()
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+@dataclass(frozen=True)
+class VolumeFeatures:
+    """One symbol's compact, normalized volume evidence.
+System.Management.Automation.RemoteException
+    Every field is deterministic and code-owned.  ``state`` is authoritative:
+    when it is not ``OK`` the rolling fields are zero *because they were not
+    computed*, which is why the consumer must branch on the state and never on
+    a zero.
+    """
+System.Management.Automation.RemoteException
+    symbol: str
+    state: str
+    sample_bars: int
+    window_bars: int
+    bar_volume: Decimal
+    bar_turnover: Decimal
+    mean_volume: Decimal
+    median_volume: Decimal
+    relative_volume: Decimal
+    volume_acceleration: Decimal
+    abnormal_volume_score: Decimal
+    volume_24h: Decimal
+    turnover_24h: Decimal
+    price_change_24h: Decimal
+    volume_rank: int = 0
+    turnover_rank: int = 0
+    universe_size: int = 0
+System.Management.Automation.RemoteException
+    @property
+    def ranked(self) -> bool:
+        return self.universe_size > 0 and self.volume_rank > 0 and self.turnover_rank > 0
+System.Management.Automation.RemoteException
+    def manifest_fields(self) -> dict[str, Any]:
+        """The flat scalars the MQL bridge reads out of the universe manifest.
+System.Management.Automation.RemoteException
+        Strings for every Decimal, matching the manifest convention already in
+        `UniverseSymbol.manifest_row`: JSON floats would silently requantize
+        values that the cost and rank logic compares for equality.
+        """
+System.Management.Automation.RemoteException
+        return {
+            "volume_feature_schema_version": VOLUME_FEATURE_SCHEMA_VERSION,
+            "volume_feature_state": self.state,
+            "volume_sample_bars": self.sample_bars,
+            "volume_window_bars": self.window_bars,
+            "bar_volume": str(self.bar_volume),
+            "bar_turnover": str(self.bar_turnover),
+            "mean_volume": str(self.mean_volume),
+            "median_volume": str(self.median_volume),
+            "relative_volume": str(self.relative_volume),
+            "volume_acceleration": str(self.volume_acceleration),
+            "abnormal_volume_score": str(self.abnormal_volume_score),
+            "volume_24h": str(self.volume_24h),
+            "turnover_24h": str(self.turnover_24h),
+            "price_change_24h": str(self.price_change_24h),
+            "volume_rank": self.volume_rank,
+            "turnover_rank": self.turnover_rank,
+            "volume_universe_size": self.universe_size,
+        }
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+def _unavailable(symbol: str, ticker: Ticker | None, state: str, window: int) -> VolumeFeatures:
+    return VolumeFeatures(
+        symbol=symbol,
+        state=state,
+        sample_bars=0,
+        window_bars=window,
+        bar_volume=ZERO,
+        bar_turnover=ZERO,
+        mean_volume=ZERO,
+        median_volume=ZERO,
+        relative_volume=ZERO,
+        volume_acceleration=ZERO,
+        abnormal_volume_score=ZERO,
+        volume_24h=ticker.volume_24h if ticker else ZERO,
+        turnover_24h=ticker.turnover_24h if ticker else ZERO,
+        price_change_24h=ticker.change_24h if ticker else ZERO,
+    )
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+def compute_volume_features(
+    symbol: str,
+    history: Sequence[Kline],
+    ticker: Ticker | None,
+    *,
+    window_bars: int = DEFAULT_WINDOW_BARS,
+    min_sample_bars: int = MIN_SAMPLE_BARS,
+) -> VolumeFeatures:
+    """Derive the rolling features for one symbol from its closed bars.
+System.Management.Automation.RemoteException
+    ``history`` is oldest-first, as `MarketDataBridge` keeps it.  Only closed
+    bars are used: the in-flight bar's volume is a fraction of its eventual
+    value and would report every live symbol as abnormally quiet.
+    """
+System.Management.Automation.RemoteException
+    window = max(2, int(window_bars))
+    closed = [bar for bar in history if bar.confirmed]
+    if len(closed) < max(2, int(min_sample_bars)):
+        return _unavailable(
+            symbol,
+            ticker,
+            STATE_INSUFFICIENT_HISTORY if closed else STATE_UNAVAILABLE,
+            window,
+        )
+System.Management.Automation.RemoteException
+    latest = closed[-1]
+    # The baseline deliberately excludes the bar being measured, so a genuine
+    # volume spike cannot inflate the baseline it is compared against.
+    baseline = [bar.volume for bar in closed[-(window + 1) : -1]]
+    if len(baseline) < 2:
+        return _unavailable(symbol, ticker, STATE_INSUFFICIENT_HISTORY, window)
+System.Management.Automation.RemoteException
+    mean_volume = _mean(baseline)
+    median_volume = _median(baseline)
+    relative = latest.volume / median_volume if median_volume > ZERO else ZERO
+System.Management.Automation.RemoteException
+    fast_window = [bar.volume for bar in closed[-ACCEL_FAST_BARS:]]
+    slow_source = closed[-(ACCEL_SLOW_BARS + ACCEL_FAST_BARS) : -ACCEL_FAST_BARS]
+    slow_window = [bar.volume for bar in slow_source]
+    if slow_window:
+        slow_mean = _mean(slow_window)
+        acceleration = (_mean(fast_window) / slow_mean - Decimal(1)) if slow_mean > ZERO else ZERO
+    else:
+        acceleration = ZERO
+System.Management.Automation.RemoteException
+    stdev = _stdev(baseline, mean_volume)
+    if stdev > ZERO:
+        score = (latest.volume - mean_volume) / stdev
+        score = max(-ABNORMAL_SCORE_CLAMP, min(ABNORMAL_SCORE_CLAMP, score))
+    else:
+        score = ZERO
+System.Management.Automation.RemoteException
+    return VolumeFeatures(
+        symbol=symbol,
+        state=STATE_OK,
+        sample_bars=len(baseline),
+        window_bars=window,
+        bar_volume=latest.volume,
+        bar_turnover=latest.turnover,
+        mean_volume=_q(mean_volume),
+        median_volume=_q(median_volume),
+        relative_volume=_q(relative),
+        volume_acceleration=_q(acceleration),
+        abnormal_volume_score=_q(score),
+        volume_24h=ticker.volume_24h if ticker else ZERO,
+        turnover_24h=ticker.turnover_24h if ticker else ZERO,
+        price_change_24h=ticker.change_24h if ticker else ZERO,
+    )
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+def assign_universe_ranks(
+    features: Iterable[VolumeFeatures],
+    *,
+    active_symbols: Iterable[str] | None = None,
+) -> dict[str, VolumeFeatures]:
+    """Rank 1 = largest, across the **active** scan set only.
+System.Management.Automation.RemoteException
+    Managed-only symbols keep their measured volumes but are excluded from the
+    ranking population and carry rank 0: a symbol that is no longer scanned
+    must not change the rank another symbol is judged by, and must not claim a
+    rank inside a population it is not part of.
+    """
+System.Management.Automation.RemoteException
+    rows = list(features)
+    by_symbol = {row.symbol: row for row in rows}
+    population = (
+        [row for row in rows if row.symbol in set(active_symbols)]
+        if active_symbols is not None
+        else rows
+    )
+    size = len(population)
+    if size == 0:
+        return by_symbol
+System.Management.Automation.RemoteException
+    def _ranked(key) -> dict[str, int]:
+        # Ties break on the symbol name so two equal turnovers rank stably
+        # across scans instead of following dict order.
+        ordered = sorted(population, key=lambda row: (-key(row), row.symbol))
+        return {row.symbol: index + 1 for index, row in enumerate(ordered)}
+System.Management.Automation.RemoteException
+    volume_ranks = _ranked(lambda row: row.volume_24h)
+    turnover_ranks = _ranked(lambda row: row.turnover_24h)
+    for symbol, row in list(by_symbol.items()):
+        by_symbol[symbol] = VolumeFeatures(
+            **{
+                **row.__dict__,
+                "volume_rank": volume_ranks.get(symbol, 0),
+                "turnover_rank": turnover_ranks.get(symbol, 0),
+                "universe_size": size if symbol in volume_ranks else 0,
+            }
+        )
+    return by_symbol
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+def ticker_from_manifest_row(row: Mapping[str, Any]) -> Ticker:
+    """Rebuild the 24h facts from a persisted manifest row (tests, research)."""
+System.Management.Automation.RemoteException
+    return Ticker(
+        symbol=str(row.get("bybit_symbol") or row.get("symbol") or "").upper(),
+        change_24h=dec(row.get("price_change_24h")),
+        turnover_24h=dec(row.get("turnover_24h")),
+        volume_24h=dec(row.get("volume_24h")),
+        last_price=dec(row.get("last_price")),
+        bid=dec(row.get("bid")),
+        ask=dec(row.get("ask")),
+    )
+[0m
+[0m$ [0mSelect-String -Path python\bybit_spot\service.py -Pattern "UNIVERSE_SCHEMA|def publish_manifest|def manifest_row|schema_version|cost_model_version" | Select-Object LineNumber, Line
+LineNumber Line                                                                                 
+---------- ----                                                                                 
+        21     CORRELATION_SCHEMA_VERSION,                                                      
+        26 from .cost import FeeRateBook, TRADE_COST_MODEL_VERSION                              
+        35     VOLUME_FEATURE_SCHEMA_VERSION,                                                   
+       122                 "schema_version": "execution_venue_v1",                              
+       161     UNIVERSE_SCHEMA = "bybit_spot_active_universe_v1"                                
+       482     def publish_manifest(self) -> Path:                                              
+       526                 item["volume_feature_schema_version"] = VOLUME_FEATURE_SCHEMA_VERSION
+       545                 "schema_version": CORRELATION_SCHEMA_VERSION,                        
+       559             "schema_version": self.UNIVERSE_SCHEMA,                                  
+       586             "volume_feature_schema_version": VOLUME_FEATURE_SCHEMA_VERSION,          
+       587             "cost_model_version": TRADE_COST_MODEL_VERSION,                          
+       782                 "schema_version": BybitSpotExecutionAdapter.RESPONSE_SCHEMA_VERSION,
+[0m
+[0mтЖТ [0mRead python/bybit_spot/service.py[90m [offset=440, limit=180][0m
+[0m
+[0m$ [0mSelect-String -Path python\bybit_spot\universe.py -Pattern "def manifest_row" -Context 0,80 | Out-String -Width 200
+[0m
+[0m$ [0mSelect-String -Path python\bybit_spot\universe.py -Pattern "manifest_row" | Select-Object LineNumber, Line
+(no output)
+[0m
+[0m$ [0mSelect-String -Path python\bybit_spot\config.py -Pattern "correlation_policy|max_total_cost_r|cost_slippage_exit_multiplier|estimated_taker_fee_rate|estimated_slippage_rate|correlation_" | Select-Object LineNumber, Line
+LineNumber Line                                                                                          
+---------- ----                                                                                          
+       175     if config.correlation_enabled:                                                            
+       177             "bybit_correlation_filter_armed tf=%s lookback_bars=%d threshold=%s"              
+       181                 config.correlation_tf,                                                        
+       182                 config.correlation_lookback,                                                  
+       183                 config.correlation_threshold,                                                 
+       184                 config.correlation_min_samples,                                               
+       189             "bybit_correlation_filter_disabled"                                               
+       194         " fee_rate_refresh_sec=%d max_total_cost_r=%s"                                        
+       199             config.max_total_cost_r,                                                          
+       200             config.cost_slippage_exit_multiplier,                                             
+       201             config.estimated_taker_fee_rate,                                                  
+       202             config.estimated_slippage_rate,                                                   
+       281 #: Bumped whenever the shape of ``BybitConfig.correlation_policy()`` changes.                 
+       284 CORRELATION_POLICY_SCHEMA_VERSION = "20260912_bybit_spot_correlation_policy_v1"               
+       287 def _correlation_threshold(env: Mapping[str, str]) -> Decimal:                                
+       288     value = _decimal(env, "BYBIT_CORRELATION_THRESHOLD", "0.85", "0")                         
+       292         raise ValueError("BYBIT_CORRELATION_THRESHOLD=above_maximum:1")                       
+       296 def _correlation_tf(env: Mapping[str, str]) -> str:                                           
+       297     raw = str(env.get("BYBIT_CORRELATION_TF", "60")).strip().upper()                          
+       300             "BYBIT_CORRELATION_TF=must_be_one_of:" + ",".join(BYBIT_KLINE_INTERVALS)          
+       334     estimated_taker_fee_rate: Decimal                                                         
+       335     estimated_slippage_rate: Decimal                                                          
+       350     correlation_enabled: bool = True                                                          
+       351     correlation_tf: str = "60"                                                                
+       352     correlation_lookback: int = 168                                                           
+       353     correlation_threshold: Decimal = Decimal("0.85")                                          
+       354     correlation_min_samples: int = 30                                                         
+       359     max_total_cost_r: Decimal = Decimal("0.24")                                               
+       360     cost_slippage_exit_multiplier: Decimal = Decimal("1.5")                                   
+       444             estimated_taker_fee_rate=_decimal(env, "BYBIT_ESTIMATED_TAKER_FEE_RATE", "0.001"),
+       445             estimated_slippage_rate=_decimal(env, "BYBIT_ESTIMATED_SLIPPAGE_RATE", "0.001"),  
+       457             correlation_enabled=_bool(env, "BYBIT_CORRELATION_ENABLED", True),                
+       458             correlation_tf=_correlation_tf(env),                                              
+       461             correlation_lookback=_integer(env, "BYBIT_CORRELATION_LOOKBACK", 168, 10),        
+       462             correlation_threshold=_correlation_threshold(env),                                
+       463             correlation_min_samples=_integer(env, "BYBIT_CORRELATION_MIN_SAMPLES", 30, 5),    
+       465             max_total_cost_r=_decimal(env, "BYBIT_MAX_TOTAL_COST_R", "0.24", "0.0001"),       
+       466             cost_slippage_exit_multiplier=_decimal(                                           
+       467                 env, "BYBIT_COST_SLIPPAGE_EXIT_MULTIPLIER", "1.5", "1"                        
+       471     def correlation_policy(self) -> dict[str, object]:                                        
+       480             "schema_version": CORRELATION_POLICY_SCHEMA_VERSION,                              
+       481             "enabled": bool(self.correlation_enabled and self.enabled),                       
+       482             "timeframe": self.correlation_tf,                                                 
+       483             "lookback_bars": self.correlation_lookback,                                       
+       484             "threshold": str(self.correlation_threshold),                                     
+       485             "min_samples": self.correlation_min_samples,
+[0m
+[0m$ [0mSelect-String -Path python\bybit_spot\*.py -Pattern "def manifest_row" | Select-Object Filename, LineNumber, Line
+Filename  LineNumber Line                                         
+--------  ---------- ----                                         
+models.py        105     def manifest_row(self) -> dict[str, Any]:
+[0m
+[0m$ [0mGet-ChildItem "MT5_PO3_Codex Include" | Select-Object Name, Length; Get-ChildItem python\tests\mql_sources.py | Select-Object FullName, Length
+Name                             Length
+----                             ------
+AIGateBridge.mqh                 172573
+BybitBridge.mqh                   26792
+Config.mqh                        39916
+Config.mqh.bak_20260904           27539
+ExecutionAdjustmentContract.mqh   16645
+FileBus.mqh                        8586
+FVG.mqh                           48418
+Indicators.mqh                     7237
+JsonLite.mqh                      19978
+MarketWatchScanner.mqh             5059
+PenaltyWatcher.mqh                53929
+PO3.mqh                           58838
+Risk.mqh                          57497
+StateStore.mqh                   161953
+TestOrderAdapter.mqh              20033
+TradeEngine.mqh                 1087815
+TradeEngine.mqh.bak_prefloor     870340
+Types.mqh                         41864
+                                   2778
+[0m
+[0mтЖТ [0mRead python/bybit_spot/models.py[90m [offset=60, limit=110][0m
+[0m
+[0m$ [0m(Get-Content "MT5_PO3_Codex Include\TradeEngine.mqh" | Measure-Object -Line).Lines; (Get-Content "MT5_PO3_Codex Include\BybitBridge.mqh" | Measure-Object -Line).Lines; (Get-Content "MT5_PO3_Codex Include\Types.mqh" | Measure-Object -Line).Lines; (Get-Content "MT5_PO3_Codex Include\Config.mqh" | Measure-Object -Line).Lines
+18256
+554
+1160
+736
+[0m
+[0mтЖТ [0mRead MT5_PO3_Codex Include/BybitBridge.mqh
+[0m
+[0m$ [0mSelect-String -Path "MT5_PO3_Codex Include\TradeEngine.mqh" -Pattern "_EstimateExecutionCosts|_TotalExecutionCostR|_CanonicalNetRewardAfterCostR|_ExecutionCostHardGate|_SpreadWithinLimits|_QueueCandidateGroup|_LogSetupReject|broker_cost_estimate|CostRates|_ComputeVolumeFeatures|_ApplyCorrelationFilter" | Select-Object LineNumber, Line | Format-Table -AutoSize -Wrap | Out-String -Width 250
+LineNumber Line                                                                                                                                
+---------- ----                                                                                                                                
+      1034    // new evidence.  [broker_cost_estimate] emitted 2,215 lines in one scan cycle --                                                
+      1159    void _LogSetupReject(const string symbol, const string stage, const string reason, const string detail="") {                     
+      3131          _LogSetupReject(p.symbol, stage, "exclusive_breaker_retest_virgin_strong_origin_only",                                     
+      3144       _LogSetupReject(check.symbol, "pre_execution_integrity", "exclusive_model_integrity_failed",                                  
+      3270    double _TotalExecutionCostR(const TradePlan &p) const {                                                                          
+      3274    double _CanonicalNetRewardAfterCostR(const TradePlan &p) const {                                                                 
+      3278       return gross_reward_r - _TotalExecutionCostR(p);                                                                              
+      3284       p.net_reward_after_cost_r = _CanonicalNetRewardAfterCostR(p);                                                                 
+      3296    bool _ExecutionCostHardGate(TradePlan &p, string &reason) {                                                                      
+      3298       double total_cost_r = _TotalExecutionCostR(p);                                                                                
+      3326          _LogSetupReject(p.symbol, stage, reason, p.taxonomy_mapping_failure_reason);                                               
+      3340          _LogSetupReject(p.symbol, stage, reason, detail);                                                                          
+      3343       if(!_ExecutionCostHardGate(p, reason)){                                                                                       
+      3344          _LogSetupReject(p.symbol, stage, reason,                                                                                   
+      3345                          "total_cost_r=" + DoubleToString(_TotalExecutionCostR(p), 4)                                               
+      3383       _LogSetupReject(p.symbol, "ai", "degraded_ai_response_non_trading", "fallback_reason=" + reason);                             
+      3478          _LogSetupReject(p.symbol, stage, reason, detail);                                                                          
+      3502          _LogSetupReject(p.symbol, stage, reason,                                                                                   
+      5366    void _EstimateExecutionCosts(TradePlan &p) {                                                                                     
+      5380          if(!m_bybit.CostRates(p.symbol, bybit_fee, bybit_slippage)){                                                               
+      5424       _JournalOnChange("broker_cost_estimate|" + p.symbol,                                                                          
+      5425                "[broker_cost_estimate] symbol=" + p.symbol                                                                          
+      5522       _EstimateExecutionCosts(p);                                                                                                   
+      5823       _LogSetupReject(p.symbol, "execution", reason,                                                                                
+      8665    bool _SpreadWithinLimits(const TradePlan &p, const double bid, const double ask,                                                 
+      8786       _LogSetupReject(p.symbol, "plan_price", reason,                                                                               
+     12327       _EstimateExecutionCosts(p);                                                                                                   
+     12413       _EstimateExecutionCosts(p);                                                                                                   
+     12558       double total_cost_r = _TotalExecutionCostR(p);                                                                                
+     12848          _LogSetupReject(staged.symbol, "decision_integrity", response_reason,                                                      
+     12854          _LogSetupReject(staged.symbol, "decision_integrity", "resolved_risk_multiplier_zero", "stage=watchlist");                  
+     12861          _LogSetupReject(staged.symbol, "decision_integrity", "candidate_hash_mismatch",                                            
+     12875          _LogSetupReject(p.symbol, "ai_target_validation", "ai_selected_synthetic_fallback_invalid", "stage=watchlist_precheck");   
+     12885          _LogSetupReject(p.symbol, "watchlist", "already_busy", "watchlist_size=" + IntegerToString(ArraySize(m_watchlist)));       
+     12890          _LogSetupReject(p.symbol, "watchlist", "global_position_busy", "open_positions=" + IntegerToString(_CountOpenPositions()));
+     12895          _LogSetupReject(p.symbol, "watchlist", "symbol_position_active", "");                                                      
+     12900          _LogSetupReject(p.symbol, "watchlist", "symbol_exposure_active", "");                                                      
+     12906          _LogSetupReject(p.symbol, "watchlist", sweep_reason, "source_story=" + _PO3StoryId(staged));                               
+     12916          _LogSetupReject(p.symbol, "ai_target_validation", target_validation_reason,                                                
+     12934          _LogSetupReject(p.symbol, "watchlist_precheck", precheck_reason,                                                           
+     12943          _LogSetupReject(staged.symbol, "decision_integrity", "execution_fingerprint_mismatch",                                     
+     13109             _LogSetupReject(selected.symbol, "bootstrap_precheck", deterministic_reason,                                            
+     13125    bool _QueueCandidateGroup(TradePlan &cands[]) {                                                                                  
+     13136          if(count > 0) _LogSetupReject(cands[0].symbol, "po3", "candidate_group_po3_normalization_failed",                          
+     13196          _LogSetupReject(cands[0].symbol, "ai", "tester_ai_cache_miss",                                                             
+     13218          _LogSetupReject(cands[0].symbol, "ai", "snapshot_missing",                                                                 
+     13241                _LogSetupReject(cands[0].symbol, "ai", "tester_ai_record_only",                                                      
+     13251                _LogSetupReject(cands[0].symbol, "ai", "ai_transport_error",                                                         
+     13285          _LogSetupReject(cands[0].symbol, "ai", send_fail_reason,                                                                   
+     15825       if(!_SpreadWithinLimits(p, bid, ask, planned_risk, spread_reason))                                                            
+     16008       if(!_SpreadWithinLimits(p, bid, ask, planned_risk, spread_reject_reason)){                                                    
+     16518          _LogSetupReject(p.symbol, "decision_integrity",                                                                            
+     16667          _LogSetupReject(p.symbol, "decision_integrity",                                                                            
+     17504          _QueueCandidateGroup(group);                                                                                               
+     17693          _LogSetupReject(base.symbol, "regime", regime_reason, "flow=" + flow_name);                                                
+     17703          _LogSetupReject(base.symbol, "fvg", miss_reason, FVGDiagSummary(fvg_diag) + " flow=" + flow_name);                         
+     17728                _LogSetupReject(base.symbol, reject_stage, reject_reason,                                                            
+     17766          _LogSetupReject(symbol, "continuation", cont_reason, "flow=micro_continuation_fvg");                                       
+     17778          _LogSetupReject(symbol, "failed_breakout", fail_reason, "flow=micro_failed_breakout_reclaim");                             
+     17788          _LogSetupReject(symbol, "scan", "symbol_not_eligible", "");                                                                
+     17793          _LogSetupReject(symbol, "scan", "symbol_busy", "");                                                                        
+     17813          _LogSetupReject(symbol, "po3", po3_stats.last_reject_reason,                                                               
+     17870          _LogSetupReject(symbol, "po3", "missing_required_ltf_structure",                                                           
+     17885          _LogSetupReject(symbol, "regime", regime_reason,                                                                           
+     17916          _LogSetupReject(symbol, "fvg", "no_fvg_candidates",                                                                        
+     17970                 _LogSetupReject(symbol, reject_stage, reject_reason,                                                                
+     18080                   _LogSetupReject(group_symbol, "ai_wait_timeout", "ai_wait_timeout_real_time",                                     
+     18191                   _LogSetupReject(group_symbol, "tester_ai_workflow", tester_live_wait_reject_reason,                               
+     18212                   _LogSetupReject(group_symbol, "ai_result_freshness", "ai_result_stale_in_tester",                                 
+     18240                      _LogSetupReject(group_symbol, "ai_wait_timeout", timeout_reason,                                               
+     18489                _LogSetupReject(group_symbol, "decision_integrity",                                                                  
+     18506                _LogSetupReject(group_symbol, "ai_target_arbitration", ai_target_reason,                                             
+     18534                _LogSetupReject(group_symbol, "decision_integrity", "execution_fingerprint_mismatch",                                
+     18585             _LogSetupReject(group_symbol, reject_stage, reject_reason,                                                              
+     18628             _LogSetupReject(p.symbol, "watchlist", "max_age_minutes",                                                               
+     18672                 _LogSetupReject(p.symbol, "watchlist", ote_reason,                                                                  
+     18690             _LogSetupReject(p.symbol, "watchlist", "confirm_timeout",                                                               
+     18724              _LogSetupReject(p.symbol, "watchlist", invalid_reason,                                                                 
+     18916                _LogSetupReject(p.symbol, "watchlist_execution_rebuild", p.execution_failure_class,                                  
+     18942                _LogSetupReject(p.symbol, "watchlist_execution_rebuild", structural_reason,                                          
+     18978                _LogSetupReject(sym, "pre_execution_integrity", "exclusive_model_integrity_failed",
+[0m

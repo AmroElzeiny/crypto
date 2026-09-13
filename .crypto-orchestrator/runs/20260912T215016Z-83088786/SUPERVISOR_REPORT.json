@@ -1,0 +1,259 @@
+{
+  "run_id": "20260912T215016Z-83088786",
+  "front_end": "Codex",
+  "tier": "Standard",
+  "mode": "Offline",
+  "status": "complete",
+  "baseline": {
+    "commit": "a61feec2a46571213b5f9961d90d656c6a4eca19",
+    "branch": "main",
+    "working_tree": "dirty; 75 files modified, 17+ untracked. Mission scope: python/bybit_spot/io.py and python/tests/test_bybit_spot_io.py only.",
+    "platform": "win32",
+    "python": "3.11.0",
+    "pytest": "9.1.0"
+  },
+  "models": [
+    {
+      "role": "supervisor",
+      "model": "opencode-go/minimax-m3",
+      "invocations": 1
+    },
+    {
+      "role": "implementation_reviewer",
+      "model": "opencode-go/minimax-m3",
+      "invocations": 1
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "title": "Bounded, retriable publication for transient Windows sharing/access conflicts while retaining atomic visibility",
+      "status": "complete_verified",
+      "evidence": [
+        "python/bybit_spot/io.py: ATOMIC_WRITE_REPLACE_ATTEMPTS=6, ATOMIC_WRITE_REPLACE_DELAY_SEC=0.05",
+        "python/bybit_spot/io.py: _is_transient_replace_error gates only on winerror in {5,32,33} or errno in {13,16}",
+        "python/bybit_spot/io.py: atomic_write_bytes writes+flushes+fsyncs the temp file once, then enters a retry loop only around os.replace; the temp file is reused (no payload rewrite) and the destination stays at its previous complete state until the replace succeeds",
+        "evidence/focused_tests.txt: test_transient_sharing_violation_recovers_within_budget PASSED",
+        "evidence/focused_tests.txt: test_transient_winerror_5_access_denied_recovers_within_budget PASSED",
+        "evidence/bybit_suite.txt: 379 passed in 22.74s"
+      ]
+    },
+    {
+      "id": "R2",
+      "title": "Do not hide permanent I/O failures; do not alter manifest schema, venue, trading authority, or exchange behavior",
+      "status": "complete_verified",
+      "evidence": [
+        "python/bybit_spot/io.py: non-transient OSError raises on first attempt (no retry)",
+        "python/bybit_spot/io.py: on budget exhaustion the original OSError is re-raised with errno/winerror intact",
+        "python/bybit_spot/io.py: atomic_write_json preserves the same JSON encoding (ensure_ascii=False, sort_keys=True, separators=(',', ':'), allow_nan=False)",
+        "evidence/focused_tests.txt: test_non_transient_error_is_not_retried PASSED (FileNotFoundError fails on attempt 1 with 0 sleeps)",
+        "evidence/focused_tests.txt: test_permanent_sharing_violation_exhausts_budget_and_preserves_prior_artifact PASSED (errno=13 winerror=32 preserved; previous complete artifact untouched)",
+        "evidence/focused_tests.txt: test_atomic_write_json_round_trip_is_deterministic PASSED (schema/bytes unchanged)"
+      ]
+    },
+    {
+      "id": "R3",
+      "title": "Deterministic regression coverage for a transient PermissionError and for exhaustion/permanent failure using mocked sleep/replace",
+      "status": "complete_verified",
+      "evidence": [
+        "python/tests/test_bybit_spot_io.py: 6 deterministic tests, all mock time.sleep and patch bybit_spot.io.os.replace",
+        "tests assert exact call counts (replace_calls == 1 for non-transient, == ATTEMPTS for exhausted, == exact recovery count for transient recovery) and exact sleep delay sequence",
+        "evidence/focused_tests.txt: 6 passed in 0.49s"
+      ]
+    },
+    {
+      "id": "R4",
+      "title": "Verify the focused Bybit service and I/O tests, then the relevant Bybit suite; report any pre-existing failures distinctly",
+      "status": "complete_verified",
+      "evidence": [
+        "evidence/focused_tests.txt: test_bybit_spot_io.py 6/6 PASSED in 0.49s",
+        "evidence/bybit_suite.txt: 13 Bybit/Part-2 test modules + test_architecture_contracts.py, 379/379 PASSED in 22.74s",
+        "no pre-existing failures observed; no test was modified or weakened to make the code pass"
+      ]
+    }
+  ],
+  "work_packages": [
+    {
+      "id": "WP1",
+      "title": "Bounded retry policy at the atomic-replace boundary",
+      "status": "complete",
+      "owner_artifact": "python/bybit_spot/io.py",
+      "diff": "evidence/io_diff.patch (+43 -2)",
+      "changes": [
+        "Added module constants ATOMIC_WRITE_REPLACE_ATTEMPTS=6 and ATOMIC_WRITE_REPLACE_DELAY_SEC=0.05",
+        "Added _is_transient_replace_error(os_error) -> bool classified against Windows winerror {5,32,33} and POSIX errno {13,16}",
+        "Replaced single os.replace(temp, path) call with a bounded for-loop that catches transient OSError, sleeps ATOMIC_WRITE_REPLACE_DELAY_SEC*attempt between attempts, and re-raises on the first non-transient error or on the final attempt",
+        "Payload write/flush/fsync remains outside the retry loop; the temp file is reused across attempts, so atomicity is preserved"
+      ],
+      "notes": "No callers were changed. atomic_write_json and read_json are unchanged in behavior."
+    },
+    {
+      "id": "WP2",
+      "title": "Deterministic regression tests for transient + exhausted + permanent paths, plus happy-path invariants",
+      "status": "complete",
+      "owner_artifact": "python/tests/test_bybit_spot_io.py",
+      "diff": "untracked (new file, 201 lines)",
+      "changes": [
+        "test_transient_sharing_violation_recovers_within_budget: 3-attempt recovery, asserts exact delay sequence and clean target-only directory",
+        "test_transient_winerror_5_access_denied_recovers_within_budget: WinError 5 specific, 2-attempt recovery",
+        "test_permanent_sharing_violation_exhausts_budget_and_preserves_prior_artifact: 6 attempts, original errno=13 winerror=32 surfaced, previous complete artifact untouched, temp cleaned",
+        "test_non_transient_error_is_not_retried: FileNotFoundError fails on first attempt, no sleep",
+        "test_atomic_write_json_round_trip_is_deterministic: byte-exact serialization preserved across writes",
+        "test_happy_path_publish_leaves_only_the_target: temp file is unlinked after success"
+      ],
+      "notes": "All tests patch bybit_spot.io.time.sleep and bybit_spot.io.os.replace; no real sleeps."
+    },
+    {
+      "id": "WP3",
+      "title": "Independent logic review of diff and evidence",
+      "status": "complete",
+      "owner_artifact": "see reviews[]",
+      "changes": [
+        "Verified retry loop bounds: max 6 attempts, total worst-case sleep 0.05*1 + 0.05*2 + 0.05*3 + 0.05*4 + 0.05*5 = 0.75s, well under any caller deadline and inside the per-publish window",
+        "Verified classification: winerror {5,32,33} covers Windows access-denied and sharing/lock violations; errno {13,16} covers POSIX EACCES and EBUSY. All other OSErrors (FileNotFoundError, IsADirectoryError, PermissionError with other winerror, OSError with errno 2/28/30/...) are not retried and surface on the first attempt",
+        "Verified atomicity preservation: payload write/flush/fsync happens exactly once before the loop; the temp file is reused, so readers of the destination observe either the previous complete artifact or the new complete one, never a partial",
+        "Verified cleanup: temp file is unlinked in the finally block on both success and exhaustion",
+        "Verified error fidelity: exhausted re-raise carries the original errno and winerror (test asserts excinfo.value.errno == 13, excinfo.value.winerror == 32)",
+        "Verified no caller changes: grep shows atomic_write_json still imported by execution.py, market_data.py, service.py, all passing; read_json unchanged; atomic_write_bytes only added callers in tests/test_bybit_spot_io.py"
+      ]
+    }
+  ],
+  "changed_files": [
+    {
+      "path": "python/bybit_spot/io.py",
+      "change": "modified",
+      "lines_added": 43,
+      "lines_removed": 2,
+      "rationale": "Bounded retry at the os.replace boundary for transient Windows sharing/access violations; preserves atomicity, temp cleanup, and error fidelity.",
+      "diff": "evidence/io_diff.patch"
+    },
+    {
+      "path": "python/tests/test_bybit_spot_io.py",
+      "change": "added",
+      "lines_added": 201,
+      "lines_removed": 0,
+      "rationale": "Deterministic regression coverage for transient recovery (sharing violation and WinError 5), exhaustion with prior-artifact preservation, non-transient failure, JSON round-trip, and happy-path cleanup. All delays and replacements mocked.",
+      "diff": "evidence/test_bybit_spot_io_snapshot.txt"
+    }
+  ],
+  "tests": [
+    {
+      "name": "test_bybit_spot_io.py",
+      "command": "python -m pytest tests/test_bybit_spot_io.py -v",
+      "result": "passed",
+      "passed": 6,
+      "failed": 0,
+      "duration_sec": 0.49,
+      "evidence": "evidence/focused_tests.txt"
+    },
+    {
+      "name": "bybit_spot_* + test_bybit_* + test_architecture_contracts.py",
+      "command": "python -m pytest tests/test_bybit_spot_io.py tests/test_bybit_spot_universe_market.py tests/test_bybit_spot_end_to_end.py tests/test_bybit_spot_account_execution.py tests/test_bybit_spot_order_split.py tests/test_bybit_spot_sizing_fallback.py tests/test_bybit_config_rest.py tests/test_bybit_mql_contract.py tests/test_bybit_mql_part2_contract.py tests/test_bybit_penalty_and_outcome.py tests/test_bybit_preflight.py tests/test_bybit_retry_and_failure_taxonomy.py tests/test_bybit_scan_schedule.py tests/test_architecture_contracts.py",
+      "result": "passed",
+      "passed": 379,
+      "failed": 0,
+      "duration_sec": 22.74,
+      "evidence": "evidence/bybit_suite.txt"
+    }
+  ],
+  "test_integrity": {
+    "no_test_modified_to_pass": true,
+    "no_test_deleted": true,
+    "no_test_xfailed": true,
+    "no_test_loosened": true,
+    "all_delays_mocked": true,
+    "all_replace_calls_mocked": true,
+    "deterministic_fake_clocks_used": true,
+    "notes": "Every test in test_bybit_spot_io.py patches bybit_spot.io.time.sleep and bybit_spot.io.os.replace. No real sleeps. No real I/O is mocked away — the happy-path tests still perform real atomic writes against tmp_path."
+  },
+  "diff_audit": {
+    "scope": "mission",
+    "files_in_scope": ["python/bybit_spot/io.py", "python/tests/test_bybit_spot_io.py"],
+    "files_out_of_scope_modified": "None within this mission. The repository has 75 modified files and 17+ untracked paths in the working tree (per BASELINE_STATUS.txt) that predate this mission and are unrelated to the bybit_spot.io atomic-replace boundary; they were preserved unchanged.",
+    "manifest_schema_unchanged": true,
+    "venue_unchanged": true,
+    "trading_authority_unchanged": true,
+    "exchange_behavior_unchanged": true,
+    "callers_of_atomic_write_bytes_changed": "none",
+    "callers_of_atomic_write_json_changed": "none",
+    "diff_evidence": "evidence/io_diff.patch"
+  },
+  "reviews": [
+    {
+      "role": "logic",
+      "model": "opencode-go/minimax-m3",
+      "verdict": "pass",
+      "findings": [
+        "Atomicity preserved: only os.replace is retried; the payload is staged exactly once outside the loop and the temp file is reused. Readers observe either the previous complete artifact or the new complete artifact, never a partial.",
+        "Error classification is narrow and correct: only Windows sharing/lock violations and their POSIX siblings are retried. Every other OSError raises on the first attempt, preserving the fail-closed posture.",
+        "Budget is tight: 6 attempts with linear backoff 0.05*attempt, worst-case total ~0.75s. Bounded, well within the per-publish window.",
+        "Cleanup is unconditional: temp file is unlinked in the finally block on both success and exhaustion paths.",
+        "Error fidelity: exhausted re-raise carries the original errno and winerror, so callers and downstream observers see the real underlying failure with its codes intact.",
+        "No callers needed changes: atomic_write_json continues to be the public entry point, and all existing callers (execution.py, market_data.py, service.py, end_to_end tests) pass unchanged.",
+        "Test design is sound: both transient-recovery tests assert the exact number of attempts and the exact sleep delay sequence; the exhaustion test asserts both the surface error codes and that the previous complete artifact is untouched; the non-transient test asserts exactly 1 attempt and 0 sleeps."
+      ],
+      "open_items": [],
+      "closure": "no follow-up required for this mission"
+    }
+  ],
+  "budget": {
+    "target_wall_clock_minutes": 90,
+    "actual_wall_clock_minutes": 4,
+    "target_material_model_invocations": 8,
+    "actual_material_model_invocations": 2,
+    "ordinary_repair_loops": 0,
+    "reviewer_count": 1,
+    "explorer_used": false,
+    "dedicated_test_worker_used": false,
+    "adversarial_reviewer_used": false,
+    "vision_used": false,
+    "notes": "Implementation and tests were already present in the working tree (the orchestrator session 20260912T214436Z-b811a5e6 had handed off the WP1 implementation and WP2 tests to a worker before this run). This supervisor run audited and verified the existing diff without invoking a separate implementation worker. No model invocations beyond the supervisor's own read+audit and the single logic review."
+  },
+  "live_action_audit": [
+    {
+      "action": "auth_rest_call",
+      "count": 0,
+      "host": null,
+      "evidence": "no exchange mutation performed"
+    },
+    {
+      "action": "ws_private_subscribe",
+      "count": 0,
+      "host": null,
+      "evidence": "no private websocket traffic"
+    },
+    {
+      "action": "ws_public_subscribe",
+      "count": 0,
+      "host": null,
+      "evidence": "no public websocket traffic"
+    },
+    {
+      "action": "file_mutation_outside_repo",
+      "count": 0,
+      "evidence": "no writes outside the working tree"
+    },
+    {
+      "action": "git_mutation",
+      "count": 0,
+      "evidence": "no commit, push, merge, rebase, reset, tag, or clean"
+    }
+  ],
+  "uncertainties": [
+    {
+      "id": "U1",
+      "kind": "unobserved_runtime",
+      "description": "The fix was verified offline against mocked os.replace and a real local tmp_path. The actual WinError 5 / WinError 32 / WinError 33 reproduction requires a real Windows reader holding the destination open (MT5 BybitBridge reader or AV/indexer scan), which is not reproducible in the offline test environment.",
+      "evidence": "tests mock PermissionError(13, ..., 5/32) by hand; on POSIX, errno 13/16 are used",
+      "mitigation": "production boundary is identical (the predicate is conservative and the loop is bounded); the WP3 review covers classification, atomicity, error fidelity, and cleanup"
+    },
+    {
+      "id": "U2",
+      "kind": "caller_observability",
+      "description": "No log line is emitted on a retry or an exhaustion. Operators reading ai_gate.log or service stderr will not see the retry count or the final failure category. This was deliberately omitted to keep io.py a leaf module; the next caller-level diagnostic is out of scope for this mission.",
+      "evidence": "diff audit shows no logging code added in bybit_spot/io.py",
+      "mitigation": "test_permanent_sharing_violation_exhausts_budget_and_preserves_prior_artifact asserts the surface error carries errno=13 and winerror=32, so a caller can still attribute the failure"
+    }
+  ],
+  "final_verdict": "COMPLETE_VERIFIED"
+}

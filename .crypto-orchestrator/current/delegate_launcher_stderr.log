@@ -1,0 +1,49 @@
+﻿powershell.exe : warning: in the working copy of 'CLAUDE.md', LF will be replaced by CRLF the next time Git touches it
+At line:1 char:377
++ ... ex\crypto'; & powershell -NoProfile -ExecutionPolicy Bypass -File "$r ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning: in the... Git touches it:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+warning: in the working copy of 'python/data/ai_decision_cache.jsonl', LF will be replaced by CRLF the next time Git 
+touches it
+warning: in the working copy of 'python/data/artifact_compatibility_report_latest.json', LF will be replaced by CRLF 
+the next time Git touches it
+warning: in the working copy of 'python/data/startup_policy_manifest_latest.json', LF will be replaced by CRLF the 
+next time Git touches it
+warning: in the working copy of 'python/data/unknown_setup_taxonomy.jsonl', LF will be replaced by CRLF the next time 
+Git touches it
+warning: in the working copy of 'python/logs/ai_request_response_fingerprints.jsonl', LF will be replaced by CRLF the 
+next time Git touches it
+warning: in the working copy of 'CLAUDE.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'python/data/ai_decision_cache.jsonl', LF will be replaced by CRLF the next time Git 
+touches it
+warning: in the working copy of 'python/data/artifact_compatibility_report_latest.json', LF will be replaced by CRLF 
+the next time Git touches it
+warning: in the working copy of 'python/data/startup_policy_manifest_latest.json', LF will be replaced by CRLF the 
+next time Git touches it
+warning: in the working copy of 'python/data/unknown_setup_taxonomy.jsonl', LF will be replaced by CRLF the next time 
+Git touches it
+warning: in the working copy of 'python/logs/ai_request_response_fingerprints.jsonl', LF will be replaced by CRLF the 
+next time Git touches it
+ERROR: missing required field: mode
+ERROR: missing required field: status
+ERROR: missing required field: models
+ERROR: missing required field: requirements
+ERROR: missing required field: work_packages
+ERROR: missing required field: test_integrity
+ERROR: missing required field: diff_audit
+ERROR: missing required field: reviews
+ERROR: missing required field: budget
+ERROR: missing required field: live_action_audit
+ERROR: missing required field: uncertainties
+ERROR: requirements must be a non-empty array
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\tools\crypto-orchestrator\delegate.ps1 : Supervisor 
+report failed validation. Evidence: 
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T233722Z-ca076524
+At C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\tools\crypto-orchestrator\delegate.ps1:207 char:5
++     Write-Error "Supervisor report failed validation. Evidence: $runD ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Write-Error], WriteErrorException
+    + FullyQualifiedErrorId : Microsoft.PowerShell.Commands.WriteErrorException,delegate.ps1
+ 

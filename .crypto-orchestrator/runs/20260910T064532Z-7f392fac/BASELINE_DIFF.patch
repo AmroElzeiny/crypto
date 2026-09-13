@@ -1,0 +1,3450 @@
+﻿diff --git a/CLAUDE.md b/CLAUDE.md
+index 73fb227..3bc471a 100644
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -2392,3 +2392,228 @@ compatible=true` on every request.
+   `authoritative_envelope_validation`, `response_written`.
+ - Do not treat `repeatability_status=UNAVAILABLE` as fatal by itself —
+   `repeatability_required_live=False` in the observed responses.
++
++## Personal engineering orchestration - MT5 to Bybit migration
++
++This section governs my personal coding workflow in this repository. It does not change production trading behavior by itself.
++
++### Default ownership
++
++For any task that may modify product code, tests, execution adapters, market-data adapters, strategy logic, risk logic, backtests, scripts, configuration examples, schemas, UI, or code-coupled documentation:
++
++1. Claude Code is the architect, scope owner, risk classifier, and final judge.
++2. OpenCode Go is the default implementation and verification workforce.
++3. Claude MUST NOT directly implement product-file changes before delegation.
++4. Claude MAY read/search the repository, inspect git history/diffs, run read-only diagnostics, author the allowed orchestration contracts, and independently verify the final evidence.
++5. Do not silently fall back to Claude implementation if OpenCode is unavailable.
++6. Claude shell is read/test/orchestration-only. Product mutations after a valid escalation must use Edit/Write so file-scoped authorization remains enforceable.
++7. Direct Claude product implementation is allowed only after a valid formal `ESCALATE_TO_CLAUDE`, a file-scoped takeover token, or an explicit user instruction to bypass delegation for that task.
++
++### Migration-awareness is mandatory
++
++This repository is transitioning from an MT5-origin system toward Bybit. Never infer runtime authority from filenames, comments, docs, or migration intent.
++
++Before planning any task touching market data, execution, positions, risk, symbols, orders, or backtests, determine from executable paths:
++
++- current strategy/decision owner;
++- current market-data owner;
++- current execution owner;
++- whether MT5 is active, legacy reference, duplicated, shadowed, or unreachable;
++- whether Bybit is active, partial, shadow, test-only, or planned;
++- any transitional dual-path behavior.
++
++Treat the shipped intended MT5 behavior as migration reference only where evidence shows it represents intended strategy semantics. Do not preserve an MT5 implementation accident merely because it is old.
++
++When migration boundaries are material, create:
++`.crypto-orchestrator/current/MIGRATION_CONTRACT.md`
++
++### Preferred migration boundary
++
++Do not force a rewrite merely to match a diagram, but prefer and protect the separation:
++
++Strategy / Decision Core
++-> exchange-neutral execution and market-data contracts
++-> MT5 legacy adapter and/or Bybit adapter
++
++Normalize exchange-specific symbol, quantity, precision, order-state, fill, time, fee/funding and account semantics at explicit boundaries. Keep strategy decisions independent of provider transport details unless the user explicitly requests a strategy change.
++
++### Exchange safety
++
++Default delegated exchange mode is `Offline`.
++
++The orchestrator supports only:
++- `Offline`
++- `Testnet`
++
++It intentionally has no automated `Live` mode.
++
++Never let an agent place, amend, cancel, or close a real mainnet order; change leverage, margin mode, position mode, collateral settings, API permissions; transfer or withdraw assets; or deploy/activate an automatic live trader.
++
++Do not read or print secret values. Agents may reason from variable names, documented schemas, and explicit set/unset checks only when the mission requires it.
++
++Testnet-mutating verification is permitted only when:
++1. the user explicitly requested testnet verification;
++2. Claude delegates with `-ExchangeMode Testnet`;
++3. MISSION.md contains the exact line `Testnet authorization: YES`;
++4. the worker proves the configured endpoint/environment is testnet before mutation;
++5. no mainnet credential/value is exposed in evidence.
++
++If a requirement can only be proven through a real-money/mainnet mutation, stop and mark it unverified or escalate. Never perform it automatically.
++
++### Bybit boundary invariants
++
++For Bybit work, verify current official API behavior whenever material; do not rely on stale memory.
++
++At minimum, inspect where relevant:
++- product `category` and symbol normalization;
++- instrument status;
++- `tickSize`, quantity step, minimum/maximum quantity and minimum notional/amount rules from current instrument metadata;
++- correct rounding direction and rejection behavior;
++- Spot vs derivatives quantity semantics;
++- one-way vs hedge mode and `positionIdx`;
++- open vs close side semantics and `reduceOnly`;
++- TP/SL and trigger-price behavior;
++- unique client/order correlation identifiers;
++- order acknowledgement vs order state vs execution/fill state;
++- partial and multiple fills;
++- fees, funding and realized-PnL effects;
++- retry, rate-limit and backoff behavior;
++- WebSocket reconnect, resubscription, sequence/deduplication and stale-state recovery;
++- server/UTC time and timestamp tolerance;
++- testnet vs mainnet separation.
++
++A successful HTTP response alone is not proof that an order lifecycle or fill path is correct.
++
++### Risk semantics may not drift silently
++
++During MT5 -> Bybit migration, do not silently change:
++- risk per trade;
++- exposure caps;
++- stop-distance meaning;
++- take-profit meaning;
++- position sizing;
++- leverage assumptions;
++- pyramiding/netting/hedging behavior;
++- close/partial-close semantics;
++- symbol value/contract-value assumptions.
++
++Any unavoidable semantic difference must be named, quantified where possible, tested, and approved as an intentional migration change.
++
++### Backtest integrity
++
++Do not optimize merely to improve historical return.
++
++When a task changes strategy/risk behavior:
++- identify whether the change is logic, bug fix, parameter tuning, or provider adaptation;
++- preserve a pre-change baseline;
++- use holdout/out-of-sample or equivalent evidence when optimization claims are made;
++- record changes in trade count, exposure, drawdown, fill assumptions, fees and funding;
++- do not weaken slippage/fee assumptions to manufacture parity.
++
++### Required mission workflow
++
++Before delegation:
++1. Read this CLAUDE.md and relevant repository instructions/contracts/tests. Read AGENTS.md if present.
++2. Refresh model knowledge if missing or older than 24 hours:
++   `powershell -ExecutionPolicy Bypass -File .\tools\crypto-orchestrator\refresh-models.ps1 -Quiet`
++3. Read:
++   - `.crypto-orchestrator/policy/ROUTING_POLICY.md`
++   - `.crypto-orchestrator/policy/EXCHANGE_SAFETY.md`
++   - `.crypto-orchestrator/policy/SECURITY_LIMITS.md`
++   - `.crypto-orchestrator/policy/MT5_BYBIT_MIGRATION_CONTRACT.md`
++   - `.crypto-orchestrator/models/LIVE_MODELS.md` when present
++   - `.crypto-orchestrator/models/LIVE_MODEL_RULES.md`
++4. Create `.crypto-orchestrator/current/MISSION.md`.
++5. For exchange/migration work, create `.crypto-orchestrator/current/MIGRATION_CONTRACT.md`.
++6. For visual/UI work, create `.crypto-orchestrator/current/UI_CONTRACT.md`.
++7. Divide work into 3-8 outcome-based work packages. The OpenCode supervisor owns microtask decomposition.
++8. Give every user requirement a stable requirement ID.
++9. Each package must include objective, runtime authority, allowed scope, forbidden changes, acceptance evidence, tests and escalation triggers.
++
++Delegate normal work with:
++`powershell -ExecutionPolicy Bypass -File .\tools\crypto-orchestrator\delegate.ps1 -MissionFile .\.crypto-orchestrator\current\MISSION.md -Tier Standard -ExchangeMode Offline`
++
++Use `-Tier Deep` for execution/risk migration, cross-system state, concurrency, persistent state, difficult provider behavior, or repeated worker failure.
++
++Use `-ExchangeMode Testnet` only under the explicit testnet rules above.
++
++### Model selection
++
++The live local OpenCode Go catalog is authority. Never invent a model or variant.
++
++Default role preferences are documented in `.crypto-orchestrator/models/ROLE_MODEL_MAP.md`, but availability must be checked live.
++
++Choose the cheapest model likely to finish correctly:
++- cheap repository mapping/search first;
++- fast worker for localized code;
++- strong coder for cross-file changes;
++- dedicated test/debug model for reproducer and regression work;
++- independent model family for review;
++- two independent reviewer families for high-risk exchange/risk work;
++- vision-capable reviewer only when visual correctness matters.
++
++Do not request a model effort/variant unless current local metadata confirms that exact variant.
++
++### Event-based supervision
++
++Claude must not supervise every worker turn.
++
++OpenCode supervisor owns execution between checkpoints and updates the run's `PROGRESS.json`.
++
++Claude re-enters only for:
++- architecture contradiction;
++- runtime-authority ambiguity that changes mission meaning;
++- scope expansion;
++- repeated meaningful failure;
++- conflicting executable evidence;
++- exchange/risk/live-account safety concern;
++- strategy-semantics change;
++- request to weaken/delete/skip tests;
++- dependency installation;
++- reviewer disagreement the cheap supervisor cannot resolve;
++- explicit `ESCALATE_TO_CLAUDE`.
++
++### Required evidence
++
++A completed delegated run must contain:
++- `.crypto-orchestrator/runs/<run>/SUPERVISOR_REPORT.json`
++- `.crypto-orchestrator/runs/<run>/SUPERVISOR_REPORT.md`
++
++Claude independently verifies the highest-risk claims and final diff. Do not accept model confidence as proof.
++
++For MT5 -> Bybit work, require evidence for:
++- current runtime authority;
++- migration/parity matrix;
++- symbol/category conversion;
++- quantity/precision/minimum rules;
++- position/open/close semantics;
++- order and fill lifecycle;
++- retry/idempotency/deduplication;
++- time and reconnect behavior;
++- risk integrity;
++- testnet/live separation;
++- test integrity;
++- backtest integrity where relevant;
++- independent reviewer findings.
++
++Every reviewer finding must be resolved, explicitly accepted as an unverified item, or escalated.
++
++### Takeover
++
++If the supervisor emits a valid `ESCALATION.json`, Claude may run:
++`powershell -ExecutionPolicy Bypass -File .\tools\crypto-orchestrator\grant-takeover.ps1`
++
++The token is temporary and file-scoped. After Claude resolves only the authorized files:
++`powershell -ExecutionPolicy Bypass -File .\tools\crypto-orchestrator\revoke-takeover.ps1`
++
++Then re-delegate testing/review before declaring completion.
++
++### Visual/UI work
++
++If a task has a visible UI component, Claude must reference the shipped UI instead of inventing a new design direction unless the user explicitly requests redesign.
++
++Create `.crypto-orchestrator/current/UI_CONTRACT.md` containing target route/component, shipped reference, exact breakpoints, states, typography, spacing, colors/tokens, responsive behavior, accessibility, interaction states and screenshot acceptance criteria.
++
++A visual pass requires real screenshots plus a vision-capable review. CSS inspection alone is not visual proof.
++
++Claude is the final judge, not the default executor.
+diff --git a/MT5_PO3_Codex Include/AIGateBridge.mqh b/MT5_PO3_Codex Include/AIGateBridge.mqh
+index c97e3c0..70105a3 100644
+--- a/MT5_PO3_Codex Include/AIGateBridge.mqh	
++++ b/MT5_PO3_Codex Include/AIGateBridge.mqh	
+@@ -65,6 +65,8 @@ private:
+    }
+ 
+    string _AccountTradeModeLabel() const {
++      if(InpExecutionVenue == PO3_EXECUTION_BYBIT)
++         return "bybit_spot_external_account_authority";
+       long mode = AccountInfoInteger(ACCOUNT_TRADE_MODE);
+       if(mode == ACCOUNT_TRADE_MODE_REAL) return "real";
+       if(mode == ACCOUNT_TRADE_MODE_DEMO) return "demo";
+@@ -979,7 +981,10 @@ public:
+    CAIGateBridge(CFileBus &bus){
+       m_bus=&bus;
+       m_next_allowed=0;
+-      m_session_id = IntegerToString((long)AccountInfoInteger(ACCOUNT_LOGIN)) + "_"
++      string session_scope = (InpExecutionVenue == PO3_EXECUTION_BYBIT
++                              ? "bybit_spot_magic_" + IntegerToString((long)InpMagicNumber)
++                              : IntegerToString((long)AccountInfoInteger(ACCOUNT_LOGIN)));
++      m_session_id = session_scope + "_"
+                      + IntegerToString((int)TimeLocal()) + "_" + IntegerToString((int)GetTickCount());
+       m_identity_frozen = false;
+       m_frozen_runtime_input_hash = "";
+diff --git a/MT5_PO3_Codex Include/BybitBridge.mqh b/MT5_PO3_Codex Include/BybitBridge.mqh
+index 022ffa0..44bcbff 100644
+--- a/MT5_PO3_Codex Include/BybitBridge.mqh	
++++ b/MT5_PO3_Codex Include/BybitBridge.mqh	
+@@ -20,6 +20,7 @@ private:
+    string   m_cache_symbols[];
+    long     m_cache_history_generation[];
+    long     m_cache_last_event_ms[];
++   long     m_cache_last_ticker_ms[];
+    bool     m_cache_ready[];
+    string   m_cache_reason[];
+ 
+@@ -31,11 +32,13 @@ private:
+       ArrayResize(m_cache_symbols, n+1);
+       ArrayResize(m_cache_history_generation, n+1);
+       ArrayResize(m_cache_last_event_ms, n+1);
++      ArrayResize(m_cache_last_ticker_ms, n+1);
+       ArrayResize(m_cache_ready, n+1);
+       ArrayResize(m_cache_reason, n+1);
+       m_cache_symbols[n] = symbol;
+       m_cache_history_generation[n] = -1;
+       m_cache_last_event_ms[n] = 0;
++      m_cache_last_ticker_ms[n] = 0;
+       m_cache_ready[n] = false;
+       m_cache_reason[n] = "not_synchronized";
+       return n;
+@@ -56,6 +59,13 @@ private:
+       return 12;
+    }
+ 
++   bool _FreshTimestamp(const long value_ms, const int max_age_sec) const {
++      long now_ms = (long)TimeGMT() * 1000;
++      long skew_ms = (long)MathMax(0, InpBybitClockSkewToleranceSec) * 1000;
++      if(value_ms <= 0 || value_ms - now_ms > skew_ms) return false;
++      return now_ms - value_ms <= (long)MathMax(1, max_age_sec) * 1000;
++   }
++
+    bool _ReadManifest(string &reason) {
+       reason = "";
+       string json = "";
+@@ -75,8 +85,7 @@ private:
+          return false;
+       }
+       long generated = (long)JsonGetNumber(json, "generated_at_ms", 0.0);
+-      long now_ms = (long)TimeGMT() * 1000;
+-      if(generated <= 0 || now_ms < generated || now_ms - generated > (long)MathMax(1, InpBybitManifestMaxAgeSec) * 1000){
++      if(!_FreshTimestamp(generated, InpBybitManifestMaxAgeSec)){
+          reason = "bybit_manifest_stale_or_clock_invalid";
+          return false;
+       }
+@@ -87,6 +96,7 @@ private:
+          for(int i=0; i<ArraySize(m_cache_symbols); i++){
+             m_cache_history_generation[i] = -1;
+             m_cache_last_event_ms[i] = 0;
++            m_cache_last_ticker_ms[i] = 0;
+             m_cache_ready[i] = false;
+             m_cache_reason[i] = "python_service_restarted";
+          }
+@@ -113,6 +123,10 @@ private:
+          reason = "bybit_symbol_metadata_incomplete";
+          return false;
+       }
++      if(symbol != "BYBIT_" + bybit){
++         reason = "bybit_canonical_symbol_mapping_invalid";
++         return false;
++      }
+       bool custom = false;
+       if(SymbolExist(symbol, custom) && !custom){
+          reason = "bybit_mapping_collides_with_broker_symbol";
+@@ -159,6 +173,7 @@ private:
+       if(h == INVALID_HANDLE){ reason = "history_file_missing"; return false; }
+       MqlRates rates[];
+       int count = 0;
++      long previous_epoch = 0;
+       while(!FileIsEnding(h)){
+          long epoch = (long)FileReadNumber(h);
+          double open = FileReadNumber(h);
+@@ -168,7 +183,10 @@ private:
+          long tick_volume = (long)FileReadNumber(h);
+          double real_volume = FileReadNumber(h);
+          FileReadNumber(h); // quote turnover remains in the Python manifest/feed metadata.
+-         if(epoch <= 0 || open <= 0.0 || high < MathMax(open, close) || low > MathMin(open, close) ||
++         if(epoch <= 0 || (epoch % 60) != 0 ||
++            (previous_epoch > 0 && epoch != previous_epoch + 60) ||
++            open <= 0.0 || high <= 0.0 || low <= 0.0 || close <= 0.0 ||
++            high < MathMax(open, close) || low > MathMin(open, close) ||
+             tick_volume < 0 || real_volume < 0.0){
+             FileClose(h);
+             reason = "history_row_invalid";
+@@ -185,11 +203,15 @@ private:
+          rates[count].tick_volume = tick_volume;
+          rates[count].real_volume = (long)MathFloor(real_volume);
+          rates[count].spread = 0;
++         previous_epoch = epoch;
+          count++;
+       }
+       FileClose(h);
+       if(count < 180000){ reason = "insufficient_history_for_strategy_timeframes"; return false; }
+-      int replaced = CustomRatesReplace(symbol, rates[0].time, rates[count-1].time, rates);
++      // Replace the complete custom-symbol series, not just the new file's
++      // window; otherwise bars from an older service generation can survive
++      // before/after the authoritative Bybit history.
++      int replaced = CustomRatesReplace(symbol, 0, D'3000.12.31 23:59:59', rates);
+       if(replaced != count){ reason = "custom_history_replace_incomplete"; return false; }
+       m_cache_history_generation[cache] = generation;
+       return true;
+@@ -220,15 +242,13 @@ private:
+       }
+       long event_ms = (long)JsonGetNumber(json, "last_event_ms", 0.0);
+       long ticker_ms = (long)JsonGetNumber(json, "last_ticker_ms", 0.0);
+-      long now_ms = (long)TimeGMT() * 1000;
+       long freshest_safe = MathMin(event_ms, ticker_ms);
+-      if(freshest_safe <= 0 || now_ms < freshest_safe ||
+-         now_ms - freshest_safe > (long)MathMax(1, InpBybitManifestMaxAgeSec) * 1000){
++      if(!_FreshTimestamp(freshest_safe, InpBybitManifestMaxAgeSec)){
+          reason = "live_market_data_stale_or_clock_invalid";
+          return false;
+       }
+       int cache = _CacheIndex(symbol, true);
+-      if(m_cache_last_event_ms[cache] > event_ms){
++      if(m_cache_last_event_ms[cache] > event_ms || m_cache_last_ticker_ms[cache] > ticker_ms){
+          reason = "live_market_update_out_of_order";
+          return false;
+       }
+@@ -237,7 +257,10 @@ private:
+       double last = JsonGetNumber(json, "last", 0.0);
+       string bar = JsonGetObject(json, "bar", "");
+       long start_ms = (long)JsonGetNumber(bar, "start_ms", 0.0);
+-      if(bid <= 0.0 || ask < bid || last <= 0.0 || start_ms <= 0 || (start_ms % 60000) != 0){
++      long now_ms = (long)TimeGMT() * 1000;
++      long skew_ms = (long)MathMax(0, InpBybitClockSkewToleranceSec) * 1000;
++      if(bid <= 0.0 || ask < bid || last <= 0.0 || start_ms <= 0 || (start_ms % 60000) != 0 ||
++         start_ms - now_ms > skew_ms || now_ms - start_ms > 120000){
+          reason = "live_market_prices_or_boundary_invalid";
+          return false;
+       }
+@@ -251,7 +274,8 @@ private:
+          rate[0].close = JsonGetNumber(bar, "close", 0.0);
+          double volume = JsonGetNumber(bar, "volume", 0.0);
+          double step = JsonGetNumber(item, "qty_step", 0.0);
+-         if(rate[0].open <= 0.0 || rate[0].high < MathMax(rate[0].open, rate[0].close) ||
++         if(rate[0].open <= 0.0 || rate[0].high <= 0.0 || rate[0].low <= 0.0 || rate[0].close <= 0.0 ||
++            rate[0].high < MathMax(rate[0].open, rate[0].close) ||
+             rate[0].low > MathMin(rate[0].open, rate[0].close) || volume < 0.0 || step <= 0.0){
+             reason = "live_market_bar_invalid";
+             return false;
+@@ -259,16 +283,21 @@ private:
+          rate[0].tick_volume = (long)MathMax(0.0, MathFloor(volume / step));
+          rate[0].real_volume = (long)MathMax(0.0, MathFloor(volume));
+          if(CustomRatesUpdate(symbol, rate) != 1){ reason = "custom_live_bar_update_failed"; return false; }
++         m_cache_last_event_ms[cache] = event_ms;
++      }
++      // Tickers move independently from the one-minute kline stream.  Always
++      // publish the newest executable quote even when the bar did not change.
++      if(ticker_ms > m_cache_last_ticker_ms[cache]){
+          MqlTick ticks[1];
+          ZeroMemory(ticks[0]);
+-         ticks[0].time_msc = event_ms;
+-         ticks[0].time = (datetime)(event_ms / 1000);
++         ticks[0].time_msc = ticker_ms;
++         ticks[0].time = (datetime)(ticker_ms / 1000);
+          ticks[0].bid = bid;
+          ticks[0].ask = ask;
+          ticks[0].last = last;
+          ticks[0].flags = TICK_FLAG_BID|TICK_FLAG_ASK|TICK_FLAG_LAST;
+          if(CustomTicksAdd(symbol, ticks) != 1){ reason = "custom_tick_update_failed"; return false; }
+-         m_cache_last_event_ms[cache] = event_ms;
++         m_cache_last_ticker_ms[cache] = ticker_ms;
+       }
+       return true;
+    }
+@@ -324,9 +353,7 @@ public:
+          return false;
+       }
+       long generated = (long)JsonGetNumber(json, "generated_at_ms", 0.0);
+-      long now_ms = (long)TimeGMT() * 1000;
+-      bool fresh = (generated > 0 && now_ms >= generated &&
+-                    now_ms - generated <= (long)MathMax(1, InpBybitManifestMaxAgeSec) * 1000);
++      bool fresh = _FreshTimestamp(generated, InpBybitManifestMaxAgeSec);
+       if(!fresh){
+          if(InpExecutionVenue == PO3_EXECUTION_BYBIT){
+             reason = "python_execution_venue_contract_stale";
+@@ -344,6 +371,13 @@ public:
+          reason = "bybit_category_must_be_spot";
+          return false;
+       }
++      if(selected == "BYBIT" &&
++         (JsonGetBool(json, "margin", true) ||
++          JsonGetBool(json, "borrowing", true) ||
++          JsonGetBool(json, "leverage", true))){
++         reason = "bybit_derivative_or_credit_authority_forbidden";
++         return false;
++      }
+       return true;
+    }
+ 
+diff --git a/MT5_PO3_Codex Include/Config.mqh b/MT5_PO3_Codex Include/Config.mqh
+index af3b109..5fa245c 100644
+--- a/MT5_PO3_Codex Include/Config.mqh	
++++ b/MT5_PO3_Codex Include/Config.mqh	
+@@ -47,6 +47,7 @@ const string REPEATABILITY_SCHEMA_VERSION = "20260718_provider_neutral_repeatabi
+ const string HIERARCHICAL_PRIOR_SCHEMA_VERSION = "20260717_hierarchical_prior_v1";
+ const string RISK_FACTOR_SCHEMA_VERSION = "20260717_risk_factor_v1";
+ const string COMMISSION_MODEL_SCHEMA_VERSION = "20260717_broker_cost_v1";
++const string BYBIT_SPOT_COST_MODEL_VERSION = "20260910_bybit_spot_manifest_cost_v1";
+ const string MANAGEMENT_SCHEMA_VERSION = "20260718_management_action_lifecycle_v4";
+ const string MANAGEMENT_EXPERIMENT_SCHEMA_VERSION = "20260717_management_experiment_v1";
+ const string MANAGEMENT_COUNTERFACTUAL_SCHEMA_VERSION = "20260717_management_counterfactual_v2";
+@@ -176,6 +177,7 @@ enum ENUM_PO3_EXECUTION_VENUE
+ // --- Scan / scheduling ---
+ input ENUM_PO3_EXECUTION_VENUE InpExecutionVenue = PO3_EXECUTION_MT5;
+ input int   InpBybitManifestMaxAgeSec = 10;
++input int   InpBybitClockSkewToleranceSec = 2;
+ input int   InpBybitExecutionRequestTtlSec = 120;
+ input ENUM_STRATEGY_MODE InpStrategyMode = STRATEGY_HYBRID;
+ input string InpStrategyPreset       = "swing_po3";
+diff --git a/MT5_PO3_Codex Include/MarketWatchScanner.mqh b/MT5_PO3_Codex Include/MarketWatchScanner.mqh
+index 91655c5..75ac341 100644
+--- a/MT5_PO3_Codex Include/MarketWatchScanner.mqh	
++++ b/MT5_PO3_Codex Include/MarketWatchScanner.mqh	
+@@ -133,7 +133,10 @@ public:
+       return (StringLen(symbol) > 0);
+    }
+ 
+-   bool Done() const { return (m_total>0 && m_idx>=m_total); }
++   // An empty fail-closed snapshot is still a completed scan.  Otherwise a
++   // transiently stale Bybit manifest would freeze the scanner forever and no
++   // later universe generation could be picked up.
++   bool Done() const { return (m_idx>=m_total); }
+ };
+ 
+ #endif
+diff --git a/MT5_PO3_Codex Include/TradeEngine.mqh b/MT5_PO3_Codex Include/TradeEngine.mqh
+index e593916..db7d052 100644
+--- a/MT5_PO3_Codex Include/TradeEngine.mqh	
++++ b/MT5_PO3_Codex Include/TradeEngine.mqh	
+@@ -4494,6 +4494,13 @@ private:
+    }
+ 
+    bool _ExtractFxPair(const string symbol, string &base, string &quote) const {
++      if(InpExecutionVenue == PO3_EXECUTION_BYBIT){
++         // The bridge is the single writer of custom-symbol currency metadata.
++         // Read those authoritative fields instead of trying to split a ticker.
++         base = SymbolInfoString(symbol, SYMBOL_CURRENCY_BASE);
++         quote = SymbolInfoString(symbol, SYMBOL_CURRENCY_PROFIT);
++         return (StringLen(base) > 0 && StringLen(quote) > 0);
++      }
+       string letters = _SymbolLetters(symbol);
+       if(StringLen(letters) < 6) return false;
+       base = StringSubstr(letters, 0, 3);
+@@ -4502,6 +4509,10 @@ private:
+    }
+ 
+    string _AssetClassForSymbol(const string symbol) const {
++      // In Bybit mode every scanned symbol is sourced from the authoritative
++      // Spot manifest.  Do not infer asset class from ticker substrings: doing
++      // so misclassifies less common coins as FX.
++      if(InpExecutionVenue == PO3_EXECUTION_BYBIT) return "crypto";
+       string value = symbol;
+       StringToUpper(value);
+       if(StringFind(value, "XAU") >= 0 || StringFind(value, "GOLD") >= 0 ||
+@@ -5388,7 +5399,9 @@ private:
+       p.estimated_cost_source = cost_source;
+       p.estimated_cost_sample_size = cost_samples;
+       p.estimated_cost_stressed_per_lot = stressed_cost_per_lot;
+-      p.commission_model_version = COMMISSION_MODEL_SCHEMA_VERSION;
++      p.commission_model_version = (InpExecutionVenue == PO3_EXECUTION_BYBIT
++                                    ? BYBIT_SPOT_COST_MODEL_VERSION
++                                    : COMMISSION_MODEL_SCHEMA_VERSION);
+       p.estimated_cost_price = spread + p.estimated_slippage_price;
+       double risk = MathAbs(p.entry_est - p.sl);
+       p.execution_cost_r = (risk > 0.0 ? spread / risk : 0.0);
+diff --git a/python/bybit_spot/account.py b/python/bybit_spot/account.py
+index ae5fa24..036a6ca 100644
+--- a/python/bybit_spot/account.py
++++ b/python/bybit_spot/account.py
+@@ -34,10 +34,14 @@ class BybitSpotAccount:
+             if not coin:
+                 continue
+             borrowed = max(dec(raw.get("borrowAmount")), dec(raw.get("spotBorrow")))
++            wallet_amount = dec(raw.get("walletBalance"))
++            locked_amount = dec(raw.get("locked"))
++            if wallet_amount < 0 or locked_amount < 0 or borrowed < 0:
++                raise SpotAccountError(f"wallet_amount_invalid:{coin}")
+             balance = Balance(
+                 coin=coin,
+-                wallet=dec(raw.get("walletBalance")),
+-                locked=dec(raw.get("locked")),
++                wallet=wallet_amount,
++                locked=locked_amount,
+                 borrowed=borrowed,
+             )
+             balances[coin] = balance
+@@ -48,17 +52,35 @@ class BybitSpotAccount:
+             self.reconciled = False
+             self.block_reason = "borrowed_assets_present:" + ",".join(sorted(borrowed_coins))
+             return
+-        for symbol in self.store.managed_symbols():
+-            if not symbol.endswith(self.quote):
++        managed_by_identity: dict[tuple[str, str], Decimal] = {}
++        symbol_base: dict[str, str] = {}
++        for row in self.store.managed_inventory_rows():
++            symbol = str(row["symbol"])
++            base = str(row["base_coin"]).upper()
++            if not base:
+                 self.reconciled = False
+-                self.block_reason = f"managed_symbol_quote_mismatch:{symbol}"
++                self.block_reason = f"managed_base_identity_missing:{symbol}"
+                 return
+-            base = symbol[: -len(self.quote)]
++            if symbol in symbol_base and symbol_base[symbol] != base:
++                self.reconciled = False
++                self.block_reason = f"managed_base_identity_conflict:{symbol}"
++                return
++            symbol_base[symbol] = base
++            key = (symbol, base)
++            managed_by_identity[key] = managed_by_identity.get(key, Decimal("0")) + dec(row["managed_open_qty"])
++        managed_by_base: dict[str, Decimal] = {}
++        symbols_by_base: dict[str, list[str]] = {}
++        for (symbol, base), managed in managed_by_identity.items():
++            managed_by_base[base] = managed_by_base.get(base, Decimal("0")) + managed
++            symbols_by_base.setdefault(base, []).append(symbol)
++        for base, managed in managed_by_base.items():
+             wallet_qty = balances.get(base, Balance(base, Decimal("0"), Decimal("0"), Decimal("0"))).wallet
+-            managed = self.store.managed_open_quantity(symbol)
+             if wallet_qty < managed:
+                 self.reconciled = False
+-                self.block_reason = f"wallet_below_managed_inventory:{symbol}"
++                self.block_reason = (
++                    "wallet_below_managed_inventory:"
++                    + ",".join(sorted(symbols_by_base[base]))
++                )
+                 return
+         self.reconciled = True
+         self.block_reason = ""
+@@ -123,7 +145,10 @@ class BybitSpotAccount:
+         desired *= risk_multiplier
+         if desired <= 0:
+             raise SpotAccountError("risk_budget_zero")
+-        cost_per_base = entry * (fee_rate + slippage_rate)
++        # Risk includes the entry and the adverse native-stop execution.  Quote
++        # affordability only reserves the BUY leg below; this term is for loss
++        # sizing, not an MT5 margin calculation.
++        cost_per_base = (entry + stop) * (fee_rate + slippage_rate)
+         loss_per_base = entry - stop + cost_per_base
+         if loss_per_base <= 0:
+             raise SpotAccountError("risk_per_base_invalid")
+@@ -140,11 +165,20 @@ class BybitSpotAccount:
+         return qty
+ 
+     def validate_sell(self, instrument: Instrument, quantity: Decimal) -> Decimal:
++        """Clamp a teardown quantity to the strategy-owned inventory.
++
++        The requested quantity is a ceiling: the only quantity that may leave
++        the wallet is identity-bound strategy inventory, floored to the
++        exchange step so base-asset dust can never be oversold.  A request
++        larger than inventory is clamped down; only a request that can resolve
++        to nothing sellable is rejected.
++        """
++
+         if quantity <= 0:
+             raise SpotAccountError("sell_quantity_invalid")
+         available = self.available_strategy_quantity(instrument)
+         qty = self._floor_step(min(quantity, available), instrument.qty_step)
+-        if qty <= 0 or qty > available:
++        if qty <= 0 or dec(min(quantity, available)) < instrument.min_qty:
+             raise SpotAccountError("sell_exceeds_strategy_inventory")
+         # Wallet can be larger due to unrelated holdings; that does not increase
+         # this limit. It may only reduce executable quantity if unexpectedly low.
+diff --git a/python/bybit_spot/config.py b/python/bybit_spot/config.py
+index 8fe6929..30aa6c8 100644
+--- a/python/bybit_spot/config.py
++++ b/python/bybit_spot/config.py
+@@ -15,6 +15,47 @@ class ExecutionVenue(str, Enum):
+     BYBIT = "BYBIT"
+ 
+ 
++class BybitEnvironment(str, Enum):
++    """The authoritative non-mainnet/mainnet selection.
++
++    ``demo`` is Bybit Demo Trading (private: demo hosts, public: mainnet hosts,
++    because Demo Trading publishes no public stream).  ``testnet`` is the
++    classic shared sandbox.  ``mainnet`` is real, operator-selected money.
++    """
++
++    DEMO = "demo"
++    TESTNET = "testnet"
++    MAINNET = "mainnet"
++
++    @property
++    def is_real_money(self) -> bool:
++        return self is BybitEnvironment.MAINNET
++
++    @property
++    def rest_url(self) -> str:
++        return {
++            BybitEnvironment.DEMO: "https://api-demo.bybit.com",
++            BybitEnvironment.TESTNET: "https://api-testnet.bybit.com",
++            BybitEnvironment.MAINNET: "https://api.bybit.com",
++        }[self]
++
++    @property
++    def private_ws_url(self) -> str:
++        return {
++            BybitEnvironment.DEMO: "wss://stream-demo.bybit.com/v5/private",
++            BybitEnvironment.TESTNET: "wss://stream-testnet.bybit.com/v5/private",
++            BybitEnvironment.MAINNET: "wss://stream.bybit.com/v5/private",
++        }[self]
++
++    @property
++    def public_ws_url(self) -> str:
++        # Demo Trading publishes no public stream; its public data is identical
++        # to mainnet and is intentionally read from the mainnet public host.
++        if self is BybitEnvironment.DEMO:
++            return "wss://stream.bybit.com/v5/public/spot"
++        return f"wss://{self.private_ws_url.split('//', 1)[1].rsplit('/', 1)[0]}/public/spot"
++
++
+ def _bool(env: Mapping[str, str], key: str, default: bool) -> bool:
+     raw = str(env.get(key, str(default))).strip().lower()
+     if raw in {"1", "true", "yes", "on"}:
+@@ -24,6 +65,77 @@ def _bool(env: Mapping[str, str], key: str, default: bool) -> bool:
+     raise ValueError(f"{key}=invalid_boolean")
+ 
+ 
++def _resolve_environment(env: Mapping[str, str]) -> BybitEnvironment:
++    """Resolve the three-way environment selection with mainnet fail-closed.
++
++    Resolution order:
++    1. ``BYBIT_ENV`` = demo | testnet | mainnet (authority when present).
++    2. Legacy ``BYBIT_TESTNET=true`` selects testnet; the legacy default when
++       both are unset remains testnet so existing deployments keep working.
++    3. A bare ``BYBIT_TESTNET=false`` resolved to live mainnet before this
++       contract existed; it now produces an explicit, actionable error.
++    ``mainnet`` additionally requires ``BYBIT_ALLOW_MAINNET=true``.
++    """
++
++    raw_env = str(env.get("BYBIT_ENV", "")).strip().lower()
++    if raw_env:
++        try:
++            environment = BybitEnvironment(raw_env)
++        except ValueError as exc:
++            raise ValueError(
++                "BYBIT_ENV=must_be_demo_or_testnet_or_mainnet"
++            ) from exc
++    else:
++        raw_legacy = str(env.get("BYBIT_TESTNET", "")).strip().lower()
++        if raw_legacy in {"0", "false", "no", "off"}:
++            raise ValueError(
++                "BYBIT_ENV_required:"
++                "BYBIT_TESTNET=false no longer resolves to mainnet;"
++                " set BYBIT_ENV=demo or BYBIT_ENV=testnet explicitly"
++            )
++        if raw_legacy:
++            if raw_legacy not in {"1", "true", "yes", "on"}:
++                raise ValueError("BYBIT_TESTNET=invalid_boolean")
++            environment = BybitEnvironment.TESTNET
++        else:
++            environment = BybitEnvironment.TESTNET
++    if environment is BybitEnvironment.MAINNET:
++        raw_allowed = str(env.get("BYBIT_ALLOW_MAINNET", "")).strip().lower()
++        if raw_allowed not in {"1", "true", "yes", "on"}:
++            raise ValueError(
++                "BYBIT_ALLOW_MAINNET=true is required to select BYBIT_ENV=mainnet"
++            )
++    return environment
++
++
++def startup_banner(config: "BybitConfig") -> str:
++    """Human-readable selection banner; the operator must see every URL."""
++
++    lines = [
++        (
++            "bybit_environment_resolved environment=%s rest_url=%s "
++            "public_ws_url=%s private_ws_url=%s"
++            % (
++                config.environment.value,
++                config.rest_url,
++                config.public_ws_url,
++                config.private_ws_url,
++            )
++        )
++    ]
++    if config.environment is BybitEnvironment.DEMO:
++        lines.append(
++            "bybit_demo_public_stream_split note=public_data_uses_mainnet_host"
++            " private_session_uses_demo_host"
++        )
++    if config.environment.is_real_money:
++        lines.append(
++            "bybit_mainnet_real_funds_at_risk environment=mainnet"
++            " mutation_authorized_by_operator_only"
++        )
++    return "\n".join(lines)
++
++
+ def _integer(env: Mapping[str, str], key: str, default: int, minimum: int) -> int:
+     try:
+         value = int(str(env.get(key, default)).strip())
+@@ -59,7 +171,7 @@ class BybitConfig:
+     venue: ExecutionVenue
+     api_key: str = field(repr=False)
+     api_secret: str = field(repr=False)
+-    testnet: bool
++    environment: BybitEnvironment
+     scan_enabled: bool
+     quote: str
+     top_gainers: int
+@@ -75,7 +187,6 @@ class BybitConfig:
+     poll_ms: int
+     estimated_taker_fee_rate: Decimal
+     estimated_slippage_rate: Decimal
+-    protection_verify_timeout_sec: int
+     max_open_trades: int
+     bus_root: Path
+     state_db: Path
+@@ -84,19 +195,23 @@ class BybitConfig:
+     def enabled(self) -> bool:
+         return self.venue is ExecutionVenue.BYBIT
+ 
++    @property
++    def testnet(self) -> bool:
++        """Legacy compatibility field; ``environment`` is the authority."""
++
++        return self.environment is BybitEnvironment.TESTNET
++
+     @property
+     def rest_url(self) -> str:
+-        return "https://api-testnet.bybit.com" if self.testnet else "https://api.bybit.com"
++        return self.environment.rest_url
+ 
+     @property
+     def public_ws_url(self) -> str:
+-        host = "stream-testnet.bybit.com" if self.testnet else "stream.bybit.com"
+-        return f"wss://{host}/v5/public/spot"
++        return self.environment.public_ws_url
+ 
+     @property
+     def private_ws_url(self) -> str:
+-        host = "stream-testnet.bybit.com" if self.testnet else "stream.bybit.com"
+-        return f"wss://{host}/v5/private"
++        return self.environment.private_ws_url
+ 
+     @classmethod
+     def from_env(
+@@ -129,16 +244,19 @@ class BybitConfig:
+         state_raw = str(env.get("BYBIT_STATE_DB", "")).strip()
+         state_db = Path(state_raw) if state_raw else bus_root / "bybit" / "state" / "bybit_spot.sqlite3"
+ 
++        environment = _resolve_environment(env)
++
+         api_key = str(env.get("BYBIT_API_KEY", "")).strip()
+         api_secret = str(env.get("BYBIT_API_SECRET", "")).strip()
+-        if venue is ExecutionVenue.BYBIT and (not api_key or not api_secret):
+-            raise ValueError("BYBIT_credentials_missing")
++        if venue is ExecutionVenue.BYBIT:
++            if not api_key or not api_secret:
++                raise ValueError("BYBIT_credentials_missing")
+ 
+         return cls(
+             venue=venue,
+             api_key=api_key,
+             api_secret=api_secret,
+-            testnet=_bool(env, "BYBIT_TESTNET", True),
++            environment=environment,
+             scan_enabled=_bool(env, "BYBIT_SCAN_ENABLED", True),
+             quote=quote,
+             top_gainers=_integer(env, "BYBIT_TOP_GAINERS", 10, 0),
+@@ -157,7 +275,6 @@ class BybitConfig:
+             poll_ms=_integer(env, "BYBIT_EXECUTION_POLL_MS", 250, 50),
+             estimated_taker_fee_rate=_decimal(env, "BYBIT_ESTIMATED_TAKER_FEE_RATE", "0.001"),
+             estimated_slippage_rate=_decimal(env, "BYBIT_ESTIMATED_SLIPPAGE_RATE", "0.001"),
+-            protection_verify_timeout_sec=_integer(env, "BYBIT_PROTECTION_VERIFY_TIMEOUT_SEC", 10, 1),
+             max_open_trades=_integer(env, "BYBIT_MAX_OPEN_TRADES", 55, 1),
+             bus_root=bus_root,
+             state_db=state_db,
+diff --git a/python/bybit_spot/connectivity.py b/python/bybit_spot/connectivity.py
+index d8253ba..70c0c4f 100644
+--- a/python/bybit_spot/connectivity.py
++++ b/python/bybit_spot/connectivity.py
+@@ -46,6 +46,7 @@ class ResilientWebSocket:
+         self._app_factory = app_factory
+         self._authenticated = not private
+         self._ever_connected = False
++        self._connected_this_run = False
+         self._ws: Any = None
+         self._topic_lock = threading.RLock()
+ 
+@@ -72,6 +73,7 @@ class ResilientWebSocket:
+             ws.send(json.dumps({"op": "auth", "args": [self.api_key, expires, signature]}))
+             return
+         self._send_subscriptions(ws)
++        self._connected_this_run = True
+         self.on_connected(True)
+         if self._ever_connected and self.on_reconnect:
+             self.on_reconnect()
+@@ -89,6 +91,7 @@ class ResilientWebSocket:
+             if payload.get("success") is True or int(payload.get("retCode", -1)) == 0:
+                 self._authenticated = True
+                 self._send_subscriptions(ws)
++                self._connected_this_run = True
+                 self.on_connected(True)
+                 if self._ever_connected and self.on_reconnect:
+                     self.on_reconnect()
+@@ -139,6 +142,7 @@ class ResilientWebSocket:
+         factory = self._app_factory or websocket.WebSocketApp
+         attempt = 0
+         while not stop_event.is_set():
++            self._connected_this_run = False
+             app = factory(
+                 self.url,
+                 on_open=self._on_open,
+@@ -155,6 +159,9 @@ class ResilientWebSocket:
+                 self._on_close(app)
+             if stop_event.is_set():
+                 break
++            if self._connected_this_run:
++                attempt = 0
+             delay = min(30.0, 0.5 * (2**min(attempt, 6))) + random.uniform(0, 0.25)
+             stop_event.wait(delay)
+-            attempt += 1
++            if not self._connected_this_run:
++                attempt += 1
+diff --git a/python/bybit_spot/execution.py b/python/bybit_spot/execution.py
+index d9f340c..355b969 100644
+--- a/python/bybit_spot/execution.py
++++ b/python/bybit_spot/execution.py
+@@ -43,7 +43,10 @@ class BybitSpotExecutionAdapter:
+ 
+     SCHEMA_VERSION = "bybit_spot_execution_request_v1"
+     RESPONSE_SCHEMA_VERSION = "bybit_spot_execution_response_v1"
+-    PROTECTION_TOLERANCE_STEPS = Decimal("0.51")
++    # A base-denominated entry fee can leave less than one tradable quantity
++    # step. Such dust cannot be protected or sold independently, so the exact
++    # exchange step is the only tolerated protection/closure difference.
++    PROTECTION_TOLERANCE_STEPS = Decimal("0.999999999")
+     FORBIDDEN_FIELDS = {
+         "leverage",
+         "margin",
+@@ -56,6 +59,16 @@ class BybitSpotExecutionAdapter:
+         "closeOnTrigger",
+         "liquidation_price",
+         "hedge_mode",
++        "isLeverage",
++    }
++    DUPLICATE_REQUEST_CODES = {10014, 110072, "10014", "110072"}
++    PROTECTION_ONLY_AMBIGUITY_REASONS = {
++        "protection_quantity_below_managed_inventory",
++        "active_entry_missing_native_protection",
++    }
++    TERMINAL_AMBIGUITY_REASONS = {
++        "exit_exceeds_managed_inventory",
++        "execution_side_identity_mismatch",
+     }
+ 
+     def __init__(
+@@ -83,6 +96,35 @@ class BybitSpotExecutionAdapter:
+         self.private_connected = False
+         self.reconciliation_complete = False
+         self.reconciliation_reason = "startup_reconciliation_required"
++        # Reasons observed through the private stream that a later event of the
++        # same pair may legitimately resolve (for example an order update that
++        # announces a fill before its execution event is delivered).  They are
++        # never persisted into the trade ledger; only the authoritative
++        # reconcile() may persist or clear order-ledger gaps.
++        self._transient_event_reasons: set[str] = set()
++        # Poisons that only a new authoritative reconcile() can clear (ambiguous
++        # submissions, identity-bound orphans already proven by live state).
++        self._reconciliation_required_reasons: set[str] = set()
++
++    def _await_execution_event(self, reason: str) -> None:
++        """Treat a reported-ahead exec as an awaited event, not as ledger failure."""
++
++        self._transient_event_reasons.add(reason)
++        self.reconciliation_complete = False
++        self.reconciliation_reason = reason
++
++    def _release_transient_reasons_if_resolved(self) -> None:
++        if not self._transient_event_reasons:
++            return
++        if (
++            self.private_connected
++            and self.account.reconciled
++            and not self.store.has_ambiguity()
++            and not self._reconciliation_required_reasons
++        ):
++            self._transient_event_reasons.clear()
++            self.reconciliation_complete = True
++            self.reconciliation_reason = ""
+ 
+     def set_private_connected(self, connected: bool) -> None:
+         self.private_connected = connected
+@@ -91,7 +133,20 @@ class BybitSpotExecutionAdapter:
+             self.reconciliation_reason = "private_websocket_disconnected"
+ 
+     def _validate_request(self, request: Mapping[str, Any]) -> tuple[Instrument, str]:
+-        forbidden = sorted(self.FORBIDDEN_FIELDS.intersection(request))
++        def forbidden_keys(value: Any) -> set[str]:
++            if isinstance(value, Mapping):
++                found = {str(key) for key in value if str(key) in self.FORBIDDEN_FIELDS}
++                for child in value.values():
++                    found.update(forbidden_keys(child))
++                return found
++            if isinstance(value, (list, tuple)):
++                found: set[str] = set()
++                for child in value:
++                    found.update(forbidden_keys(child))
++                return found
++            return set()
++
++        forbidden = sorted(forbidden_keys(request))
+         if forbidden:
+             raise ExecutionRejected("derivative_or_margin_fields_forbidden:" + ",".join(forbidden))
+         if request.get("schema_version") != self.SCHEMA_VERSION:
+@@ -116,6 +171,8 @@ class BybitSpotExecutionAdapter:
+         entry, stop, target = dec(request.get("entry")), dec(request.get("stop_loss")), dec(request.get("take_profit"))
+         if entry <= 0 or stop <= 0 or target <= 0 or not (stop < entry < target):
+             raise ExecutionRejected("spot_buy_protection_geometry_invalid")
++        if any(value % instrument.tick_size for value in (entry, stop, target)):
++            raise ExecutionRejected("entry_or_protection_price_tick_invalid")
+         try:
+             expires = int(request.get("expires_at_ms", 0))
+         except (TypeError, ValueError) as exc:
+@@ -137,12 +194,12 @@ class BybitSpotExecutionAdapter:
+             if component <= 0 or component > 1:
+                 raise ExecutionRejected("risk_multiplier_out_of_range")
+             multiplier *= component
+-        return (
+-            dec(raw.get("money")),
+-            dec(raw.get("percent")),
+-            dec(raw.get("max_percent")),
+-            multiplier,
+-        )
++        money = dec(raw.get("money"))
++        percent = dec(raw.get("percent"))
++        max_percent = dec(raw.get("max_percent"))
++        if money < 0 or percent < 0 or max_percent <= 0:
++            raise ExecutionRejected("risk_budget_contract_invalid")
++        return money, percent, max_percent, multiplier
+ 
+     def _find_order(self, order_link_id: str) -> dict[str, Any] | None:
+         for row in self.rest.open_orders():
+@@ -153,6 +210,38 @@ class BybitSpotExecutionAdapter:
+                 return row
+         return None
+ 
++    def _recover_submission_or_raise(self, execution_id: str, order_link_id: str) -> None:
++        """Resolve an uncertain create using its deterministic exchange identity."""
++
++        lookup_error: Exception | None = None
++        try:
++            recovered = self._find_order(order_link_id)
++        except Exception as exc:  # A failed lookup can never prove rejection.
++            recovered = None
++            lookup_error = exc
++        if recovered is not None:
++            self.on_order(recovered)
++            trade = self.store.trade(execution_id)
++            fill_observed = dec(recovered.get("cumExecQty")) > 0 or str(
++                recovered.get("orderStatus", "")
++            ) in {"Filled", "PartiallyFilled", "PartiallyFilledCanceled"}
++            if (
++                not fill_observed
++                and trade is not None
++                and str(trade["reconciliation_state"]) != "AMBIGUOUS"
++            ):
++                return
++        self.store.update_trade(
++            execution_id,
++            status="AMBIGUOUS_SUBMISSION",
++            reconciliation_state="AMBIGUOUS",
++            ambiguity_reason="rest_timeout_order_presence_unknown",
++        )
++        self._reconciliation_required_reasons.add("rest_timeout_order_presence_unknown")
++        self.reconciliation_complete = False
++        self.reconciliation_reason = "ambiguous_submission_requires_execution_reconciliation"
++        raise ExecutionAmbiguous("rest_submission_ambiguous_reconciliation_required") from lookup_error
++
+     def submit_approved_plan(self, request: Mapping[str, Any]) -> dict[str, Any]:
+         instrument, order_type = self._validate_request(request)
+         if not self.private_connected:
+@@ -229,6 +318,7 @@ class BybitSpotExecutionAdapter:
+         payload = {
+             "category": "spot",
+             "symbol": instrument.symbol,
++            "isLeverage": 0,
+             "side": "Buy",
+             "orderType": "Limit",
+             "qty": str(qty),
+@@ -252,7 +342,7 @@ class BybitSpotExecutionAdapter:
+             self.store.upsert_order(execution_id, "entry", order_record)
+             self.store.update_trade(execution_id, status="REST_ACK", entry_order_id=order_id)
+         except BybitAPIError as exc:
+-            if not exc.retryable:
++            if not exc.retryable and exc.code not in self.DUPLICATE_REQUEST_CODES:
+                 self.store.update_trade(
+                     execution_id,
+                     status="REJECTED",
+@@ -261,30 +351,12 @@ class BybitSpotExecutionAdapter:
+                     ambiguity_reason="",
+                 )
+                 raise ExecutionRejected(f"bybit_order_rejected:{exc.code}") from exc
+-            recovered = self._find_order(entry_link)
+-            if recovered is None:
+-                self.store.update_trade(
+-                    execution_id,
+-                    status="AMBIGUOUS_SUBMISSION",
+-                    reconciliation_state="AMBIGUOUS",
+-                    ambiguity_reason="rest_timeout_order_presence_unknown",
+-                )
+-                raise ExecutionAmbiguous("rest_submission_ambiguous_reconciliation_required")
+-            self.on_order(recovered)
++            self._recover_submission_or_raise(execution_id, entry_link)
+         except (BybitDeadlineExceeded, OSError):
+             # REST acceptance is not fill authority, but a timeout also is not a
+             # rejection. Reconcile the deterministic orderLinkId before allowing
+             # any caller retry to create another economic request.
+-            recovered = self._find_order(entry_link)
+-            if recovered is None:
+-                self.store.update_trade(
+-                    execution_id,
+-                    status="AMBIGUOUS_SUBMISSION",
+-                    reconciliation_state="AMBIGUOUS",
+-                    ambiguity_reason="rest_timeout_order_presence_unknown",
+-                )
+-                raise ExecutionAmbiguous("rest_submission_ambiguous_reconciliation_required")
+-            self.on_order(recovered)
++            self._recover_submission_or_raise(execution_id, entry_link)
+         trade = self.store.trade(execution_id)
+         assert trade is not None
+         response = self._response(trade, idempotent=False)
+@@ -309,8 +381,10 @@ class BybitSpotExecutionAdapter:
+ 
+     def _role_for_order(self, trade: Mapping[str, Any], raw: Mapping[str, Any]) -> str:
+         link = str(raw.get("orderLinkId", ""))
+-        if link == trade["entry_order_link"]:
+-            return "entry"
++        order_id = str(raw.get("orderId", ""))
++        existing_role = self.store.order_role(link, order_id)
++        if existing_role:
++            return existing_role
+         if link == trade["tp_order_link"]:
+             return "tp"
+         if link == trade["sl_order_link"]:
+@@ -320,56 +394,113 @@ class BybitSpotExecutionAdapter:
+             return "tp"
+         if "stoploss" in kind or str(raw.get("ocoTriggerBy", "")) == "OcoTriggerBySl":
+             return "sl"
+-        return "protective" if str(raw.get("parentOrderLinkId", "")) == trade["entry_order_link"] else "entry"
++        order_filter = str(raw.get("orderFilter", "")).lower()
++        if (
++            "oco" in kind
++            or order_filter in {"ocoorder", "bidirectionaltpslorder", "tpslorder"}
++            or str(raw.get("parentOrderLinkId", "")) == trade["entry_order_link"]
++        ):
++            return "protective"
++        if link == trade["entry_order_link"]:
++            return "entry"
++        return "exit" if str(raw.get("side", "")) == "Sell" else "entry"
+ 
+     def on_order(self, raw: Mapping[str, Any]) -> bool:
+         order_link = str(raw.get("orderLinkId", ""))
+         order_id = str(raw.get("orderId", ""))
+         parent = str(raw.get("parentOrderLinkId", ""))
++        if str(raw.get("category", "spot")) != "spot":
++            return False
++        if str(raw.get("isLeverage", "0")).lower() not in {"", "0", "false"}:
++            if order_link.startswith("p3") or parent.startswith("p3"):
++                self.reconciliation_complete = False
++                self.reconciliation_reason = "strategy_order_reported_as_leveraged"
++            return False
+         trade = self.store.trade_for_order(order_link, order_id)
+         if trade is None and parent:
+             trade = self.store.trade_for_order(parent)
+         if trade is None:
+-            if order_link.startswith("p3") or parent.startswith("p3"):
++            symbol_managed = str(raw.get("symbol", "")) in self.store.managed_symbols()
++            protection_like = (
++                str(raw.get("side", "")) == "Sell"
++                or "tpsl" in str(raw.get("orderFilter", "")).lower()
++                or "oco" in str(raw.get("orderFilter", "")).lower()
++                or bool(str(raw.get("stopOrderType", "")))
++            )
++            if order_link.startswith("p3") or parent.startswith("p3") or (symbol_managed and protection_like):
+                 self.store.set_service_state("orphan_order", order_link or order_id)
++                self._reconciliation_required_reasons.add("identity_bound_orphan_order")
+                 self.reconciliation_complete = False
+                 self.reconciliation_reason = "identity_bound_orphan_order"
+             return False
+         role = self._role_for_order(trade, raw)
+         mutable = dict(raw)
+-        if not order_link:
++        if not order_link or (role != "entry" and order_link == str(trade["entry_order_link"])):
+             # Exchange-created attached children may omit a client ID. Bind the
+             # immutable exchange order ID under the deterministic expected role.
+-            mutable["orderLinkId"] = str(trade["tp_order_link"] if role == "tp" else trade["sl_order_link"])
++            if role == "tp":
++                mutable["orderLinkId"] = str(trade["tp_order_link"])
++            elif role == "sl":
++                mutable["orderLinkId"] = str(trade["sl_order_link"])
++            else:
++                mutable["orderLinkId"] = _order_link(
++                    "o", f"{trade['execution_id']}|{order_id}"
++                )
+         self.store.upsert_order(str(trade["execution_id"]), role, mutable)
+-        fields: dict[str, Any] = {"status": str(raw.get("orderStatus", trade["status"]))}
+-        if role == "entry" and order_id:
+-            fields["entry_order_id"] = order_id
++        fields: dict[str, Any] = {}
++        if role == "entry":
++            terminal_trade = (
++                dec(trade["managed_open_qty"]) <= 0
++                and str(trade["status"]) in {"CLOSED", "OVERSELL_AMBIGUOUS"}
++            )
++            if not terminal_trade:
++                fields["status"] = str(raw.get("orderStatus", trade["status"]))
++            if order_id:
++                fields["entry_order_id"] = order_id
+         elif role == "tp" and order_id:
+             fields["tp_order_id"] = order_id
+         elif role == "sl" and order_id:
+             fields["sl_order_id"] = order_id
+-        self.store.update_trade(str(trade["execution_id"]), **fields)
++        if fields:
++            self.store.update_trade(str(trade["execution_id"]), **fields)
+         if role == "entry" and str(raw.get("orderStatus", "")) in ACTIVE_ORDER_STATES:
+             if dec(raw.get("takeProfit")) <= 0 or dec(raw.get("stopLoss")) <= 0:
+                 self.store.block_trade(str(trade["execution_id"]), "active_entry_missing_native_protection")
+                 self.reconciliation_complete = False
+                 self.reconciliation_reason = "active_entry_missing_native_protection"
+                 return False
+-        self.verify_protection(str(trade["execution_id"]))
+-        if role in {"tp", "sl"} and str(raw.get("orderStatus", "")) == "Filled":
++        self._private_stream_protection_check(str(trade["execution_id"]))
++        if (
++            role in {"tp", "sl"}
++            and str(raw.get("orderStatus", "")) == "Filled"
++            and self._managed_inventory_closed(str(trade["execution_id"]))
++        ):
+             self._cancel_sibling(str(trade["execution_id"]), role)
+         return True
+ 
+     def on_execution(self, raw: Mapping[str, Any]) -> bool:
+-        recorded, role = self.store.record_execution(raw)
++        if str(raw.get("category", "spot")) != "spot":
++            return False
++        if str(raw.get("isLeverage", "0")).lower() not in {"", "0", "false"}:
++            if str(raw.get("orderLinkId", "")).startswith("p3"):
++                self.reconciliation_complete = False
++                self.reconciliation_reason = "strategy_execution_reported_as_leveraged"
++            return False
++        try:
++            recorded, role = self.store.record_execution(raw)
++        except (TypeError, ValueError):
++            self.reconciliation_complete = False
++            self.reconciliation_reason = "invalid_execution_event"
++            return False
+         if not recorded:
++            affects_managed_symbol = str(raw.get("symbol", "")) in self.store.managed_symbols()
+             if role == "orphan_execution" and (
+-                str(raw.get("orderLinkId", "")).startswith("p3")
++                str(raw.get("orderLinkId", "")).startswith("p3") or affects_managed_symbol
+             ):
+                 self.store.set_service_state("orphan_execution", str(raw.get("execId", "")))
++                self._reconciliation_required_reasons.add("unbound_execution_on_managed_symbol")
+                 self.reconciliation_complete = False
+-                self.reconciliation_reason = "identity_bound_orphan_execution"
++                self.reconciliation_reason = "unbound_execution_on_managed_symbol"
+             return False
+         if role in {"oversell", "side_mismatch"}:
+             self.reconciliation_complete = False
+@@ -380,18 +511,129 @@ class BybitSpotExecutionAdapter:
+             return True
+         trade = self.store.trade_for_order(str(raw.get("orderLinkId", "")), str(raw.get("orderId", "")))
+         if trade:
+-            self.verify_protection(str(trade["execution_id"]))
+-            if role in {"tp", "sl"}:
++            self._private_stream_protection_check(str(trade["execution_id"]))
++            if role in {"tp", "sl"} and self._managed_inventory_closed(str(trade["execution_id"])):
+                 self._cancel_sibling(str(trade["execution_id"]), role)
+         return True
+ 
++    def _managed_inventory_closed(self, execution_id: str) -> bool:
++        trade = self.store.trade(execution_id)
++        if trade is None:
++            return False
++        instrument = self.instruments.get(str(trade["symbol"]))
++        if instrument is None:
++            return False
++        tolerance = instrument.qty_step * self.PROTECTION_TOLERANCE_STEPS
++        return dec(trade["managed_open_qty"]) <= tolerance
++
++    @staticmethod
++    def _protection_order_filter(row: Mapping[str, Any]) -> str:
++        try:
++            raw = json.loads(str(row.get("raw_json", "{}")))
++        except json.JSONDecodeError:
++            raw = {}
++        candidate = str(raw.get("orderFilter", ""))
++        if candidate in {"tpslOrder", "OcoOrder", "BidirectionalTpslOrder"}:
++            return candidate
++        return "OcoOrder" if "oco" in str(raw.get("stopOrderType", "")).lower() else "tpslOrder"
++
++    def _cancel_duplicate_protection(
++        self,
++        trade: Mapping[str, Any],
++        role: str,
++        rows: list[Mapping[str, Any]],
++    ) -> None:
++        expected_link = str(trade.get(f"{role}_order_link", "")) if role in {"tp", "sl"} else ""
++        expected_id = str(trade.get(f"{role}_order_id", "")) if role in {"tp", "sl"} else ""
++        keep = max(
++            rows,
++            key=lambda row: (
++                str(row.get("order_link_id", "")) == expected_link,
++                bool(expected_id) and str(row.get("order_id", "")) == expected_id,
++                dec(row.get("qty")),
++                -int(row.get("updated_ms", 0)),
++            ),
++        )
++        for row in rows:
++            if row is keep:
++                continue
++            self._request_cancel_protection_row(trade, row)
++
++    def _request_cancel_protection_row(
++        self, trade: Mapping[str, Any], row: Mapping[str, Any]
++    ) -> bool:
++        try:
++            self.rest.cancel_spot_order(
++                {
++                    "category": "spot",
++                    "symbol": trade["symbol"],
++                    "orderId": row.get("order_id") or None,
++                    "orderLinkId": row.get("order_link_id") if not row.get("order_id") else None,
++                    "orderFilter": self._protection_order_filter(row),
++                }
++            )
++            return True
++        except (BybitAPIError, BybitDeadlineExceeded, OSError):
++            # The trade remains ambiguous either way; reconciliation will
++            # confirm whether the requested cancellation actually happened.
++            return False
++
+     def verify_protection(self, execution_id: str) -> bool:
++        return self._verify_protection(execution_id, streaming=False)
++
++    def _private_stream_protection_check(self, execution_id: str) -> bool:
++        return self._verify_protection(execution_id, streaming=True)
++
++    def _verify_protection(self, execution_id: str, *, streaming: bool) -> bool:
+         trade = self.store.trade(execution_id)
+         if trade is None:
+             return False
+         managed = dec(trade["managed_open_qty"])
+         rows = self.store.order_rows(execution_id)
+         entry_rows = [row for row in rows if row["role"] == "entry"]
++        tp_rows = [row for row in rows if row["role"] == "tp" and row["status"] in ACTIVE_ORDER_STATES]
++        sl_rows = [row for row in rows if row["role"] == "sl" and row["status"] in ACTIVE_ORDER_STATES]
++        oco_rows = [
++            row for row in rows if row["role"] == "protective" and row["status"] in ACTIVE_ORDER_STATES
++        ]
++        instrument = self.instruments.get(str(trade["symbol"]))
++        if instrument is None:
++            self.store.block_trade(execution_id, "instrument_metadata_missing_during_reconciliation")
++            self.reconciliation_complete = False
++            self.reconciliation_reason = "instrument_metadata_missing_during_reconciliation"
++            return False
++        execution_tolerance = instrument.qty_step * self.PROTECTION_TOLERANCE_STEPS
++        # Only open managed inventory depends on every reported fill being
++        # accounted for by an authoritative execution row.  A closed trade with
++        # no remaining inventory cannot gain quantity from a history row, so an
++        # unrecorded historical fill there is provenance, not live risk.
++        if managed > 0:
++            for row in rows:
++                reported = dec(row["cum_exec_qty"])
++                recorded = self.store.recorded_execution_quantity(
++                    str(row["order_link_id"]), str(row["order_id"])
++                )
++                if reported > recorded + execution_tolerance:
++                    reason = f"order_execution_quantity_gap:{row['role']}"
++                    if streaming:
++                        # Private streams may deliver the order update before
++                        # its execution event.  Await the sibling event and let
++                        # the next authoritative reconcile() decide; never
++                        # persist ambiguity from a transient delivery race.
++                        self._await_execution_event(reason)
++                        return False
++                    self.store.block_trade(execution_id, reason)
++                    self.reconciliation_complete = False
++                    self.reconciliation_reason = reason
++                    return False
++        for role, active in (("tp", tp_rows), ("sl", sl_rows), ("protective", oco_rows)):
++            if len(active) <= 1:
++                continue
++            self._cancel_duplicate_protection(trade, role, active)
++            self.store.block_trade(execution_id, f"duplicate_active_protection:{role}")
++            self.reconciliation_complete = False
++            self.reconciliation_reason = "duplicate_protective_orders"
++            return False
+         if managed <= 0:
+             active_entry_rows = [row for row in entry_rows if row["status"] in ACTIVE_ORDER_STATES]
+             if active_entry_rows:
+@@ -418,8 +660,18 @@ class BybitSpotExecutionAdapter:
+                     reconciliation_state="RECONCILED",
+                     ambiguity_reason="",
+                 )
++                if streaming:
++                    self._release_transient_reasons_if_resolved()
+                 return True
+-            if str(trade["reconciliation_state"]) == "AMBIGUOUS" and str(trade["ambiguity_reason"]):
++            active_protection = tp_rows + sl_rows + oco_rows
++            if active_protection:
++                for row in active_protection:
++                    self._request_cancel_protection_row(trade, row)
++                self.store.block_trade(execution_id, "protective_orders_without_managed_inventory")
++                self.reconciliation_complete = False
++                self.reconciliation_reason = "protective_orders_without_managed_inventory"
++                return False
++            if str(trade["ambiguity_reason"]) in self.TERMINAL_AMBIGUITY_REASONS:
+                 return False
+             self.store.update_trade(
+                 execution_id,
+@@ -428,14 +680,23 @@ class BybitSpotExecutionAdapter:
+                 reconciliation_state="RECONCILED",
+                 ambiguity_reason="",
+             )
++            if streaming:
++                self._release_transient_reasons_if_resolved()
+             return True
+-        tp_rows = [row for row in rows if row["role"] == "tp" and row["status"] in ACTIVE_ORDER_STATES]
+-        sl_rows = [row for row in rows if row["role"] == "sl" and row["status"] in ACTIVE_ORDER_STATES]
+-        tolerance = self.instruments[str(trade["symbol"])].qty_step * self.PROTECTION_TOLERANCE_STEPS
+-        explicit_qty = min(
++        tolerance = instrument.qty_step * self.PROTECTION_TOLERANCE_STEPS
++        paired_qty = min(
+             max((dec(row["qty"]) for row in tp_rows), default=Decimal("0")),
+             max((dec(row["qty"]) for row in sl_rows), default=Decimal("0")),
+         )
++        oco_qty = Decimal("0")
++        for row in oco_rows:
++            try:
++                raw = json.loads(str(row["raw_json"]))
++            except json.JSONDecodeError:
++                continue
++            if dec(raw.get("takeProfit")) > 0 and dec(raw.get("stopLoss")) > 0:
++                oco_qty = max(oco_qty, dec(row["qty"]))
++        explicit_qty = max(paired_qty, oco_qty)
+         attached = False
+         for row in entry_rows:
+             # A locally persisted create payload or REST acknowledgement is not
+@@ -455,10 +716,16 @@ class BybitSpotExecutionAdapter:
+             self.store.update_trade(
+                 execution_id,
+                 protected_qty=protected,
+-                protection_state="VERIFIED_NATIVE_ATTACHED" if attached else "VERIFIED_NATIVE_OCO",
++                protection_state=(
++                    "VERIFIED_NATIVE_ATTACHED"
++                    if attached
++                    else "VERIFIED_NATIVE_OCO"
++                ),
+                 reconciliation_state="RECONCILED",
+                 ambiguity_reason="",
+             )
++            if streaming:
++                self._release_transient_reasons_if_resolved()
+             return True
+         self.store.update_trade(
+             execution_id,
+@@ -476,31 +743,43 @@ class BybitSpotExecutionAdapter:
+         for row in self.store.order_rows(execution_id):
+             if row["role"] != sibling or row["status"] not in ACTIVE_ORDER_STATES:
+                 continue
+-            payload = {
+-                "category": "spot",
+-                "symbol": self.store.trade(execution_id)["symbol"],  # type: ignore[index]
+-                "orderId": row["order_id"] or None,
+-                "orderLinkId": row["order_link_id"] if not row["order_id"] else None,
+-                "orderFilter": "tpslOrder",
+-            }
+-            try:
+-                self.rest.cancel_spot_order(payload)
+-            except (BybitAPIError, BybitDeadlineExceeded, OSError):
++            trade = self.store.trade(execution_id)
++            if trade is None:
++                return
++            accepted = self._request_cancel_protection_row(trade, row)
++            # A failed request is intentionally indistinguishable from an
++            # accepted-but-delayed cancellation until WS/REST reconciliation.
++            if not accepted:
+                 self.store.block_trade(execution_id, "sibling_cancel_ambiguous")
+ 
+     def cancel(self, execution_id: str) -> dict[str, Any]:
+         trade = self.store.trade(execution_id)
+         if trade is None:
+             raise ExecutionRejected("trade_identity_unknown")
+-        response = self.rest.cancel_spot_order(
+-            {
+-                "category": "spot",
+-                "symbol": trade["symbol"],
+-                "orderId": trade["entry_order_id"] or None,
+-                "orderLinkId": trade["entry_order_link"] if not trade["entry_order_id"] else None,
+-                "orderFilter": "Order",
+-            }
+-        )
++        if not self.private_connected or not self.reconciliation_complete:
++            raise ExecutionRejected("cancel_requires_reconciled_private_execution_state")
++        try:
++            response = self.rest.cancel_spot_order(
++                {
++                    "category": "spot",
++                    "symbol": trade["symbol"],
++                    "orderId": trade["entry_order_id"] or None,
++                    "orderLinkId": trade["entry_order_link"] if not trade["entry_order_id"] else None,
++                    "orderFilter": "Order",
++                }
++            )
++        except (BybitDeadlineExceeded, OSError) as exc:
++            self.store.block_trade(execution_id, "cancel_submission_ambiguous")
++            self.reconciliation_complete = False
++            self.reconciliation_reason = "cancel_submission_ambiguous"
++            raise ExecutionAmbiguous("cancel_submission_ambiguous_reconciliation_required") from exc
++        except BybitAPIError as exc:
++            if exc.retryable:
++                self.store.block_trade(execution_id, "cancel_submission_ambiguous")
++                self.reconciliation_complete = False
++                self.reconciliation_reason = "cancel_submission_ambiguous"
++                raise ExecutionAmbiguous("cancel_submission_ambiguous_reconciliation_required") from exc
++            raise ExecutionRejected(f"bybit_cancel_rejected:{exc.code}") from exc
+         self.store.update_trade(execution_id, status="CANCEL_ACK_PENDING_WS")
+         return response
+ 
+@@ -513,21 +792,19 @@ class BybitSpotExecutionAdapter:
+         active = [
+             row
+             for row in self.store.order_rows(execution_id)
+-            if row["role"] in {"tp", "sl"} and row["status"] in ACTIVE_ORDER_STATES
++            if row["role"] in {"tp", "sl", "protective"} and row["status"] in ACTIVE_ORDER_STATES
+         ]
+         if not active:
+             raise ExecutionRejected("protective_order_identity_unavailable")
+         requested = 0
+         for row in active:
+-            self.rest.cancel_spot_order(
+-                {
+-                    "category": "spot",
+-                    "symbol": trade["symbol"],
+-                    "orderId": row["order_id"] or None,
+-                    "orderLinkId": row["order_link_id"] if not row["order_id"] else None,
+-                    "orderFilter": "tpslOrder",
+-                }
+-            )
++            self.rest.cancel_spot_order({
++                "category": "spot",
++                "symbol": trade["symbol"],
++                "orderId": row["order_id"] or None,
++                "orderLinkId": row["order_link_id"] if not row["order_id"] else None,
++                "orderFilter": self._protection_order_filter(row),
++            })
+             requested += 1
+         self.store.update_trade(execution_id, protection_state="CANCEL_PENDING")
+         return requested
+@@ -536,6 +813,18 @@ class BybitSpotExecutionAdapter:
+         trade = self.store.trade(execution_id)
+         if trade is None or trade["order_type"] != "LIMIT":
+             raise ExecutionRejected("replace_requires_known_limit_entry")
++        if not self.private_connected or not self.reconciliation_complete or self.store.has_ambiguity():
++            raise ExecutionRejected("replace_requires_reconciled_private_execution_state")
++        instrument = self.instruments.get(str(trade["symbol"]))
++        if instrument is None:
++            raise ExecutionRejected("replace_instrument_metadata_missing")
++        if dec(trade["filled_qty"]) > 0:
++            raise ExecutionRejected("partially_filled_entry_replace_forbidden")
++        if price <= 0 or price % instrument.tick_size:
++            raise ExecutionRejected("replace_price_tick_invalid")
++        request = json.loads(str(trade["request_json"]))
++        if not (dec(request.get("stop_loss")) < price < dec(request.get("take_profit"))):
++            raise ExecutionRejected("replace_breaks_protection_geometry")
+         payload: dict[str, Any] = {
+             "category": "spot",
+             "symbol": trade["symbol"],
+@@ -544,22 +833,82 @@ class BybitSpotExecutionAdapter:
+             "price": str(price),
+         }
+         if quantity is not None:
++            if quantity % instrument.qty_step or quantity < instrument.min_qty:
++                raise ExecutionRejected("replace_quantity_step_or_minimum_invalid")
++            if quantity > dec(trade["requested_qty"]) or quantity > instrument.max_limit_qty:
++                raise ExecutionRejected("replace_quantity_increase_forbidden")
++            if quantity * price < instrument.min_notional:
++                raise ExecutionRejected("replace_notional_below_minimum")
+             payload["qty"] = str(quantity)
+-        return self.rest.amend_spot_order(payload)
++        try:
++            return self.rest.amend_spot_order(payload)
++        except (BybitDeadlineExceeded, OSError) as exc:
++            self.store.block_trade(execution_id, "replace_submission_ambiguous")
++            self.reconciliation_complete = False
++            self.reconciliation_reason = "replace_submission_ambiguous"
++            raise ExecutionAmbiguous("replace_submission_ambiguous_reconciliation_required") from exc
++        except BybitAPIError as exc:
++            if exc.retryable:
++                self.store.block_trade(execution_id, "replace_submission_ambiguous")
++                self.reconciliation_complete = False
++                self.reconciliation_reason = "replace_submission_ambiguous"
++                raise ExecutionAmbiguous("replace_submission_ambiguous_reconciliation_required") from exc
++            raise ExecutionRejected(f"bybit_replace_rejected:{exc.code}") from exc
+ 
+     def sell_exit(self, execution_id: str, quantity: Decimal, *, market: bool = True, price: Decimal | None = None) -> dict[str, Any]:
+         trade = self.store.trade(execution_id)
+         if trade is None:
+             raise ExecutionRejected("trade_identity_unknown")
++        managed_before = dec(trade["managed_open_qty"])
++        if managed_before <= 0:
++            raise ExecutionRejected("sell_exceeds_strategy_inventory")
++        if not self.private_connected or not self.account.reconciled:
++            raise ExecutionRejected("sell_requires_live_private_account_authority")
++        ambiguities = self.store.ambiguous_trades()
++        if any(
++            str(row["execution_id"]) != execution_id
++            or str(row["ambiguity_reason"]) not in self.PROTECTION_ONLY_AMBIGUITY_REASONS
++            for row in ambiguities
++        ):
++            raise ExecutionRejected("sell_requires_unambiguous_execution_state")
+         instrument = self.instruments[str(trade["symbol"])]
++        active_dependencies = [
++            row
++            for row in self.store.order_rows(execution_id)
++            if row["role"] in {"entry", "tp", "sl", "protective"}
++            and row["status"] in ACTIVE_ORDER_STATES
++        ]
++        if active_dependencies:
++            raise ExecutionRejected("sell_requires_entry_and_native_protection_cancel_confirmation")
++        exit_identity = f"{execution_id}|{managed_before}|{quantity}|{market}|{price or ''}"
++        link = _order_link("x", exit_identity)
++        existing_exit = next(
++            (row for row in self.store.order_rows(execution_id) if row["order_link_id"] == link),
++            None,
++        )
++        if existing_exit is not None:
++            return {
++                "retCode": 0,
++                "result": {
++                    "orderId": existing_exit["order_id"],
++                    "orderLinkId": link,
++                    "orderStatus": existing_exit["status"],
++                },
++                "idempotentReplay": True,
++            }
+         try:
+             qty = self.account.validate_sell(instrument, quantity)
+         except SpotAccountError as exc:
+             raise ExecutionRejected(str(exc)) from exc
+-        link = _order_link("x", f"{execution_id}|{len(self.store.order_rows(execution_id))}")
++        if not market:
++            if price is None or price <= 0 or price % instrument.tick_size:
++                raise ExecutionRejected("limit_sell_price_tick_invalid")
++            if qty * price < instrument.min_notional:
++                raise ExecutionRejected("limit_sell_notional_below_minimum")
+         payload: dict[str, Any] = {
+             "category": "spot",
+             "symbol": instrument.symbol,
++            "isLeverage": 0,
+             "side": "Sell",
+             "orderType": "Market" if market else "Limit",
+             "qty": str(qty),
+@@ -569,7 +918,38 @@ class BybitSpotExecutionAdapter:
+             "orderLinkId": link,
+             "orderFilter": "Order",
+         }
+-        response = self.rest.place_spot_order(payload)
++        self.store.upsert_order(
++            execution_id,
++            "exit",
++            {
++                "orderLinkId": link,
++                "orderId": "",
++                "side": "Sell",
++                "orderStatus": "Created",
++                "qty": str(qty),
++                "cumExecQty": "0",
++                "price": str(price) if price is not None else "0",
++            },
++        )
++        try:
++            response = self.rest.place_spot_order(payload)
++        except (BybitDeadlineExceeded, OSError) as exc:
++            self.store.block_trade(execution_id, "sell_submission_ambiguous")
++            self.reconciliation_complete = False
++            self.reconciliation_reason = "sell_submission_ambiguous"
++            raise ExecutionAmbiguous("sell_submission_ambiguous_reconciliation_required") from exc
++        except BybitAPIError as exc:
++            if exc.code in self.DUPLICATE_REQUEST_CODES or exc.retryable:
++                self.store.block_trade(execution_id, "sell_submission_ambiguous")
++                self.reconciliation_complete = False
++                self.reconciliation_reason = "sell_submission_ambiguous"
++                raise ExecutionAmbiguous("sell_submission_ambiguous_reconciliation_required") from exc
++            self.store.upsert_order(
++                execution_id,
++                "exit",
++                {"orderLinkId": link, "orderId": "", "side": "Sell", "orderStatus": "Rejected", "qty": str(qty)},
++            )
++            raise ExecutionRejected(f"bybit_sell_rejected:{exc.code}") from exc
+         result = response.get("result", {})
+         self.store.upsert_order(
+             execution_id,
+@@ -581,6 +961,7 @@ class BybitSpotExecutionAdapter:
+                 "orderStatus": "REST_ACK",
+                 "qty": str(qty),
+                 "cumExecQty": "0",
++                "price": str(price) if price is not None else "0",
+             },
+         )
+         return response
+@@ -588,25 +969,29 @@ class BybitSpotExecutionAdapter:
+     def reconcile(self) -> dict[str, Any]:
+         self.reconciliation_complete = False
+         self.reconciliation_reason = "reconciliation_running"
+-        self.account.update_wallet(self.rest.wallet_balance())
+-        if not self.account.reconciled:
+-            self.reconciliation_reason = self.account.block_reason
+-            return {"complete": False, "reason": self.reconciliation_reason}
+-        known = self.store.open_trades()
+-        known_links = {
+-            str(trade[key])
+-            for trade in known
+-            for key in ("entry_order_link", "tp_order_link", "sl_order_link")
+-        }
++        wallet = self.rest.wallet_balance()
++        self.account.update_wallet(wallet)
+         orders = self.rest.open_orders() + self.rest.order_history(
+             start_ms=self.clock_ms() - 7 * 86_400_000
+         )
+         orphaned: list[str] = []
+         observed_links: set[str] = set()
++        managed_symbols = self.store.managed_symbols()
+         for raw in orders:
+             link = str(raw.get("orderLinkId", ""))
++            order_id = str(raw.get("orderId", ""))
+             parent = str(raw.get("parentOrderLinkId", ""))
+-            if (link.startswith("p3") or parent.startswith("p3")) and link not in known_links and parent not in known_links:
++            matched = self.store.trade_for_order(link, order_id)
++            if matched is None and parent:
++                matched = self.store.trade_for_order(parent)
++            protection_like = (
++                str(raw.get("side", "")) == "Sell"
++                or "tpsl" in str(raw.get("orderFilter", "")).lower()
++                or "oco" in str(raw.get("orderFilter", "")).lower()
++                or bool(str(raw.get("stopOrderType", "")))
++            )
++            affects_managed = str(raw.get("symbol", "")) in managed_symbols and protection_like
++            if matched is None and (link.startswith("p3") or parent.startswith("p3") or affects_managed):
+                 orphaned.append(link or str(raw.get("orderId", "")))
+                 continue
+             if link:
+@@ -615,7 +1000,19 @@ class BybitSpotExecutionAdapter:
+                 observed_links.add(parent)
+             self.on_order(raw)
+         for raw in self.rest.executions(start_ms=self.clock_ms() - 7 * 86_400_000):
+-            self.on_execution(raw)
++            exec_id = str(raw.get("execId", ""))
++            if exec_id and self.store.execution_exists(exec_id):
++                continue
++            handled = self.on_execution(raw)
++            if not handled and (
++                str(raw.get("orderLinkId", "")).startswith("p3")
++                or str(raw.get("symbol", "")) in managed_symbols
++            ):
++                orphaned.append("execution:" + (exec_id or "missing_id"))
++        # Executions can legitimately resolve a pre-restart wallet shortfall
++        # (for example a TP filled while the process was down). Re-evaluate the
++        # same authoritative wallet only after replaying identity-bound fills.
++        self.account.update_wallet(wallet)
+         duplicates: list[str] = []
+         unprotected: list[str] = []
+         missing_orders: list[str] = []
+@@ -628,12 +1025,35 @@ class BybitSpotExecutionAdapter:
+                 self.store.block_trade(str(trade["execution_id"]), "identity_bound_entry_order_missing")
+                 missing_orders.append(str(trade["execution_id"]))
+             rows = self.store.order_rows(str(trade["execution_id"]))
+-            for role in ("tp", "sl"):
++            for row in rows:
++                if row["status"] not in ACTIVE_ORDER_STATES | {"REST_ACK"}:
++                    continue
++                linked = str(row["order_link_id"]) in observed_links
++                parent_linked = bool(row["parent_order_link_id"]) and str(
++                    row["parent_order_link_id"]
++                ) in observed_links
++                if linked or parent_linked:
++                    continue
++                identity = f"{trade['execution_id']}:{row['role']}"
++                self.store.block_trade(
++                    str(trade["execution_id"]),
++                    f"identity_bound_{row['role']}_order_missing",
++                )
++                if identity not in missing_orders:
++                    missing_orders.append(identity)
++            for role in ("tp", "sl", "protective"):
+                 if sum(1 for row in rows if row["role"] == role and row["status"] in ACTIVE_ORDER_STATES) > 1:
+                     duplicates.append(f"{trade['execution_id']}:{role}")
+             if not self.verify_protection(str(trade["execution_id"])):
+                 unprotected.append(str(trade["execution_id"]))
+-        if orphaned or duplicates or unprotected or missing_orders or self.store.has_ambiguity():
++        if (
++            orphaned
++            or duplicates
++            or unprotected
++            or missing_orders
++            or self.store.has_ambiguity()
++            or not self.account.reconciled
++        ):
+             reason_parts = []
+             if orphaned:
+                 reason_parts.append("orphan_orders")
+@@ -645,6 +1065,8 @@ class BybitSpotExecutionAdapter:
+                 reason_parts.append("missing_identity_bound_orders")
+             if self.store.has_ambiguity() and not reason_parts:
+                 reason_parts.append("ambiguous_state")
++            if not self.account.reconciled:
++                reason_parts.append(self.account.block_reason or "account_not_reconciled")
+             self.reconciliation_reason = "+".join(reason_parts)
+             return {
+                 "complete": False,
+@@ -654,6 +1076,12 @@ class BybitSpotExecutionAdapter:
+                 "unprotected": unprotected,
+                 "missing_orders": missing_orders,
+             }
+-        self.reconciliation_complete = self.private_connected
+-        self.reconciliation_reason = "" if self.private_connected else "private_websocket_not_connected"
+-        return {"complete": self.reconciliation_complete, "reason": self.reconciliation_reason}
++        # A complete authoritative replay re-proves every identity-bound row and
++        # resolves every event-order transient and prior live-state poison.
++        resolved = self.private_connected
++        self.reconciliation_complete = resolved
++        self.reconciliation_reason = "" if resolved else "private_websocket_not_connected"
++        if resolved:
++            self._transient_event_reasons.clear()
++            self._reconciliation_required_reasons.clear()
++        return {"complete": resolved, "reason": self.reconciliation_reason}
+diff --git a/python/bybit_spot/market_data.py b/python/bybit_spot/market_data.py
+index 96b5d11..a8465c0 100644
+--- a/python/bybit_spot/market_data.py
++++ b/python/bybit_spot/market_data.py
+@@ -2,7 +2,9 @@ from __future__ import annotations
+ 
+ import csv
+ import io
++import threading
+ import time
++from collections import deque
+ from dataclasses import dataclass, field
+ from decimal import Decimal
+ from pathlib import Path
+@@ -52,8 +54,13 @@ def normalize_contiguous_bars(bars: list[Kline], *, limit: int) -> list[Kline]:
+         if bar.start_ms in by_start and by_start[bar.start_ms] != bar:
+             raise ValueError("conflicting_duplicate_history_bar")
+         by_start[bar.start_ms] = bar
++    if limit <= 0:
++        raise ValueError("history_limit_invalid")
+     ordered = [by_start[key] for key in sorted(by_start)]
+-    output: list[Kline] = [ordered[0]]
++    # Some thin Spot pairs can have very large spans between raw trade bars.
++    # A bounded deque preserves exactly the latest requested window while
++    # preventing a malformed/sparse response from allocating the whole span.
++    output: deque[Kline] = deque((ordered[0],), maxlen=limit)
+     for bar in ordered[1:]:
+         previous = output[-1]
+         gap = bar.start_ms - previous.start_ms
+@@ -77,7 +84,7 @@ def normalize_contiguous_bars(bars: list[Kline], *, limit: int) -> list[Kline]:
+                 )
+             )
+         output.append(bar)
+-    return output[-limit:]
++    return list(output)
+ 
+ 
+ def fetch_m1_history(source: KlineSource, symbol: str, *, bars_required: int) -> list[Kline]:
+@@ -109,6 +116,37 @@ def fetch_m1_history(source: KlineSource, symbol: str, *, bars_required: int) ->
+     return normalized
+ 
+ 
++def fetch_m1_since(
++    source: KlineSource,
++    symbol: str,
++    *,
++    after_ms: int,
++    max_pages: int = 200,
++) -> list[Kline]:
++    """Fetch a bounded, overlapping tail suitable for reconnect recovery."""
++
++    collected: list[Kline] = []
++    end_ms: int | None = None
++    overlapped = False
++    for _ in range(max(1, max_pages)):
++        rows = source.klines(symbol, interval="1", limit=1000, end_ms=end_ms)
++        if not rows:
++            break
++        parsed = [parse_rest_kline(row) for row in rows]
++        collected.extend(parsed)
++        earliest = min(item.start_ms for item in parsed)
++        if earliest <= after_ms + 60_000:
++            overlapped = True
++            break
++        next_end = earliest - 1
++        if end_ms is not None and next_end >= end_ms:
++            raise ValueError("history_pagination_not_progressing")
++        end_ms = next_end
++    if not overlapped:
++        raise ValueError("reconnect_history_overlap_missing")
++    return [bar for bar in normalize_contiguous_bars(collected, limit=len(collected)) if bar.start_ms > after_ms]
++
++
+ @dataclass
+ class FeedState:
+     instrument: Instrument
+@@ -137,31 +175,66 @@ class MarketDataBridge:
+         market_dir: Path,
+         *,
+         stale_after_sec: int = 15,
++        max_future_skew_ms: int = 2_000,
++        max_live_bar_age_ms: int = 120_000,
+         clock_ms=lambda: int(time.time() * 1000),
+     ) -> None:
+         self.market_dir = market_dir
+         self.stale_after_ms = max(1, stale_after_sec) * 1000
++        self.max_future_skew_ms = max(0, max_future_skew_ms)
++        self.max_live_bar_age_ms = max(60_000, max_live_bar_age_ms)
+         self.clock_ms = clock_ms
+         self.public_connected = False
+         self.states: dict[str, FeedState] = {}
++        self._lock = threading.RLock()
+ 
+     def register(self, instrument: Instrument) -> FeedState:
+-        state = self.states.get(instrument.symbol)
+-        if state is None:
+-            state = FeedState(instrument=instrument)
+-            self.states[instrument.symbol] = state
+-        return state
++        with self._lock:
++            state = self.states.get(instrument.symbol)
++            if state is None:
++                state = FeedState(instrument=instrument)
++                self.states[instrument.symbol] = state
++            else:
++                state.instrument = instrument
++            return state
+ 
+     def bootstrap(self, source: KlineSource, instrument: Instrument, *, bars_required: int) -> FeedState:
+         state = self.register(instrument)
+         history = fetch_m1_history(source, instrument.symbol, bars_required=bars_required)
+-        state.history = history
+-        state.history_generation += 1
+-        state.last_kline = history[-1]
+-        state.last_event_ms = self.clock_ms()
+-        state.fault = "awaiting_live_websocket"
+-        self._write_history(state)
+-        self._write_live(state)
++        with self._lock:
++            state.history = history
++            state.history_generation += 1
++            state.last_kline = history[-1]
++            state.last_event_ms = self.clock_ms()
++            state.fault = "awaiting_live_websocket"
++            self._write_history(state)
++            self._write_live(state)
++        return state
++
++    def resync(self, source: KlineSource, instrument: Instrument) -> FeedState:
++        state = self.register(instrument)
++        with self._lock:
++            if not state.history:
++                raise ValueError("reconnect_history_missing")
++            after_ms = state.history[-1].start_ms
++            limit = len(state.history)
++        tail = fetch_m1_since(
++            source,
++            instrument.symbol,
++            after_ms=after_ms,
++        )
++        with self._lock:
++            state.history = normalize_contiguous_bars(state.history + tail, limit=limit)
++            state.history_generation += 1
++            state.last_kline = state.history[-1]
++            # REST rebuilt continuity, but executable readiness still requires a
++            # fresh ticker and kline from the reconnected public stream.
++            state.last_event_ms = 0
++            state.last_ticker_ms = 0
++            state.bid = state.ask = state.last = Decimal("0")
++            state.fault = ""
++            self._write_history(state)
++            self._write_live(state)
+         return state
+ 
+     def _write_history(self, state: FeedState) -> None:
+@@ -243,89 +316,131 @@ class MarketDataBridge:
+         )
+ 
+     def set_connected(self, connected: bool) -> None:
+-        self.public_connected = connected
+-        if not connected:
+-            for state in self.states.values():
+-                state.fault = "public_websocket_disconnected"
+-                self._write_live(state)
++        with self._lock:
++            self.public_connected = connected
++            if not connected:
++                for state in self.states.values():
++                    state.fault = "public_websocket_disconnected"
++                    self._write_live(state)
+ 
+     def recover_symbol(self, symbol: str) -> None:
+-        state = self.states[symbol]
+-        state.fault = ""
+-        self._write_live(state)
++        with self._lock:
++            state = self.states[symbol]
++            state.fault = ""
++            self._write_live(state)
+ 
+     def on_ticker(self, symbol: str, raw: dict[str, Any], *, event_ms: int) -> bool:
+-        state = self.states.get(symbol)
+-        if state is None:
+-            return False
+-        if event_ms <= state.last_ticker_ms:
+-            state.duplicates_rejected += 1
+-            state.fault = "duplicate_or_out_of_order_ticker"
+-            self._write_live(state)
+-            return False
+-        bid = dec(raw.get("bid1Price"))
+-        ask = dec(raw.get("ask1Price"))
+-        last = dec(raw.get("lastPrice"))
+-        if bid <= 0 or ask < bid or last <= 0:
+-            state.fault = "invalid_ticker"
++        with self._lock:
++            state = self.states.get(symbol)
++            if state is None:
++                return False
++            if event_ms <= 0 or event_ms - self.clock_ms() > self.max_future_skew_ms:
++                state.fault = "invalid_ticker_timestamp"
++                self._write_live(state)
++                return False
++            if event_ms <= state.last_ticker_ms:
++                state.duplicates_rejected += 1
++                state.fault = "duplicate_or_out_of_order_ticker"
++                self._write_live(state)
++                return False
++            bid = dec(raw.get("bid1Price")) if raw.get("bid1Price") not in (None, "") else state.bid
++            ask = dec(raw.get("ask1Price")) if raw.get("ask1Price") not in (None, "") else state.ask
++            last = dec(raw.get("lastPrice")) if raw.get("lastPrice") not in (None, "") else state.last
++            if bid <= 0 or ask < bid or last <= 0:
++                state.fault = "invalid_ticker"
++                self._write_live(state)
++                return False
++            state.bid, state.ask, state.last = bid, ask, last
++            state.last_ticker_ms = event_ms
++            if state.fault in {
++                "invalid_ticker",
++                "invalid_ticker_timestamp",
++                "duplicate_or_out_of_order_ticker",
++            }:
++                state.fault = ""
+             self._write_live(state)
+-            return False
+-        state.bid, state.ask, state.last = bid, ask, last
+-        state.last_ticker_ms = event_ms
+-        self._write_live(state)
+-        return True
++            return True
+ 
+     def on_kline(self, symbol: str, raw: dict[str, Any], *, event_ms: int) -> bool:
+-        state = self.states.get(symbol)
+-        if state is None:
+-            return False
+-        try:
+-            bar = Kline(
+-                start_ms=int(raw["start"]),
+-                open=dec(raw["open"]),
+-                high=dec(raw["high"]),
+-                low=dec(raw["low"]),
+-                close=dec(raw["close"]),
+-                volume=dec(raw["volume"]),
+-                turnover=dec(raw["turnover"]),
+-                confirmed=bool(raw.get("confirm", False)),
+-            )
+-            bar.validate()
+-        except (KeyError, TypeError, ValueError):
+-            state.fault = "invalid_kline"
+-            self._write_live(state)
+-            return False
+-        prior = state.last_kline
+-        if event_ms <= state.last_event_ms or (prior and bar.start_ms < prior.start_ms):
+-            if prior == bar and event_ms == state.last_event_ms:
+-                state.duplicates_rejected += 1
+-                state.fault = "duplicate_kline"
+-            else:
++        with self._lock:
++            state = self.states.get(symbol)
++            if state is None:
++                return False
++            if event_ms <= 0 or event_ms - self.clock_ms() > self.max_future_skew_ms:
++                state.fault = "invalid_kline_timestamp"
++                self._write_live(state)
++                return False
++            try:
++                bar = Kline(
++                    start_ms=int(raw["start"]),
++                    open=dec(raw["open"]),
++                    high=dec(raw["high"]),
++                    low=dec(raw["low"]),
++                    close=dec(raw["close"]),
++                    volume=dec(raw["volume"]),
++                    turnover=dec(raw["turnover"]),
++                    confirmed=bool(raw.get("confirm", False)),
++                )
++                bar.validate()
++            except (KeyError, TypeError, ValueError):
++                state.fault = "invalid_kline"
++                self._write_live(state)
++                return False
++            latest_valid_boundary = (
++                (self.clock_ms() + self.max_future_skew_ms) // 60_000
++            ) * 60_000
++            if bar.start_ms > latest_valid_boundary:
++                state.fault = "invalid_kline_timestamp"
++                self._write_live(state)
++                return False
++            # Feed-state ordering classification comes before the wall-clock
++            # boundary heuristic: when a reported event reorders the stream,
++            # that structural defect is the fault to name, and a clock-distance
++            # heuristic must never mask it.
++            prior = state.last_kline
++            if event_ms <= state.last_event_ms or (prior and bar.start_ms < prior.start_ms):
++                if prior == bar and event_ms == state.last_event_ms:
++                    state.duplicates_rejected += 1
++                    state.fault = "duplicate_kline"
++                else:
++                    state.out_of_order_rejected += 1
++                    state.fault = "out_of_order_kline"
++                self._write_live(state)
++                return False
++            if self.clock_ms() - bar.start_ms > self.max_live_bar_age_ms:
++                state.fault = "stale_kline_boundary"
++                self._write_live(state)
++                return False
++            if prior and bar.start_ms > prior.start_ms + 60_000:
+                 state.out_of_order_rejected += 1
+-                state.fault = "out_of_order_kline"
+-            self._write_live(state)
+-            return False
+-        if prior and bar.start_ms > prior.start_ms + 60_000:
+-            state.out_of_order_rejected += 1
+-            state.fault = "live_kline_gap"
++                state.fault = "live_kline_gap"
++                self._write_live(state)
++                return False
++            state.last_kline = bar
++            state.last_event_ms = event_ms
++            if state.fault in {
++                "invalid_kline",
++                "invalid_kline_timestamp",
++                "stale_kline_boundary",
++                "duplicate_kline",
++                "out_of_order_kline",
++            }:
++                state.fault = ""
+             self._write_live(state)
+-            return False
+-        state.last_kline = bar
+-        state.last_event_ms = event_ms
+-        self._write_live(state)
+-        return True
++            return True
+ 
+     def readiness(self, symbol: str, *, now_ms: int | None = None) -> tuple[bool, str]:
+-        state = self.states.get(symbol)
+-        if state is None:
+-            return False, "symbol_not_registered"
+-        now = self.clock_ms() if now_ms is None else now_ms
+-        if not state.history_ready:
+-            return False, "insufficient_history"
+-        if state.fault:
+-            return False, state.fault
+-        if not self.public_connected:
+-            return False, "public_websocket_disconnected"
+-        if not self._healthy(state, now):
+-            return False, "stale_market_data"
+-        return True, "ok"
++        with self._lock:
++            state = self.states.get(symbol)
++            if state is None:
++                return False, "symbol_not_registered"
++            now = self.clock_ms() if now_ms is None else now_ms
++            if not state.history_ready:
++                return False, "insufficient_history"
++            if state.fault:
++                return False, state.fault
++            if not self.public_connected:
++                return False, "public_websocket_disconnected"
++            if not self._healthy(state, now):
++                return False, "stale_market_data"
++            return True, "ok"
+diff --git a/python/bybit_spot/models.py b/python/bybit_spot/models.py
+index 738d54d..cbc9098 100644
+--- a/python/bybit_spot/models.py
++++ b/python/bybit_spot/models.py
+@@ -34,16 +34,21 @@ class Instrument:
+         return f"BYBIT_{self.symbol}"
+ 
+     @property
+-    def tradable(self) -> bool:
++    def metadata_complete(self) -> bool:
+         return (
+-            self.status == "Trading"
++            bool(self.symbol and self.base_coin and self.quote_coin)
+             and self.tick_size > ZERO
+             and self.qty_step > ZERO
++            and self.min_qty > ZERO
+             and self.max_limit_qty > ZERO
+             and self.max_market_qty > ZERO
+             and self.min_notional > ZERO
+         )
+ 
++    @property
++    def tradable(self) -> bool:
++        return self.status == "Trading" and self.metadata_complete
++
+     @classmethod
+     def from_api(cls, raw: dict[str, Any]) -> "Instrument":
+         lot = raw.get("lotSizeFilter") if isinstance(raw.get("lotSizeFilter"), dict) else {}
+diff --git a/python/bybit_spot/rest.py b/python/bybit_spot/rest.py
+index 2b82488..028fa84 100644
+--- a/python/bybit_spot/rest.py
++++ b/python/bybit_spot/rest.py
+@@ -135,6 +135,8 @@ class BybitRestClient:
+                     "http_error",
+                     retryable=exc.code == 429 or exc.code >= 500,
+                 )
++                if not last_error.retryable:
++                    raise last_error from exc
+             except (urllib.error.URLError, TimeoutError, OSError) as exc:
+                 last_error = exc
+             except BybitAPIError as exc:
+@@ -167,6 +169,7 @@ class BybitRestClient:
+     def instruments(self) -> list[dict[str, Any]]:
+         output: list[dict[str, Any]] = []
+         cursor = ""
++        seen: set[str] = set()
+         while True:
+             params: dict[str, Any] = {"category": "spot", "limit": 1000}
+             if cursor:
+@@ -177,6 +180,9 @@ class BybitRestClient:
+             cursor = str(result.get("nextPageCursor", "")) if isinstance(result, Mapping) else ""
+             if not cursor:
+                 return output
++            if cursor in seen:
++                raise BybitAPIError("SCHEMA", "instrument_pagination_not_progressing")
++            seen.add(cursor)
+ 
+     def tickers(self) -> list[dict[str, Any]]:
+         return self.result_list(self.request("GET", "/v5/market/tickers", {"category": "spot"}))
+@@ -261,6 +267,15 @@ class BybitRestClient:
+             raise ValueError("category_must_be_spot")
+         if clean.get("side") not in {"Buy", "Sell"}:
+             raise ValueError("invalid_spot_side")
++        try:
++            leverage_flag = int(clean.get("isLeverage", 0))
++        except (TypeError, ValueError) as exc:
++            raise ValueError("spot_leverage_flag_invalid") from exc
++        if leverage_flag != 0:
++            raise ValueError("spot_borrowing_forbidden")
++        # Be explicit even though Bybit defaults this field to zero.  No caller
++        # can accidentally inherit an account-side margin setting.
++        clean["isLeverage"] = 0
+         return self.request("POST", "/v5/order/create", clean, private=True)
+ 
+     def amend_spot_order(self, payload: Mapping[str, Any]) -> dict[str, Any]:
+diff --git a/python/bybit_spot/service.py b/python/bybit_spot/service.py
+index c9fc9f2..b803197 100644
+--- a/python/bybit_spot/service.py
++++ b/python/bybit_spot/service.py
+@@ -6,12 +6,13 @@ import os
+ import threading
+ import time
+ import uuid
++from dataclasses import replace
+ from logging.handlers import RotatingFileHandler
+ from pathlib import Path
+ from typing import Any, Mapping
+ 
+ from .account import BybitSpotAccount
+-from .config import BybitConfig, ExecutionVenue
++from .config import BybitConfig, ExecutionVenue, startup_banner
+ from .connectivity import ResilientWebSocket
+ from .execution import BybitSpotExecutionAdapter, ExecutionRejected
+ from .io import atomic_write_json, read_json
+@@ -96,6 +97,8 @@ class BybitSpotService:
+ 
+     def __init__(self, config: BybitConfig, *, rest: BybitRestClient | None = None) -> None:
+         self.config = config
++        for line in startup_banner(config).splitlines():
++            LOGGER.info(line)
+         self.bus = BybitBus(config.bus_root)
+         self.bus.ensure()
+         self.bus.publish_venue(config)
+@@ -115,6 +118,7 @@ class BybitSpotService:
+         self.universe_generation = 0
+         self.service_instance_id = uuid.uuid4().hex
+         self.last_universe_refresh_ms = 0
++        self.universe_fault = "startup_universe_refresh_required"
+         self.adapter = BybitSpotExecutionAdapter(
+             self.rest,
+             self.store,
+@@ -126,6 +130,9 @@ class BybitSpotService:
+         )
+         self.stop_event = threading.Event()
+         self.reconcile_requested = True
++        self.public_resync_requested = False
++        self.public_resync_attempt = 0
++        self.next_public_resync_monotonic = 0.0
+         self.public_ws: ResilientWebSocket | None = None
+         self.private_ws: ResilientWebSocket | None = None
+         self._threads: list[threading.Thread] = []
+@@ -140,8 +147,21 @@ class BybitSpotService:
+         self.store.close()
+ 
+     def refresh_universe(self) -> list[UniverseSymbol]:
+-        instruments = [Instrument.from_api(row) for row in self.rest.instruments()]
+-        tickers = [Ticker.from_api(row) for row in self.rest.tickers()]
++        managed_symbols = self.store.managed_symbols()
++        previous_instruments = dict(self.instruments)
++        try:
++            instruments = [Instrument.from_api(row) for row in self.rest.instruments()]
++            tickers = [Ticker.from_api(row) for row in self.rest.tickers()]
++        except Exception as exc:
++            self.universe_fault = f"universe_refresh_failed:{type(exc).__name__}"
++            if self.universe:
++                self.publish_manifest()
++            raise
++        returned_symbols = {item.symbol for item in instruments}
++        for symbol in sorted(managed_symbols - returned_symbols):
++            prior = previous_instruments.get(symbol)
++            if prior is not None and prior.metadata_complete:
++                instruments.append(replace(prior, status="ManagedOnlyMissingFromCatalog"))
+         self.instruments.clear()
+         self.instruments.update({item.symbol: item for item in instruments})
+         builder = UniverseBuilder(
+@@ -154,7 +174,7 @@ class BybitSpotService:
+         universe = builder.build(
+             instruments,
+             tickers,
+-            managed_symbols=self.store.managed_symbols(),
++            managed_symbols=managed_symbols,
+         )
+         previous = {row.instrument.symbol: row for row in self.universe}
+         for row in universe:
+@@ -178,6 +198,7 @@ class BybitSpotService:
+         self.universe = universe
+         self.universe_generation += 1
+         self.last_universe_refresh_ms = int(time.time() * 1000)
++        self.universe_fault = ""
+         if self.public_ws:
+             self.public_ws.update_topics(self._public_topics())
+         self.publish_manifest()
+@@ -194,8 +215,15 @@ class BybitSpotService:
+         # Keep the cross-process venue contract fresh.  MQL refuses a conflicting
+         # fresh selection, eliminating two independent execution authorities.
+         self.bus.publish_venue(self.config)
++        universe_fresh = (
++            not self.universe_fault
++            and self.last_universe_refresh_ms > 0
++            and now_ms - self.last_universe_refresh_ms
++            <= self.config.universe_refresh_sec * 1000
++        )
+         execution_ready = (
+-            self.adapter.private_connected
++            universe_fresh
++            and self.adapter.private_connected
+             and self.adapter.reconciliation_complete
+             and not self.store.has_ambiguity()
+             and self.account.reconciled
+@@ -224,12 +252,19 @@ class BybitSpotService:
+             "service_instance_id": self.service_instance_id,
+             "generated_at_ms": now_ms,
+             "refresh_sec": self.config.universe_refresh_sec,
++            "last_universe_refresh_ms": self.last_universe_refresh_ms,
++            "universe_fresh": universe_fresh,
++            "universe_fault": self.universe_fault,
+             "public_connected": self.market.public_connected,
+             "private_connected": self.adapter.private_connected,
+             "account_reconciled": self.account.reconciled,
+             "reconciliation_complete": self.adapter.reconciliation_complete,
+             "new_entries_blocked": not execution_ready,
+-            "block_reason": self.adapter.reconciliation_reason if not execution_ready else "",
++            "block_reason": (
++                self.universe_fault
++                or ("universe_refresh_stale" if not universe_fresh else "")
++                or (self.adapter.reconciliation_reason if not execution_ready else "")
++            ),
+             "symbols": rows,
+         }
+         target = self.bus.bybit / "active_universe.json"
+@@ -237,12 +272,51 @@ class BybitSpotService:
+         return target
+ 
+     def _on_public_connected(self, connected: bool) -> None:
++        reconnecting = connected and any(
++            state.fault == "public_websocket_disconnected"
++            for state in self.market.states.values()
++        )
+         self.market.set_connected(connected)
+         if connected:
+-            # A fresh event is required after reconnect. This clears a transport
+-            # fault but readiness remains stale until both ticker and kline move.
+-            for symbol in self.market.states:
+-                self.market.recover_symbol(symbol)
++            if reconnecting:
++                # A disconnect can span one or more bars. Keep every symbol
++                # blocked until REST closes the gap and fresh WS events arrive.
++                self.public_resync_requested = True
++                self.public_resync_attempt = 0
++                self.next_public_resync_monotonic = 0.0
++            else:
++                for symbol in self.market.states:
++                    self.market.recover_symbol(symbol)
++        self.publish_manifest()
++
++    def _resync_public_market(self) -> None:
++        self.public_resync_requested = False
++        failed = False
++        for row in self.universe:
++            state = self.market.states[row.instrument.symbol]
++            if state.fault not in {"public_websocket_disconnected", "live_kline_gap"} and not state.fault.startswith(
++                "reconnect_resync_failed:"
++            ):
++                continue
++            try:
++                self.market.resync(self.rest, row.instrument)
++            except Exception as exc:
++                failed = True
++                state.fault = f"reconnect_resync_failed:{type(exc).__name__}"
++                LOGGER.error(
++                    "market_reconnect_resync_failed symbol=%s error=%s",
++                    row.instrument.symbol,
++                    type(exc).__name__,
++                )
++        if failed:
++            self.public_resync_attempt += 1
++            self.next_public_resync_monotonic = time.monotonic() + min(
++                30.0, 0.5 * (2 ** min(self.public_resync_attempt, 6))
++            )
++            self.public_resync_requested = True
++        else:
++            self.public_resync_attempt = 0
++            self.next_public_resync_monotonic = 0.0
+         self.publish_manifest()
+ 
+     def _on_private_connected(self, connected: bool) -> None:
+@@ -254,7 +328,10 @@ class BybitSpotService:
+     def _on_public_payload(self, payload: dict[str, Any]) -> None:
+         topic = str(payload.get("topic", ""))
+         data = payload.get("data")
+-        event_ms = int(payload.get("ts", int(time.time() * 1000)))
++        try:
++            event_ms = int(payload.get("ts", int(time.time() * 1000)))
++        except (TypeError, ValueError):
++            event_ms = 0
+         rows = data if isinstance(data, list) else [data]
+         if topic.startswith("tickers."):
+             symbol = topic.split(".", 1)[1]
+@@ -266,19 +343,36 @@ class BybitSpotService:
+             for row in rows:
+                 if isinstance(row, dict):
+                     self.market.on_kline(symbol, row, event_ms=event_ms)
++            state = self.market.states.get(symbol)
++            if state is not None and state.fault == "live_kline_gap":
++                self.public_resync_requested = True
++                self.public_resync_attempt = 0
++                self.next_public_resync_monotonic = 0.0
+ 
+     def _on_private_payload(self, payload: dict[str, Any]) -> None:
+         topic = str(payload.get("topic", ""))
+         data = payload.get("data")
+         rows = data if isinstance(data, list) else [data]
+-        if topic == "order":
++        if topic in {"order", "order.spot"}:
+             for row in rows:
+                 if isinstance(row, dict):
+-                    self.adapter.on_order(row)
+-        elif topic == "execution":
++                    try:
++                        self.adapter.on_order(row)
++                    except Exception as exc:
++                        self.adapter.reconciliation_complete = False
++                        self.adapter.reconciliation_reason = (
++                            f"invalid_private_order_event:{type(exc).__name__}"
++                        )
++        elif topic in {"execution", "execution.spot"}:
+             for row in rows:
+                 if isinstance(row, dict):
+-                    self.adapter.on_execution(row)
++                    try:
++                        self.adapter.on_execution(row)
++                    except Exception as exc:
++                        self.adapter.reconciliation_complete = False
++                        self.adapter.reconciliation_reason = (
++                            f"invalid_private_execution_event:{type(exc).__name__}"
++                        )
+         elif topic == "wallet":
+             for row in rows:
+                 if isinstance(row, Mapping):
+@@ -287,6 +381,11 @@ class BybitSpotService:
+                     except Exception:
+                         self.adapter.reconciliation_complete = False
+                         self.adapter.reconciliation_reason = "wallet_event_invalid"
++        if self.adapter.private_connected and not self.adapter.reconciliation_complete:
++            # A later child-order/execution event can resolve a short-lived
++            # protection ambiguity. Reconcile once from REST before reopening
++            # entries; do not trust event ordering alone.
++            self.reconcile_requested = True
+         self.publish_manifest()
+ 
+     def start_websockets(self) -> None:
+@@ -295,11 +394,11 @@ class BybitSpotService:
+             topics=self._public_topics(),
+             on_payload=self._on_public_payload,
+             on_connected=self._on_public_connected,
+-            on_reconnect=lambda: setattr(self, "reconcile_requested", True),
++            on_reconnect=lambda: setattr(self, "public_resync_requested", True),
+         )
+         self.private_ws = ResilientWebSocket(
+             url=self.config.private_ws_url,
+-            topics=("order", "execution", "wallet"),
++            topics=("order.spot", "execution.spot", "wallet"),
+             on_payload=self._on_private_payload,
+             on_connected=self._on_private_connected,
+             api_key=self.config.api_key,
+@@ -342,19 +441,16 @@ class BybitSpotService:
+                 raw = read_json(claimed)
+             except Exception:
+                 raw = {}
++            broker_attempted = bool(getattr(exc, "broker_submission_attempted", False))
+             rejection = {
+                 "schema_version": BybitSpotExecutionAdapter.RESPONSE_SCHEMA_VERSION,
+                 "venue": "BYBIT",
+                 "category": "spot",
+                 "request_id": str(raw.get("request_id", claimed.stem)),
+-                "state": "REJECTED",
++                "state": "AMBIGUOUS" if broker_attempted else "REJECTED",
+                 "reason": str(exc),
+-                "broker_submission_attempted": bool(
+-                    getattr(exc, "broker_submission_attempted", False)
+-                ),
+-                "reconciliation_required": bool(
+-                    getattr(exc, "broker_submission_attempted", False)
+-                ),
++                "broker_submission_attempted": broker_attempted,
++                "reconciliation_required": broker_attempted,
+             }
+             self.bus.finish(claimed, rejection, rejected=True)
+             LOGGER.error(
+@@ -374,6 +470,12 @@ class BybitSpotService:
+         next_refresh = time.monotonic() + self.config.universe_refresh_sec
+         next_manifest = 0.0
+         while not self.stop_event.is_set():
++            if (
++                self.public_resync_requested
++                and self.market.public_connected
++                and time.monotonic() >= self.next_public_resync_monotonic
++            ):
++                self._resync_public_market()
+             if self.reconcile_requested and self.adapter.private_connected:
+                 try:
+                     self.reconcile()
+diff --git a/python/bybit_spot/state.py b/python/bybit_spot/state.py
+index 086c01f..2955a57 100644
+--- a/python/bybit_spot/state.py
++++ b/python/bybit_spot/state.py
+@@ -219,11 +219,19 @@ class BybitStateStore:
+ 
+     def trade_for_order(self, order_link_id: str, order_id: str = "") -> dict[str, Any] | None:
+         with self._lock:
+-            row = self._connection.execute(
+-                """SELECT t.* FROM trades t JOIN orders o ON o.execution_id=t.execution_id
+-                   WHERE o.order_link_id=? OR (?<>'' AND o.order_id=?) LIMIT 1""",
+-                (order_link_id, order_id, order_id),
+-            ).fetchone()
++            row = None
++            if order_id:
++                row = self._connection.execute(
++                    """SELECT t.* FROM trades t JOIN orders o ON o.execution_id=t.execution_id
++                       WHERE o.order_id=? LIMIT 1""",
++                    (order_id,),
++                ).fetchone()
++            if row is None and order_link_id:
++                row = self._connection.execute(
++                    """SELECT t.* FROM trades t JOIN orders o ON o.execution_id=t.execution_id
++                       WHERE o.order_link_id=? LIMIT 1""",
++                    (order_link_id,),
++                ).fetchone()
+             if row is None:
+                 row = self._connection.execute(
+                     "SELECT * FROM trades WHERE entry_order_link=? OR tp_order_link=? OR sl_order_link=? LIMIT 1",
+@@ -266,12 +274,21 @@ class BybitStateStore:
+         if not order_link:
+             raise ValueError("order_link_id_missing")
+         with self.transaction() as db:
++            if order_id:
++                existing_identity = db.execute(
++                    "SELECT order_link_id FROM orders WHERE order_id=?", (order_id,)
++                ).fetchone()
++                if existing_identity is not None:
++                    order_link = str(existing_identity["order_link_id"])
+             db.execute(
+                 """INSERT INTO orders(
+                     order_link_id,execution_id,role,order_id,parent_order_link_id,side,status,
+                     qty,cum_exec_qty,raw_json,updated_ms
+                 ) VALUES(?,?,?,?,?,?,?,?,?,?,?)
+                 ON CONFLICT(order_link_id) DO UPDATE SET
++                    role=CASE
++                      WHEN orders.role='protective' AND excluded.role IN ('tp','sl') THEN excluded.role
++                      ELSE orders.role END,
+                     order_id=excluded.order_id,parent_order_link_id=excluded.parent_order_link_id,
+                     status=excluded.status,qty=excluded.qty,cum_exec_qty=excluded.cum_exec_qty,
+                     raw_json=excluded.raw_json,updated_ms=excluded.updated_ms""",
+@@ -297,6 +314,44 @@ class BybitStateStore:
+             ).fetchall()
+         return [dict(row) for row in rows]
+ 
++    def order_role(self, order_link_id: str = "", order_id: str = "") -> str:
++        with self._lock:
++            row = None
++            if order_id:
++                row = self._connection.execute(
++                    "SELECT role, order_id FROM orders WHERE order_id=? LIMIT 1", (order_id,)
++                ).fetchone()
++            if row is None and order_link_id:
++                row = self._connection.execute(
++                    "SELECT role, order_id FROM orders WHERE order_link_id=? LIMIT 1", (order_link_id,)
++                ).fetchone()
++                if row is not None and order_id:
++                    # An exchange child may reuse its parent's orderLinkId while
++                    # carrying a new immutable exchange order ID.  A role
++                    # resolved from a row whose order_id differs proves nothing
++                    # about this new execution identity, so it stays unknown.
++                    stored_order_id = str(row["order_id"])
++                    if stored_order_id and stored_order_id != order_id:
++                        row = None
++        return str(row[0]) if row else ""
++
++    def recorded_execution_quantity(self, order_link_id: str = "", order_id: str = "") -> Decimal:
++        """Sum authoritative execution rows for one immutable order identity."""
++
++        with self._lock:
++            if order_id:
++                order = self._connection.execute(
++                    "SELECT order_link_id FROM orders WHERE order_id=? LIMIT 1", (order_id,)
++                ).fetchone()
++                if order is not None:
++                    order_link_id = str(order[0])
++            if not order_link_id:
++                return Decimal("0")
++            rows = self._connection.execute(
++                "SELECT qty FROM executions WHERE order_link_id=?", (order_link_id,)
++            ).fetchall()
++        return sum((dec(row[0]) for row in rows), Decimal("0"))
++
+     def record_execution(self, raw: Mapping[str, Any]) -> tuple[bool, str]:
+         exec_id = str(raw.get("execId", ""))
+         order_link = str(raw.get("orderLinkId", ""))
+@@ -310,16 +365,37 @@ class BybitStateStore:
+         with self.transaction() as db:
+             if db.execute("SELECT 1 FROM executions WHERE exec_id=?", (exec_id,)).fetchone():
+                 return False, "duplicate_execution"
+-            order = db.execute(
+-                "SELECT * FROM orders WHERE order_link_id=? OR (?<>'' AND order_id=?) LIMIT 1",
+-                (order_link, order_id, order_id),
+-            ).fetchone()
++            order = None
++            if order_id:
++                order = db.execute(
++                    "SELECT * FROM orders WHERE order_id=? LIMIT 1", (order_id,)
++                ).fetchone()
++            if order is None and order_link:
++                order = db.execute(
++                    "SELECT * FROM orders WHERE order_link_id=? LIMIT 1", (order_link,)
++                ).fetchone()
+             role = str(order["role"]) if order else "entry"
+             side = str(raw.get("side", ""))
+             qty = dec(raw.get("execQty"))
+             price = dec(raw.get("execPrice"))
+             fee = dec(raw.get("execFee"))
+             fee_currency = str(raw.get("feeCurrency") or raw.get("feeCoin") or "")
++            raw_extra_fees = raw.get("extraFees", [])
++            if raw_extra_fees in (None, ""):
++                raw_extra_fees = []
++            if not isinstance(raw_extra_fees, list):
++                raise ValueError("execution_extra_fees_invalid")
++            extra_fees: list[tuple[str, Decimal]] = []
++            for extra in raw_extra_fees:
++                if not isinstance(extra, Mapping):
++                    raise ValueError("execution_extra_fee_row_invalid")
++                extra_coin = str(extra.get("feeCoin", ""))
++                extra_amount = dec(extra.get("fee"))
++                if not extra_coin or extra_amount < 0:
++                    raise ValueError("execution_extra_fee_identity_invalid")
++                extra_fees.append((extra_coin, extra_amount))
++            if fee != 0 and not fee_currency:
++                raise ValueError("execution_fee_currency_missing")
+             if qty <= 0 or price <= 0:
+                 raise ValueError("execution_qty_or_price_invalid")
+             db.execute(
+@@ -340,7 +416,12 @@ class BybitStateStore:
+             old_filled = dec(trade["filled_qty"])
+             old_average = dec(trade["average_fill_price"])
+             old_open = dec(trade["managed_open_qty"])
+-            base_fee = fee if fee_currency.upper() == str(trade["base_coin"]).upper() else Decimal("0")
++            base_coin = str(trade["base_coin"]).upper()
++            base_fee = fee if fee_currency.upper() == base_coin else Decimal("0")
++            base_fee += sum(
++                (amount for coin, amount in extra_fees if coin.upper() == base_coin),
++                Decimal("0"),
++            )
+             expected_side = "Buy" if role == "entry" else "Sell"
+             if side != expected_side:
+                 db.execute(
+@@ -375,18 +456,36 @@ class BybitStateStore:
+                         (str(new_open), "CLOSED" if new_open == 0 else "EXIT_PARTIAL", self.clock_ms(), execution_id),
+                     )
+             fee_rows = db.execute(
+-                "SELECT fee,fee_currency FROM executions WHERE execution_id=?", (execution_id,)
++                "SELECT fee,fee_currency,raw_json FROM executions WHERE execution_id=?", (execution_id,)
+             ).fetchall()
+             totals: dict[str, Decimal] = {}
+             for row in fee_rows:
+                 currency = str(row["fee_currency"] or "UNKNOWN")
+                 totals[currency] = totals.get(currency, Decimal("0")) + dec(row["fee"])
++                try:
++                    recorded_raw = json.loads(str(row["raw_json"]))
++                except json.JSONDecodeError:
++                    recorded_raw = {}
++                recorded_extra = recorded_raw.get("extraFees", [])
++                if isinstance(recorded_extra, list):
++                    for extra in recorded_extra:
++                        if not isinstance(extra, Mapping):
++                            continue
++                        extra_currency = str(extra.get("feeCoin") or "UNKNOWN")
++                        totals[extra_currency] = totals.get(extra_currency, Decimal("0")) + dec(extra.get("fee"))
+             db.execute(
+                 "UPDATE trades SET total_fees_json=?,updated_ms=? WHERE execution_id=?",
+                 (canonical_json({key: str(value) for key, value in sorted(totals.items())}), self.clock_ms(), execution_id),
+             )
+         return True, role
+ 
++    def execution_exists(self, exec_id: str) -> bool:
++        with self._lock:
++            row = self._connection.execute(
++                "SELECT 1 FROM executions WHERE exec_id=?", (exec_id,)
++            ).fetchone()
++        return row is not None
++
+     def set_request_result(self, request_id: str, state: str, response: Mapping[str, Any]) -> None:
+         with self.transaction() as db:
+             db.execute(
+@@ -406,13 +505,21 @@ class BybitStateStore:
+         # quantity that can actually leave the strategy inventory.
+         with self._lock:
+             rows = self._connection.execute(
+-                """SELECT o.execution_id,o.qty FROM orders o JOIN trades t ON t.execution_id=o.execution_id
+-                   WHERE t.symbol=? AND o.role IN ('tp','sl','exit') AND o.status IN ('Created','New','PartiallyFilled','Untriggered','Triggered')""",
++                """SELECT o.execution_id,o.role,o.qty,o.cum_exec_qty FROM orders o JOIN trades t ON t.execution_id=o.execution_id
++                   WHERE t.symbol=? AND o.role IN ('tp','sl','protective','exit') AND o.status IN ('Created','REST_ACK','New','PartiallyFilled','Untriggered','Triggered')""",
+                 (symbol,),
+             ).fetchall()
+-        maxima: dict[str, Decimal] = {}
++        protection: dict[str, Decimal] = {}
++        exits: dict[str, Decimal] = {}
+         for row in rows:
+-            maxima[str(row["execution_id"])] = max(maxima.get(str(row["execution_id"]), Decimal("0")), dec(row["qty"]))
++            identity = str(row["execution_id"])
++            remaining = max(Decimal("0"), dec(row["qty"]) - dec(row["cum_exec_qty"]))
++            if row["role"] == "exit":
++                exits[identity] = exits.get(identity, Decimal("0")) + remaining
++            else:
++                # Native TP/SL siblings are one OCO reservation, so only their
++                # largest remaining quantity is economically reservable.
++                protection[identity] = max(protection.get(identity, Decimal("0")), remaining)
+         with self._lock:
+             protected = self._connection.execute(
+                 "SELECT execution_id,protected_qty FROM trades WHERE symbol=? AND CAST(managed_open_qty AS REAL)>0",
+@@ -420,8 +527,12 @@ class BybitStateStore:
+             ).fetchall()
+         for row in protected:
+             identity = str(row["execution_id"])
+-            maxima[identity] = max(maxima.get(identity, Decimal("0")), dec(row["protected_qty"]))
+-        return sum(maxima.values(), Decimal("0"))
++            protection[identity] = max(protection.get(identity, Decimal("0")), dec(row["protected_qty"]))
++        identities = set(protection) | set(exits)
++        return sum(
++            (protection.get(identity, Decimal("0")) + exits.get(identity, Decimal("0")) for identity in identities),
++            Decimal("0"),
++        )
+ 
+     def reserved_quote_notional(self, quote_coin: str) -> Decimal:
+         """Locally reserve accepted/pending BUY notional until wallet lock catches up."""
+@@ -447,15 +558,36 @@ class BybitStateStore:
+     def managed_symbols(self) -> set[str]:
+         with self._lock:
+             rows = self._connection.execute(
+-                """SELECT DISTINCT symbol FROM trades
+-                   WHERE CAST(managed_open_qty AS REAL)>0 OR status IN ('CREATED','REST_ACK','NEW','PARTIALLY_FILLED')"""
++                """SELECT DISTINCT t.symbol FROM trades t
++                   LEFT JOIN orders o ON o.execution_id=t.execution_id
++                     AND o.status IN ('Created','REST_ACK','New','PartiallyFilled','Untriggered','Triggered')
++                   WHERE CAST(t.managed_open_qty AS REAL)>0
++                      OR t.reconciliation_state IN ('PENDING','AMBIGUOUS')
++                      OR UPPER(t.status) IN ('CREATED','REST_ACK','AMBIGUOUS_SUBMISSION')
++                      OR o.order_link_id IS NOT NULL"""
+             ).fetchall()
+         return {str(row[0]) for row in rows}
+ 
++    def managed_inventory_rows(self) -> list[dict[str, Any]]:
++        """Return ownership records with their persisted instrument identity."""
++
++        with self._lock:
++            rows = self._connection.execute(
++                """SELECT symbol,base_coin,quote_coin,managed_open_qty
++                   FROM trades WHERE CAST(managed_open_qty AS REAL)>0"""
++            ).fetchall()
++        return [dict(row) for row in rows]
++
+     def open_trades(self) -> list[dict[str, Any]]:
+         with self._lock:
+             rows = self._connection.execute(
+-                "SELECT * FROM trades WHERE CAST(managed_open_qty AS REAL)>0 OR status NOT IN ('CLOSED','REJECTED','CANCELLED')"
++                """SELECT DISTINCT t.* FROM trades t
++                   LEFT JOIN orders o ON o.execution_id=t.execution_id
++                     AND o.status IN ('Created','REST_ACK','New','PartiallyFilled','Untriggered','Triggered')
++                   WHERE CAST(t.managed_open_qty AS REAL)>0
++                      OR t.reconciliation_state IN ('PENDING','AMBIGUOUS')
++                      OR UPPER(t.status) IN ('CREATED','REST_ACK','AMBIGUOUS_SUBMISSION')
++                      OR o.order_link_id IS NOT NULL"""
+             ).fetchall()
+         return [dict(row) for row in rows]
+ 
+@@ -472,3 +604,10 @@ class BybitStateStore:
+                 "SELECT 1 FROM trades WHERE reconciliation_state='AMBIGUOUS' LIMIT 1"
+             ).fetchone()
+         return row is not None
++
++    def ambiguous_trades(self) -> list[dict[str, Any]]:
++        with self._lock:
++            rows = self._connection.execute(
++                "SELECT execution_id,ambiguity_reason FROM trades WHERE reconciliation_state='AMBIGUOUS'"
++            ).fetchall()
++        return [dict(row) for row in rows]
+diff --git a/python/bybit_spot/universe.py b/python/bybit_spot/universe.py
+index feb87d6..f855bc5 100644
+--- a/python/bybit_spot/universe.py
++++ b/python/bybit_spot/universe.py
+@@ -1,6 +1,7 @@
+ from __future__ import annotations
+ 
+ from collections.abc import Iterable
++from decimal import Decimal
+ 
+ from .models import Instrument, Ticker, UniverseSymbol
+ 
+@@ -30,17 +31,31 @@ class UniverseBuilder:
+         *,
+         managed_symbols: Iterable[str] = (),
+     ) -> list[UniverseSymbol]:
+-        instrument_by_symbol = {
++        # Active scan membership obeys status, quote and operator exclusions.
++        # The wider catalog remains available only for identity-bound managed
++        # exposure: a delisting, quote reconfiguration or new exclusion must
++        # never make an existing strategy trade disappear from management.
++        catalog_by_symbol = {
+             item.symbol: item
+             for item in instruments
++            if item.metadata_complete
++        }
++        instrument_by_symbol = {
++            item.symbol: item
++            for item in catalog_by_symbol.values()
+             if item.tradable
+             and item.quote_coin == self.quote
+             and item.symbol not in self.excluded
+             and item.base_coin not in self.excluded
+         }
+-        ticker_by_symbol = {
++        all_tickers = {
+             item.symbol: item
+             for item in tickers
++            if item.symbol in catalog_by_symbol and item.last_price > 0
++        }
++        ticker_by_symbol = {
++            item.symbol: item
++            for item in all_tickers.values()
+             if item.symbol in instrument_by_symbol and item.last_price > 0
+         }
+         eligible = list(ticker_by_symbol.values())
+@@ -60,11 +75,22 @@ class UniverseBuilder:
+                 row.rank_sources.add(source)
+ 
+         for symbol in sorted({value.upper() for value in managed_symbols}):
+-            if symbol in selected or symbol not in instrument_by_symbol or symbol not in ticker_by_symbol:
++            if symbol in selected or symbol not in catalog_by_symbol:
+                 continue
++            ticker = all_tickers.get(symbol)
++            if ticker is None:
++                ticker = Ticker(
++                    symbol=symbol,
++                    change_24h=Decimal("0"),
++                    turnover_24h=Decimal("0"),
++                    volume_24h=Decimal("0"),
++                    last_price=Decimal("0"),
++                    bid=Decimal("0"),
++                    ask=Decimal("0"),
++                )
+             selected[symbol] = UniverseSymbol(
+-                instrument=instrument_by_symbol[symbol],
+-                ticker=ticker_by_symbol[symbol],
++                instrument=catalog_by_symbol[symbol],
++                ticker=ticker,
+                 rank_sources={"managed"},
+                 active_universe=False,
+                 managed_only=True,
+diff --git a/python/bybit_spot_env.example b/python/bybit_spot_env.example
+index b8b5993..a70abeb 100644
+--- a/python/bybit_spot_env.example
++++ b/python/bybit_spot_env.example
+@@ -2,6 +2,16 @@
+ EXECUTION_VENUE=MT5
+ BYBIT_API_KEY=
+ BYBIT_API_SECRET=
++# Environment authority: demo | testnet | mainnet (BYBIT_ENV wins when set).
++# demo = Bybit Demo Trading: private traffic to api-demo.bybit.com; public
++# market data read from the mainnet public stream (demo publishes none).
++BYBIT_ENV=demo
++# Required, and must equal true, before BYBIT_ENV=mainnet can resolve.
++# Leave unset unless the operator intends REAL funds.
++BYBIT_ALLOW_MAINNET=
++# Legacy switch, used only when BYBIT_ENV is absent:
++# true -> testnet; a bare false no longer resolves to mainnet, it raises
++# an explicit startup error demanding BYBIT_ENV.
+ BYBIT_TESTNET=true
+ BYBIT_SCAN_ENABLED=true
+ BYBIT_QUOTE=USDT
+@@ -18,7 +28,6 @@ BYBIT_RECV_WINDOW_MS=5000
+ BYBIT_EXECUTION_POLL_MS=250
+ BYBIT_ESTIMATED_TAKER_FEE_RATE=0.001
+ BYBIT_ESTIMATED_SLIPPAGE_RATE=0.001
+-BYBIT_PROTECTION_VERIFY_TIMEOUT_SEC=10
+ BYBIT_MAX_OPEN_TRADES=55
+ # Optional absolute MT5 Common/Files directory. Default uses the current user.
+ COMMON_FILES_DIR=
+diff --git a/python/data/unknown_setup_taxonomy.jsonl b/python/data/unknown_setup_taxonomy.jsonl
+index a63d6b9..d8999c8 100644
+--- a/python/data/unknown_setup_taxonomy.jsonl
++++ b/python/data/unknown_setup_taxonomy.jsonl
+@@ -132,3 +132,6 @@
+ {"candidate_index":0,"entry_branch":"fvg_mid","fvg_state":null,"mapping_failure_reason":"preexisting_taxonomy_conflict:MICRO_BREAKER_RETEST!=FULL_PO3_REVERSAL","po3_scope":null,"request_id":"identity-e2e","setup_class":null,"setup_family":"full_po3","structure_state":null,"symbol":"GOLD"}
+ {"candidate_index":0,"entry_branch":"fvg_mid","fvg_state":null,"mapping_failure_reason":"preexisting_taxonomy_conflict:MICRO_BREAKER_RETEST!=FULL_PO3_REVERSAL","po3_scope":null,"request_id":"identity-e2e","setup_class":null,"setup_family":"full_po3","structure_state":null,"symbol":"GOLD"}
+ {"candidate_index":0,"entry_branch":"fvg_mid","fvg_state":null,"mapping_failure_reason":"preexisting_taxonomy_conflict:MICRO_BREAKER_RETEST!=FULL_PO3_REVERSAL","po3_scope":null,"request_id":"identity-e2e","setup_class":null,"setup_family":"full_po3","structure_state":null,"symbol":"GOLD"}
++{"candidate_index":0,"entry_branch":"fvg_mid","fvg_state":null,"mapping_failure_reason":"preexisting_taxonomy_conflict:MICRO_BREAKER_RETEST!=FULL_PO3_REVERSAL","po3_scope":null,"request_id":"identity-e2e","setup_class":null,"setup_family":"full_po3","structure_state":null,"symbol":"GOLD"}
++{"candidate_index":0,"entry_branch":"fvg_mid","fvg_state":null,"mapping_failure_reason":"preexisting_taxonomy_conflict:MICRO_BREAKER_RETEST!=FULL_PO3_REVERSAL","po3_scope":null,"request_id":"identity-e2e","setup_class":null,"setup_family":"full_po3","structure_state":null,"symbol":"GOLD"}
++{"candidate_index":0,"entry_branch":"fvg_mid","fvg_state":null,"mapping_failure_reason":"preexisting_taxonomy_conflict:MICRO_BREAKER_RETEST!=FULL_PO3_REVERSAL","po3_scope":null,"request_id":"identity-e2e","setup_class":null,"setup_family":"full_po3","structure_state":null,"symbol":"GOLD"}
+diff --git a/python/logs/ai_cost_report.jsonl b/python/logs/ai_cost_report.jsonl
+index 8033956..8184af2 100644
+--- a/python/logs/ai_cost_report.jsonl
++++ b/python/logs/ai_cost_report.jsonl
+@@ -5317,3 +5317,9 @@
+ {"timestamp":1788902584,"request_id":"identity-e2e","symbol":"GOLD","setup_family":"full_po3","decision_source":"ai_provider_full_structured","model":"identity-test-model","provider_mode":"LOCAL_OPENAI_COMPATIBLE","provider_id":"identity-test-provider","endpoint_class":"loopback","reasoning_effort":"","service_tier":"","prompt_cache_enabled":true,"cache_status":"provider_call","batch_used":false,"flex_used":false,"input_tokens":null,"output_tokens":null,"estimated_cost":null,"cost_pricing_status":"not_billed","openai_called":false,"provider_called":true,"remote_cost_applicable":false,"skip_reason":"","llm_quality_score_threshold":null,"llm_quality_threshold_source":"","llm_quality_threshold_passed":null,"target_arbitration_required":false,"target_candidates":{}}
+ {"timestamp":1788903125,"request_id":"identity-e2e","symbol":"GOLD","setup_family":"full_po3","decision_source":"ai_provider_full_structured","model":"identity-test-model","provider_mode":"OPENROUTER_API","provider_id":"openrouter_api","endpoint_class":"non_loopback","reasoning_effort":"","service_tier":"","prompt_cache_enabled":true,"cache_status":"provider_call","batch_used":false,"flex_used":false,"input_tokens":null,"output_tokens":null,"estimated_cost":null,"cost_pricing_status":"unpriced_model","openai_called":false,"provider_called":true,"remote_cost_applicable":false,"skip_reason":"","llm_quality_score_threshold":null,"llm_quality_threshold_source":"","llm_quality_threshold_passed":null,"target_arbitration_required":false,"target_candidates":{}}
+ {"timestamp":1788903125,"request_id":"identity-e2e","symbol":"GOLD","setup_family":"full_po3","decision_source":"ai_provider_full_structured","model":"identity-test-model","provider_mode":"LOCAL_OPENAI_COMPATIBLE","provider_id":"identity-test-provider","endpoint_class":"loopback","reasoning_effort":"","service_tier":"","prompt_cache_enabled":true,"cache_status":"provider_call","batch_used":false,"flex_used":false,"input_tokens":null,"output_tokens":null,"estimated_cost":null,"cost_pricing_status":"not_billed","openai_called":false,"provider_called":true,"remote_cost_applicable":false,"skip_reason":"","llm_quality_score_threshold":null,"llm_quality_threshold_source":"","llm_quality_threshold_passed":null,"target_arbitration_required":false,"target_candidates":{}}
++{"timestamp":1789020073,"request_id":"identity-e2e","symbol":"GOLD","setup_family":"full_po3","decision_source":"ai_provider_full_structured","model":"identity-test-model","provider_mode":"OPENROUTER_API","provider_id":"openrouter_api","endpoint_class":"non_loopback","reasoning_effort":"","service_tier":"","prompt_cache_enabled":true,"cache_status":"provider_call","batch_used":false,"flex_used":false,"input_tokens":null,"output_tokens":null,"estimated_cost":null,"cost_pricing_status":"unpriced_model","openai_called":false,"provider_called":true,"remote_cost_applicable":false,"skip_reason":"","llm_quality_score_threshold":null,"llm_quality_threshold_source":"","llm_quality_threshold_passed":null,"target_arbitration_required":false,"target_candidates":{}}
++{"timestamp":1789020074,"request_id":"identity-e2e","symbol":"GOLD","setup_family":"full_po3","decision_source":"ai_provider_full_structured","model":"identity-test-model","provider_mode":"LOCAL_OPENAI_COMPATIBLE","provider_id":"identity-test-provider","endpoint_class":"loopback","reasoning_effort":"","service_tier":"","prompt_cache_enabled":true,"cache_status":"provider_call","batch_used":false,"flex_used":false,"input_tokens":null,"output_tokens":null,"estimated_cost":null,"cost_pricing_status":"not_billed","openai_called":false,"provider_called":true,"remote_cost_applicable":false,"skip_reason":"","llm_quality_score_threshold":null,"llm_quality_threshold_source":"","llm_quality_threshold_passed":null,"target_arbitration_required":false,"target_candidates":{}}
++{"timestamp":1789022189,"request_id":"identity-e2e","symbol":"GOLD","setup_family":"full_po3","decision_source":"ai_provider_full_structured","model":"identity-test-model","provider_mode":"OPENROUTER_API","provider_id":"openrouter_api","endpoint_class":"non_loopback","reasoning_effort":"","service_tier":"","prompt_cache_enabled":true,"cache_status":"provider_call","batch_used":false,"flex_used":false,"input_tokens":null,"output_tokens":null,"estimated_cost":null,"cost_pricing_status":"unpriced_model","openai_called":false,"provider_called":true,"remote_cost_applicable":false,"skip_reason":"","llm_quality_score_threshold":null,"llm_quality_threshold_source":"","llm_quality_threshold_passed":null,"target_arbitration_required":false,"target_candidates":{}}
++{"timestamp":1789022189,"request_id":"identity-e2e","symbol":"GOLD","setup_family":"full_po3","decision_source":"ai_provider_full_structured","model":"identity-test-model","provider_mode":"LOCAL_OPENAI_COMPATIBLE","provider_id":"identity-test-provider","endpoint_class":"loopback","reasoning_effort":"","service_tier":"","prompt_cache_enabled":true,"cache_status":"provider_call","batch_used":false,"flex_used":false,"input_tokens":null,"output_tokens":null,"estimated_cost":null,"cost_pricing_status":"not_billed","openai_called":false,"provider_called":true,"remote_cost_applicable":false,"skip_reason":"","llm_quality_score_threshold":null,"llm_quality_threshold_source":"","llm_quality_threshold_passed":null,"target_arbitration_required":false,"target_candidates":{}}
++{"timestamp":1789022484,"request_id":"identity-e2e","symbol":"GOLD","setup_family":"full_po3","decision_source":"ai_provider_full_structured","model":"identity-test-model","provider_mode":"OPENROUTER_API","provider_id":"openrouter_api","endpoint_class":"non_loopback","reasoning_effort":"","service_tier":"","prompt_cache_enabled":true,"cache_status":"provider_call","batch_used":false,"flex_used":false,"input_tokens":null,"output_tokens":null,"estimated_cost":null,"cost_pricing_status":"unpriced_model","openai_called":false,"provider_called":true,"remote_cost_applicable":false,"skip_reason":"","llm_quality_score_threshold":null,"llm_quality_threshold_source":"","llm_quality_threshold_passed":null,"target_arbitration_required":false,"target_candidates":{}}
++{"timestamp":1789022485,"request_id":"identity-e2e","symbol":"GOLD","setup_family":"full_po3","decision_source":"ai_provider_full_structured","model":"identity-test-model","provider_mode":"LOCAL_OPENAI_COMPATIBLE","provider_id":"identity-test-provider","endpoint_class":"loopback","reasoning_effort":"","service_tier":"","prompt_cache_enabled":true,"cache_status":"provider_call","batch_used":false,"flex_used":false,"input_tokens":null,"output_tokens":null,"estimated_cost":null,"cost_pricing_status":"not_billed","openai_called":false,"provider_called":true,"remote_cost_applicable":false,"skip_reason":"","llm_quality_score_threshold":null,"llm_quality_threshold_source":"","llm_quality_threshold_passed":null,"target_arbitration_required":false,"target_candidates":{}}
+diff --git a/python/tests/test_bybit_config_rest.py b/python/tests/test_bybit_config_rest.py
+index 2486fd8..4be0e76 100644
+--- a/python/tests/test_bybit_config_rest.py
++++ b/python/tests/test_bybit_config_rest.py
+@@ -5,7 +5,7 @@ from typing import Any, Mapping
+ import pytest
+ 
+ from bybit_spot.config import BybitConfig, ExecutionVenue
+-from bybit_spot.rest import BybitRestClient
++from bybit_spot.rest import BybitAPIError, BybitRestClient
+ 
+ 
+ def test_mt5_default_needs_no_bybit_credentials_and_bybit_does() -> None:
+@@ -64,6 +64,17 @@ def test_private_recovery_endpoints_page_to_exhaustion() -> None:
+     assert client.calls[1]["cursor"] == "next"
+ 
+ 
++def test_public_instrument_pagination_cannot_loop_forever() -> None:
++    client = PagingClient()
++
++    def repeated(*_args: object, **_kwargs: object) -> dict[str, Any]:
++        return {"retCode": 0, "result": {"list": [], "nextPageCursor": "same"}}
++
++    client.request = repeated  # type: ignore[method-assign]
++    with pytest.raises(BybitAPIError, match="instrument_pagination_not_progressing"):
++        client.instruments()
++
++
+ def test_rest_spot_boundary_rejects_derivative_fields_before_network() -> None:
+     client = BybitRestClient(base_url="https://example.invalid")
+     with pytest.raises(ValueError, match="derivative_or_margin_fields_forbidden"):
+diff --git a/python/tests/test_bybit_mql_contract.py b/python/tests/test_bybit_mql_contract.py
+index a3e7124..8795c36 100644
+--- a/python/tests/test_bybit_mql_contract.py
++++ b/python/tests/test_bybit_mql_contract.py
+@@ -24,11 +24,13 @@ def test_explicit_venue_and_python_manifest_are_scan_authority() -> None:
+     assert "g_bybit_bridge.LoadScanSnapshot" in ea
+     assert "g_bybit_bridge.ValidateVenueSelection" in ea
+     assert "execution_venue_authority_mismatch" in read("MT5_PO3_Codex Include/BybitBridge.mqh")
++    assert "bybit_derivative_or_credit_authority_forbidden" in read("MT5_PO3_Codex Include/BybitBridge.mqh")
+     authoritative = function_slice(scanner, "void RefreshAuthoritative", "int Total()")
+     assert "SymbolsTotal" not in authoritative and "SymbolName" not in authoritative
+     assert "_AddEligible(symbols[i]" in authoritative
+     assert "m_scan_manifest = m_manifest" in read("MT5_PO3_Codex Include/BybitBridge.mqh")
+     assert "g_bybit_bridge.EndScanSnapshot" in ea
++    assert "bool Done() const { return (m_idx>=m_total); }" in scanner
+ 
+ 
+ def test_custom_symbol_bridge_has_history_ticks_metadata_and_fail_closed_checks() -> None:
+@@ -37,7 +39,8 @@ def test_custom_symbol_bridge_has_history_ticks_metadata_and_fail_closed_checks(
+         "CustomSymbolCreate", "CustomRatesReplace", "CustomRatesUpdate", "CustomTicksAdd",
+         "SYMBOL_TRADE_TICK_SIZE", "SYMBOL_VOLUME_STEP", "SYMBOL_VOLUME_MIN", "SYMBOL_VOLUME_MAX",
+         "min_notional", "live_market_update_out_of_order", "live_market_data_stale_or_clock_invalid",
+-        "derived_strategy_history_insufficient", "service_instance_id",
++        "derived_strategy_history_insufficient", "service_instance_id", "m_cache_last_ticker_ms",
++        "InpBybitClockSkewToleranceSec", "_FreshTimestamp", "D'3000.12.31 23:59:59'",
+     ):
+         assert contract in bridge
+ 
+@@ -57,6 +60,18 @@ def test_bybit_execution_branch_cannot_reach_ctrade_or_mt5_account_sizing() -> N
+     assert branch < first_mt5_account_gate < first_ctrade
+ 
+ 
++def test_bybit_asset_and_cost_metadata_do_not_fall_back_to_mt5_inference() -> None:
++    config = read("MT5_PO3_Codex Include/Config.mqh")
++    engine = read("MT5_PO3_Codex Include/TradeEngine.mqh")
++    pair = function_slice(engine, "bool _ExtractFxPair", "string _AssetClassForSymbol")
++    asset = function_slice(engine, "string _AssetClassForSymbol", "string _UsdExposureKey")
++    costs = function_slice(engine, "void _EstimateExecutionCosts", "double _ExecutionRR2")
++    assert "SYMBOL_CURRENCY_BASE" in pair and "SYMBOL_CURRENCY_PROFIT" in pair
++    assert 'InpExecutionVenue == PO3_EXECUTION_BYBIT) return "crypto"' in asset
++    assert "BYBIT_SPOT_COST_MODEL_VERSION" in config
++    assert "? BYBIT_SPOT_COST_MODEL_VERSION" in costs
++
++
+ def test_mt5_order_position_rollover_and_account_recovery_are_disabled_for_bybit() -> None:
+     engine = read("MT5_PO3_Codex Include/TradeEngine.mqh")
+     ea = read("MT5_PO3_Codex Experts/PO3_AIGate_ScannerEA.mq5")
+diff --git a/python/tests/test_bybit_spot_account_execution.py b/python/tests/test_bybit_spot_account_execution.py
+index ade3cf0..7697bcd 100644
+--- a/python/tests/test_bybit_spot_account_execution.py
++++ b/python/tests/test_bybit_spot_account_execution.py
+@@ -7,8 +7,9 @@ from typing import Any, Mapping
+ import pytest
+ 
+ from bybit_spot.account import BybitSpotAccount, SpotAccountError
+-from bybit_spot.execution import BybitSpotExecutionAdapter, ExecutionRejected
++from bybit_spot.execution import BybitSpotExecutionAdapter, ExecutionAmbiguous, ExecutionRejected
+ from bybit_spot.models import Instrument
++from bybit_spot.rest import BybitDeadlineExceeded
+ from bybit_spot.state import BybitStateStore
+ 
+ 
+@@ -144,7 +145,7 @@ def test_spot_account_balance_inventory_and_sizing_are_bybit_owned(stack) -> Non
+         slippage_rate=Decimal("0.001"),
+         market=False,
+     )
+-    assert qty == Decimal("0.980")
++    assert qty == Decimal("0.963")
+     assert store.managed_open_quantity("BTCUSDT") == 0
+ 
+ 
+@@ -164,6 +165,32 @@ def test_insufficient_funds_minimums_and_borrowing_fail_closed(tmp_path: Path) -
+     store.close()
+ 
+ 
++def test_wallet_reconciliation_uses_persisted_base_identity_and_aggregate_quantity(tmp_path: Path) -> None:
++    store = BybitStateStore(tmp_path / "state.sqlite")
++    for index, managed in enumerate((Decimal("0.4"), Decimal("0.7"))):
++        store.create_trade(
++            execution_id=f"identity-{index}", request_id=f"request-{index}",
++            request={"identity": index}, symbol="ODDUSDT", base_coin="REALBASE",
++            quote_coin="USDT", order_type="LIMIT", entry_order_link=f"entry-{index}",
++            tp_order_link=f"tp-{index}", sl_order_link=f"sl-{index}",
++            requested_qty=managed, protection_mode="ATTACHED_SPOT_TPSL",
++        )
++        store.update_trade(f"identity-{index}", managed_open_qty=managed)
++    account = BybitSpotAccount(store)
++    account.update_wallet({"coin": [
++        {"coin": "USDT", "walletBalance": "1000", "locked": "0"},
++        {"coin": "REALBASE", "walletBalance": "1", "locked": "0"},
++    ]})
++    assert not account.reconciled
++    assert account.block_reason == "wallet_below_managed_inventory:ODDUSDT"
++    account.update_wallet({"coin": [
++        {"coin": "USDT", "walletBalance": "1000", "locked": "0"},
++        {"coin": "REALBASE", "walletBalance": "1.1", "locked": "0"},
++    ]})
++    assert account.reconciled
++    store.close()
++
++
+ def test_limit_buy_attaches_native_spot_protection_and_is_idempotent(stack) -> None:
+     store, _, rest, adapter = stack
+     first = adapter.submit_approved_plan(request())
+@@ -173,7 +200,11 @@ def test_limit_buy_attaches_native_spot_protection_and_is_idempotent(stack) -> N
+     assert payload["category"] == "spot" and payload["side"] == "Buy"
+     assert payload["takeProfit"] == "120" and payload["stopLoss"] == "90"
+     assert payload["tpOrderType"] == payload["slOrderType"] == "Market"
+-    assert not ({"positionIdx", "reduceOnly", "leverage", "isLeverage"} & payload.keys())
++    # Explicit isLeverage: 0 on every spot payload is the correct contract
++    # (operator ruling 2026-09-10).  It must be present and zero; the remaining
++    # derivative fields must be absent.
++    assert payload.get("isLeverage", None) == 0
++    assert not ({"positionIdx", "reduceOnly", "leverage"} & payload.keys())
+     assert len(payload["orderLinkId"]) <= 36
+     assert first["execution_id"] == second["execution_id"]
+     assert second["idempotent_replay"] is True
+@@ -228,6 +259,82 @@ def test_partial_fills_are_incremental_fee_tracked_protected_and_deduplicated(st
+     assert trade["protected_qty"] == "0.4998"
+ 
+ 
++def test_duplicate_native_protection_is_cancelled_and_blocks_entries(stack) -> None:
++    store, _, rest, adapter = stack
++    response = adapter.submit_approved_plan(request())
++    _fill_entry(rest, adapter, response, "0.5", "entry-fill-duplicate")
++    trade = store.trade(response["execution_id"])
++    common = {
++        "parentOrderLinkId": trade["entry_order_link"], "stopOrderType": "TakeProfit",
++        "side": "Sell", "orderStatus": "New", "qty": "0.4999", "cumExecQty": "0",
++    }
++    adapter.on_order({**common, "orderId": "tp-one", "orderLinkId": trade["tp_order_link"]})
++    adapter.on_order({**common, "orderId": "tp-two", "orderLinkId": "exchange-duplicate-tp"})
++    updated = store.trade(response["execution_id"])
++    assert updated["ambiguity_reason"] == "duplicate_active_protection:tp"
++    assert adapter.reconciliation_complete is False
++    assert len(rest.cancel_calls) >= 1
++
++
++def test_single_native_oco_row_can_verify_a_fully_filled_entry(stack) -> None:
++    store, _, rest, adapter = stack
++    response = adapter.submit_approved_plan(request())
++    _fill_entry(rest, adapter, response, "0.5", "full-entry-fill")
++    entry = rest.orders[0]
++    adapter.on_order({**entry, "orderStatus": "Filled", "cumExecQty": "0.5"})
++    trade = store.trade(response["execution_id"])
++    adapter.on_order({
++        "orderId": "native-oco", "orderLinkId": "native-oco-link",
++        "parentOrderLinkId": trade["entry_order_link"], "orderFilter": "OcoOrder",
++        "stopOrderType": "OcoOrder", "side": "Sell", "orderStatus": "New",
++        "qty": "0.4999", "cumExecQty": "0", "takeProfit": "120", "stopLoss": "90",
++    })
++    updated = store.trade(response["execution_id"])
++    assert updated["protected_qty"] == "0.4999"
++    assert updated["protection_state"] == "VERIFIED_NATIVE_OCO"
++
++
++def test_exchange_child_reusing_parent_link_is_stored_separately_and_execution_uses_order_id(stack) -> None:
++    store, _, rest, adapter = stack
++    response = adapter.submit_approved_plan(request())
++    _fill_entry(rest, adapter, response, "0.2", "shared-link-entry")
++    trade = store.trade(response["execution_id"])
++    adapter.on_order({
++        "orderId": "shared-link-oco", "orderLinkId": trade["entry_order_link"],
++        "orderFilter": "OcoOrder", "stopOrderType": "OcoOrder", "side": "Sell",
++        "orderStatus": "New", "qty": "0.1999", "cumExecQty": "0",
++        "takeProfit": "120", "stopLoss": "90",
++    })
++    rows = store.order_rows(response["execution_id"])
++    assert len(rows) == 2
++    assert {row["role"] for row in rows} == {"entry", "protective"}
++    assert adapter.on_execution({
++        "execId": "shared-link-exit", "orderId": "shared-link-oco",
++        "orderLinkId": trade["entry_order_link"], "side": "Sell", "execQty": "0.1999",
++        "execPrice": "120", "execFee": "0", "feeCurrency": "USDT",
++    }) is True
++    assert store.managed_open_quantity("BTCUSDT") == 0
++
++
++def test_partial_tp_fill_does_not_cancel_sl_until_managed_inventory_closes(stack) -> None:
++    store, _, rest, adapter = stack
++    response = adapter.submit_approved_plan(request())
++    _fill_entry(rest, adapter, response, "0.5", "entry-fill-partial-exit")
++    trade = store.trade(response["execution_id"])
++    for role, kind in (("tp", "TakeProfit"), ("sl", "StopLoss")):
++        adapter.on_order({
++            "orderId": f"{role}-partial-id", "orderLinkId": trade[f"{role}_order_link"],
++            "parentOrderLinkId": trade["entry_order_link"], "stopOrderType": kind,
++            "side": "Sell", "orderStatus": "New", "qty": "0.4999", "cumExecQty": "0",
++        })
++    adapter.on_execution({
++        "execId": "tp-partial", "orderId": "tp-partial-id", "orderLinkId": trade["tp_order_link"],
++        "side": "Sell", "execQty": "0.1", "execPrice": "120", "execFee": "0", "feeCurrency": "USDT",
++    })
++    assert not any(call.get("orderId") == "sl-partial-id" for call in rest.cancel_calls)
++    assert store.managed_open_quantity("BTCUSDT") == Decimal("0.3999")
++
++
+ @pytest.mark.parametrize("filled_role,sibling_role", [("tp", "sl"), ("sl", "tp")])
+ def test_tp_or_sl_fill_cancels_sibling_without_oversell(stack, filled_role: str, sibling_role: str) -> None:
+     store, _, rest, adapter = stack
+@@ -325,6 +432,80 @@ def test_restart_reconciliation_uses_identities_and_recovers_protection(tmp_path
+     store2.close()
+ 
+ 
++def test_reconciliation_recognizes_closed_trade_history_without_resurrecting_it(stack) -> None:
++    store, _, rest, adapter = stack
++    response = adapter.submit_approved_plan(request())
++    trade = store.trade(response["execution_id"])
++    store.update_trade(response["execution_id"], status="CLOSED", managed_open_qty=Decimal("0"))
++    rest.orders = []
++    rest.history = [{
++        "orderId": response["order_id"], "orderLinkId": response["order_link_id"],
++        "side": "Buy", "orderStatus": "Filled", "qty": trade["requested_qty"],
++        "cumExecQty": trade["requested_qty"], "takeProfit": "120", "stopLoss": "90",
++    }]
++    result = adapter.reconcile()
++    assert result["complete"] is True
++    assert result.get("orphaned", []) == []
++    assert store.trade(response["execution_id"])["status"] == "CLOSED"
++
++
++def test_reconciliation_replays_offline_exit_before_final_wallet_inventory_check(tmp_path: Path) -> None:
++    path = tmp_path / "state.sqlite"
++    rest = FakeRest()
++    store1 = BybitStateStore(path, clock_ms=lambda: 1_000_000)
++    account1 = BybitSpotAccount(store1)
++    account1.update_wallet(wallet(btc="0"))
++    adapter1 = BybitSpotExecutionAdapter(
++        rest, store1, account1, {"BTCUSDT": instrument()}, clock_ms=lambda: 1_000_000
++    )  # type: ignore[arg-type]
++    adapter1.set_private_connected(True)
++    assert adapter1.reconcile()["complete"] is True
++    response = adapter1.submit_approved_plan(request())
++    _fill_entry(rest, adapter1, response, "0.2", "offline-entry")
++    trade = store1.trade(response["execution_id"])
++    tp = {
++        "orderId": "offline-tp", "orderLinkId": trade["tp_order_link"],
++        "parentOrderLinkId": trade["entry_order_link"], "stopOrderType": "TakeProfit",
++        "side": "Sell", "orderStatus": "Filled", "qty": "0.1999", "cumExecQty": "0.1999",
++    }
++    adapter1.on_order(tp)
++    store1.close()
++
++    rest.orders = []
++    rest.history = [
++        {
++            "orderId": response["order_id"], "orderLinkId": response["order_link_id"],
++            "side": "Buy", "orderStatus": "Filled", "qty": trade["requested_qty"],
++            "cumExecQty": "0.2", "takeProfit": "120", "stopLoss": "90",
++        },
++        tp,
++    ]
++    rest.exec_rows = [
++        {
++            "execId": "offline-entry", "orderId": response["order_id"],
++            "orderLinkId": response["order_link_id"], "side": "Buy", "execQty": "0.2",
++            "execPrice": "99", "execFee": "0.0001", "feeCurrency": "BTC",
++        },
++        {
++            "execId": "offline-exit", "orderId": "offline-tp",
++            "orderLinkId": trade["tp_order_link"], "side": "Sell", "execQty": "0.1999",
++            "execPrice": "120", "execFee": "0", "feeCurrency": "USDT",
++        },
++    ]
++    rest.wallet = wallet(btc="0")
++    store2 = BybitStateStore(path, clock_ms=lambda: 1_001_000)
++    account2 = BybitSpotAccount(store2)
++    adapter2 = BybitSpotExecutionAdapter(
++        rest, store2, account2, {"BTCUSDT": instrument()}, clock_ms=lambda: 1_001_000
++    )  # type: ignore[arg-type]
++    adapter2.set_private_connected(True)
++    result = adapter2.reconcile()
++    assert result["complete"] is True
++    assert store2.managed_open_quantity("BTCUSDT") == 0
++    assert account2.reconciled is True
++    store2.close()
++
++
+ def test_long_only_derivative_fields_and_unprotected_recovery_fail_closed(stack) -> None:
+     store, _, rest, adapter = stack
+     bad = request()
+@@ -333,6 +514,10 @@ def test_long_only_derivative_fields_and_unprotected_recovery_fail_closed(stack)
+         adapter.submit_approved_plan(bad)
+     bad = request()
+     bad["leverage"] = 1
++    with pytest.raises(ExecutionRejected, match="forbidden"):
++        adapter.submit_approved_plan(bad)
++    bad = request()
++    bad["risk"]["margin_mode"] = "cross"
+     with pytest.raises(ExecutionRejected, match="forbidden"):
+         adapter.submit_approved_plan(bad)
+ 
+@@ -380,3 +565,39 @@ def test_oversell_execution_is_persisted_and_blocks_new_entries(stack) -> None:
+     assert updated["ambiguity_reason"] == "exit_exceeds_managed_inventory"
+     assert store.has_ambiguity() is True
+     assert adapter.reconciliation_complete is False
++
++
++def test_create_timeout_plus_lookup_timeout_stays_ambiguous_and_never_retries_blindly(stack, monkeypatch) -> None:
++    store, _, rest, adapter = stack
++
++    def timeout(*_args: object, **_kwargs: object):
++        raise BybitDeadlineExceeded("deadline")
++
++    monkeypatch.setattr(rest, "place_spot_order", timeout)
++    monkeypatch.setattr(rest, "open_orders", timeout)
++    with pytest.raises(ExecutionAmbiguous, match="reconciliation_required"):
++        adapter.submit_approved_plan(request())
++    trades = store.open_trades()
++    assert len(trades) == 1
++    assert trades[0]["status"] == "AMBIGUOUS_SUBMISSION"
++    assert store.has_ambiguity()
++    assert adapter.reconciliation_complete is False
++
++
++def test_unbound_execution_on_managed_symbol_is_not_claimed_and_forces_reconciliation(stack) -> None:
++    store, _, rest, adapter = stack
++    response = adapter.submit_approved_plan(request())
++    _fill_entry(rest, adapter, response, "0.2", "known-entry")
++    unrelated = {
++        "execId": "unknown-sell", "orderId": "unknown-order", "orderLinkId": "external-link",
++        "symbol": "BTCUSDT", "side": "Sell", "execQty": "0.1", "execPrice": "110",
++        "execFee": "0", "feeCurrency": "USDT",
++    }
++    assert adapter.on_execution(unrelated) is False
++    assert store.managed_open_quantity("BTCUSDT") == Decimal("0.1999")
++    assert adapter.reconciliation_complete is False
++    assert adapter.reconciliation_reason == "unbound_execution_on_managed_symbol"
++    rest.exec_rows.append(unrelated)
++    result = adapter.reconcile()
++    assert result["complete"] is False
++    assert "execution:unknown-sell" in result["orphaned"]
+diff --git a/python/tests/test_bybit_spot_end_to_end.py b/python/tests/test_bybit_spot_end_to_end.py
+index a95b36c..a5354a3 100644
+--- a/python/tests/test_bybit_spot_end_to_end.py
++++ b/python/tests/test_bybit_spot_end_to_end.py
+@@ -6,7 +6,9 @@ from decimal import Decimal
+ from pathlib import Path
+ from typing import Any, Mapping
+ 
+-from bybit_spot.config import BybitConfig, ExecutionVenue
++import pytest
++
++from bybit_spot.config import BybitConfig, BybitEnvironment, ExecutionVenue
+ from bybit_spot.io import atomic_write_json
+ from bybit_spot.service import BybitSpotService
+ 
+@@ -75,12 +77,13 @@ class EndToEndRest:
+ def config(tmp_path: Path) -> BybitConfig:
+     bus = tmp_path / "PO3_AI_BUS"
+     return BybitConfig(
+-        venue=ExecutionVenue.BYBIT, api_key="test-key", api_secret="test-secret", testnet=True,
++        venue=ExecutionVenue.BYBIT, api_key="test-key", api_secret="test-secret",
++        environment=BybitEnvironment.TESTNET,
+         scan_enabled=True, quote="USDT", top_gainers=10, top_losers=10, top_volume=10,
+         universe_refresh_sec=300, universe_exclude=frozenset(), history_m1_bars=3,
+         stale_after_sec=15, rest_timeout_sec=1, rest_retries=0, recv_window_ms=5000,
+         poll_ms=50, estimated_taker_fee_rate=Decimal("0.001"),
+-        estimated_slippage_rate=Decimal("0.001"), protection_verify_timeout_sec=10,
++        estimated_slippage_rate=Decimal("0.001"),
+         max_open_trades=55, bus_root=bus, state_db=bus / "bybit" / "state" / "state.sqlite3",
+     )
+ 
+@@ -160,3 +163,51 @@ def test_manifest_plan_fill_protection_persistence_and_restart_recovery(tmp_path
+     assert recovered.store.managed_open_quantity("BTCUSDT") == Decimal("0.5")
+     assert recovered.service_instance_id != first_instance
+     recovered.close()
++
++
++def test_failed_universe_refresh_keeps_management_rows_but_blocks_new_entries(tmp_path: Path) -> None:
++    rest = EndToEndRest()
++    service = BybitSpotService(config(tmp_path), rest=rest)  # type: ignore[arg-type]
++    service.refresh_universe()
++    service._on_public_connected(True)
++    event_ms = int(time.time() * 1000) + 100
++    service._on_public_payload({
++        "topic": "tickers.BTCUSDT", "ts": event_ms,
++        "data": {"bid1Price": "99.9", "ask1Price": "100", "lastPrice": "100"},
++    })
++    service._on_public_payload({
++        "topic": "kline.1.BTCUSDT", "ts": event_ms + 1,
++        "data": [{"start": event_ms // 60_000 * 60_000, "open": "100", "high": "101",
++                  "low": "99", "close": "100", "volume": "1", "turnover": "100", "confirm": False}],
++    })
++    service._on_private_connected(True)
++    assert service.reconcile()["complete"] is True
++
++    def failed_tickers() -> list[dict[str, Any]]:
++        raise TimeoutError("public refresh deadline")
++
++    rest.tickers = failed_tickers  # type: ignore[method-assign]
++    with pytest.raises(TimeoutError):
++        service.refresh_universe()
++    manifest = json.loads((service.bus.bybit / "active_universe.json").read_text(encoding="utf-8"))
++    assert manifest["universe_fresh"] is False
++    assert manifest["new_entries_blocked"] is True
++    assert manifest["symbols"][0]["allow_new_entries"] is False
++    assert manifest["symbols"][0]["mt5_symbol"] == "BYBIT_BTCUSDT"
++    service.close()
++
++
++def test_service_reconnect_requires_rest_resync_before_fresh_ws_readiness(tmp_path: Path) -> None:
++    rest = EndToEndRest()
++    service = BybitSpotService(config(tmp_path), rest=rest)  # type: ignore[arg-type]
++    service.refresh_universe()
++    service._on_public_connected(True)
++    service._on_public_connected(False)
++    service._on_public_connected(True)
++    assert service.public_resync_requested is True
++    service._resync_public_market()
++    state = service.market.states["BTCUSDT"]
++    assert service.public_resync_requested is False
++    assert state.last_event_ms == state.last_ticker_ms == 0
++    assert service.market.readiness("BTCUSDT")[0] is False
++    service.close()
+diff --git a/python/tests/test_bybit_spot_universe_market.py b/python/tests/test_bybit_spot_universe_market.py
+index 39c383a..75e42ca 100644
+--- a/python/tests/test_bybit_spot_universe_market.py
++++ b/python/tests/test_bybit_spot_universe_market.py
+@@ -81,6 +81,25 @@ def test_managed_symbol_leaving_ranked_universe_stays_synced_but_blocks_entries(
+     assert managed.rank_sources == {"managed"}
+ 
+ 
++def test_managed_symbol_survives_status_quote_exclusion_and_missing_ticker() -> None:
++    rows = [
++        instrument("AAAUSDT"),
++        instrument("HALTUSDT", status="Suspended"),
++        instrument("OLDUSD", quote="USD", status="Suspended"),
++    ]
++    result = UniverseBuilder(
++        excluded={"HALTUSDT", "OLDUSD"}, top_gainers=1, top_losers=0, top_volume=0
++    ).build(
++        rows,
++        [ticker("AAAUSDT", "1", "100")],
++        managed_symbols={"HALTUSDT", "OLDUSD"},
++    )
++    managed = {row.instrument.symbol: row for row in result if row.managed_only}
++    assert set(managed) == {"HALTUSDT", "OLDUSD"}
++    assert all(not row.allow_new_entries and not row.active_universe for row in managed.values())
++    assert all(row.ticker.last_price == 0 for row in managed.values())
++
++
+ class HistorySource:
+     def __init__(self, rows: list[list[str]]) -> None:
+         self.rows = rows
+@@ -140,6 +159,9 @@ def test_custom_symbol_files_live_updates_staleness_duplicates_and_reconnect(tmp
+     }
+     assert bridge.on_kline(inst.symbol, live_bar, event_ms=1_000_002)
+     assert bridge.readiness(inst.symbol, now_ms=1_000_003) == (True, "ok")
++    assert bridge.on_ticker(inst.symbol, {"bid1Price": "10.1"}, event_ms=1_000_003)
++    assert bridge.states[inst.symbol].ask == Decimal("11")
++    assert bridge.states[inst.symbol].last == Decimal("10.5")
+     assert (tmp_path / "AAAUSDT.history.csv").exists()
+     live = json.loads((tmp_path / "AAAUSDT.live.json").read_text())
+     assert live["mt5_symbol"] == "BYBIT_AAAUSDT"
+@@ -157,3 +179,24 @@ def test_custom_symbol_files_live_updates_staleness_duplicates_and_reconnect(tmp
+     bridge.recover_symbol(inst.symbol)
+     now[0] = 1_020_100
+     assert bridge.readiness(inst.symbol)[1] == "stale_market_data"
++
++
++def test_reconnect_resync_closes_real_bar_gap_and_requires_fresh_ws_events(tmp_path) -> None:
++    now = [1_100_000]
++    bridge = MarketDataBridge(tmp_path, stale_after_sec=10, clock_ms=lambda: now[0])
++    inst = instrument("AAAUSDT")
++    bridge.bootstrap(
++        HistorySource([raw_bar(840_000, "10"), raw_bar(900_000, "11")]),
++        inst,
++        bars_required=2,
++    )
++    bridge.set_connected(False)
++    recovery = HistorySource([
++        raw_bar(900_000, "11"), raw_bar(960_000, "12"), raw_bar(1_020_000, "13")
++    ])
++    state = bridge.resync(recovery, inst)
++    assert [bar.start_ms for bar in state.history] == [960_000, 1_020_000]
++    assert state.history_generation == 2
++    assert state.last_event_ms == state.last_ticker_ms == 0
++    bridge.set_connected(True)
++    assert bridge.readiness(inst.symbol)[1] == "stale_market_data"

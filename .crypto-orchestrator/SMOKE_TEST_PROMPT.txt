@@ -1,0 +1,33 @@
+Run a read-only smoke test of the Crypto / Bybit OpenCode Go orchestration system.
+
+Do not modify product code.
+Do not make any authenticated exchange call.
+Do not place, amend, cancel, or simulate a live order through a real mainnet account.
+
+You are the architect and final judge only.
+Use the orchestration rules added to CLAUDE.md.
+
+Create .crypto-orchestrator/current/MISSION.md with stable requirement IDs:
+
+R1: Prove the OpenCode Go supervisor can read the repository rules and establish the current git/runtime baseline.
+R2: Prove delegation from Claude Code to the OpenCode Go supervisor works.
+R3: Prove the supervisor can use at least one cheap read-only worker/repository mapper.
+R4: Prove an independent reviewer from a different model family can verify material claims.
+R5: Produce valid SUPERVISOR_REPORT.json and SUPERVISOR_REPORT.md.
+R6: Prove PROGRESS.json is updated during the run.
+R7: Make zero product-code changes and zero exchange mutations.
+
+Use Standard tier and ExchangeMode Offline.
+
+Delegate through tools/crypto-orchestrator/delegate.ps1.
+Do not do the delegated work yourself and do not bypass the hooks.
+
+After completion independently review the evidence and report:
+- run ID;
+- actual supervisor/worker/reviewer models;
+- R1-R7 status;
+- whether any product file changed;
+- whether any exchange action occurred;
+- schema validation;
+- final verdict;
+- any orchestration defect you found.

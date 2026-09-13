@@ -1,0 +1,1 @@
+Map the current MT5 -> Bybit runtime authority and migration state from executable code. Do not infer activity from filenames. Report strategy, data, execution, risk and state owners plus migration gaps. Do not modify code.

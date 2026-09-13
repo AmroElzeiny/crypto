@@ -1,0 +1,103 @@
+﻿┌────────────────────────────────────────────────────────┐
+│                       OVERVIEW                         │
+├────────────────────────────────────────────────────────┤
+│Sessions                                             23 │
+│Messages                                            524 │
+│Days                                                  3 │
+└────────────────────────────────────────────────────────┘
+
+┌────────────────────────────────────────────────────────┐
+│                    COST & TOKENS                       │
+├────────────────────────────────────────────────────────┤
+│Total Cost                                        $6.38 │
+│Avg Cost/Day                                      $2.13 │
+│Avg Tokens/Session                                 2.2M │
+│Median Tokens/Session                            820.3K │
+│Input                                              2.9M │
+│Output                                           289.5K │
+│Cache Read                                        47.2M │
+│Cache Write                                      239.0K │
+└────────────────────────────────────────────────────────┘
+
+┌────────────────────────────────────────────────────────┐
+│                      MODEL USAGE                       │
+├────────────────────────────────────────────────────────┤
+│ opencode-go/glm-5.3-flash                              │
+│  Messages                                          174 │
+│  Input Tokens                                     1.7M │
+│  Output Tokens                                  106.8K │
+│  Cache Read                                      17.6M │
+│  Cache Write                                         0 │
+│  Cost                                          $0.8364 │
+├────────────────────────────────────────────────────────┤
+│ opencode-go/minimax-m3                                 │
+│  Messages                                          114 │
+│  Input Tokens                                   260.0K │
+│  Output Tokens                                   60.9K │
+│  Cache Read                                       7.0M │
+│  Cache Write                                         0 │
+│  Cost                                          $0.5734 │
+├────────────────────────────────────────────────────────┤
+│ opencode-go/kimi-k2.7-code                             │
+│  Messages                                           71 │
+│  Input Tokens                                   392.2K │
+│  Output Tokens                                   34.2K │
+│  Cache Read                                       8.3M │
+│  Cache Write                                         0 │
+│  Cost                                          $2.0909 │
+├────────────────────────────────────────────────────────┤
+│ opencode-go/glm-5.3                                    │
+│  Messages                                           49 │
+│  Input Tokens                                   158.9K │
+│  Output Tokens                                   57.1K │
+│  Cache Read                                       7.0M │
+│  Cache Write                                         0 │
+│  Cost                                          $2.3037 │
+├────────────────────────────────────────────────────────┤
+│ opencode-go/qwen3.8-flash                              │
+│  Messages                                           42 │
+│  Input Tokens                                      246 │
+│  Output Tokens                                   41.7K │
+│  Cache Read                                       1.9M │
+│  Cache Write                                    239.0K │
+│  Cost                                          $0.0979 │
+├────────────────────────────────────────────────────────┤
+│ opencode-go/deepseek-v4-flash                          │
+│  Messages                                           38 │
+│  Input Tokens                                   309.0K │
+│  Output Tokens                                   38.9K │
+│  Cache Read                                       4.6M │
+│  Cache Write                                         0 │
+│  Cost                                          $0.0836 │
+├────────────────────────────────────────────────────────┤
+│ opencode-go/qwen3.8-max                                │
+│  Messages                                           12 │
+│  Input Tokens                                   101.3K │
+│  Output Tokens                                    2.2K │
+│  Cache Read                                     716.8K │
+│  Cache Write                                         0 │
+│  Cost                                          $0.3951 │
+├────────────────────────────────────────────────────────┤
+│ opencode-go/kimi-k3                                    │
+│  Messages                                            1 │
+│  Input Tokens                                        0 │
+│  Output Tokens                                       0 │
+│  Cache Read                                          0 │
+│  Cache Write                                         0 │
+│  Cost                                          $0.0000 │
+├────────────────────────────────────────────────────────┤
+[1A└────────────────────────────────────────────────────────┘
+
+┌────────────────────────────────────────────────────────┐
+│                      TOOL USAGE                        │
+├────────────────────────────────────────────────────────┤
+│ read               ████████████████████ 311 (39.5%)    │
+│ bash               ████████████████     251 (31.9%)    │
+│ grep               ████                  72 ( 9.1%)    │
+│ edit               ███                   62 ( 7.9%)    │
+│ glob               ██                    38 ( 4.8%)    │
+│ write              ██                    33 ( 4.2%)    │
+│ todowrite          █                     12 ( 1.5%)    │
+│ task               █                      8 ( 1.0%)    │
+└────────────────────────────────────────────────────────┘
+

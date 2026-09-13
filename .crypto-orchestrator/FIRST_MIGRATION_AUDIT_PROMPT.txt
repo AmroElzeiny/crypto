@@ -1,0 +1,28 @@
+Audit the current MT5 -> Bybit migration state without modifying product code.
+
+Use the Crypto / Bybit OpenCode Go orchestration workflow.
+You are the architect, scope owner, and final judge. OpenCode Go owns repository mapping, evidence gathering, first review, and any delegated implementation in later missions.
+
+For this mission use ExchangeMode Offline.
+
+Determine from executable code, configuration contracts, tests, and call paths:
+1. what currently owns strategy decisions;
+2. what currently owns market-data ingestion;
+3. what currently owns order execution;
+4. which MT5 paths are legacy reference, still active, duplicated, or unreachable;
+5. which Bybit paths actually exist and are runtime-reachable;
+6. symbol/category mapping and any MT5-symbol -> Bybit-symbol translation;
+7. lot/volume -> Bybit quantity conversion and precision/minimum handling;
+8. position mode, reduce-only, TP/SL, close semantics, leverage and margin assumptions;
+9. order IDs/client IDs, lifecycle, fills, partial fills, retries, deduplication and idempotency;
+10. REST/WebSocket ownership, reconnect and stale-state handling;
+11. time/server-time/UTC assumptions;
+12. balance/equity/free-margin/risk-unit semantic differences;
+13. fees and funding assumptions;
+14. testnet/live separation and secret handling;
+15. what must remain behaviorally identical to the intended MT5 strategy and what must intentionally change for Bybit.
+
+Create a migration authority map and a prioritized implementation plan. Do not infer completion from filenames or documentation. Follow runtime-reachable code.
+
+Do not make product changes in this audit mission.
+Use independent review and explicitly list every unknown or unverified exchange behavior.

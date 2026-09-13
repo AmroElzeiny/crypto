@@ -46,6 +46,7 @@ class ResilientWebSocket:
         self._app_factory = app_factory
         self._authenticated = not private
         self._ever_connected = False
+        self._connected_this_run = False
         self._ws: Any = None
         self._topic_lock = threading.RLock()
 
@@ -72,6 +73,7 @@ class ResilientWebSocket:
             ws.send(json.dumps({"op": "auth", "args": [self.api_key, expires, signature]}))
             return
         self._send_subscriptions(ws)
+        self._connected_this_run = True
         self.on_connected(True)
         if self._ever_connected and self.on_reconnect:
             self.on_reconnect()
@@ -89,6 +91,7 @@ class ResilientWebSocket:
             if payload.get("success") is True or int(payload.get("retCode", -1)) == 0:
                 self._authenticated = True
                 self._send_subscriptions(ws)
+                self._connected_this_run = True
                 self.on_connected(True)
                 if self._ever_connected and self.on_reconnect:
                     self.on_reconnect()
@@ -139,6 +142,7 @@ class ResilientWebSocket:
         factory = self._app_factory or websocket.WebSocketApp
         attempt = 0
         while not stop_event.is_set():
+            self._connected_this_run = False
             app = factory(
                 self.url,
                 on_open=self._on_open,
@@ -155,6 +159,9 @@ class ResilientWebSocket:
                 self._on_close(app)
             if stop_event.is_set():
                 break
+            if self._connected_this_run:
+                attempt = 0
             delay = min(30.0, 0.5 * (2**min(attempt, 6))) + random.uniform(0, 0.25)
             stop_event.wait(delay)
-            attempt += 1
+            if not self._connected_this_run:
+                attempt += 1

@@ -1,0 +1,1353 @@
+﻿[0m
+> crypto-supervisor-deep · deepseek-v4.1-flash
+[0m
+[0m→ [0mRead .crypto-orchestrator/policy/SUPERVISOR_REPORT_CONTRACT.md
+[0m→ [0mRead .crypto-orchestrator/policy/ROUTING_POLICY.md
+[0m→ [0mRead .crypto-orchestrator/policy/BUDGET_POLICY.md
+[0m→ [0mRead .crypto-orchestrator/policy/EXCHANGE_SAFETY.md
+[0m→ [0mRead .crypto-orchestrator/models/ROLE_MODEL_MAP.md
+[0m→ [0mRead .crypto-orchestrator/models/LIVE_MODELS.md
+I'll start by reading the policy files and understanding the environment.
+[0m→ [0mRead .crypto-orchestrator/models/LIVE_MODELS_VERBOSE.txt
+[0m→ [0mRead .crypto-orchestrator/current
+[0m→ [0mRead .crypto-orchestrator/runs/20260912T233722Z-ca076524
+[0m✱ [0mGlob "CLAUDE.md"[90m 2 matches[0m
+[0m→ [0mRead .crypto-orchestrator/runs/20260912T233722Z-ca076524/PROGRESS.json
+[0m→ [0mRead .crypto-orchestrator/current/RUN.json
+[0m→ [0mRead .crypto-orchestrator/runs/20260912T233722Z-ca076524/BASELINE_STATUS.txt
+[0m→ [0mRead .crypto-orchestrator/runs/20260912T233722Z-ca076524/BASELINE_COMMIT.txt
+[0m→ [0mRead .crypto-orchestrator/runs/20260912T233722Z-ca076524/BASELINE_BRANCH.txt
+[0m
+[0m$ [0mGet-Item "CLAUDE.md" | Select-Object Length; (Get-Content "CLAUDE.md" | Measure-Object -Line).Lines
+Length
+------
+152698
+2068
+[0m
+[0m$ [0mGet-ChildItem -Recurse -File -Path "CRYPTO_PO3_Codex Include","CRYPTO_PO3_Codex Experts" | Select-Object FullName,Length | Format-Table -AutoSize
+FullName                                                                                                               
+--------                                                                                                               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\CRYPTO_PO3_Codex Include\AIGateBridge.mqh            
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\CRYPTO_PO3_Codex Include\BybitBridge.mqh             
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\CRYPTO_PO3_Codex Include\Config.mqh                  
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\CRYPTO_PO3_Codex Include\Config.mqh.bak_20260904     
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\CRYPTO_PO3_Codex Include\ExecutionAdjustmentContra...
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\CRYPTO_PO3_Codex Include\FileBus.mqh                 
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\CRYPTO_PO3_Codex Include\FVG.mqh                     
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\CRYPTO_PO3_Codex Include\Indicators.mqh              
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\CRYPTO_PO3_Codex Include\JsonLite.mqh                
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\CRYPTO_PO3_Codex Include\MarketWatchScanner.mqh      
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\CRYPTO_PO3_Codex Include\PenaltyWatcher.mqh          
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\CRYPTO_PO3_Codex Include\PO3.mqh                     
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\CRYPTO_PO3_Codex Include\Risk.mqh                    
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\CRYPTO_PO3_Codex Include\StateStore.mqh              
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\CRYPTO_PO3_Codex Include\TestOrderAdapter.mqh        
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\CRYPTO_PO3_Codex Include\TradeEngine.mqh             
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\CRYPTO_PO3_Codex Include\TradeEngine.mqh.bak_prefloor
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\CRYPTO_PO3_Codex Include\Types.mqh                   
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\CRYPTO_PO3_Codex Experts\PO3_AIGate_PositivePath_H...
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\CRYPTO_PO3_Codex Experts\PO3_AIGate_ScannerEA.ex5    
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\CRYPTO_PO3_Codex Experts\PO3_AIGate_ScannerEA.log    
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\CRYPTO_PO3_Codex Experts\PO3_AIGate_ScannerEA.mq5    
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\CRYPTO_PO3_Codex Experts\PO3_AIGate_ScannerEA_buil...
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\CRYPTO_PO3_Codex Experts\PO3_AIGate_ScannerEA_buil...
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\CRYPTO_PO3_Codex Experts\PO3_ContentHashSelfTest.ex5 
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\CRYPTO_PO3_Codex Experts\PO3_ContentHashSelfTest.mq5 
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\CRYPTO_PO3_Codex Experts\PO3_JsonIndexSelfTest.ex5   
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\CRYPTO_PO3_Codex Experts\PO3_JsonIndexSelfTest.mq5
+[0m
+[0m$ [0mGet-ChildItem -File -Path "python\bybit_spot" | Select-Object Name,Length | Format-Table -AutoSize
+Name                Length
+----                ------
+account.py           16262
+chunking.py           8454
+config.py            27901
+connectivity.py       6255
+correlation.py       16230
+cost.py              26387
+execution.py        205180
+failure_taxonomy.py  13459
+io.py                 3123
+market_data.py       32786
+models.py             5442
+orphans.py           12050
+outcome.py            7472
+penalty.py           27426
+preflight.py         21457
+README.md             2000
+requirements.txt        26
+research.py           7963
+rest.py              20689
+retry_policy.py      10732
+service.py           48341
+state.py             52095
+universe.py           5322
+volume.py            11214
+__init__.py            320
+[0m
+[0m$ [0mGet-ChildItem -File -Path "python\tests" | Select-Object Name,Length | Format-Table -AutoSize
+Name                                     Length
+----                                     ------
+conftest.py                                 329
+mql_sources.py                             2784
+run_golden_validators.py                    722
+test_admission_retry_contract.py          24941
+test_ai_gate_logic.py                      4515
+test_approval_binding_contract.py         16920
+test_architecture_contracts.py            28259
+test_authoritative_response_contract.py   86365
+test_bus_cohort_and_parity.py             12954
+test_bybit_config_rest.py                 16250
+test_bybit_mql_contract.py                 8109
+test_bybit_mql_part2_contract.py          29547
+test_bybit_penalty_and_outcome.py         42762
+test_bybit_preflight.py                   16151
+test_bybit_retry_and_failure_taxonomy.py  15294
+test_bybit_scan_schedule.py               22710
+test_bybit_spot_account_execution.py     101803
+test_bybit_spot_end_to_end.py             20217
+test_bybit_spot_io.py                      7284
+test_bybit_spot_order_split.py            30416
+test_bybit_spot_sizing_fallback.py        23648
+test_bybit_spot_universe_market.py        19628
+test_canonical_request_wait_contract.py   17809
+test_control_effectiveness_manifest.py     3535
+test_decision_integrity.py                30304
+test_dependency_declarations.py            5164
+test_evidence_catalog_contract.py         18509
+test_execution_adjustment_contract.py     36080
+test_execution_contract_coherence.py      17237
+test_final_first_leg_contract.py           1035
+test_flex_service_tier.py                  9624
+test_governance_contracts.py             104098
+test_harness_provider_integration.py      43126
+test_infra_rejection_fixes.py              7491
+test_local_ai_review_bridge.py            52363
+test_mql_source_hermeticity.py             6639
+test_opencode_provider_contract.py        55376
+test_openrouter_flex_routing_contract.py  16655
+test_openrouter_provider_contract.py      19842
+test_order_adapter_contract.py            13795
+test_orphan_acknowledgement.py            19364
+test_panel_shortcircuit.py                 5312
+test_provider_neutral_ai.py               50102
+test_provider_secret_isolation.py          9868
+test_provider_transport_parity.py          6520
+test_python_owned_identity_lifecycle.py   19906
+test_repeatability_state.py               16047
+test_replay_cohort_startup_gate.py         7037
+test_replay_identity_freeze.py            10404
+test_review_contract_semantics.py          8255
+test_runtime_governance.py                25561
+test_run_manifest.py                       7640
+test_semantic_requeue_contract.py          5940
+test_shadow_outcome_lifecycle.py          87346
+test_target_menu_feasibility.py           12712
+test_target_menu_python_contract.py        7713
+test_tester_cache_rekey.py                 6731
+test_tester_replay_provenance.py           3186
+test_trade_cost_and_research.py           38387
+test_transport_failure_recovery.py        18245
+test_usage_cost_accounting.py             29360
+test_version_z_reliability.py             23024
+test_zero_trade_reliability.py            11500
+[0m
+[0m→ [0mRead CRYPTO_PO3_Codex Include/BybitBridge.mqh
+[0m→ [0mRead CRYPTO_PO3_Codex Include/BybitBridge.mqh[90m [offset=1075][0m
+[0m→ [0mRead CRYPTO_PO3_Codex Include/JsonLite.mqh
+[0m→ [0mRead python/bybit_spot/io.py
+[0m→ [0mRead python/bybit_spot/market_data.py
+[0m✱ [0mGrep "stale_after_sec|STALE_AFTER|kline_stale"[90m in python · 42 matches[0m
+[0m✗ [0mGrep "history_bootstrap_failed|_bootstrap_symbol|insufficient_history" failed[90m in python[0m
+[91m[1mError: [0mRipgrep JSON record exceeded 65536 bytes
+[0m✱ [0mGrep "STALE_AFTER|KLINE|HISTORY_M1_BARS"[90m in python/bybit_spot_env.example · 42 matches[0m
+[0m✱ [0mGrep "MarketDataBridge\("[90m in python · 11 matches[0m
+[0m→ [0mRead python/bybit_spot/config.py[90m [offset=340, limit=260][0m
+[0m→ [0mRead python/bybit_spot_env.example
+[0m✱ [0mGrep "history_bootstrap|_bootstrap_symbol|stale_after|banner|MarketDataBridge|kline_stale|insufficient_history|LOGGER\.(info|warning|error)"[90m in python/bybit_spot/service.py · 94 matches[0m
+[0m→ [0mRead python/bybit_spot/service.py[90m [offset=100, limit=200][0m
+[0m→ [0mRead python/bybit_spot/service.py[90m [offset=300, limit=280][0m
+[0m→ [0mRead python/bybit_spot/service.py[90m [limit=160, offset=569][0m
+[0m→ [0mRead python/bybit_spot/config.py[90m [limit=70, offset=100][0m
+[0m→ [0mRead python/bybit_spot/config.py[90m [limit=172, offset=169][0m
+[0m→ [0mRead CRYPTO_PO3_Codex Include/Config.mqh[90m [limit=120, offset=170][0m
+[0m→ [0mRead python/tests/test_bybit_scan_schedule.py
+[0m→ [0mRead python/tests/test_bybit_mql_contract.py
+[0m→ [0mRead python/tests/mql_sources.py
+[0m✱ [0mGrep "forget_orphan|acknowledged_orphans|forget"[90m in python · 44 matches[0m
+[0m
+[0m$ [0mTest-Path "C:\Program Files\FxPro - MetaTrader 5\metaeditor64.exe"; Test-Path "C:\Users\amroe\AppData\Roaming\MetaQuotes\Terminal\0148BD5691B65B0F2157627A4231F3DE\MQL5\Include\CRYPTO_PO3_Codex"; Test-Path "C:\Users\amroe\AppData\Roaming\MetaQuotes\Terminal\0148BD5691B65B0F2157627A4231F3DE\MQL5\Experts\CRYPTO_PO3_Codex"; Test-Path "C:\Users\amroe\AppData\Roaming\MetaQuotes\Terminal\Common\Files\PO3_AI_BUS\bybit\state\bybit_spot.sqlite3"
+True
+True
+True
+True
+[0m
+[0m$ [0mgit status --porcelain=v1 | Measure-Object -Line; git rev-parse HEAD; git branch --show-current; git log --oneline -3
+a61feec2a46571213b5f9961d90d656c6a4eca19
+main
+a61feec first commit
+Lines Words Characters Property
+----- ----- ---------- --------
+  124
+[0m
+[0m$ [0mGet-ChildItem "python\tests" -Filter "conftest.py" | ForEach-Object { Get-Content $_.FullName -Raw }
+"""Test isolation from the live MT5/AI runtime artifacts."""
+System.Management.Automation.RemoteException
+import pytest
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+@pytest.fixture(autouse=True)
+def disable_live_ai_usage_logs(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A unit test must never append synthetic calls to production usage logs."""
+System.Management.Automation.RemoteException
+    monkeypatch.setenv("AI_USAGE_LOG_ENABLE", "false")
+[0m
+[0m→ [0mRead python/tests/test_bybit_spot_universe_market.py
+[0m→ [0mRead python/bybit_spot/orphans.py
+[0m
+[0m$ [0mGet-ChildItem -Recurse -Path ".crypto-orchestrator\runs" -Filter "*.py" -ErrorAction SilentlyContinue | Where-Object { $_.FullName -match "probe" } | Select-Object FullName | Format-Table -AutoSize
+FullName                                                                                                               
+--------                                                                                                               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-a\prob...
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-a\prob...
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-a\prob...
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-a\prob...
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\prob...
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\prob...
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\prob...
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\prob...
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\prob...
+[0m
+[0m✱ [0mGrep "load_dotenv|\.env|from_env\(\)|BybitStateStore\(|state_db"[90m in python/tests · 90 matches[0m
+[0m
+[0m$ [0mGet-ChildItem -Recurse -Path ".crypto-orchestrator\runs" -Filter "*.py" | Select-Object FullName | Format-Table -AutoSize -Wrap
+FullName                                                                                                               
+--------                                                                                                               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-a\probes\
+probe_wp2.py                                                                                                           
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-a\probes\
+probe_wp2_attach_shape.py                                                                                              
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-a\probes\
+probe_wp2_limit.py                                                                                                     
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-a\probes\
+wp7_demo_e2e.py                                                                                                        
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\probes\
+inspect_demo_identities.py                                                                                             
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\probes\
+penalty_demo_e2e.py                                                                                                    
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\probes\
+retry_identity_probe.py                                                                                                
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\probes\
+wpf_demo_e2e.py                                                                                                        
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\probes\
+write_penalty_reports.py                                                                                               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\referen
+ce\bybit_spot_python\ai.py                                                                                             
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\referen
+ce\bybit_spot_python\engine.py                                                                                         
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\referen
+ce\bybit_spot_python\exchange.py                                                                                       
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\referen
+ce\bybit_spot_python\execution.py                                                                                      
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\referen
+ce\mt5\ai_gate.py                                                                                                      
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\referen
+ce\mt5\ai_provider.py                                                                                                  
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\referen
+ce\mt5\openai_usage_logger.py                                                                                          
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\referen
+ce\mt5\opencode_routing.py                                                                                             
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\referen
+ce\mt5\po3_env.py                                                                                                      
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\referen
+ce\mt5\tests\test_opencode_provider_contract.py
+[0m
+[0m$ [0mGet-ChildItem -Recurse -Path ".crypto-orchestrator\runs" -Include "*.py","*.txt","*.md","*.json","*.log" -File | Where-Object { $_.LastWriteTime -ge (Get-Date "2026-09-12") } | Select-Object FullName,LastWriteTime | Format-Table -AutoSize -Wrap
+FullName                                                                                                               
+--------                                                                                                               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260911T-direct-part1\evid
+ence\WP7_demo_e2e_evidence.json                                                                                        
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260911T-direct-part1\evid
+ence\WP7_demo_e2e_transcript.txt                                                                                       
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260911T-direct-part1\SUPE
+RVISOR_REPORT.json                                                                                                     
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260911T-direct-part1\SUPE
+RVISOR_REPORT.md                                                                                                       
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260911T232309Z-1354fece\B
+ASELINE_BRANCH.txt                                                                                                     
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260911T232309Z-1354fece\B
+ASELINE_COMMIT.txt                                                                                                     
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260911T232309Z-1354fece\B
+ASELINE_STATUS.txt                                                                                                     
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260911T232309Z-1354fece\F
+INAL_STATUS.txt                                                                                                        
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260911T232309Z-1354fece\L
+AUNCH_PROMPT.txt                                                                                                       
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260911T232309Z-1354fece\M
+IGRATION_CONTRACT.md                                                                                                   
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260911T232309Z-1354fece\M
+ISSION.md                                                                                                              
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260911T232309Z-1354fece\P
+ROGRESS.json                                                                                                           
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260911T232309Z-1354fece\S
+UPERVISOR_STDOUT.txt                                                                                                   
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260911T232309Z-1354fece\S
+UPERVISOR_STDOUT_RAW.txt                                                                                               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-a\evidenc
+e\WP2_attached_row_shape.json                                                                                          
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-a\evidenc
+e\WP2_attached_row_shape_transcript.txt                                                                                
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-a\evidenc
+e\WP2_limit_probe_evidence.json                                                                                        
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-a\evidenc
+e\WP2_limit_probe_transcript.txt                                                                                       
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-a\probes\
+probe_wp2.py                                                                                                           
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-a\probes\
+probe_wp2_attach_shape.py                                                                                              
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-a\probes\
+probe_wp2_limit.py                                                                                                     
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-a\probes\
+README.md                                                                                                              
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-a\probes\
+wp7_demo_e2e.py                                                                                                        
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\evidenc
+e\MQL_compile_final.txt                                                                                                
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\evidenc
+e\nine_proofs_tests.txt                                                                                                
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\evidenc
+e\O4_ai_gate_log_lines.txt                                                                                             
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\evidenc
+e\O4_gate_stderr.txt                                                                                                   
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\evidenc
+e\O4_gate_stdout.txt                                                                                                   
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\evidenc
+e\O4_restamp.json                                                                                                      
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\evidenc
+e\PENALTY_demo_e2e_evidence.json                                                                                       
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\evidenc
+e\PENALTY_demo_e2e_service_log.txt                                                                                     
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\evidenc
+e\PENALTY_demo_e2e_transcript.txt                                                                                      
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\evidenc
+e\PENALTY_facts.json                                                                                                   
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\evidenc
+e\READINESS_orphan_acknowledgement_falsification.json                                                                  
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\evidenc
+e\READINESS_preflight.json                                                                                             
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\evidenc
+e\READINESS_preflight_after_acknowledgement.json                                                                       
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\evidenc
+e\READINESS_preflight_falsification.json                                                                               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\evidenc
+e\READINESS_service_boot.json                                                                                          
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\evidenc
+e\WP_E1_retry_identity_probe.json                                                                                      
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\evidenc
+e\WP_F_attempt1_kline_timeout_evidence.json                                                                            
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\evidenc
+e\WP_F_attempt1_kline_timeout_service_log.txt                                                                          
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\evidenc
+e\WP_F_attempt1_kline_timeout_transcript.txt                                                                           
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\evidenc
+e\WP_F_attempt2_orphan_orders_evidence.json                                                                            
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\evidenc
+e\WP_F_attempt2_orphan_orders_service_log.txt                                                                          
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\evidenc
+e\WP_F_attempt2_orphan_orders_transcript.txt                                                                           
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\evidenc
+e\WP_F_demo_e2e_evidence.json                                                                                          
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\evidenc
+e\WP_F_demo_e2e_service_log.txt                                                                                        
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\evidenc
+e\WP_F_demo_e2e_transcript.txt                                                                                         
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\evidenc
+e\WP_F_demo_identity_census_before.json                                                                                
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\logs\WP
+-A.kimi-k2.7-code.log                                                                                                  
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\logs\WP
+-A.kimi-k2.7-code.status.json                                                                                          
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\logs\WP
+-B.glm-5.3.log                                                                                                         
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\logs\WP
+-B.glm-5.3.status.json                                                                                                 
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\logs\WP
+-C1.kimi-k3.log                                                                                                        
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\logs\WP
+-C1.kimi-k3.status.json                                                                                                
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\logs\WP
+-C1.qwen3.8-max.log                                                                                                    
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\logs\WP
+-C1.qwen3.8-max.status.json                                                                                            
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\o4_bus\
+PO3_AI_BUS\config\deployment_manifest.json                                                                             
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\o4_bus\
+PO3_AI_BUS\config\execution_venue.json                                                                                 
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\o4_bus\
+PO3_AI_BUS\logs\ai_gate.log                                                                                            
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\o4_bus\
+PO3_AI_BUS\logs\artifact_compatibility_report.json                                                                     
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\o4_bus\
+PO3_AI_BUS\logs\run_manifest.json                                                                                      
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\o4_bus\
+PO3_AI_BUS\logs\startup_policy_manifest.json                                                                           
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\o4_bus\
+PO3_AI_BUS\rejected\python_14172_1789220497__request__903871_1789062748_87542921_1789092968_US30_4642.json             
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\o4_bus\
+PO3_AI_BUS\request_ledger\22ce91de2dc7ba7a0b468792efb6381480bfa4b5649e9f5fcb97e685afc73a77.json                        
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\o4_bus\
+PO3_AI_BUS\responses\903871_1789062748_87542921_1789092968_US30_4642.json                                              
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\o4_bus\
+PO3_AI_BUS\response_debug\903871_1789062748_87542921_1789092968_US30_4642.json                                         
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\probes\
+inspect_demo_identities.py                                                                                             
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\probes\
+penalty_demo_e2e.py                                                                                                    
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\probes\
+retry_identity_probe.py                                                                                                
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\probes\
+wpf_demo_e2e.py                                                                                                        
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\probes\
+write_penalty_reports.py                                                                                               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\probe_b
+us\PO3_AI_BUS\bybit\market\BTCUSDT.history.meta.json                                                                   
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\probe_b
+us\PO3_AI_BUS\bybit\market\BTCUSDT.live.json                                                                           
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\probe_b
+us\PO3_AI_BUS\bybit\market\ETHUSDT.history.meta.json                                                                   
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\probe_b
+us\PO3_AI_BUS\bybit\market\ETHUSDT.live.json                                                                           
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\probe_b
+us\PO3_AI_BUS\bybit\trade_outcomes\pen-A-1789244268820.json                                                            
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\probe_b
+us\PO3_AI_BUS\bybit\trade_outcomes\pen-B-1789244295130.json                                                            
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\probe_b
+us\PO3_AI_BUS\bybit\active_universe.json                                                                               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\probe_b
+us\PO3_AI_BUS\config\execution_venue.json                                                                              
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\prompts
+\WP-A.md                                                                                                               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\prompts
+\WP-B.md                                                                                                               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\prompts
+\WP-C1.md                                                                                                              
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\prompts
+\WP-C2.md                                                                                                              
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\prompts
+\WP-D.md                                                                                                               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\prompts
+\WP-E1.md                                                                                                              
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\prompts
+\WP-E2.md                                                                                                              
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\READINE
+SS.md                                                                                                                  
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\SUPERVI
+SION_LOG.md                                                                                                            
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\SUPERVI
+SOR_REPORT.json                                                                                                        
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\SUPERVI
+SOR_REPORT.md                                                                                                          
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T214436Z-b811a5e6\B
+ASELINE_BRANCH.txt                                                                                                     
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T214436Z-b811a5e6\B
+ASELINE_COMMIT.txt                                                                                                     
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T214436Z-b811a5e6\B
+ASELINE_STATUS.txt                                                                                                     
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T214436Z-b811a5e6\F
+INAL_STATUS.txt                                                                                                        
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T214436Z-b811a5e6\L
+AUNCH_PROMPT.txt                                                                                                       
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T214436Z-b811a5e6\M
+IGRATION_CONTRACT.md                                                                                                   
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T214436Z-b811a5e6\M
+ISSION.md                                                                                                              
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T214436Z-b811a5e6\P
+ROGRESS.json                                                                                                           
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T214436Z-b811a5e6\S
+UPERVISOR_REPORT.json                                                                                                  
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T214436Z-b811a5e6\S
+UPERVISOR_REPORT.md                                                                                                    
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T214436Z-b811a5e6\S
+UPERVISOR_STDOUT.txt                                                                                                   
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T214436Z-b811a5e6\S
+UPERVISOR_STDOUT_RAW.txt                                                                                               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T214436Z-b811a5e6\U
+SAGE_AFTER.txt                                                                                                         
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T214436Z-b811a5e6\U
+SAGE_BEFORE.txt                                                                                                        
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T215016Z-83088786\e
+vidence\bybit_suite.txt                                                                                                
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T215016Z-83088786\e
+vidence\focused_tests.txt                                                                                              
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T215016Z-83088786\e
+vidence\io_snapshot.txt                                                                                                
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T215016Z-83088786\e
+vidence\test_bybit_spot_io_snapshot.txt                                                                                
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T215016Z-83088786\B
+ASELINE_BRANCH.txt                                                                                                     
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T215016Z-83088786\B
+ASELINE_COMMIT.txt                                                                                                     
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T215016Z-83088786\B
+ASELINE_STATUS.txt                                                                                                     
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T215016Z-83088786\F
+INAL_STATUS.txt                                                                                                        
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T215016Z-83088786\L
+AUNCH_PROMPT.txt                                                                                                       
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T215016Z-83088786\M
+IGRATION_CONTRACT.md                                                                                                   
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T215016Z-83088786\M
+ISSION.md                                                                                                              
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T215016Z-83088786\P
+ROGRESS.json                                                                                                           
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T215016Z-83088786\S
+UPERVISOR_REPORT.json                                                                                                  
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T215016Z-83088786\S
+UPERVISOR_REPORT.md                                                                                                    
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T215016Z-83088786\S
+UPERVISOR_STDOUT.txt                                                                                                   
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T215016Z-83088786\S
+UPERVISOR_STDOUT_RAW.txt                                                                                               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T215016Z-83088786\U
+SAGE_AFTER.txt                                                                                                         
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T215016Z-83088786\U
+SAGE_BEFORE.txt                                                                                                        
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T233722Z-ca076524\B
+ASELINE_BRANCH.txt                                                                                                     
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T233722Z-ca076524\B
+ASELINE_COMMIT.txt                                                                                                     
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T233722Z-ca076524\B
+ASELINE_STATUS.txt                                                                                                     
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T233722Z-ca076524\L
+AUNCH_PROMPT.txt                                                                                                       
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T233722Z-ca076524\M
+IGRATION_CONTRACT.md                                                                                                   
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T233722Z-ca076524\M
+ISSION.md                                                                                                              
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T233722Z-ca076524\P
+ROGRESS.json                                                                                                           
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T233722Z-ca076524\S
+UPERVISOR_STDOUT_RAW.txt                                                                                               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T233722Z-ca076524\U
+SAGE_BEFORE.txt
+[0m
+[0m→ [0mRead python/tests/test_orphan_acknowledgement.py
+[0m
+[0m$ [0mSelect-String -Path ".crypto-orchestrator\runs\20260912T-mission-b\probes\*.py" -Pattern "from_env|state_db|BybitStateStore|forget|acknowledge|PO3_AI_BUS|COMMON_FILES" | Select-Object Path,LineNumber,Line | Format-Table -AutoSize -Wrap
+Path                                                                                                                   
+----                                                                                                                   
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\probes\
+penalty_demo_e2e.py                                                                                                    
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\probes\
+penalty_demo_e2e.py                                                                                                    
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\probes\
+penalty_demo_e2e.py                                                                                                    
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\probes\
+penalty_demo_e2e.py                                                                                                    
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\probes\
+penalty_demo_e2e.py                                                                                                    
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\probes\
+penalty_demo_e2e.py                                                                                                    
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\probes\
+penalty_demo_e2e.py                                                                                                    
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\probes\
+penalty_demo_e2e.py                                                                                                    
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\probes\
+penalty_demo_e2e.py                                                                                                    
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\probes\
+penalty_demo_e2e.py                                                                                                    
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\probes\
+penalty_demo_e2e.py                                                                                                    
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\probes\
+penalty_demo_e2e.py                                                                                                    
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\probes\
+penalty_demo_e2e.py                                                                                                    
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\probes\
+penalty_demo_e2e.py                                                                                                    
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\probes\
+penalty_demo_e2e.py                                                                                                    
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\probes\
+penalty_demo_e2e.py                                                                                                    
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\probes\
+penalty_demo_e2e.py                                                                                                    
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\probes\
+retry_identity_probe.py                                                                                                
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\probes\
+retry_identity_probe.py                                                                                                
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\probes\
+wpf_demo_e2e.py                                                                                                        
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\probes\
+wpf_demo_e2e.py                                                                                                        
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\probes\
+wpf_demo_e2e.py                                                                                                        
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\probes\
+wpf_demo_e2e.py                                                                                                        
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\probes\
+wpf_demo_e2e.py                                                                                                        
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\probes\
+wpf_demo_e2e.py                                                                                                        
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\probes\
+wpf_demo_e2e.py                                                                                                        
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\probes\
+wpf_demo_e2e.py                                                                                                        
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\probes\
+write_penalty_reports.py                                                                                               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\probes\
+write_penalty_reports.py                                                                                               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\probes\
+write_penalty_reports.py
+[0m
+[0m$ [0mSelect-String -Path ".crypto-orchestrator\runs\20260912T-mission-a\probes\*.py",".crypto-orchestrator\runs\20260911T-direct-part1\*.py" -Pattern "from_env|state_db|BybitStateStore|forget|acknowledge|PO3_AI_BUS|COMMON_FILES" 2>$null | Select-Object Path,LineNumber,Line | Format-Table -AutoSize -Wrap
+Path                                                                                                                   
+----                                                                                                                   
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-a\probes\
+probe_wp2.py                                                                                                           
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-a\probes\
+probe_wp2.py                                                                                                           
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-a\probes\
+probe_wp2_attach_shape.py                                                                                              
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-a\probes\
+probe_wp2_limit.py                                                                                                     
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-a\probes\
+wp7_demo_e2e.py                                                                                                        
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-a\probes\
+wp7_demo_e2e.py                                                                                                        
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-a\probes\
+wp7_demo_e2e.py                                                                                                        
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-a\probes\
+wp7_demo_e2e.py
+[0m
+[0m✱ [0mGrep "from_env|state_db|BybitStateStore|forget|acknowledge|PO3_AI_BUS|COMMON_FILES"[90m in .crypto-orchestrator/runs/20260912T-mission-b/probes · 30 matches[0m
+[0m→ [0mRead python/tests/test_bybit_spot_end_to_end.py[90m [limit=110][0m
+[0m
+[0m$ [0mSelect-String -Path "python\bybit_spot\*.py","python\*.py","python\tests\*.py" -Pattern "DELETE FROM|DROP TABLE|DROP INDEX|replace\(|unlink\(" | Select-Object Path,LineNumber,Line | Format-Table -AutoSize -Wrap
+Path                                                                                                                 Li
+                                                                                                                     ne
+                                                                                                                     Nu
+                                                                                                                     mb
+                                                                                                                     er
+----                                                                                                                 --
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\config.py                        51
+                                                                                                                      5
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\io.py                            55
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\io.py                            65
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\service.py                       19
+                                                                                                                      7
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\service.py                       20
+                                                                                                                      8
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\service.py                       21
+                                                                                                                      7
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\service.py                       40
+                                                                                                                      3
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\state.py                         32
+                                                                                                                      8
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\ai_gate.py                                  19
+                                                                                                                     25
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\ai_gate.py                                  19
+                                                                                                                     39
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\ai_gate.py                                  25
+                                                                                                                     86
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\ai_gate.py                                  70
+                                                                                                                     69
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\ai_gate.py                                  70
+                                                                                                                     82
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\ai_gate.py                                  74
+                                                                                                                     88
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\ai_gate.py                                  74
+                                                                                                                     91
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\ai_gate.py                                  86
+                                                                                                                     36
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\ai_gate.py                                  96
+                                                                                                                     27
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\ai_gate.py                                  96
+                                                                                                                     49
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\ai_gate.py                                  98
+                                                                                                                     13
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\ai_gate.py                                  98
+                                                                                                                     25
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\ai_gate.py                                  10
+                                                                                                                     52
+                                                                                                                      1
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\ai_gate.py                                  11
+                                                                                                                     97
+                                                                                                                      9
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\ai_gate.py                                  12
+                                                                                                                     03
+                                                                                                                      4
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\ai_gate.py                                  12
+                                                                                                                     03
+                                                                                                                      7
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\ai_gate.py                                  12
+                                                                                                                     10
+                                                                                                                      0
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\architecture_contracts.py                   21
+                                                                                                                      5
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\architecture_contracts.py                   24
+                                                                                                                      1
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\architecture_contracts.py                   21
+                                                                                                                     93
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\architecture_contracts.py                   23
+                                                                                                                     58
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\architecture_contracts.py                   23
+                                                                                                                     86
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\architecture_contracts.py                   24
+                                                                                                                     52
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\architecture_contracts.py                   24
+                                                                                                                     54
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bus_cohort_migration.py                     16
+                                                                                                                      9
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bus_cohort_migration.py                     17
+                                                                                                                      1
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bus_cohort_migration.py                     17
+                                                                                                                      6
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\decision_pipeline.py                        81
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\evidence_catalog.py                         48
+                                                                                                                      3
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\po3_fvg_replay_validator.py                 44
+                                                                                                                      3
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\request_lifecycle.py                        56
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\request_lifecycle.py                        17
+                                                                                                                      1
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\request_lifecycle.py                        18
+                                                                                                                      1
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\runtime_governance.py                       87
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\runtime_governance.py                       90
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\runtime_governance.py                       12
+                                                                                                                      2
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\run_manifest.py                             14
+                                                                                                                      8
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\shadow_outcome_ledger.py                    80
+                                                                                                                      6
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\structured_models.py                        13
+                                                                                                                      6
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\structured_models.py                        48
+                                                                                                                      4
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tester_cache_rekey.py                       12
+                                                                                                                      4
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tester_cache_rekey.py                       28
+                                                                                                                      7
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\transport_failure_requeue.py                28
+                                                                                                                      2
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\transport_failure_requeue.py                32
+                                                                                                                      0
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\transport_failure_requeue.py                32
+                                                                                                                      4
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\transport_failure_requeue.py                32
+                                                                                                                      5
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_architecture_contracts.py        36
+                                                                                                                      7
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_architecture_contracts.py        37
+                                                                                                                      2
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_mql_part2_contract.py      14
+                                                                                                                      7
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_penalty_and_outcome.py     74
+                                                                                                                      8
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_penalty_and_outcome.py     77
+                                                                                                                      3
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_preflight.py               17
+                                                                                                                      1
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_preflight.py               38
+                                                                                                                      5
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_spot_io.py                 53
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_spot_io.py                 67
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_spot_io.py                 72
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_spot_io.py                 74
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_spot_io.py                 92
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_spot_io.py                 98
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_spot_io.py                 10
+                                                                                                                      0
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_spot_io.py                 13
+                                                                                                                      0
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_spot_io.py                 15
+                                                                                                                      6
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_execution_adjustment_contract.py 23
+                                                                                                                      3
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_execution_adjustment_contract.py 24
+                                                                                                                      6
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_execution_adjustment_contract.py 25
+                                                                                                                      6
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_execution_adjustment_contract.py 26
+                                                                                                                      7
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_flex_service_tier.py             12
+                                                                                                                      2
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_flex_service_tier.py             14
+                                                                                                                      2
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_flex_service_tier.py             16
+                                                                                                                      3
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_provider_neutral_ai.py           20
+                                                                                                                      1
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_provider_neutral_ai.py           10
+                                                                                                                     21
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_provider_neutral_ai.py           10
+                                                                                                                     38
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_replay_identity_freeze.py        16
+                                                                                                                      4
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_shadow_outcome_lifecycle.py      61
+                                                                                                                      8
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_shadow_outcome_lifecycle.py      62
+                                                                                                                      0
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_shadow_outcome_lifecycle.py      86
+                                                                                                                      9
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_shadow_outcome_lifecycle.py      11
+                                                                                                                     22
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_shadow_outcome_lifecycle.py      11
+                                                                                                                     44
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_shadow_outcome_lifecycle.py      11
+                                                                                                                     57
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_shadow_outcome_lifecycle.py      12
+                                                                                                                     00
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_shadow_outcome_lifecycle.py      12
+                                                                                                                     06
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_shadow_outcome_lifecycle.py      18
+                                                                                                                     99
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_shadow_outcome_lifecycle.py      19
+                                                                                                                     15
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_shadow_outcome_lifecycle.py      19
+                                                                                                                     32
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_shadow_outcome_lifecycle.py      19
+                                                                                                                     45
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_target_menu_feasibility.py       25
+                                                                                                                      7
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_tester_cache_rekey.py            12
+                                                                                                                      0
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_version_z_reliability.py         65
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_version_z_reliability.py         11
+                                                                                                                      7
+[0m
+[0m→ [0mRead .crypto-orchestrator/runs/20260912T-mission-b/probes/retry_identity_probe.py[90m [limit=140][0m
+[0m
+[0m$ [0mSelect-String -Path "python\tests\*.py" -Pattern "from_env\(" | Select-Object Path,LineNumber,Line | Format-Table -AutoSize -Wrap
+Path                                                                                                                   
+----                                                                                                                   
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_config_rest.py               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_config_rest.py               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_config_rest.py               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_config_rest.py               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_config_rest.py               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_config_rest.py               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_config_rest.py               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_config_rest.py               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_config_rest.py               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_config_rest.py               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_config_rest.py               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_config_rest.py               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_config_rest.py               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_config_rest.py               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_config_rest.py               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_config_rest.py               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_config_rest.py               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_config_rest.py               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_config_rest.py               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_config_rest.py               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_config_rest.py               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_config_rest.py               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_config_rest.py               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_config_rest.py               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_config_rest.py               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_config_rest.py               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_config_rest.py               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_config_rest.py               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_config_rest.py               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_config_rest.py               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_config_rest.py               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_config_rest.py               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_config_rest.py               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_penalty_and_outcome.py       
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_penalty_and_outcome.py       
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_preflight.py                 
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_scan_schedule.py             
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_scan_schedule.py             
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_scan_schedule.py             
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_scan_schedule.py             
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_scan_schedule.py             
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_scan_schedule.py             
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_scan_schedule.py             
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_scan_schedule.py             
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_scan_schedule.py             
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_bybit_scan_schedule.py             
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_local_ai_review_bridge.py          
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_local_ai_review_bridge.py          
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_local_ai_review_bridge.py          
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_local_ai_review_bridge.py          
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_local_ai_review_bridge.py          
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_local_ai_review_bridge.py          
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_local_ai_review_bridge.py          
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_local_ai_review_bridge.py          
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_local_ai_review_bridge.py          
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_local_ai_review_bridge.py          
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_local_ai_review_bridge.py          
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_local_ai_review_bridge.py          
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_opencode_provider_contract.py      
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_opencode_provider_contract.py      
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_opencode_provider_contract.py      
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_opencode_provider_contract.py      
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_opencode_provider_contract.py      
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_opencode_provider_contract.py      
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_openrouter_flex_routing_contract.py
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_openrouter_provider_contract.py    
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_openrouter_provider_contract.py    
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_provider_neutral_ai.py             
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_provider_neutral_ai.py             
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_provider_neutral_ai.py             
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_provider_neutral_ai.py             
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_provider_neutral_ai.py             
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_provider_neutral_ai.py             
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_provider_neutral_ai.py             
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_provider_neutral_ai.py             
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_provider_neutral_ai.py             
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests\test_shadow_outcome_lifecycle.py
+[0m
+[0m$ [0mSelect-String -Path "python\bybit_spot\config.py" -Pattern "dotenv|load_dotenv|import" | Select-Object LineNumber,Line | Format-Table -AutoSize -Wrap; Select-String -Path "python\conftest.py","python\pytest.ini","python\pyproject.toml","python\setup.cfg","python\ini" -Pattern "." -ErrorAction SilentlyContinue | Select-Object Path,LineNumber,Line | Format-Table -AutoSize -Wrap
+LineNumber Line                                         
+---------- ----                                         
+         1 from __future__ import annotations           
+         3 import os                                    
+         4 from dataclasses import dataclass, field     
+         5 from decimal import Decimal, InvalidOperation
+         6 from enum import Enum                        
+         7 from pathlib import Path                     
+         8 from typing import Mapping                   
+        10 from po3_env import load_dotenv              
+       502                 load_dotenv(override=True)   
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+Select-String : Cannot find path 
+'C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\conftest.py' because it does not exist.
+At line:1 char:152
++ ... Size -Wrap; Select-String -Path "python\conftest.py","python\pytest.i ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\amroe\...hon\conftest.py:String) [Select-String], ItemNotFound 
+   Exception
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.SelectStringCommand
+[0m
+[0m→ [0mRead python/po3_env.py
+[0m✱ [0mGrep "_ReadManifest|JsonGetStringStrict|JsonGetNumberStrict|JsonGetArrayStrict|JsonGetObjectStrict|JsonTopLevelKeyCount|manifest_contract_mismatch|manifest_symbols_missing"[90m in python/tests · 7 matches[0m
+[0m✱ [0mGrep "live_market_data_stale|InpBybitManifestMaxAgeSec|_ApplyLive|InpBybitKlineMaxAgeSec|bybit_manifest"[90m in python/tests · 8 matches[0m
+[0m→ [0mRead python/tests/test_bybit_mql_part2_contract.py[90m [limit=120, offset=40][0m
+[0m→ [0mRead python/tests/test_bybit_config_rest.py[90m [limit=120][0m
+[0m✱ [0mGrep "JsonGetNumber\b|double JsonGetNumber"[90m in CRYPTO_PO3_Codex Include · 100 matches[0m
+[0m
+[0m$ [0m$log = "C:\Users\amroe\AppData\Roaming\MetaQuotes\Terminal\0148BD5691B65B0F2157627A4231F3DE\MQL5\Logs\20260913.log"; if(Test-Path $log){ $fs=[System.IO.File]::Open($log,[System.IO.FileMode]::Open,[System.IO.FileAccess]::Read,[System.IO.FileShare]::ReadWrite); $sr=New-Object System.IO.StreamReader($fs,[System.Text.Encoding]::Unicode); $t=$sr.ReadToEnd(); $sr.Close(); $fs.Close(); "len=$($t.Length)"; ($t -split "`n" | Select-String -Pattern "live_market_prices_or_boundary_invalid|live_market_data_stale|live_market_contract_invalid|feed_not_healthy|bybit_manifest|symbols=|scanner_universe" | Select-Object -Last 40) } else { "no log" }
+len=21437
+System.Management.Automation.RemoteException
+ND	0	00:40:47.589	PO3_AIGate_ScannerEA (AUDUSD,M5)	[PO3_AIGate] [bybit_market_bridge] ready=false 
+reason=bybit_manifest_contract_mismatch
+HH	0	00:40:47.590	PO3_AIGate_ScannerEA (AUDUSD,M5)	[PO3_AIGate] [scanner_universe] authority=bybit_manifest 
+result=blocked reason=bybit_manifest_contract_mismatch
+NN	0	00:40:47.590	PO3_AIGate_ScannerEA (AUDUSD,M5)	[PO3_AIGate] [scanner_universe] requested_scan_all=true 
+market_watch_symbols_detected=0 eligible_symbols=0 tester_symbols_available=0 final_scan_symbols=0 
+explicit_tester_symbols=<none> excluded_count=0 excluded_reasons=none
+DS	0	00:40:47.590	PO3_AIGate_ScannerEA (AUDUSD,M5)	[PO3_AIGate] scan started symbols=0 
+mode=bybit_authoritative_manifest slot_lag_sec=1
+EL	0	00:40:47.625	PO3_AIGate_ScannerEA (AUDUSD,M5)	[PO3_AIGate] scan finished next_scan=00:50:20 
+next_scan_date=2026.09.13 duration_ms=31 symbols=0 aligned=true
+[0m
+[0m→ [0mRead python/bybit_spot/universe.py
+[0m→ [0mRead python/bybit_spot/models.py
+[0m
+[0m$ [0mSelect-String -Path "CLAUDE.md" -Pattern "JsonGetNumber|manifest|tick_size|quoted|string-encoded|str\(" | Select-Object LineNumber,Line | Format-Table -AutoSize -Wrap | Out-String -Width 400
+LineNumber Line                                                                                                                                                                                                                                                                                                                                                                                                 
+---------- ----                                                                                                                                                                                                                                                                                                                                                                                                 
+        22   raw artifact to be quoted verbatim (a log line, a code block, a file path). Code                                                                                                                                                                                                                                                                                                                   
+        55 - Keep Python / MQL5 / schemas / manifests / tests synchronized.                                                                                                                                                                                                                                                                                                                                     
+       105 | `logs` | `ai_gate.log`, `openai_usage.{csv,ndjson}`, startup policy manifests, artifact compatibility report. |                                                                                                                                                                                                                                                                                    
+       106 | `config` | Deployment + compatibility manifests and policy files. |                                                                                                                                                                                                                                                                                                                                
+      1831 the same `OnInit` also disagreed (manifest 1019017657 vs journal 722861386).                                                                                                                                                                                                                                                                                                                         
+      2246 [contract_compatibility] compatible=false manifest_hash=1068509530                                                                                                                                                                                                                                                                                                                                   
+      2247     mismatched_fields=family_profile_version,contract_manifest_hash                                                                                                                                                                                                                                                                                                                                  
+      2250     exception_message=contract_manifest_incompatible:family_profile_version,contract_manifest_hash                                                                                                                                                                                                                                                                                                   
+      2257 eighteen fields hashed into `PO3ContractManifestHash()`, so **both** reported fields                                                                                                                                                                                                                                                                                                                 
+      2266 `test_mql_and_python_manifest_material_are_synchronized` was red, but it was a bare                                                                                                                                                                                                                                                                                                                  
+      2269 `PO3ContractManifestMaterial` itself, plus a field-order test (the hash is                                                                                                                                                                                                                                                                                                                           
+      2311 | An infrastructure envelope recorded as an AI `REJECT` | **89 of 89** decision events were `python_not_selected assessment_found=false decision_state=REJECT`, all from the `contract_manifest_incompatible` envelopes | per-candidate attribution is now `NOT_ASSESSED` unless the candidate was actually assessed; `request_decision_state`, `decision_state_authority`, `decision_quality_tier`, 
+           `trading_tier`, `candidate_selected_by_python` added to both the decision event and the terminal resolution |                                                                                                                                                                                                                                                                                        
+      2341 as archived (pre-fix .ex5) -> compatible=False mismatches=('family_profile_version','contract_manifest_hash')                                                                                                                                                                                                                                                                                        
+      2364 The manifest hash moved `1823865419 ��' 1068509530`, so **every recorded replay artifact                                                                                                                                                                                                                                                                                                             
+      2365 is now unaddressable**: `tester_cache` 1758 invalid `contract_manifest_mismatch`,
+[0m
+[0m$ [0m$p="C:\Users\amroe\AppData\Roaming\MetaQuotes\Terminal\Common\Files\PO3_AI_BUS\bybit\active_universe.json"; if(Test-Path $p){ $t=[System.IO.File]::ReadAllText($p); "len=$($t.Length)"; $t.Substring(0,[Math]::Min(1500,$t.Length)) } else {"missing"}
+len=71584
+{"account_reconciled":true,"block_reason":"orphan_orders","category":"spot","correlation":{"basis":"log_returns","fault":"","generated_at_ms":1789255548966,"lookback_bars":168,"min_samples":30,"pairs":[{"a":"AAVEUSDT","b":"ASTERUSDT","correlation":"0.5393","samples":168,"state":"OK"},{"a":"AAVEUSDT","b":"AVAXUSDT","correlation":"0.7405","samples":168,"state":"OK"},{"a":"AAVEUSDT","b":"BSBUSDT","correlation":"0.2161","samples":168,"state":"OK"},{"a":"AAVEUSDT","b":"BTCUSDT","correlation":"0.7475","samples":168,"state":"OK"},{"a":"AAVEUSDT","b":"DOTUSDT","correlation":"0.3736","samples":168,"state":"OK"},{"a":"AAVEUSDT","b":"ENAUSDT","correlation":"0.7752","samples":168,"state":"OK"},{"a":"AAVEUSDT","b":"ETHFIUSDT","correlation":"0.4807","samples":168,"state":"OK"},{"a":"AAVEUSDT","b":"ETHUSDT","correlation":"0.7369","samples":168,"state":"OK"},{"a":"AAVEUSDT","b":"FFUSDT","correlation":"0.0156","samples":168,"state":"OK"},{"a":"AAVEUSDT","b":"FLOCKUSDT","correlation":"-0.0506","samples":168,"state":"OK"},{"a":"AAVEUSDT","b":"HYPEUSDT","correlation":"0.6347","samples":168,"state":"OK"},{"a":"AAVEUSDT","b":"INJUSDT","correlation":"0.4083","samples":168,"state":"OK"},{"a":"AAVEUSDT","b":"LITUSDT","correlation":"0.3748","samples":168,"state":"OK"},{"a":"AAVEUSDT","b":"METUSDT","correlation":"0.2064","samples":168,"state":"OK"},{"a":"AAVEUSDT","b":"MNTUSDT","correlation":"0.4556","samples":168,"state":"OK"},{"a":"AAVEUSDT","b":"PEPEUSDT","correlation":"0.7807","samples":168,"state"
+[0m
+[0m$ [0mGet-ChildItem "C:\Users\amroe\AppData\Roaming\MetaQuotes\Terminal\Common\Files\PO3_AI_BUS\bybit\market" -Filter "*.live.json" | Select-Object -First 1 | ForEach-Object { $t=[System.IO.File]::ReadAllText($_.FullName); "file=$($_.Name) len=$($t.Length)"; $t.Substring(0,[Math]::Min(1200,$t.Length)) }
+file=AAVEUSDT.live.json len=624
+{"ask":"125.46","ask_size":"2.2178","bar":{"close":"125.46","confirmed":false,"high":"125.48","low":"125.44","open":"125.48","start_ms":1789255800000,"turnover":"1332.558973","volume":"10.6217"},"bid":"125.45","bid_size":"0.4408","bybit_symbol":"AAVEUSDT","duplicates_rejected":0,"fault":"","feed_healthy":false,"generated_at_ms":1789255840187,"history_generation":15,"history_ready":true,"last":"125.46","last_event_ms":1789255824396,"last_quote_ms":1789255838011,"last_ticker_ms":1789255839792,"mt5_symbol":"BYBIT_AAVEUSDT","out_of_order_rejected":86,"public_connected":true,"schema_version":"bybit_spot_market_bridge_v1"}
+[0m
+[0m$ [0m$dir="C:\Users\amroe\AppData\Roaming\MetaQuotes\Terminal\0148BD5691B65B0F2157627A4231F3DE\MQL5\Logs"; Get-ChildItem $dir -Filter "*.log" | Sort-Object LastWriteTime | Select-Object Name,Length,LastWriteTime | Format-Table -AutoSize
+Name            Length LastWriteTime        
+----            ------ -------------        
+20260907.log 196210632 9/8/2026 12:00:00 AM 
+20260908.log  51422204 9/8/2026 10:15:03 PM 
+20260909.log 162083352 9/9/2026 11:59:52 PM 
+20260910.log  46820730 9/10/2026 11:59:31 PM
+20260911.log  52913846 9/11/2026 11:40:11 PM
+20260912.log       190 9/12/2026 11:40:01 PM
+20260913.log     42876 9/13/2026 12:43:01 AM
+[0m
+[0m$ [0m$dir="C:\Users\amroe\AppData\Roaming\MetaQuotes\Terminal\0148BD5691B65B0F2157627A4231F3DE\MQL5\Logs"; Get-ChildItem $dir -Filter "*.log" | Sort-Object LastWriteTime | ForEach-Object { $fs=[System.IO.File]::Open($_.FullName,[System.IO.FileMode]::Open,[System.IO.FileAccess]::Read,[System.IO.FileShare]::ReadWrite); $enc=[System.Text.Encoding]::Unicode; $sr=New-Object System.IO.StreamReader($fs,$enc); $t=$sr.ReadToEnd(); $sr.Close(); $fs.Close(); $hits=$t -split "`n" | Select-String -Pattern "bybit_symbol_metadata_incomplete|bybit_canonical_symbol_mapping_invalid|live_market_prices_or_boundary_invalid|live_market_data_stale|bybit_history_import|bybit_market_bridge|bybit_manifest_invalid|bybit_service_instance|bybit_cost_model_fields_missing" ; if($hits){ "=== $($_.Name) ==="; $hits | Select-Object -Last 20 } }
+=== 20260913.log ===
+System.Management.Automation.RemoteException
+ND	0	00:40:47.589	PO3_AIGate_ScannerEA (AUDUSD,M5)	[PO3_AIGate] [bybit_market_bridge] ready=false 
+reason=bybit_manifest_contract_mismatch
+[0m
+[0m$ [0m$repo="C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\CRYPTO_PO3_Codex Experts"; $dep="C:\Users\amroe\AppData\Roaming\MetaQuotes\Terminal\0148BD5691B65B0F2157627A4231F3DE\MQL5\Experts\CRYPTO_PO3_Codex"; Get-ChildItem $repo -Filter "*.mq5" | ForEach-Object { $r=$_.FullName; $d=Join-Path $dep $_.Name; if(Test-Path $d){ $hr=(Get-FileHash $r -Algorithm SHA256).Hash; $hd=(Get-FileHash $d -Algorithm SHA256).Hash; "{0} same={1}" -f $_.Name,($hr -eq $hd) } else { "{0} MISSING_DEPLOYED" -f $_.Name } }; "--- deployed ex5 ---"; Get-ChildItem $dep -Filter "*.ex5" | Select-Object Name,Length,LastWriteTime | Format-Table -AutoSize
+PO3_AIGate_PositivePath_Harness.mq5 same=True
+PO3_AIGate_ScannerEA.mq5 same=True
+PO3_ContentHashSelfTest.mq5 same=True
+PO3_JsonIndexSelfTest.mq5 same=True
+--- deployed ex5 ---
+System.Management.Automation.RemoteException
+Name                                 Length LastWriteTime        
+----                                 ------ -------------        
+PO3_AIGate_PositivePath_Harness.ex5 4383726 9/13/2026 12:40:53 AM
+PO3_AIGate_ScannerEA.ex5            2365208 9/12/2026 11:49:48 PM
+PO3_ContentHashSelfTest.ex5           14874 9/12/2026 11:49:54 PM
+PO3_JsonIndexSelfTest.ex5             42348 9/12/2026 11:49:52 PM
+[0m
+[0m$ [0m$repo="C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\CRYPTO_PO3_Codex Include"; $dep="C:\Users\amroe\AppData\Roaming\MetaQuotes\Terminal\0148BD5691B65B0F2157627A4231F3DE\MQL5\Include\CRYPTO_PO3_Codex"; Get-ChildItem $repo -Filter "*.mqh" | ForEach-Object { $r=$_.FullName; $d=Join-Path $dep $_.Name; if(Test-Path $d){ $hr=(Get-FileHash $r -Algorithm SHA256).Hash; $hd=(Get-FileHash $d -Algorithm SHA256).Hash; $same=($hr -eq $hd); "{0} same={1}" -f $_.Name,$same } else { "{0} MISSING_DEPLOYED" -f $_.Name } }
+AIGateBridge.mqh same=True
+BybitBridge.mqh same=True
+Config.mqh same=True
+ExecutionAdjustmentContract.mqh same=True
+FileBus.mqh same=True
+FVG.mqh same=True
+Indicators.mqh same=True
+JsonLite.mqh same=True
+MarketWatchScanner.mqh same=True
+PenaltyWatcher.mqh same=True
+PO3.mqh same=True
+Risk.mqh same=True
+StateStore.mqh same=True
+TestOrderAdapter.mqh same=True
+TradeEngine.mqh same=True
+Types.mqh same=True
+[0m
+[0m→ [0mRead CRYPTO_PO3_Codex Experts/PO3_JsonIndexSelfTest.mq5
+[0m
+[0m$ [0m$p="C:\Users\amroe\AppData\Roaming\MetaQuotes\Terminal\Common\Files\PO3_AI_BUS\bybit\active_universe.json"; $t=[System.IO.File]::ReadAllText($p); $i=$t.IndexOf('"symbols"'); $t.Substring($i,[Math]::Min(900,$t.Length-$i))
+"symbols":["AAVEUSDT","ASTERUSDT","AVAXUSDT","BSBUSDT","BTCUSDT","DOTUSDT","ENAUSDT","ETHFIUSDT","ETHUSDT","FFUSDT","FLOCKUSDT","HYPEUSDT","INJUSDT","LITUSDT","METUSDT","MNTUSDT","PEPEUSDT","PUMPUSDT","SKRUSDT","SOLUSDT","UNIUSDT","USDCUSDT","VTHOUSDT","VVVUSDT","WLFIUSDT","XPLUSDT","XRPUSDT"],"threshold":"0.85","timeframe":"60","unavailable_symbols":[]},"correlation_policy":{"alignment":"synchronized_bar_start_ms","basis":"log_returns","enabled":true,"lookback_bars":168,"min_samples":30,"schema_version":"20260912_bybit_spot_correlation_policy_v1","threshold":"0.85","timeframe":"60"},"cost_model_version":"20260912_bybit_spot_total_trade_cost_v1","excluded_low_turnover_count":338,"exit_slippage_multiplier":"1.5","fee_rate_available":true,"fee_rate_fault":"","fee_rate_fetched_at_ms":1789255502934,"generated_at_ms":1789255839275,"generation":7,"last_universe_refresh_ms":1789255502307,"max_t
+[0m
+[0m✱ [0mGrep "JsonGetNumberStrict|JsonGetStringStrict|JsonGetBoolStrict|JsonGetObjectStrict|JsonGetArrayStrict|JsonTopLevelKeyCount"[90m in CRYPTO_PO3_Codex Include · 100 matches[0m
+[0m
+[0m$ [0m$dir="C:\Users\amroe\AppData\Roaming\MetaQuotes\Terminal\0148BD5691B65B0F2157627A4231F3DE\MQL5\Logs"; foreach($f in @("20260911.log","20260912.log")){ $full=Join-Path $dir $f; $fs=[System.IO.File]::Open($full,[System.IO.FileMode]::Open,[System.IO.FileAccess]::Read,[System.IO.FileShare]::ReadWrite); $sr=New-Object System.IO.StreamReader($fs,[System.Text.Encoding]::Unicode); $count=0; $samples=@(); while(($line=$sr.ReadLine()) -ne $null){ if($line -match "bybit"){ $count++; if($samples.Count -lt 12){ $samples+=$line } } }; $sr.Close(); $fs.Close(); "=== $f bybit_lines=$count ==="; $samples }
+=== 20260911.log bybit_lines=0 ===
+=== 20260912.log bybit_lines=0 ===
+[0m
+[0m✱ [0mGrep "JsonGetNumber\(|JsonGetBool\(|JsonGetString\(|JsonGetObject\(|JsonGetArray\("[90m in python/tests · 16 matches[0m
+[0m→ [0mRead python/tests/test_bybit_spot_io.py
+[0m→ [0mRead python/tests/test_bybit_mql_part2_contract.py[90m [limit=150, offset=160][0m
+[0m
+[0m# [0mTodos
+[✓] Recon: policies, mission, code owners, baseline state
+[•] WP1 (MQL): R1 strict reads + R8 encoded-number reads + R3-EA clock split + Config input + deploy/compile/hash proof
+[•] WP2 (Python): R2 rollover, R3-Py kline bound, R4 bootstrap logging, R5 test isolation guard
+[•] WP3 (R5): read-only investigation finding with file:line
+[ ] WP4 (R7): tests, falsification against pre-fix code, full Python suite
+[ ] WP5: logic + adversarial reviews
+[ ] Write SUPERVISOR_REPORT.json/.md and final diff audit
+[0m
+I have enough reconnaissance. Let me record the plan and dispatch bounded work packages.
+[0m← [0mWrite .crypto-orchestrator/runs/20260912T233722Z-ca076524/PROGRESS.json
+Wrote file successfully.
+[0m
+[0m• [0mWP1 MQL strict reads + deploy[90m Crypto-Worker-Strong Agent[0m
+[0m• [0mWP2 Python rollover/clock/logging[90m Crypto-Worker-Strong Agent[0m
+Reconnaissance is complete. I found a **second, independent blocker** beyond the mission's stated cause: Python serializes every `Decimal` as a JSON string (`"bid":"125.45"`, `"tick_size":"0.01"`), while MQL `JsonGetNumber`/`JsonGetNumberStrict` only accept literal JSON numbers. Every valid row/live/cost artifact therefore fails closed at `_EnsureCustomSymbol`/`_ApplyLive`/`CostModel` even after the manifest-shadowing fix. I'll fix that as **R8** (consumer-side, provider strictness untouched) alongside R1–R7.
+
+Dispatching WP1 (MQL) and WP2 (Python) in parallel.
+[0m✓ [0mWP2 Python rollover/clock/logging[90m Crypto-Worker-Strong Agent[0m
+[0m✓ [0mWP1 MQL strict reads + deploy[90m Crypto-Worker-Strong Agent[0m
+[0m→ [0mRead CRYPTO_PO3_Codex Include/JsonLite.mqh[90m [offset=470, limit=130][0m
+[0m→ [0mRead CRYPTO_PO3_Codex Include/BybitBridge.mqh[90m [offset=120, limit=80][0m
+Both work packages report complete. I'll independently verify the actual edits before dispatching tests.
+[0m→ [0mRead CRYPTO_PO3_Codex Include/BybitBridge.mqh[90m [limit=40, offset=199][0m
+[0m→ [0mRead CRYPTO_PO3_Codex Include/BybitBridge.mqh[90m [limit=130, offset=400][0m
+[0m→ [0mRead CRYPTO_PO3_Codex Include/BybitBridge.mqh[90m [limit=130, offset=530][0m
+[0m→ [0mRead CRYPTO_PO3_Codex Include/BybitBridge.mqh[90m [limit=130, offset=840][0m
+[0m→ [0mRead CRYPTO_PO3_Codex Include/BybitBridge.mqh[90m [limit=45, offset=808][0m
+[0m
+[0m$ [0mSelect-String -Path "CRYPTO_PO3_Codex Include\Config.mqh" -Pattern "InpBybitKlineMaxAgeSec|InpBybitManifestMaxAgeSec" | Select-Object LineNumber,Line | Format-Table -AutoSize -Wrap
+LineNumber Line                                                                            
+---------- ----                                                                            
+       205 input int   InpBybitManifestMaxAgeSec = 10;                                     
+       207 // gets its own bound; ticker/quote keep InpBybitManifestMaxAgeSec.  Minimum 60.
+       208 input int   InpBybitKlineMaxAgeSec = 75;
+[0m
+[0m→ [0mRead python/bybit_spot/market_data.py[90m [limit=30, offset=296][0m
+[0m→ [0mRead python/bybit_spot/market_data.py[90m [limit=60, offset=515][0m
+[0m→ [0mRead python/bybit_spot/market_data.py[90m [limit=80, offset=690][0m
+[0m→ [0mRead python/tests/conftest.py
+[0m
+[0m$ [0mSelect-String -Path "python\bybit_spot\config.py" -Pattern "kline_stale_after_sec|bybit_market_clock_bounds" | Select-Object LineNumber,Line | Format-Table -AutoSize -Wrap; "--- service ---"; Select-String -Path "python\bybit_spot\service.py" -Pattern "kline_stale_after_sec|history_bootstrap_excluded|history_bootstrap_failed" | Select-Object LineNumber,Line | Format-Table -AutoSize -Wrap; "--- demo env ---"; Select-String -Path "python\bybit_spot_env.example" -Pattern "KLINE_STALE" | Select-Object LineNumber,Line | Format-Table -AutoSize -Wrap
+LineNumber Line                                                                                        
+---------- ----                                                                                        
+       260         "bybit_market_clock_bounds ticker_quote_stale_after_sec=%d kline_stale_after_sec=%d"
+       262         % (config.stale_after_sec, config.kline_stale_after_sec)                            
+       441     kline_stale_after_sec: int = 75                                                         
+       563             kline_stale_after_sec=_integer(env, "BYBIT_KLINE_STALE_AFTER_SEC", 75, 60),     
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+--- service ---
+System.Management.Automation.RemoteException
+LineNumber Line                                                                                             
+---------- ----                                                                                             
+       252             kline_stale_after_sec=config.kline_stale_after_sec,                                  
+       362                 self.market.set_fault(instrument.symbol, f"history_bootstrap_excluded:{message}")
+       364                     "history_bootstrap_excluded symbol=%s reason=%s",                            
+       371                     f"history_bootstrap_failed:{type(exc).__name__}:{message}",                  
+       374                     "history_bootstrap_failed symbol=%s error=%s message=%s",                    
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+--- demo env ---
+System.Management.Automation.RemoteException
+LineNumber Line                          
+---------- ----                          
+        36 BYBIT_KLINE_STALE_AFTER_SEC=75
+[0m
+[0m$ [0m.\.venv\Scripts\python.exe -m pytest tests/test_bybit_spot_universe_market.py tests/test_bybit_scan_schedule.py tests/test_bybit_config_rest.py tests/test_bybit_mql_contract.py tests/test_bybit_mql_part2_contract.py tests/test_bybit_spot_end_to_end.py tests/test_orphan_acknowledgement.py -q 2>&1 | Select-Object -Last 40
+E       ValueError: substring not found
+System.Management.Automation.RemoteException
+tests\test_bybit_mql_part2_contract.py:274: ValueError
+_____ test_a_failed_history_bootstrap_faults_the_symbol_and_never_escapes _____
+System.Management.Automation.RemoteException
+tmp_path = WindowsPath('C:/Users/amroe/AppData/Local/Temp/pytest-of-amroe/pytest-589/test_a_failed_history_bootstra0')
+System.Management.Automation.RemoteException
+    def test_a_failed_history_bootstrap_faults_the_symbol_and_never_escapes(tmp_path: Path) -> None:
+        rest = EndToEndRest()
+    
+        def deadline(_symbol: str, **_kwargs: Any) -> list[list[str]]:
+            raise TimeoutError("kline page deadline")
+    
+        rest.klines = deadline  # type: ignore[method-assign]
+        service = BybitSpotService(config(tmp_path), rest=rest)  # type: ignore[arg-type]
+        try:
+            service.refresh_universe()
+            state = service.market.states["BTCUSDT"]
+            assert state.history_ready is False
+>           assert state.fault == "history_bootstrap_failed:TimeoutError"
+E           AssertionError: assert 'history_boot...page deadline' == 'history_boot...:TimeoutError'
+E             
+E             - history_bootstrap_failed:TimeoutError
+E             + history_bootstrap_failed:TimeoutError:kline page deadline
+E             ?                                      ++++++++++++++++++++
+System.Management.Automation.RemoteException
+tests\test_bybit_spot_end_to_end.py:455: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  po3.bybit:service.py:233 bybit_degraded_protection_mode_active environment=testnet market_entries=native_stop_loss_only take_profit=strategy_managed protection_deadline_sec=15 reason=combined_native_tp_sl_unavailable_for_spot_market_fills
+WARNING  po3.bybit:service.py:144 [kline_page_retry] symbol=BTCUSDT end_ms=None attempt=1/3 error=TimeoutError action=refetch_page
+WARNING  po3.bybit:service.py:144 [kline_page_retry] symbol=BTCUSDT end_ms=None attempt=2/3 error=TimeoutError action=refetch_page
+ERROR    po3.bybit:service.py:373 history_bootstrap_failed symbol=BTCUSDT error=TimeoutError message=kline page deadline
+WARNING  po3.bybit:service.py:503 bybit_fee_rate_unavailable reason=fee_rate_unavailable:AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_bybit_scan_schedule.py::test_manifest_rows_and_correlation_pairs_are_indexed_once_per_read
+FAILED tests/test_bybit_mql_contract.py::test_quote_has_its_own_clock_across_the_bridge_contract
+FAILED tests/test_bybit_mql_part2_contract.py::test_volume_context_publishes_numbers_only_for_state_ok
+FAILED tests/test_bybit_mql_part2_contract.py::test_disabled_correlation_policy_is_reported_as_disabled_not_as_a_fault
+FAILED tests/test_bybit_spot_end_to_end.py::test_a_failed_history_bootstrap_faults_the_symbol_and_never_escapes
+5 failed, 142 passed in 6.93s
+[0m
+All 5 focused failures are the expected deliberate test-pin updates (R1/R3/R4/R7). Let me capture the full-suite state before dispatching WP4.
+[0m$ [0m.\.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider 2>&1 | Tee-Object -FilePath "..\.crypto-orchestrator\runs\20260912T233722Z-ca076524\PRETEST_full_suite.txt" | Select-Object -Last 60
+bridge, "bool CorrelationPolicy(bool &enabled, double &threshold, int &min_samples, string &reason)"
+        )
+>       enabled_check = body.index('JsonGetBool(policy, "enabled", false)')
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: substring not found
+System.Management.Automation.RemoteException
+tests\test_bybit_mql_part2_contract.py:274: ValueError
+_____ test_manifest_rows_and_correlation_pairs_are_indexed_once_per_read ______
+System.Management.Automation.RemoteException
+    def test_manifest_rows_and_correlation_pairs_are_indexed_once_per_read() -> None:
+        bridge = _bridge()
+        # Walking a JSON array by position re-scans it from its start for every
+        # row: quadratic per lookup and cubic per pass over 30 coins / 435 pairs.
+        assert "JsonArrayGetObject(" not in bridge
+        assert "JsonArrayObjectCount(" not in bridge
+>       assert (
+            'JsonArrayObjects(JsonGetArray(m_manifest, "symbols", "[]"), m_manifest_items)'
+            in _function(bridge, "void _IndexManifestItems()")
+        )
+E       assert 'JsonArrayObjects(JsonGetArray(m_manifest, "symbols", "[]"), m_manifest_items)' in 'void _IndexManifestItems() {\n      m_manifest_version++;\n      string rows = "[]";\n      if(!JsonGetArrayStrict(m_... i=0; i<count; i++)\n         m_manifest_item_symbols[i] = JsonGetString(m_manifest_items[i], "mt5_symbol", "");\n   }'
+E        +  where 'void _IndexManifestItems() {\n      m_manifest_version++;\n      string rows = "[]";\n      if(!JsonGetArrayStrict(m_... i=0; i<count; i++)\n         m_manifest_item_symbols[i] = JsonGetString(m_manifest_items[i], "mt5_symbol", "");\n   }' = _function('//+------------------------------------------------------------------+\n//| BybitBridge.mqh - authoritative Bybit Spo...g     CBybitBridge::m_perf_failed_generation_hits = 0;\nlong     CBybitBridge::m_perf_metadata_writes = 0;\n\n#endif\n', 'void _IndexManifestItems()')
+System.Management.Automation.RemoteException
+tests\test_bybit_scan_schedule.py:408: AssertionError
+_____ test_a_failed_history_bootstrap_faults_the_symbol_and_never_escapes _____
+System.Management.Automation.RemoteException
+tmp_path = WindowsPath('C:/Users/amroe/AppData/Local/Temp/pytest-of-amroe/pytest-590/test_a_failed_history_bootstra0')
+System.Management.Automation.RemoteException
+    def test_a_failed_history_bootstrap_faults_the_symbol_and_never_escapes(tmp_path: Path) -> None:
+        rest = EndToEndRest()
+    
+        def deadline(_symbol: str, **_kwargs: Any) -> list[list[str]]:
+            raise TimeoutError("kline page deadline")
+    
+        rest.klines = deadline  # type: ignore[method-assign]
+        service = BybitSpotService(config(tmp_path), rest=rest)  # type: ignore[arg-type]
+        try:
+            service.refresh_universe()
+            state = service.market.states["BTCUSDT"]
+            assert state.history_ready is False
+>           assert state.fault == "history_bootstrap_failed:TimeoutError"
+E           AssertionError: assert 'history_boot...page deadline' == 'history_boot...:TimeoutError'
+E             
+E             - history_bootstrap_failed:TimeoutError
+E             + history_bootstrap_failed:TimeoutError:kline page deadline
+E             ?                                      ++++++++++++++++++++
+System.Management.Automation.RemoteException
+tests\test_bybit_spot_end_to_end.py:455: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  po3.bybit:service.py:233 bybit_degraded_protection_mode_active environment=testnet market_entries=native_stop_loss_only take_profit=strategy_managed protection_deadline_sec=15 reason=combined_native_tp_sl_unavailable_for_spot_market_fills
+WARNING  po3.bybit:service.py:144 [kline_page_retry] symbol=BTCUSDT end_ms=None attempt=1/3 error=TimeoutError action=refetch_page
+WARNING  po3.bybit:service.py:144 [kline_page_retry] symbol=BTCUSDT end_ms=None attempt=2/3 error=TimeoutError action=refetch_page
+ERROR    po3.bybit:service.py:373 history_bootstrap_failed symbol=BTCUSDT error=TimeoutError message=kline page deadline
+WARNING  po3.bybit:service.py:503 bybit_fee_rate_unavailable reason=fee_rate_unavailable:AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_bybit_mql_contract.py::test_quote_has_its_own_clock_across_the_bridge_contract
+FAILED tests/test_bybit_mql_part2_contract.py::test_volume_context_publishes_numbers_only_for_state_ok
+FAILED tests/test_bybit_mql_part2_contract.py::test_disabled_correlation_policy_is_reported_as_disabled_not_as_a_fault
+FAILED tests/test_bybit_scan_schedule.py::test_manifest_rows_and_correlation_pairs_are_indexed_once_per_read
+FAILED tests/test_bybit_spot_end_to_end.py::test_a_failed_history_bootstrap_faults_the_symbol_and_never_escapes
+5 failed, 1485 passed, 12 skipped, 604 subtests passed in 88.85s (0:01:28)
+[0m
+[0m• [0mWP4 tests + falsification + suite[90m Crypto-Test-Debugger Agent[0m
+Independent verification of WP1/WP2 edits passed. Full suite baseline: **1486 passed / 5 failed / 12 skipped**, and all 5 failures are the expected deliberate test-pin updates — no unrelated pre-existing failures. Dispatching WP4 for tests, falsification, and full-suite proof.
+[0m✓ [0mWP4 tests + falsification + suite[90m Crypto-Test-Debugger Agent[0m
+WP4 reports 1510 passed / 0 failed. I'll independently reproduce the full suite and audit the test changes for integrity.
+[0m→ [0mRead .crypto-orchestrator/runs/20260912T233722Z-ca076524/WP4_TESTS_EVIDENCE.md
+[0m
+[0m$ [0m.\.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider 2>&1 | Tee-Object -FilePath "..\.crypto-orchestrator\runs\20260912T233722Z-ca076524\SUPERVISOR_full_suite_verify.txt" | Select-Object -Last 6
+..........................................ss............................................. [ 72%]
+............................................................................................................... [ 80%]
+................................................................. [ 84%]
+...........................................................s......uuuu.uuu...........uuuuuu...uuu........................ [ 91%]
+.....................................................................................................................................                                   [100%]
+1510 passed, 12 skipped, 604 subtests passed in 102.64s (0:01:42)
+[0m
+Full suite independently reproduced: **1510 passed / 0 failed / 12 skipped / 604 subtests**. Now auditing test integrity and production restoration.
+[0m$ [0m"=== production hashes (expect WP4-recorded) ==="; foreach($f in @("python\bybit_spot\market_data.py","python\bybit_spot\service.py","python\bybit_spot\io.py","python\bybit_spot\config.py","python\tests\conftest.py")){ "{0} {1}" -f (Get-FileHash $f -Algorithm SHA256).Hash.Substring(0,16), $f }; "=== MQL hashes (expect WP1-recorded A8189AE0/E7AC956B/A76C79B2) ==="; foreach($f in @("CRYPTO_PO3_Codex Include\BybitBridge.mqh","CRYPTO_PO3_Codex Include\Config.mqh","CRYPTO_PO3_Codex Include\JsonLite.mqh")){ "{0} {1}" -f (Get-FileHash $f -Algorithm SHA256).Hash.Substring(0,16), $f }
+=== production hashes (expect WP4-recorded) ===
+77BBDEA37F235886 python\bybit_spot\market_data.py
+491A94F41EDBDA72 python\bybit_spot\service.py
+D40211FAF276ED51 python\bybit_spot\io.py
+A53809D39A9057A6 python\bybit_spot\config.py
+AFA22E21F9E0E1B7 python\tests\conftest.py
+=== MQL hashes (expect WP1-recorded A8189AE0/E7AC956B/A76C79B2) ===
+A8189AE02524708E CRYPTO_PO3_Codex Include\BybitBridge.mqh
+E7AC956B22E61E3B CRYPTO_PO3_Codex Include\Config.mqh
+A76C79B20804B6C8 CRYPTO_PO3_Codex Include\JsonLite.mqh
+[0m
+[0m$ [0mSelect-String -Path "python\tests\test_bybit_scan_schedule.py","python\tests\test_bybit_mql_contract.py","python\tests\test_bybit_mql_part2_contract.py","python\tests\test_bybit_spot_end_to_end.py","python\tests\test_bybit_spot_universe_market.py","python\tests\test_bybit_spot_io.py","python\tests\test_orphan_acknowledgement.py","python\tests\conftest.py" -Pattern "pytest\.skip|pytest\.xfail|@pytest\.mark\.skip|@pytest\.mark\.xfail|TODO|FIXME" | Select-Object Path,LineNumber,Line | Format-Table -AutoSize -Wrap
+(no output)
+[0m
+[0m→ [0mRead python/tests/test_bybit_mql_part2_contract.py[90m [limit=130, offset=635][0m
+[0m→ [0mRead python/tests/test_bybit_spot_universe_market.py[90m [limit=200, offset=458][0m
+[0m→ [0mRead python/tests/test_bybit_spot_io.py[90m [limit=110, offset=203][0m
+[0m→ [0mRead python/tests/test_orphan_acknowledgement.py[90m [limit=180, offset=480][0m
+[0m→ [0mRead python/tests/test_bybit_spot_end_to_end.py[90m [limit=120, offset=440][0m
+[0m→ [0mRead python/tests/test_bybit_mql_contract.py[90m [limit=40, offset=48][0m
+[0m→ [0mRead python/tests/test_bybit_scan_schedule.py[90m [limit=30, offset=400][0m
+[0m→ [0mRead python/tests/conftest.py
+[0m→ [0mRead python/bybit_spot/service.py[90m [limit=50, offset=345][0m
+[0m→ [0mRead python/bybit_spot/config.py[90m [limit=20, offset=252][0m
+[0m• [0mLogic review of run ca076524[90m Crypto-Reviewer-Logic Agent[0m
+[0m• [0mAdversarial review of run ca076524[90m Crypto-Reviewer-Adversarial Agent[0m
+All test edits verified: no skips/xfails/weakened assertions, production hashes restored, full suite green. Now dispatching the two independent reviewers (logic: MiniMax M3; adversarial: DeepSeek V4.1 Flash).
+[0m✓ [0mAdversarial review of run ca076524[90m Crypto-Reviewer-Adversarial Agent[0m
+[0m✓ [0mLogic review of run ca076524[90m Crypto-Reviewer-Logic Agent[0m
+[0m→ [0mRead python/tests/test_bus_cohort_and_parity.py[90m [limit=30, offset=125][0m
+[0m→ [0mRead python/tests/test_evidence_catalog_contract.py[90m [limit=20, offset=18][0m
+Both reviewers delivered. Logic reviewer found a real (LOW) defect in our new decoder: malformed exponent tokens (`"1e"`, `"1e+"`) are accepted. I'll fix that root cause now, redeploy, and re-verify. First let me check the R5 test-isolation sites the adversarial reviewer flagged.
+[0m→ [0mRead python/tests/test_infra_rejection_fixes.py[90m [limit=20, offset=20][0m
+Fixing the decoder root cause (malformed exponent acceptance) and adding the state-DB isolation guard the adversarial reviewer flagged.
+[0m✗ [0mEdit CRYPTO_PO3_Codex Include/JsonLite.mqh failed
+[91m[1mError: [0mThe user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{"permission":"*","action":"allow","pattern":"*"},{"permission":"edit","pattern":"*","action":"deny"},{"permission":"edit","pattern":".crypto-orchestrator/runs/*","action":"allow"}]
+[0m• [0mRepair decoder + isolation guard[90m Crypto-Worker-Strong Agent[0m
+The workspace restricts product edits to delegated workers, so I'll dispatch a bounded repair for the reviewer finding.
+[0m✓ [0mRepair decoder + isolation guard[90m Crypto-Worker-Strong Agent[0m
+Repair reported complete. Independently verifying the final state and re-running the full suite.
+[0m→ [0mRead CRYPTO_PO3_Codex Include/JsonLite.mqh[90m [limit=60, offset=504][0m
+[0m→ [0mRead python/tests/conftest.py
+[0m
+[0m$ [0m.\.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider 2>&1 | Tee-Object -FilePath "..\.crypto-orchestrator\runs\20260912T233722Z-ca076524\SUPERVISOR_full_suite_final.txt" | Select-Object -Last 4
+............................................................s......uuuu.uuu...........uuuuuu...uuu....................... [ 91%]
+.......................................................................................................... [ 98%]
+............................                                  [100%]
+1511 passed, 12 skipped, 604 subtests passed in 115.74s (0:01:55)
+[0m
+[0m✗ [0m$repo="CRYPTO_PO3_Codex Include"; $dep="C:\Users\amroe\AppData\Roaming\MetaQuotes\Terminal\0148BD5691B65B0F2157627A4231F3DE\MQL5\Include\CRYPTO_PO3_Codex"; foreach($n in @("BybitBridge.mqh","Config.mqh","JsonLite.mqh")){ $hr=(Get-FileHash (Join-Path $repo $n) -Algorithm SHA256).Hash; $hd=(Get-FileHash (Join-Path $dep $n) -Algorithm SHA256).Hash; "{0} repo={1} deployed={2} same={3}" -f $n,$hr.Substring(0,16),$hd.Substring(0,16),($hr -eq $hd) }; $ex5="C:\Users\amroe\AppData\Roaming\MetaQuotes\Terminal\0148BD5691B65B0F2157627A4231F3DE\MQL5\Experts\CRYPTO_PO3_Codex\PO3_AIGate_ScannerEA.ex5"; "ex5_mtime=$((Get-Item $ex5).LastWriteTime)"; $newer=Get-ChildItem $dep -Filter "*.mqh" | Where-Object { $_.LastWriteTime -gt (Get-Item $ex5).LastWriteTime }; "mqh_newer_than_ex5=$($newer.Count)"; $log=".crypto-orchestrator\runs\20260912T233722Z-ca076524\WP1b_compile.log"; if(Test-Path $log){ $fs=[System.IO.File]::Open((Resolve-Path $log),[System.IO.FileMode]::Open,[System.IO.FileAccess]::Read,[System.IO.FileShare]::ReadWrite); $sr=New-Object System.IO.StreamReader($fs,[System.Text.Encoding]::Unicode); $t=$sr.ReadToEnd(); $sr.Close(); $fs.Close(); ($t -split "`r?`n" | Select-String -Pattern "Result:|error|warning" | Select-Object -Last 6) } else { "no WP1b log" } failed
+[91m[1mError: [0mEPERM: operation not permitted, uv_spawn 'C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.EXE'
+[0m
+[0m$ [0mSelect-String -Path "python\tests\test_bybit_mql_part2_contract.py" -Pattern "def test_encoded_number_decoder_requires_a_digit_in_the_exponent" | Select-Object LineNumber,Line; Select-String -Path "python\tests\test_bybit_mql_part2_contract.py" -Pattern "exponent_digit|i \+ 1 >= len" | Select-Object LineNumber,Line | Format-Table -AutoSize -Wrap
+LineNumber Line                                                                       
+---------- ----                                                                       
+       740 def test_encoded_number_decoder_requires_a_digit_in_the_exponent() -> None:
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+LineNumber Line                                                                                 
+---------- ----                                                                                 
+       758     assert "if(i + 1 >= len) return false;" in branch                                
+       759     assert "if(exponent_digit < '0' || exponent_digit > '9') return false;" in branch
+       765     assert "exponent_digit" not in strict                                            
+       769     assert "exponent_digit" not in plain
+[0m
+[0m$ [0m$repo="CRYPTO_PO3_Codex Include"; $dep="C:\Users\amroe\AppData\Roaming\MetaQuotes\Terminal\0148BD5691B65B0F2157627A4231F3DE\MQL5\Include\CRYPTO_PO3_Codex"; foreach($n in @("BybitBridge.mqh","Config.mqh","JsonLite.mqh")){ $hr=(Get-FileHash (Join-Path $repo $n) -Algorithm SHA256).Hash; $hd=(Get-FileHash (Join-Path $dep $n) -Algorithm SHA256).Hash; "{0} repo={1} dep={2} same={3}" -f $n,$hr.Substring(0,16),$hd.Substring(0,16),($hr -eq $hd) }
+BybitBridge.mqh repo=A8189AE02524708E dep=A8189AE02524708E same=True
+Config.mqh repo=E7AC956B22E61E3B dep=E7AC956B22E61E3B same=True
+JsonLite.mqh repo=A98BE23271A961EE dep=A98BE23271A961EE same=True
+[0m
+[0m$ [0m$ex5="C:\Users\amroe\AppData\Roaming\MetaQuotes\Terminal\0148BD5691B65B0F2157627A4231F3DE\MQL5\Experts\CRYPTO_PO3_Codex\PO3_AIGate_ScannerEA.ex5"; "ex5_mtime=$((Get-Item $ex5).LastWriteTime)"; $newer=Get-ChildItem "C:\Users\amroe\AppData\Roaming\MetaQuotes\Terminal\0148BD5691B65B0F2157627A4231F3DE\MQL5\Include\CRYPTO_PO3_Codex" -Filter "*.mqh" | Where-Object { $_.LastWriteTime -gt (Get-Item $ex5).LastWriteTime }; "mqh_newer_than_ex5=$($newer.Count)"
+ex5_mtime=09/13/2026 04:31:22
+mqh_newer_than_ex5=0
+[0m
+[0m$ [0m$log=".crypto-orchestrator\runs\20260912T233722Z-ca076524\WP1b_compile.log"; $fs=[System.IO.File]::Open((Resolve-Path $log),[System.IO.FileMode]::Open,[System.IO.FileAccess]::Read,[System.IO.FileShare]::ReadWrite); $sr=New-Object System.IO.StreamReader($fs,[System.Text.Encoding]::Unicode); $t=$sr.ReadToEnd(); $sr.Close(); $fs.Close(); ($t -split "`r?`n" | Select-String -Pattern "Result:" )
+Result: 0 errors, 0 warnings, 239448 ms elapsed, cpu='X64 Regular'
+[0m
+[0m← [0mWrite .crypto-orchestrator/runs/20260912T233722Z-ca076524/PROGRESS.json
+Wrote file successfully.
+[0m
+All final evidence verified. Writing the run progress and supervisor report package.
+[0m← [0mWrite .crypto-orchestrator/runs/20260912T233722Z-ca076524/SUPERVISOR_REPORT.json
+Wrote file successfully.
+[0m
+[0m← [0mWrite .crypto-orchestrator/runs/20260912T233722Z-ca076524/SUPERVISOR_REPORT.md
+Wrote file successfully.
+[0m
+[0m$ [0m$p=".crypto-orchestrator\runs\20260912T233722Z-ca076524\SUPERVISOR_REPORT.json"; try { $j=Get-Content $p -Raw | ConvertFrom-Json; "JSON_VALID run_id=$($j.run_id) verdict=$($j.final_verdict) reqs=$($j.requirement_status.PSObject.Properties.Count)" } catch { "JSON_INVALID: $_" }; Get-ChildItem ".crypto-orchestrator\runs\20260912T233722Z-ca076524\SUPERVISOR_REPORT.*" | Select-Object Name,Length | Format-Table -AutoSize
+JSON_VALID run_id=20260912T233722Z-ca076524 verdict=COMPLETE_WITH_EXPLICIT_UNVERIFIED_ITEM reqs=1 1 1 1 1 1 1 1
+System.Management.Automation.RemoteException
+Name                   Length
+----                   ------
+SUPERVISOR_REPORT.json  18203
+SUPERVISOR_REPORT.md    13377
+[0m
+[0m# [0mTodos
+[✓] Recon: policies, mission, code owners, baseline state
+[✓] WP1 (MQL): R1 strict reads + R8 encoded-number reads + R3-EA clock split + Config input + deploy/compile/hash proof
+[✓] WP2 (Python): R2 rollover, R3-Py kline bound, R4 bootstrap logging, R5 test isolation guard
+[✓] WP3 (R5): read-only investigation finding with file:line
+[✓] WP4 (R7): tests, falsification against pre-fix code, full Python suite
+[✓] WP5: logic + adversarial reviews
+[✓] Write SUPERVISOR_REPORT.json/.md and final diff audit
+[0m
+Run `20260912T233722Z-ca076524` is complete. Evidence package written.
+
+## Verdict: `COMPLETE_WITH_EXPLICIT_UNVERIFIED_ITEM`
+
+**Reports:** `.crypto-orchestrator/runs/20260912T233722Z-ca076524/SUPERVISOR_REPORT.json` + `.md` (JSON validated).
+
+### What was fixed
+- **R1** — `BybitBridge.mqh` `_ReadManifest`/`_IndexManifestItems`/`_EnsurePairIndex`/`CorrelationPolicy` now use strict, top-level exactly-once readers; `symbols` must occur once (`bybit_manifest_symbols_missing`). Python `sort_keys=True` untouched.
+- **R2** — `on_kline` accepts an equal `event_ms` only for a confirmed prior + immediate successor minute; duplicates/older/other-equal-ts stay rejected.
+- **R3** — kline clock gets its own bound (`BYBIT_KLINE_STALE_AFTER_SEC=75`, EA `InpBybitKlineMaxAgeSec=75`); ticker/quote stay at 15 s/10 s. Price freshness not relaxed.
+- **R4** — `insufficient_history:*` → WARNING `history_bootstrap_excluded`; other failures → ERROR with the message; 180000-bar requirement/exclusion unchanged.
+- **R5** — read-only finding: the only DELETE is `state.py:328 forget_orphan`, reachable only via `python -m bybit_spot.orphans forget`; no test could reach it. Tests now isolated against the deployed bus/DB.
+- **R6** — repo==deployed hashes; FxPro `metaeditor64` compile **0 errors, 0 warnings**; `.ex5` newer than every `.mqh`.
+- **R7** — 5 pins updated, 20 new tests, falsification matrix; full suite **1511 passed / 12 skipped / 0 failed**.
+- **R8 (supervisor-authorized, discovered)** — MQL could not parse Python's string-encoded Decimals (`"bid":"125.45"`), so the EA would still scan 0 symbols after R1. Added encoded readers used only for Python artifacts; provider/AI strictness byte-unchanged.
+
+### Reviews
+- Logic (MiniMax M3): `PASS_WITH_FINDINGS` — decoder exponent laxness found → fixed, re-deployed, recompiled; one out-of-R2-scope MQL rollover-alignment gap documented.
+- Adversarial (DeepSeek V4.1 Flash): `ACCEPT_WITH_CAVEATS` — independently confirmed deploy/compile/suite; flagged that the deployed manifest currently has `allow_new_entries=false` on 29/29 rows (`block_reason=orphan_orders`).
+
+### Explicit unverified item for the front-end
+The live acceptance (**EA scan `symbols > 0`, no errors**) is your runtime verification and is **currently gated outside this run's scope**: the deployed manifest blocks new entries on `orphan_orders` (operator-authority acknowledgement), and the manifest was stale at review (service not evidently republishing). Once the service republishes and the orphan gate is operator-cleared, the post-fix path (`_ReadManifest` → `_EnsureCustomSymbol` → `_ImportHistory` → `_ApplyLive` → derived bars) is static/compile-verified. Budget: ~115 min, 7 material invocations.

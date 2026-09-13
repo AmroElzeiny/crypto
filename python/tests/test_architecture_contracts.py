@@ -88,7 +88,7 @@ def _clean_row(index: int, *, symbol: str, asset_class: str, target: bool) -> di
 
 class ArchitectureContractsTests(unittest.TestCase):
     def test_mql_bus_logs_are_rooted_under_po3_bus(self) -> None:
-        mql_root = Path(__file__).resolve().parents[2] / "MT5_PO3_Codex Include"
+        mql_root = Path(__file__).resolve().parents[2] / "CRYPTO_PO3_Codex Include"
         for name in ("TradeEngine.mqh", "PenaltyWatcher.mqh"):
             source = (mql_root / name).read_text(encoding="utf-8-sig")
             self.assertNotIn('m_bus.AppendText("logs\\\\', source)

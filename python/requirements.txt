@@ -1,0 +1,9 @@
+# Runtime dependencies of python/: the AI gate, its providers, and the Bybit
+# Spot service.  Pinned to what the authoritative interpreter (python\.venv,
+# CPython 3.11) runs.  Install with:
+#     python\.venv\Scripts\python.exe -m pip install -r python\requirements.txt
+# tests/test_dependency_declarations.py fails if a third-party import under
+# bybit_spot/ is not declared here or in a file included from here.
+-r bybit_spot/requirements.txt
+openai==2.14.0
+pydantic==2.12.5

@@ -1,0 +1,84 @@
+{
+  "work_package": "WP-F",
+  "run_id": "20260912T-mission-b",
+  "purpose": "prove the Part 2 execution chain end to end on live Bybit Demo",
+  "started_at": "2026-09-12T13:38:35.749Z",
+  "stages": {
+    "01_environment": {
+      "venue": "BYBIT",
+      "environment": "demo",
+      "rest_url": "https://api-demo.bybit.com",
+      "private_ws_url": "wss://stream-demo.bybit.com/v5/private",
+      "public_ws_url": "wss://stream.bybit.com/v5/public/spot",
+      "market_protection_mode": "MARKETABLE_LIMIT_ATTACHED",
+      "order_split_enabled": true,
+      "max_child_order_notional": "7",
+      "max_child_orders": 5,
+      "max_total_cost_r": "0.24",
+      "bus_root": "C:\\Users\\amroe\\Downloads\\NovaAIS_Systems\\Trading\\PO3_Codex\\crypto\\.crypto-orchestrator\\runs\\20260912T-mission-b\\probe_bus\\PO3_AI_BUS",
+      "state_db": "C:\\Users\\amroe\\Downloads\\NovaAIS_Systems\\Trading\\PO3_Codex\\crypto\\.crypto-orchestrator\\runs\\20260912T-mission-b\\probe_bus\\PO3_AI_BUS\\bybit\\state\\wpf_probe.sqlite3",
+      "bus_and_state_inside_run_dir": true,
+      "history_m1_bars": 180000,
+      "overrides_for_this_probe": {
+        "COMMON_FILES_DIR": "C:\\Users\\amroe\\Downloads\\NovaAIS_Systems\\Trading\\PO3_Codex\\crypto\\.crypto-orchestrator\\runs\\20260912T-mission-b\\probe_bus",
+        "BYBIT_STATE_DB": "C:\\Users\\amroe\\Downloads\\NovaAIS_Systems\\Trading\\PO3_Codex\\crypto\\.crypto-orchestrator\\runs\\20260912T-mission-b\\probe_bus\\PO3_AI_BUS\\bybit\\state\\wpf_probe.sqlite3",
+        "BYBIT_TOP_GAINERS": "0",
+        "BYBIT_TOP_LOSERS": "0",
+        "BYBIT_TOP_VOLUME": "2",
+        "BYBIT_REST_TIMEOUT_SEC": "30",
+        "BYBIT_ORDER_SPLIT_ENABLED": "true",
+        "BYBIT_MAX_CHILD_ORDER_NOTIONAL": "7",
+        "BYBIT_MAX_CHILD_ORDERS": "5"
+      },
+      "startup_banner": "bybit_environment_resolved environment=demo rest_url=https://api-demo.bybit.com public_ws_url=wss://stream.bybit.com/v5/public/spot private_ws_url=wss://stream-demo.bybit.com/v5/private\nbybit_demo_public_stream_split note=public_data_uses_mainnet_host private_session_uses_demo_host\nbybit_marketable_limit_attached_mode_active environment=demo market_entries=ioc_limit_at_max_entry_price protection=native_attached_tp_and_sl take_profit=native_attached unprotected_window=none evidence=wp2_limit_demo_20260912_l1x_l2x\nbybit_unprotected_dwell_flatten_armed unprotected_max_sec=300 action=market_sell_strategy_inventory_after_dwell\nbybit_correlation_filter_armed tf=60 lookback_bars=168 threshold=0.85 min_samples=30 basis=log_returns action=block_duplicated_same_direction_spot_exposure\nbybit_trade_cost_model fee_rate_source=v5_account_fee_rate fee_rate_refresh_sec=900 max_total_cost_r=0.24 exit_slippage_multiplier=1.5 fallback_taker_fee_rate=0.001 fallback_slippage_rate=0.001\nbybit_sizing_balance_fallback_armed max_balance_fallback_pct=0.99 rule=size_to_pct_of_free_quote_when_risk_sized_order_exceeds_it consequence=actual_risk_below_requested_never_above\nbybit_universe_turnover_filter_armed min_turnover_24h=1000000 basis=turnover24h_quote applied=before_gainer_loser_turnover_rankings managed_symbols=exempt\nbybit_order_split_armed max_child_orders=5 max_child_order_notional=7 rule=quantity_above_the_per_order_cap_is_placed_as_children_summing_to_it consequence=approved_risk_is_placed_in_full_instead_of_capped\nbybit_kline_bootstrap concurrency=4 rate_limit_per_sec=20 per_call_timeout_sec=8 cache=validated_history_csv_with_delta_fetch"
+    },
+    "02_universe": {
+      "rows": [
+        {
+          "symbol": "BTCUSDT",
+          "rank_sources": [
+            "turnover"
+          ],
+          "active_universe": true,
+          "history_ready": false,
+          "history_origin": "",
+          "history_bars": 0,
+          "tick_size": "0.1",
+          "qty_step": "0.000001",
+          "min_notional": "5"
+        },
+        {
+          "symbol": "ETHUSDT",
+          "rank_sources": [
+            "turnover"
+          ],
+          "active_universe": true,
+          "history_ready": false,
+          "history_origin": "",
+          "history_bars": 0,
+          "tick_size": "0.01",
+          "qty_step": "0.00001",
+          "min_notional": "5"
+        }
+      ],
+      "excluded_low_turnover_count": 325,
+      "fee_rate_available": true,
+      "fee_rate_fault": "",
+      "correlation_fault": "correlation_data_insufficient:no_history_ready"
+    }
+  },
+  "mutation_ledger": [],
+  "mutation_hosts": [],
+  "service_log_tagged": [
+    "INFO bybit_marketable_limit_attached_mode_active environment=demo market_entries=ioc_limit_at_max_entry_price protection=native_attached_tp_and_sl take_profit=native_attached unprotected_window=none evidence=wp2_limit_demo_20260912_l1x_l2x",
+    "INFO bybit_trade_cost_model fee_rate_source=v5_account_fee_rate fee_rate_refresh_sec=900 max_total_cost_r=0.24 exit_slippage_multiplier=1.5 fallback_taker_fee_rate=0.001 fallback_slippage_rate=0.001",
+    "INFO bybit_universe_turnover_filter_armed min_turnover_24h=1000000 basis=turnover24h_quote applied=before_gainer_loser_turnover_rankings managed_symbols=exempt",
+    "INFO [universe_turnover_filter] min=1000000 excluded=325 sample=0GUSDT,1INCHUSDT,2ZUSDT,A8USDT,AAPLXUSDT,ACHUSDT,ACSUSDT,AEDZUSDT,AEVOUSDT,AGIUSDT",
+    "INFO kline_cache_absent symbol=BTCUSDT action=full_fetch",
+    "INFO kline_cache_absent symbol=ETHUSDT action=full_fetch",
+    "INFO bybit_fee_rates_refreshed symbols=553 fetched_at_ms=1789220331261 source=v5_account_fee_rate"
+  ],
+  "verdict": "failed",
+  "fatal_error": "AssertionError: no_universe_row_has_history",
+  "finished_at": "2026-09-12T13:38:51.278Z"
+}

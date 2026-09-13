@@ -1,0 +1,129 @@
+{
+  "schema_version": "bybit_spot_preflight_falsification_v1",
+  "source": "C:\\Users\\amroe\\Downloads\\NovaAIS_Systems\\Trading\\PO3_Codex\\crypto\\python\\bybit_spot\\preflight.py",
+  "baseline": {
+    "returncode": 0,
+    "tail": [
+      "21 passed in 0.63s"
+    ]
+  },
+  "mutations_total": 12,
+  "mutations_caught": 12,
+  "results": [
+    {
+      "mutation": "mutating_rest_method_not_refused",
+      "applied": true,
+      "caught": true,
+      "returncode": 1,
+      "summary": [
+        "2 failed, 19 passed in 0.90s"
+      ]
+    },
+    {
+      "mutation": "state_database_not_copied",
+      "applied": true,
+      "caught": true,
+      "returncode": 1,
+      "summary": [
+        "1 failed, 20 passed in 1.09s"
+      ]
+    },
+    {
+      "mutation": "bus_check_creates_directories",
+      "applied": true,
+      "caught": true,
+      "returncode": 1,
+      "summary": [
+        "1 failed, 20 passed in 1.00s"
+      ]
+    },
+    {
+      "mutation": "credential_value_in_report",
+      "applied": true,
+      "caught": true,
+      "returncode": 1,
+      "summary": [
+        "1 failed, 20 passed in 1.53s"
+      ]
+    },
+    {
+      "mutation": "closed_private_stream_scored_as_blocking",
+      "applied": true,
+      "caught": true,
+      "returncode": 1,
+      "summary": [
+        "2 failed, 19 passed in 1.45s"
+      ]
+    },
+    {
+      "mutation": "orphan_ages_dropped",
+      "applied": true,
+      "caught": true,
+      "returncode": 1,
+      "summary": [
+        "2 failed, 19 passed in 1.50s"
+      ]
+    },
+    {
+      "mutation": "orphan_executions_left_undated",
+      "applied": true,
+      "caught": true,
+      "returncode": 1,
+      "summary": [
+        "1 failed, 20 passed in 1.62s"
+      ]
+    },
+    {
+      "mutation": "non_demo_endpoint_accepted_by_configuration_check",
+      "applied": true,
+      "caught": true,
+      "returncode": 1,
+      "summary": [
+        "1 failed, 20 passed in 1.48s"
+      ]
+    },
+    {
+      "mutation": "session_opened_after_failed_configuration_check",
+      "applied": true,
+      "caught": true,
+      "returncode": 1,
+      "summary": [
+        "3 failed, 18 passed in 4.37s"
+      ]
+    },
+    {
+      "mutation": "session_opened_on_non_allowlisted_url",
+      "applied": true,
+      "caught": true,
+      "returncode": 1,
+      "summary": [
+        "1 failed, 20 passed in 3.51s"
+      ]
+    },
+    {
+      "mutation": "clock_budget_widened_past_the_signing_window",
+      "applied": true,
+      "caught": true,
+      "returncode": 1,
+      "summary": [
+        "1 failed, 20 passed in 1.52s"
+      ]
+    },
+    {
+      "mutation": "reconciliation_preview_clock_unfrozen",
+      "applied": true,
+      "caught": true,
+      "returncode": 1,
+      "summary": [
+        "1 failed, 20 passed in 0.82s"
+      ]
+    }
+  ],
+  "source_restored": true,
+  "suite_after_restore": {
+    "returncode": 0,
+    "summary": [
+      "21 passed in 0.76s"
+    ]
+  }
+}

@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """
 ai_gate.py
 ----------
@@ -38,9 +38,13 @@ from tester_replay_provenance import build_replay_provenance
 from ai_provider import (
     AIProvider,
     LocalOpenAICompatibleProvider,
+    OpenCodeMessagesProvider,
+    OpenCodeResponsesProvider,
+    OpenCodeRoutedProvider,
     OpenRouterProvider,
     PROVIDER_CONTRACT_VERSION,
     PROVIDER_MODE_LOCAL,
+    PROVIDER_MODE_OPENCODE,
     PROVIDER_MODE_OPENROUTER,
     PROVIDER_MODE_REMOTE,
     PROVIDER_MODES_TRADING,
@@ -152,6 +156,7 @@ from po3_env import (
     PROVIDER_SECRET_KEYS,
     PROVIDER_SELECT_LOCAL,
     PROVIDER_SELECT_OPENAI,
+    PROVIDER_SELECT_OPENCODE,
     PROVIDER_SELECT_OPENROUTER,
     PROVIDER_SELECT_VALUES,
     bootstrap_provider_env,
@@ -160,6 +165,7 @@ from po3_env import (
     peek_dotenv_value,
     resolve_provider_select,
 )
+from opencode_routing import OpenCodeRoutingPolicy
 from runtime_governance import (
     DECISION_NON_REPEATABLE,
     HIERARCHICAL_PRIOR_SCHEMA_VERSION,
@@ -519,6 +525,32 @@ class AIGateRuntimeConfig:
     openrouter_context_budget_tokens: int
     openrouter_app_url: str
     openrouter_app_title: str
+    # OpenCode Go transport.  One base URL serves both dialects: the OpenAI SDK
+    # appends ``/responses`` for Muse and the messages adapter appends
+    # ``/messages`` for Qwen, so the two documented endpoints are one setting.
+    opencode_base_url: str
+    opencode_api_key: str
+    opencode_call_directing: bool
+    opencode_muse_model: str
+    opencode_muse_reasoning_effort: str
+    opencode_muse_reasoning_token_reserve: int
+    opencode_qwen_model: str
+    opencode_anthropic_version: str
+    opencode_enable_thinking: bool
+    opencode_thinking_budget_tokens: int
+    opencode_timeout_sec: float
+    opencode_max_output_tokens: int
+    opencode_context_budget_tokens: int
+    opencode_parallelism: int
+    # The fallback is the system's existing OpenAI integration, configured -- not
+    # reimplemented.  These three values are what that one RemoteAPIProvider is
+    # built with under this selection.
+    opencode_fallback_model: str
+    opencode_fallback_reasoning_effort: str
+    opencode_fallback_service_tier: str
+    opencode_critical_rule_score: float
+    opencode_important_rule_score: float
+    opencode_importance_force: str
     shadow_compare_providers: bool
     trade_memory_file: Path
     provider_circuit_failure_threshold: int
@@ -544,6 +576,7 @@ class AIGateRuntimeConfig:
         )
         is_local = provider_select == PROVIDER_SELECT_LOCAL
         is_openrouter = provider_select == PROVIDER_SELECT_OPENROUTER
+        is_opencode = provider_select == PROVIDER_SELECT_OPENCODE
 
         # Preserve the existing Version Z remote defaults. The new provider
         # switch changes transport selection, never the configured model.
@@ -562,9 +595,23 @@ class AIGateRuntimeConfig:
             )
             or "~deepseek/deepseek-v4-flash-latest"
         )
+        opencode_muse_model = (
+            _env_lookup(env, ("OPENCODE_MUSE_MODEL", "OPENCODE_MODEL"), "muse-spark-1.3-contributor")
+            or "muse-spark-1.3-contributor"
+        )
+        opencode_qwen_model = (
+            _env_lookup(env, ("OPENCODE_QWEN_MODEL",), "qwen3.8-flash") or "qwen3.8-flash"
+        )
         if is_local:
             selected_model = _env_lookup(env, ("LOCAL_AI_ANALYST_MODEL",), local_model) or local_model
             fallback_raw = _env_lookup(env, ("LOCAL_AI_FALLBACK_MODELS",), "")
+        elif is_opencode:
+            # The primary route.  ``fallback_models`` stays empty on purpose:
+            # this mode's fallback is a different provider, not another model on
+            # the same one, and the same-provider fallback list must not imply
+            # otherwise.
+            selected_model = opencode_muse_model
+            fallback_raw = ""
         elif is_openrouter:
             selected_model = (
                 _env_lookup(env, ("OPENROUTER_ANALYST_MODEL",), openrouter_model)
@@ -646,6 +693,58 @@ class AIGateRuntimeConfig:
             warnings.append("OPENROUTER_REASONING_EFFORT=invalid")
             openrouter_reasoning_effort = "high"
 
+        opencode_base_url = (
+            (
+                _env_lookup(env, ("OPENCODE_GO_BASE_URL",), "https://opencode.ai/zen/go/v1")
+                or "https://opencode.ai/zen/go/v1"
+            )
+            if is_opencode
+            else "https://opencode.ai/zen/go/v1"
+        )
+        # ``high`` is the strongest reasoning level the Responses dialect defines
+        # for every deployment of it; ``xhigh`` exists only on some OpenAI models
+        # and is not advertised for Muse, so it is accepted if an operator sets
+        # it deliberately but is never the default.  ``auto``/``none``/empty make
+        # the transport omit the key entirely rather than send an unsupported
+        # value -- see RemoteAPIProvider.generate_structured.
+        opencode_muse_reasoning_effort = _env_lookup(
+            env, ("OPENCODE_MUSE_REASONING_EFFORT",), "high"
+        ).strip().lower()
+        if opencode_muse_reasoning_effort not in {
+            "",
+            "auto",
+            "none",
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+        }:
+            warnings.append("OPENCODE_MUSE_REASONING_EFFORT=invalid")
+            opencode_muse_reasoning_effort = "high"
+        opencode_fallback_reasoning_effort = _env_lookup(
+            env, ("OPENCODE_FALLBACK_REASONING_EFFORT",), "low"
+        ).strip().lower()
+        if opencode_fallback_reasoning_effort not in {
+            "",
+            "auto",
+            "none",
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+        }:
+            warnings.append("OPENCODE_FALLBACK_REASONING_EFFORT=invalid")
+            opencode_fallback_reasoning_effort = "low"
+        opencode_fallback_service_tier = _env_lookup(
+            env, ("OPENCODE_FALLBACK_SERVICE_TIER",), "flex"
+        ).strip().lower()
+        if opencode_fallback_service_tier not in {"auto", "default", "flex"}:
+            warnings.append("OPENCODE_FALLBACK_SERVICE_TIER=invalid")
+            opencode_fallback_service_tier = "flex"
+        opencode_routing_policy = OpenCodeRoutingPolicy.from_env(env, warnings)
+
         if use_remote_api is True:
             if not str(env.get("OPENAI_API_KEY") or "").strip():
                 provider_errors.append("OPENAI_API_KEY=missing_remote")
@@ -672,6 +771,22 @@ class AIGateRuntimeConfig:
                 # this transport without it would downgrade a validated envelope
                 # to a best-effort JSON blob, which is an authority change.
                 provider_errors.append("OPENROUTER_REQUIRE_JSON_SCHEMA=must_be_true")
+        elif is_opencode:
+            if not str(env.get("OPENCODE_GO_API_KEY") or "").strip():
+                provider_errors.append("OPENCODE_GO_API_KEY=missing")
+            if not opencode_muse_model:
+                provider_errors.append("OPENCODE_MUSE_MODEL=missing")
+            if not opencode_qwen_model:
+                provider_errors.append("OPENCODE_QWEN_MODEL=missing")
+            if endpoint_class(opencode_base_url) == "invalid":
+                provider_errors.append("OPENCODE_GO_BASE_URL=invalid")
+            # The OpenAI leg is not optional in this mode: every OpenCode route
+            # is defined as "OpenCode, then Luna", so a mode without the Luna
+            # credential is a mode whose declared fallback cannot exist.  It
+            # fails closed at configuration time rather than at the first
+            # transport error, when a live request would already be waiting.
+            if not str(env.get("OPENAI_API_KEY") or "").strip():
+                provider_errors.append("OPENAI_API_KEY=missing_opencode_fallback")
 
         local_fallback_models: list[str] = []
         for item in _env_lookup(env, ("LOCAL_AI_FALLBACK_MODELS",), "").split(","):
@@ -708,7 +823,7 @@ class AIGateRuntimeConfig:
                 (_env_lookup(env, ("LOCAL_AI_ANALYST_MODEL",), local_model) or local_model)
                 if is_local
                 else selected_model
-                if is_openrouter
+                if is_openrouter or is_opencode
                 else (_env_lookup(env, ("EXPECTANCY_AI_MODEL",), "gpt-5.5") or "gpt-5.5")
             ),
             fallback_models=fallback_models,
@@ -864,6 +979,54 @@ class AIGateRuntimeConfig:
             ),
             openrouter_app_url=_env_lookup(env, ("OPENROUTER_APP_URL",), ""),
             openrouter_app_title=_env_lookup(env, ("OPENROUTER_APP_TITLE",), "PO3_AIGate"),
+            opencode_base_url=opencode_base_url,
+            opencode_api_key=(
+                _env_lookup(env, ("OPENCODE_GO_API_KEY",), "") if is_opencode else ""
+            ),
+            opencode_call_directing=opencode_routing_policy.call_directing,
+            opencode_muse_model=opencode_muse_model,
+            opencode_muse_reasoning_effort=opencode_muse_reasoning_effort,
+            # Added ON TOP of the schema budget, because max_output_tokens bounds
+            # reasoning and content together on this API.  See the note in
+            # OpenCodeResponsesProvider._wire_responses_kwargs for the measurement.
+            opencode_muse_reasoning_token_reserve=_env_int(
+                env,
+                "OPENCODE_MUSE_REASONING_TOKEN_RESERVE",
+                24000,
+                warnings,
+                min_value=0,
+                max_value=120000,
+            ),
+            opencode_qwen_model=opencode_qwen_model,
+            opencode_anthropic_version=(
+                _env_lookup(env, ("OPENCODE_ANTHROPIC_VERSION",), "2023-06-01") or "2023-06-01"
+            ),
+            opencode_enable_thinking=_env_bool(
+                env, "OPENCODE_ENABLE_THINKING", False, warnings, safe_default=False
+            ),
+            opencode_thinking_budget_tokens=_env_int(
+                env, "OPENCODE_THINKING_BUDGET_TOKENS", 0, warnings, min_value=0, max_value=120000
+            ),
+            opencode_timeout_sec=_env_float(
+                env, "OPENCODE_TIMEOUT_SEC", 900.0, warnings, min_value=10.0, max_value=9000.0
+            ),
+            opencode_max_output_tokens=_env_int(
+                env, "OPENCODE_MAX_OUTPUT_TOKENS", 25000, warnings, min_value=1024, max_value=128000
+            ),
+            opencode_context_budget_tokens=_env_int(
+                env, "OPENCODE_CONTEXT_BUDGET_TOKENS", 131072, warnings, min_value=2048, max_value=1000000
+            ),
+            opencode_parallelism=_env_int(
+                env, "OPENCODE_PARALLELISM", 3, warnings, min_value=1, max_value=8
+            ),
+            opencode_fallback_model=(
+                _env_lookup(env, ("OPENCODE_FALLBACK_MODEL",), "gpt-5.6-luna") or "gpt-5.6-luna"
+            ),
+            opencode_fallback_reasoning_effort=opencode_fallback_reasoning_effort,
+            opencode_fallback_service_tier=opencode_fallback_service_tier,
+            opencode_critical_rule_score=opencode_routing_policy.critical_rule_score,
+            opencode_important_rule_score=opencode_routing_policy.important_rule_score,
+            opencode_importance_force=opencode_routing_policy.forced_importance,
             shadow_compare_providers=shadow_compare_providers,
             trade_memory_file=resolve_project_path(_env_lookup(env, ("AI_TRADE_MEMORY_FILE",), "data/ai_trade_memory.sqlite3")),
             provider_circuit_failure_threshold=_env_int(env, "AI_PROVIDER_CIRCUIT_FAILURE_THRESHOLD", 3, warnings, min_value=1, max_value=100),
@@ -883,6 +1046,27 @@ class AIGateRuntimeConfig:
         return self.provider_select == PROVIDER_SELECT_OPENROUTER
 
     @property
+    def is_opencode_provider(self) -> bool:
+        return self.provider_select == PROVIDER_SELECT_OPENCODE
+
+    @property
+    def opencode_routing_policy(self) -> OpenCodeRoutingPolicy:
+        """The routing policy rebuilt from the frozen config, not re-read env.
+
+        The dataclass is frozen and must stay hashable/serialisable, so the
+        policy is stored as its individual fields and reassembled here.  One
+        origin for the values, so the banner, the identity fingerprint and the
+        classifier can never disagree.
+        """
+
+        return OpenCodeRoutingPolicy(
+            call_directing=self.opencode_call_directing,
+            critical_rule_score=self.opencode_critical_rule_score,
+            important_rule_score=self.opencode_important_rule_score,
+            forced_importance=self.opencode_importance_force,
+        )
+
+    @property
     def provider_mode(self) -> str:
         if self.provider_select == PROVIDER_SELECT_OPENAI:
             return PROVIDER_MODE_REMOTE
@@ -890,6 +1074,8 @@ class AIGateRuntimeConfig:
             return PROVIDER_MODE_LOCAL
         if self.provider_select == PROVIDER_SELECT_OPENROUTER:
             return PROVIDER_MODE_OPENROUTER
+        if self.provider_select == PROVIDER_SELECT_OPENCODE:
+            return PROVIDER_MODE_OPENCODE
         return "UNAVAILABLE"
 
     def safe_log_dict(self) -> Dict[str, Any]:
@@ -1000,6 +1186,31 @@ class AIGateRuntimeConfig:
             "openrouter_allowed_providers": self.openrouter_allowed_providers if self.is_openrouter_provider else [],
             "openrouter_parallelism": self.openrouter_parallelism if self.is_openrouter_provider else 0,
             "openrouter_context_budget_tokens": self.openrouter_context_budget_tokens if self.is_openrouter_provider else 0,
+            # OpenCode.  The credential is reported only as a boolean, exactly
+            # like every other provider block here; the key itself is never
+            # rendered into a log line.
+            "opencode_base_url": self.opencode_base_url if self.is_opencode_provider else "",
+            "opencode_api_key_configured": bool(self.opencode_api_key) if self.is_opencode_provider else False,
+            "opencode_call_directing": self.opencode_call_directing if self.is_opencode_provider else False,
+            "opencode_muse_model": self.opencode_muse_model if self.is_opencode_provider else "",
+            "opencode_muse_reasoning_effort": self.opencode_muse_reasoning_effort if self.is_opencode_provider else "",
+            "opencode_muse_reasoning_token_reserve": (
+                self.opencode_muse_reasoning_token_reserve if self.is_opencode_provider else 0
+            ),
+            "opencode_qwen_model": self.opencode_qwen_model if self.is_opencode_provider else "",
+            "opencode_anthropic_version": self.opencode_anthropic_version if self.is_opencode_provider else "",
+            "opencode_enable_thinking": self.opencode_enable_thinking if self.is_opencode_provider else False,
+            "opencode_thinking_budget_tokens": self.opencode_thinking_budget_tokens if self.is_opencode_provider else 0,
+            "opencode_timeout_sec": self.opencode_timeout_sec if self.is_opencode_provider else 0.0,
+            "opencode_max_output_tokens": self.opencode_max_output_tokens if self.is_opencode_provider else 0,
+            "opencode_context_budget_tokens": self.opencode_context_budget_tokens if self.is_opencode_provider else 0,
+            "opencode_parallelism": self.opencode_parallelism if self.is_opencode_provider else 0,
+            "opencode_fallback_model": self.opencode_fallback_model if self.is_opencode_provider else "",
+            "opencode_fallback_reasoning_effort": self.opencode_fallback_reasoning_effort if self.is_opencode_provider else "",
+            "opencode_fallback_service_tier": self.opencode_fallback_service_tier if self.is_opencode_provider else "",
+            "opencode_critical_rule_score": self.opencode_critical_rule_score if self.is_opencode_provider else 0.0,
+            "opencode_important_rule_score": self.opencode_important_rule_score if self.is_opencode_provider else 0.0,
+            "opencode_importance_force": self.opencode_importance_force if self.is_opencode_provider else "",
             "shadow_compare_providers": self.shadow_compare_providers,
             "trade_memory_file": str(self.trade_memory_file),
             "provider_circuit_failure_threshold": self.provider_circuit_failure_threshold,
@@ -1060,18 +1271,30 @@ DEPLOYMENT_MANIFEST_SCHEMA_VERSION = "20260730_deployment_manifest_v1"
 # The deployed MQL sources the terminal actually compiles and runs.  The
 # deployment manifest hashes these, never the repository working copy, because
 # only the deployed build participates in a live or tester run.
-MQL_DEPLOYED_INCLUDE_DIR = Path(
-    os.environ.get("MT5_INCLUDE_DIR")
-    or (
+#
+# This repository (the crypto fork) shares the FxPro terminal with the sibling
+# MT5 fork.  ``Include\MT5_PO3_Codex`` there is the MT5 fork's live build, so
+# this fork deploys under its own namespace and must never hash the other one
+# as if it were its own deployment.
+MQL_TERMINAL_NAMESPACE = "CRYPTO_PO3_Codex"
+
+
+def _default_mql_deployed_include_dir() -> Path:
+    override = os.environ.get("MT5_INCLUDE_DIR")
+    if override:
+        return Path(override)
+    return (
         Path(os.environ.get("APPDATA", ""))
         / "MetaQuotes"
         / "Terminal"
         / "0148BD5691B65B0F2157627A4231F3DE"
         / "MQL5"
         / "Include"
-        / "MT5_PO3_Codex"
+        / MQL_TERMINAL_NAMESPACE
     )
-)
+
+
+MQL_DEPLOYED_INCLUDE_DIR = _default_mql_deployed_include_dir()
 _REPEATABILITY_LOCK = Lock()
 _FINGERPRINT_LOG_LOCK = Lock()
 FILE_BUS_LIFECYCLE: FileBusLifecycle | None = None
@@ -1150,6 +1373,77 @@ def _build_ai_provider(config: AIGateRuntimeConfig | None = None) -> AIProvider:
             admission_max_retries=cfg.admission_max_retries,
             admission_backoff_initial_sec=cfg.admission_backoff_initial_sec,
             admission_backoff_max_sec=cfg.admission_backoff_max_sec,
+            log=log,
+        )
+    if cfg.is_opencode_provider:
+        # Reads the OpenCode credential AND the OpenAI one.  Both are owned by
+        # this selection (po3_env.PROVIDER_SECRET_KEYS) because the mode is
+        # defined as "OpenCode Go primary, OpenAI Luna fallback": the fallback is
+        # a declared leg, not a foreign secret that happened to survive.  The
+        # OpenRouter and local credentials are still stripped.
+        opencode_key = os.environ.get("OPENCODE_GO_API_KEY", "").strip() or cfg.opencode_api_key
+        if not opencode_key:
+            return UnavailableProvider("OPENCODE_GO_API_KEY=missing")
+        fallback_key = os.environ.get("OPENAI_API_KEY", "").strip()
+        if not fallback_key:
+            return UnavailableProvider("OPENAI_API_KEY=missing_opencode_fallback")
+        common = dict(
+            circuit_failure_threshold=cfg.provider_circuit_failure_threshold,
+            circuit_cooldown_sec=cfg.provider_circuit_cooldown_sec,
+            admission_retry_enable=cfg.admission_retry_enable,
+            admission_max_retries=cfg.admission_max_retries,
+            admission_backoff_initial_sec=cfg.admission_backoff_initial_sec,
+            admission_backoff_max_sec=cfg.admission_backoff_max_sec,
+            log=log,
+        )
+        return OpenCodeRoutedProvider(
+            muse=OpenCodeResponsesProvider(
+                base_url=cfg.opencode_base_url,
+                api_key=opencode_key,
+                model=cfg.opencode_muse_model,
+                reasoning_effort=cfg.opencode_muse_reasoning_effort,
+                timeout_sec=cfg.opencode_timeout_sec,
+                max_output_tokens=cfg.opencode_max_output_tokens,
+                reasoning_token_reserve=cfg.opencode_muse_reasoning_token_reserve,
+                **common,
+            ),
+            qwen=OpenCodeMessagesProvider(
+                base_url=cfg.opencode_base_url,
+                api_key=opencode_key,
+                model=cfg.opencode_qwen_model,
+                timeout_sec=cfg.opencode_timeout_sec,
+                max_output_tokens=cfg.opencode_max_output_tokens,
+                context_budget_tokens=cfg.opencode_context_budget_tokens,
+                anthropic_version=cfg.opencode_anthropic_version,
+                enable_thinking=cfg.opencode_enable_thinking,
+                thinking_budget_tokens=cfg.opencode_thinking_budget_tokens,
+                parallelism=cfg.opencode_parallelism,
+                **common,
+            ),
+            # The system's existing OpenAI integration, configured -- not a
+            # second implementation.  This is the same RemoteAPIProvider the
+            # openai_remote selection builds below, with the model, effort and
+            # service tier this mode's fallback contract specifies.
+            fallback=RemoteAPIProvider(
+                api_key=fallback_key,
+                base_url=os.environ.get("OPENAI_BASE_URL", "").strip(),
+                primary_model=cfg.opencode_fallback_model,
+                fallback_models=[],
+                analytics_model=cfg.opencode_fallback_model,
+                reasoning_effort=cfg.opencode_fallback_reasoning_effort,
+                timeout_sec=cfg.openai_timeout_sec,
+                max_output_tokens=cfg.max_output_tokens,
+                prompt_cache_enable=cfg.prompt_cache_enable,
+                prompt_cache_key=cfg.prompt_cache_key,
+                prompt_cache_retention=cfg.prompt_cache_retention,
+                service_tier=cfg.opencode_fallback_service_tier,
+                flex_unavailable_retry_enable=cfg.flex_unavailable_retry_enable,
+                flex_unavailable_max_retries=cfg.flex_unavailable_max_retries,
+                flex_unavailable_cooldown_sec=cfg.flex_unavailable_cooldown_sec,
+                **common,
+            ),
+            policy=cfg.opencode_routing_policy,
+            fallback_service_tier=cfg.opencode_fallback_service_tier,
             log=log,
         )
     if cfg.use_remote_api:
@@ -2497,6 +2791,7 @@ def _compact_model_payload(payload: Dict[str, Any]) -> Dict[str, Any]:
         "symbol": payload.get("symbol"),
         "is_buy": payload.get("is_buy"),
         "configured_stop_model": payload.get("configured_stop_model"),
+        "bybit_context": _compact_bybit_context(payload.get("bybit_context")),
         "po3": {
             "has_sweep": po3.get("has_sweep"),
             "has_displacement": po3.get("has_displacement"),
@@ -2695,6 +2990,12 @@ def _compact_model_payload(payload: Dict[str, Any]) -> Dict[str, Any]:
             "original_planned_tp_before_ai": cand.get("original_planned_tp_before_ai"),
             "original_planned_rr_before_ai": cand.get("original_planned_rr_before_ai"),
             "target_candidates": _compact_target_candidates(_target_candidates(payload, cand)),
+            # Bybit Part 2 §6: the venue block travels per candidate, because the
+            # cost basis, the volume evidence and the correlation verdict are all
+            # per-symbol and the model judges each candidate on its own numbers.
+            "bybit_context": _compact_bybit_context(
+                cand.get("bybit_context") or payload.get("bybit_context")
+            ),
             "po3_state": cand.get("po3_state"),
             "sweep_side": cand.get("sweep_side"),
             "structure_type": cand.get("structure_type"),
@@ -3958,6 +4259,17 @@ Return decision_quality_tier={DECISION_QUALITY_FULL_STRUCTURED}, response_qualit
                     reasoning_effort = (
                         AI_CONFIG.openrouter_reasoning_effort
                         if AI_CONFIG.openrouter_enable_thinking
+                        else "none"
+                    )
+                elif provider_result.provider_mode == PROVIDER_MODE_OPENCODE:
+                    # An OpenCode result is Muse or Qwen; a Luna fallback returns
+                    # PROVIDER_MODE_REMOTE and is handled by the first branch, so
+                    # the ledger records each leg's own budget and effort rather
+                    # than the local server's.
+                    budget = AI_CONFIG.opencode_max_output_tokens
+                    reasoning_effort = (
+                        AI_CONFIG.opencode_muse_reasoning_effort
+                        if provider_result.provider_id == "opencode_go_responses"
                         else "none"
                     )
                 else:
@@ -5306,6 +5618,71 @@ def _has_real_liquidity_target_candidate(payload: Dict[str, Any], item: Dict[str
         0.0,
     )
     return tp > 0.0 and _boolish(liquidity.get("available"), True)
+
+#: Bybit Part 2 §6.  The venue block the EA attaches to the request and to every
+#: candidate.  It is a whitelist for the same reason the target menu is one -- the
+#: model payload states only fields this side has agreed to -- which means a key
+#: added in AIGateBridge.mqh and not added here is dropped before the model sees
+#: it, silently.  test_bybit_mql_part2_contract pins the two lists together.
+_BYBIT_CONTEXT_SECTIONS: Dict[str, tuple] = {
+    "cost_model": (
+        "schema_version",
+        "available",
+        "fee_rate_source",
+        "taker_fee_rate",
+        "slippage_rate",
+        "exit_slippage_multiplier",
+        "per_base_cost",
+        "max_total_cost_r",
+        "basis",
+        "spread_term",
+        "impact_term",
+    ),
+    "volume": (
+        "schema_version",
+        "venue_state",
+        "relative_volume",
+        "volume_acceleration",
+        "abnormal_volume_score",
+        "turnover_24h",
+        "entry_timeframe_state",
+        "entry_relative_volume",
+        "entry_volume_samples",
+        "entry_window_bars",
+        "entry_authority",
+    ),
+    "correlation": (
+        "schema_version",
+        "verdict",
+        "counterpart",
+        "peak_correlation",
+        "absence_rule",
+    ),
+    "managed_exposure": (
+        "has_managed_exposure",
+        "has_active_entry_order",
+        "managed_qty",
+    ),
+}
+
+_BYBIT_CONTEXT_SCALARS: tuple = (
+    "venue",
+    "category",
+    "spot_short_supported",
+    "direction_authority",
+)
+
+
+def _compact_bybit_context(context: Any) -> Dict[str, Any]:
+    if not isinstance(context, dict) or not context:
+        return {}
+    out: Dict[str, Any] = {key: context.get(key) for key in _BYBIT_CONTEXT_SCALARS}
+    for section, fields in _BYBIT_CONTEXT_SECTIONS.items():
+        block = context.get(section)
+        if isinstance(block, dict):
+            out[section] = {field: block.get(field) for field in fields}
+    return out
+
 
 def _compact_target_candidates(candidates: Dict[str, Any]) -> Dict[str, Any]:
     if not isinstance(candidates, dict) or not candidates:
@@ -12145,6 +12522,9 @@ def main() -> None:
         # Routed endpoints publish a per-key concurrency ceiling; exceeding it
         # turns into upstream 429s that spend the request deadline on retries.
         worker_count = min(worker_count, AI_CONFIG.openrouter_parallelism)
+    elif selected_provider.provider_mode == PROVIDER_MODE_OPENCODE:
+        # Same reasoning as OpenRouter: a per-key ceiling on a paid gateway.
+        worker_count = min(worker_count, AI_CONFIG.opencode_parallelism)
     request_pool = ThreadPoolExecutor(max_workers=worker_count, thread_name_prefix="ai-gate")
 
     log(f"[ai_gate] Bus root: {bus}")

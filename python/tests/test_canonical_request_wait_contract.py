@@ -16,6 +16,7 @@ from compatibility_manifest import (
     validate_mql_contract,
 )
 from decision_integrity import freeze_ai_request
+from mql_sources import mql_expert_root, mql_include_root
 from pipeline_integrity import (
     FROZEN_REQUEST_MUTATION,
     FrozenRequestMutationError,
@@ -31,14 +32,8 @@ from tests.test_python_owned_identity_lifecycle import (
 
 
 ROOT = Path(__file__).resolve().parents[1]
-MQL_INCLUDE = Path(
-    r"C:\Users\amroe\AppData\Roaming\MetaQuotes\Terminal"
-    r"\0148BD5691B65B0F2157627A4231F3DE\MQL5\Include\MT5_PO3_Codex"
-)
-MQL_EXPERT = Path(
-    r"C:\Users\amroe\AppData\Roaming\MetaQuotes\Terminal"
-    r"\0148BD5691B65B0F2157627A4231F3DE\MQL5\Experts\MT5_PO3_Codex"
-)
+MQL_INCLUDE = mql_include_root()
+MQL_EXPERT = mql_expert_root()
 
 
 def _mql_string_constants() -> dict[str, str]:

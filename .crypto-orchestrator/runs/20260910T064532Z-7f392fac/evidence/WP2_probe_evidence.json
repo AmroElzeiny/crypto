@@ -1,0 +1,166 @@
+{
+  "probe": "WP2",
+  "purpose": "settle MIGRATION_CONTRACT.md section 5 from live Bybit Demo API",
+  "symbol": "BTCUSDT",
+  "quote_notional": "15",
+  "tp_pct": "1.05",
+  "sl_pct": "0.95",
+  "started_at": "2026-09-10T07:00:06.346Z",
+  "config": {
+    "environment": "demo",
+    "rest_url": "https://api-demo.bybit.com",
+    "public_ws_url": "wss://stream.bybit.com/v5/public/spot",
+    "private_ws_url": "wss://stream-demo.bybit.com/v5/private",
+    "venue": "BYBIT"
+  },
+  "instrument": {
+    "raw": {
+      "symbolId": 9,
+      "symbol": "BTCUSDT",
+      "baseCoin": "BTC",
+      "quoteCoin": "USDT",
+      "innovation": "0",
+      "status": "Trading",
+      "marginTrading": "utaOnly",
+      "stTag": "0",
+      "lotSizeFilter": {
+        "basePrecision": "0.000001",
+        "quotePrecision": "0.0000001",
+        "minOrderQty": "0.000001",
+        "maxOrderQty": "230",
+        "minOrderAmt": "5",
+        "maxOrderAmt": "8000000",
+        "maxLimitOrderQty": "230",
+        "maxMarketOrderQty": "120",
+        "postOnlyMaxLimitOrderSize": "1150"
+      },
+      "priceFilter": {
+        "tickSize": "0.1"
+      },
+      "riskParameters": {
+        "priceLimitRatioX": "0.005",
+        "priceLimitRatioY": "0.01"
+      },
+      "symbolType": "",
+      "xstockMultiplier": "1"
+    },
+    "parsed": {
+      "symbol": "BTCUSDT",
+      "base_coin": "BTC",
+      "quote_coin": "USDT",
+      "status": "Trading",
+      "tick_size": "0.1",
+      "qty_step": "0.000001",
+      "min_qty": "0.000001",
+      "max_limit_qty": "230",
+      "max_market_qty": "120",
+      "min_notional": "5"
+    }
+  },
+  "buy": {
+    "order_link_id": "wp2-buy-7eab9565",
+    "request": {
+      "category": "spot",
+      "symbol": "BTCUSDT",
+      "side": "Buy",
+      "orderType": "Market",
+      "marketUnit": "quoteCoin",
+      "qty": "15",
+      "orderLinkId": "wp2-buy-7eab9565"
+    },
+    "response": {
+      "retCode": 0,
+      "retMsg": "OK",
+      "result": {
+        "orderId": "2300891241635908864",
+        "orderLinkId": "wp2-buy-7eab9565"
+      },
+      "retExtInfo": {},
+      "time": 1789023610249
+    },
+    "ret_code": 0,
+    "ret_msg": "OK",
+    "fill_row": {
+      "symbol": "BTCUSDT",
+      "orderType": "Market",
+      "orderLinkId": "wp2-buy-7eab9565",
+      "slLimitPrice": "0",
+      "orderId": "2300891241635908864",
+      "stopOrderType": "",
+      "takeProfit": "0",
+      "smpType": "None",
+      "rejectReason": "EC_NoError",
+      "price": "0",
+      "orderIv": "",
+      "rpiMatchedQty": "0",
+      "createdTime": "1789023610249",
+      "tpTriggerBy": "",
+      "positionIdx": 0,
+      "timeInForce": "IOC",
+      "leavesValue": "0.0000000",
+      "basePrice": "78404",
+      "updatedTime": "1789023610249",
+      "smpGroup": "0",
+      "tpLimitPrice": "0",
+      "trailingValue": "0",
+      "slTriggerBy": "",
+      "slippageToleranceType": "UNKNOWN",
+      "placeType": "",
+      "cumExecQty": "0.000191316769552573",
+      "reduceOnly": false,
+      "activationPrice": "0",
+      "qty": "15.0000000",
+      "smpOrderId": "",
+      "parentOrderLinkId": "",
+      "extraFees": "",
+      "cancelType": "UNKNOWN",
+      "avgPrice": "78404",
+      "lastPriceOnCreated": "",
+      "orderStatus": "Filled",
+      "cumExecValue": "15.0000000",
+      "triggerDirection": 0,
+      "blockTradeId": "",
+      "cumFeeDetail": {
+        "BTC": "0.000000191316"
+      },
+      "isLeverage": "0",
+      "trailingPercentage": "0",
+      "side": "Buy",
+      "triggerPrice": "0.0",
+      "cumExecFee": "0.000000191316769552",
+      "leavesQty": "0",
+      "closeOnTrigger": false,
+      "rpiTakerAccess": false,
+      "stopLoss": "0",
+      "marketUnit": "quoteCoin",
+      "slippageTolerance": "",
+      "triggerBy": ""
+    },
+    "filled_qty": "0"
+  },
+  "protection_attempts": [],
+  "realtime_queries": [],
+  "cleanup": {},
+  "verdict": {},
+  "ticker": {
+    "last_price": "78404",
+    "bid": "78403.1",
+    "ask": "78403.2",
+    "raw": {
+      "symbol": "BTCUSDT",
+      "bid1Price": "78403.1",
+      "bid1Size": "0.214919",
+      "ask1Price": "78403.2",
+      "ask1Size": "0.862824",
+      "lastPrice": "78404",
+      "prevPrice24h": "79165.1",
+      "price24hPcnt": "-0.0096",
+      "highPrice24h": "79764.6",
+      "lowPrice24h": "77758.1",
+      "turnover24h": "555039816.97882592",
+      "volume24h": "7048.489951",
+      "usdIndexPrice": "78373.636239"
+    }
+  },
+  "fatal_error": "AssertionError: market buy produced zero filled quantity"
+}

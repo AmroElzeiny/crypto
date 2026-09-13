@@ -22,8 +22,8 @@ REMOVED_MQL_CONTROLS = {
 # literal key read. Keep the evidence explicit so the manifest does not mistake
 # schema-driven authority for a dead option.
 DYNAMIC_POLICY_AUTHORITIES = {
-    "risk_factor_policy.v1.json:caps_pct.currency": "Include/MT5_PO3_Codex/Risk.mqh::_RiskFactorCapFor",
-    "risk_factor_policy.v1.json:caps_pct.macro": "Include/MT5_PO3_Codex/Risk.mqh::_RiskFactorCapFor",
+    "risk_factor_policy.v1.json:caps_pct.currency": "Include/CRYPTO_PO3_Codex/Risk.mqh::_RiskFactorCapFor",
+    "risk_factor_policy.v1.json:caps_pct.macro": "Include/CRYPTO_PO3_Codex/Risk.mqh::_RiskFactorCapFor",
 }
 
 
@@ -67,8 +67,8 @@ def _text_files(root: Path, suffixes: set[str], *, excluded: Iterable[str] = ())
 
 def _mql_project_text_files(mql_root: Path) -> list[Path]:
     project_roots = [
-        mql_root / "Include" / "MT5_PO3_Codex",
-        mql_root / "Experts" / "MT5_PO3_Codex",
+        mql_root / "Include" / "CRYPTO_PO3_Codex",
+        mql_root / "Experts" / "CRYPTO_PO3_Codex",
     ]
     existing = [path for path in project_roots if path.is_dir()]
     if not existing:
@@ -110,7 +110,7 @@ def _mql_controls(mql_root: Path, test_files: list[Path], python_root: Path) -> 
         reads = [location for location in locations if location != declaration]
         tests = _locations(name, test_files, root=python_root)
         source_files = {location.split(":", 1)[0] for location in reads}
-        diagnostic_only = bool(reads) and source_files.issubset({"Include/MT5_PO3_Codex/AIGateBridge.mqh"})
+        diagnostic_only = bool(reads) and source_files.issubset({"Include/CRYPTO_PO3_Codex/AIGateBridge.mqh"})
         token = re.sub(r"(?<!^)(?=[A-Z])", "_", name.removeprefix("Inp")).lower()
         cross_language_authority = diagnostic_only and re.search(rf"\b{re.escape(token)}\b", python_blob) is not None
         if cross_language_authority:

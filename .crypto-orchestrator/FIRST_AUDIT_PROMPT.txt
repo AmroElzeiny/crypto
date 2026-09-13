@@ -1,0 +1,25 @@
+Audit the current MT5 -> Bybit migration state without modifying product code.
+
+Use ExchangeMode Offline.
+
+Determine from executable local code:
+- strategy/decision owner;
+- market-data owner;
+- execution owner;
+- risk/sizing owner;
+- persistent-state owner;
+- active runtime entrypoint;
+- active vs legacy MT5 paths;
+- active vs partial/planned Bybit paths;
+- symbol/category mapping;
+- quantity/precision/minimum mapping;
+- spot vs derivatives semantics;
+- position/open/close/reduce-only behavior;
+- order IDs, fills, retries, deduplication;
+- REST/WebSocket reconciliation;
+- time, fees, funding and balance semantics;
+- Demo vs mainnet separation.
+
+Do not infer completion from filenames or old CLAUDE.md text.
+Do not modify code.
+Return a migration authority map and prioritized plan.

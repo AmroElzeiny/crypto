@@ -29,46 +29,14 @@ from governance_contracts import (
     resolve_account_position_mode,
     suppression_eligibility,
 )
+from mql_sources import mql_expert_root, mql_include_root
 
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def _resolve_mql_include_root() -> Path:
-    """Resolve staged or active terminal includes without binding tests to one layout."""
-
-    override = os.environ.get("PO3_MQL_INCLUDE_ROOT", "").strip()
-    if override:
-        path = Path(override).expanduser().resolve()
-        if not (path / "TradeEngine.mqh").is_file():
-            raise FileNotFoundError(f"PO3_MQL_INCLUDE_ROOT is invalid: {path}")
-        return path
-
-    staged = ROOT.parent / "mql" / "Include" / "MT5_PO3_Codex"
-    if (staged / "TradeEngine.mqh").is_file():
-        return staged
-
-    appdata = os.environ.get("APPDATA", "").strip()
-    terminal_root = Path(appdata) / "MetaQuotes" / "Terminal" if appdata else None
-    candidates = (
-        sorted(terminal_root.glob("*/MQL5/Include/MT5_PO3_Codex"))
-        if terminal_root is not None and terminal_root.is_dir()
-        else []
-    )
-    valid = [path for path in candidates if (path / "TradeEngine.mqh").is_file()]
-    if len(valid) == 1:
-        return valid[0]
-    if not valid:
-        raise FileNotFoundError(
-            "No PO3 MQL include tree found; set PO3_MQL_INCLUDE_ROOT to the active include directory"
-        )
-    raise RuntimeError(
-        "Multiple PO3 MQL include trees found; set PO3_MQL_INCLUDE_ROOT explicitly: "
-        + "; ".join(str(path) for path in valid)
-    )
-
-
-MQL_STAGE = _resolve_mql_include_root()
+MQL_STAGE = mql_include_root()
+MQL_EXPERT_STAGE = mql_expert_root()
 
 
 def _function_body(source: str, name: str) -> str:
@@ -1771,9 +1739,7 @@ class GovernanceContractTests(unittest.TestCase):
         # The equivalence itself is proven by a run, not by this file. The proof
         # carries verbatim copies of the pre-index functions; if they are ever deleted
         # or quietly re-pointed at the shipped ones, it proves nothing.
-        selftest = (
-            ROOT.parent / "MT5_PO3_Codex Experts" / "PO3_JsonIndexSelfTest.mq5"
-        ).read_text(encoding="utf-8")
+        selftest = (MQL_EXPERT_STAGE / "PO3_JsonIndexSelfTest.mq5").read_text(encoding="utf-8")
         self.assertIn("bool _RefJsonLocateKeyValue(", selftest)
         self.assertIn("bool _RefJsonReadString(", selftest)
         self.assertIn("_RefJsonReadString(json, i, token, end_pos)", selftest)

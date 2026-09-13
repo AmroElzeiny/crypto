@@ -1,0 +1,12 @@
+﻿{
+    "run_id":  "20260913T014753Z-80ccc16c",
+    "active_role":  "worker",
+    "active_model":  "opencode-go/qwen3.8-flash",
+    "updated_at_utc":  "2026-09-13T01:55:00Z",
+    "completed_work_packages":  [
+                                    "WP1-reproduce-R1"
+                                ],
+    "status":  "running",
+    "current_action":  "WP2 fix resync tail refresh + regression tests",
+    "current_work_package":  "WP2"
+}

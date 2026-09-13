@@ -1,0 +1,227 @@
+[2026-09-11T18:24:18.468Z] === WP2 probe starting ===
+[2026-09-11T18:24:18.468Z] environment=demo rest_url=https://api-demo.bybit.com
+[2026-09-11T18:24:18.468Z] startup_banner:
+bybit_environment_resolved environment=demo rest_url=https://api-demo.bybit.com public_ws_url=wss://stream.bybit.com/v5/public/spot private_ws_url=wss://stream-demo.bybit.com/v5/private
+bybit_demo_public_stream_split note=public_data_uses_mainnet_host private_session_uses_demo_host
+[2026-09-11T18:24:19.566Z] instrument symbol=BTCUSDT status=Trading tick=0.1 qty_step=0.000001 min_qty=0.000001 min_notional=5 max_market_qty=120
+[2026-09-11T18:24:19.566Z] === preflight cleanup ===
+[2026-09-11T18:24:21.595Z] base_balance coin=BTC wallet=0.00019434 locked=0
+[2026-09-11T18:24:22.121Z] preflight-sell_payload = {"category": "spot", "symbol": "BTCUSDT", "side": "Sell", "orderType": "Market", "marketUnit": "baseCoin", "qty": "0.000194", "orderLinkId": "wp2-preflight-sell-4cbd0b08"}
+[2026-09-11T18:24:22.561Z] preflight-sell_response = {"retCode": 0, "retMsg": "OK", "result": {"orderId": "2301960384925666560", "orderLinkId": "wp2-preflight-sell-4cbd0b08"}, "retExtInfo": {}, "time": 1789151062061}
+[2026-09-11T18:24:25.617Z] base_balance coin=BTC wallet=3.4E-7 locked=0
+[2026-09-11T18:24:26.137Z] buy_payload = {"category": "spot", "symbol": "BTCUSDT", "side": "Buy", "orderType": "Market", "marketUnit": "quoteCoin", "qty": "15", "orderLinkId": "wp2-buy-0e224109"}
+[2026-09-11T18:24:26.631Z] buy_response = {"retCode": 0, "retMsg": "OK", "result": {"orderId": "2301960418966637824", "orderLinkId": "wp2-buy-0e224109"}, "retExtInfo": {}, "time": 1789151066120}
+[2026-09-11T18:24:38.594Z] fill_poll history orderStatus=Filled cumExecQty=0.000194442572034491
+[2026-09-11T18:24:39.607Z] executions_poll attempt=1 rows=1
+[2026-09-11T18:24:39.607Z] market_buy_filled qty=0.000194442572034491 avg=77143.6 base_fee=1.94442572034E-7
+[2026-09-11T18:24:40.154Z] base_balance coin=BTC wallet=0.00019458 locked=0
+[2026-09-11T18:24:40.155Z] protection_inputs {"filled_qty_gross": "0.000194442572034491", "base_fee": "1.94442572034E-7", "net_acquired": "0.000194248129462457", "wallet_delta": "0.00019424", "protect_qty": "0.000194", "avg_fill_price": "77143.6", "tp_price": "81000.7", "sl_price": "73286.5"}
+[2026-09-11T18:24:40.155Z] === P1 attempt ===
+[2026-09-11T18:24:40.155Z] P1_payload = {"category": "spot", "symbol": "BTCUSDT", "side": "Sell", "orderType": "Limit", "price": "81000.7", "qty": "0.000194", "stopLoss": "73286.5", "orderLinkId": "wp2-p1-526061fe"}
+[2026-09-11T18:24:42.125Z] P1_error = bybit_api_error:170003:An unknown parameter was sent.
+[2026-09-11T18:24:52.603Z] transient_read_error label=open_orders:StopOrder attempt=1 error=BybitDeadlineExceeded
+[2026-09-11T18:24:54.093Z] P1_rows_created = []
+[2026-09-11T18:24:57.356Z] base_balance coin=BTC wallet=0.00019458 locked=0
+[2026-09-11T18:24:57.356Z] === P2 attempt ===
+[2026-09-11T18:24:57.356Z] P2_payload = {"category": "spot", "symbol": "BTCUSDT", "side": "Sell", "orderFilter": "tpslOrder", "orderType": "Limit", "price": "81000.7", "qty": "0.000194", "takeProfit": "81000.7", "stopLoss": "73286.5", "orderLinkId": "wp2-p2-8b0b6c13"}
+[2026-09-11T18:24:59.444Z] P2_error = bybit_api_error:170202:Please enter the trigger price.
+[2026-09-11T18:25:02.035Z] P2_rows_created = []
+[2026-09-11T18:25:04.637Z] base_balance coin=BTC wallet=0.00019458 locked=0
+[2026-09-11T18:25:04.637Z] === P2M attempt ===
+[2026-09-11T18:25:04.637Z] P2M_payload = {"category": "spot", "symbol": "BTCUSDT", "side": "Sell", "orderFilter": "tpslOrder", "orderType": "Market", "marketUnit": "baseCoin", "qty": "0.000194", "takeProfit": "81000.7", "stopLoss": "73286.5", "tpOrderType": "Market", "slOrderType": "Market", "orderLinkId": "wp2-p2m-6967f096"}
+[2026-09-11T18:25:06.695Z] P2M_error = bybit_api_error:170202:Please enter the trigger price.
+[2026-09-11T18:25:10.704Z] P2M_rows_created = []
+[2026-09-11T18:25:13.596Z] base_balance coin=BTC wallet=0.00019458 locked=0
+[2026-09-11T18:25:13.596Z] === P2T attempt ===
+[2026-09-11T18:25:13.596Z] P2T_payload = {"category": "spot", "symbol": "BTCUSDT", "side": "Sell", "orderFilter": "tpslOrder", "orderType": "Market", "marketUnit": "baseCoin", "qty": "0.000194", "triggerPrice": "73286.5", "takeProfit": "81000.7", "stopLoss": "73286.5", "tpOrderType": "Market", "slOrderType": "Market", "orderLinkId": "wp2-p2t-1c86ff70"}
+[2026-09-11T18:25:15.574Z] P2T_error = bybit_api_error:170130:Data sent for paramter '' is not valid.
+[2026-09-11T18:25:18.144Z] P2T_rows_created = []
+[2026-09-11T18:25:20.593Z] base_balance coin=BTC wallet=0.00019458 locked=0
+[2026-09-11T18:25:20.594Z] === P2O attempt ===
+[2026-09-11T18:25:20.594Z] P2O_payload = {"category": "spot", "symbol": "BTCUSDT", "side": "Sell", "orderFilter": "OcoOrder", "orderType": "Limit", "price": "81000.7", "qty": "0.000194", "triggerPrice": "73286.5", "orderLinkId": "wp2-p2o-c7541b6a"}
+[2026-09-11T18:25:22.635Z] P2O_response = {"retCode": 0, "retMsg": "OK", "result": {"orderId": "2301960888829349120", "orderLinkId": "wp2-p2o-c7541b6a"}, "retExtInfo": {}, "time": 1789151122131}
+[2026-09-11T18:25:25.724Z] P2O_rows_created = [{"orderId": "2301960888829349120", "orderLinkId": "wp2-p2o-c7541b6a", "side": "Sell", "orderType": "Limit", "orderStatus": "New", "stopOrderType": "", "triggerDirection": 0, "qty": "0.000194", "price": "81000.7", "triggerPrice": "0.0", "takeProfit": "0", "stopLoss": "0", "tpLimitPrice": "0", "slLimitPrice": "0", "tpTriggerBy": "", "slTriggerBy": "", "isLeverage": "0", "_listed_under": "default"}]
+[2026-09-11T18:25:26.269Z] base_balance coin=BTC wallet=0.00019458 locked=0.000194
+[2026-09-11T18:25:26.798Z] cancelled {'orderId': '2301960888829349120'} orderFilter=Order retCode=0
+[2026-09-11T18:25:29.343Z] base_balance coin=BTC wallet=0.00019458 locked=0
+[2026-09-11T18:25:29.344Z] === P2B attempt ===
+[2026-09-11T18:25:29.344Z] P2B_payload = {"category": "spot", "symbol": "BTCUSDT", "side": "Sell", "orderFilter": "BidirectionalTpslOrder", "orderType": "Limit", "price": "81000.7", "qty": "0.000194", "takeProfit": "81000.7", "stopLoss": "73286.5", "orderLinkId": "wp2-p2b-b76e0c08"}
+[2026-09-11T18:25:31.482Z] P2B_error = bybit_api_error:170003:An unknown parameter was sent.
+[2026-09-11T18:25:34.134Z] P2B_rows_created = []
+[2026-09-11T18:25:36.936Z] base_balance coin=BTC wallet=0.00019458 locked=0
+[2026-09-11T18:25:36.936Z] === P3 attempt ===
+[2026-09-11T18:25:36.936Z] P3_payload = {"category": "spot", "symbol": "BTCUSDT", "side": "Sell", "orderFilter": "tpslOrder", "orderType": "Limit", "price": "73286.5", "qty": "0.000194", "triggerPrice": "73286.5", "orderLinkId": "wp2-p3-bf79ef0e"}
+[2026-09-11T18:25:39.118Z] P3_response = {"retCode": 0, "retMsg": "OK", "result": {"orderId": "2301961027056831744", "orderLinkId": "wp2-p3-bf79ef0e"}, "retExtInfo": {}, "time": 1789151138609}
+[2026-09-11T18:25:42.477Z] P3_rows_created = [{"orderId": "2301961027056831744", "orderLinkId": "wp2-p3-bf79ef0e", "side": "Sell", "orderType": "Limit", "orderStatus": "Untriggered", "stopOrderType": "tpslOrder", "triggerDirection": 0, "qty": "0.000194", "price": "73286.5", "triggerPrice": "73286.5", "takeProfit": "0", "stopLoss": "0", "tpLimitPrice": "0", "slLimitPrice": "0", "tpTriggerBy": "", "slTriggerBy": "", "isLeverage": "0", "_listed_under": "default"}]
+[2026-09-11T18:25:43.156Z] base_balance coin=BTC wallet=0.00019458 locked=0.000194
+[2026-09-11T18:25:43.613Z] cancelled {'orderId': '2301961027056831744'} orderFilter=tpslOrder retCode=0
+[2026-09-11T18:25:46.116Z] base_balance coin=BTC wallet=0.00019458 locked=0
+[2026-09-11T18:25:46.116Z] === P3M attempt ===
+[2026-09-11T18:25:46.116Z] P3M_payload = {"category": "spot", "symbol": "BTCUSDT", "side": "Sell", "orderFilter": "tpslOrder", "orderType": "Market", "marketUnit": "baseCoin", "qty": "0.000194", "triggerPrice": "73286.5", "orderLinkId": "wp2-p3m-dba45e6c"}
+[2026-09-11T18:25:48.107Z] P3M_response = {"retCode": 0, "retMsg": "OK", "result": {"orderId": "2301961102512360704", "orderLinkId": "wp2-p3m-dba45e6c"}, "retExtInfo": {}, "time": 1789151147605}
+[2026-09-11T18:25:52.000Z] P3M_rows_created = [{"orderId": "2301961102512360704", "orderLinkId": "wp2-p3m-dba45e6c", "side": "Sell", "orderType": "Market", "orderStatus": "Untriggered", "stopOrderType": "tpslOrder", "triggerDirection": 0, "qty": "0.000194", "price": "0", "triggerPrice": "73286.5", "takeProfit": "0", "stopLoss": "0", "tpLimitPrice": "0", "slLimitPrice": "0", "tpTriggerBy": "", "slTriggerBy": "", "isLeverage": "0", "_listed_under": "default"}]
+[2026-09-11T18:25:52.494Z] base_balance coin=BTC wallet=0.00019458 locked=0.000194
+[2026-09-11T18:25:53.011Z] cancelled {'orderId': '2301961102512360704'} orderFilter=tpslOrder retCode=0
+[2026-09-11T18:25:55.567Z] base_balance coin=BTC wallet=0.00019458 locked=0
+[2026-09-11T18:25:55.567Z] === CONTROL attempt ===
+[2026-09-11T18:25:55.567Z] CONTROL_payload = {"category": "spot", "symbol": "BTCUSDT", "side": "Sell", "orderType": "Limit", "price": "81000.7", "qty": "0.000194", "orderLinkId": "wp2-control-38068e5a"}
+[2026-09-11T18:25:57.801Z] CONTROL_response = {"retCode": 0, "retMsg": "OK", "result": {"orderId": "2301961183789583616", "orderLinkId": "wp2-control-38068e5a"}, "retExtInfo": {}, "time": 1789151157293}
+[2026-09-11T18:26:00.979Z] CONTROL_rows_created = [{"orderId": "2301961183789583616", "orderLinkId": "wp2-control-38068e5a", "side": "Sell", "orderType": "Limit", "orderStatus": "New", "stopOrderType": "", "triggerDirection": 0, "qty": "0.000194", "price": "81000.7", "triggerPrice": "0.0", "takeProfit": "0", "stopLoss": "0", "tpLimitPrice": "0", "slLimitPrice": "0", "tpTriggerBy": "", "slTriggerBy": "", "isLeverage": "0", "_listed_under": "default"}]
+[2026-09-11T18:26:01.588Z] base_balance coin=BTC wallet=0.00019458 locked=0.000194
+[2026-09-11T18:26:02.081Z] cancelled {'orderId': '2301961183789583616'} orderFilter=Order retCode=0
+[2026-09-11T18:26:04.677Z] base_balance coin=BTC wallet=0.00019458 locked=0
+[2026-09-11T18:26:04.677Z] === cleanup ===
+[2026-09-11T18:26:06.647Z] base_balance coin=BTC wallet=0.00019458 locked=0
+[2026-09-11T18:26:06.647Z] sell_payload = {"category": "spot", "symbol": "BTCUSDT", "side": "Sell", "orderType": "Market", "marketUnit": "baseCoin", "qty": "0.000194", "orderLinkId": "wp2-sell-37bacb65"}
+[2026-09-11T18:26:07.151Z] sell_response = {"retCode": 0, "retMsg": "OK", "result": {"orderId": "2301961262206291200", "orderLinkId": "wp2-sell-37bacb65"}, "retExtInfo": {}, "time": 1789151166642}
+[2026-09-11T18:26:10.593Z] base_balance coin=BTC wallet=5.8E-7 locked=0
+[2026-09-11T18:26:10.593Z] cleanup_result {"late_sweep_cancelled": [], "created_links": ["wp2-buy-0e224109", "wp2-p1-526061fe", "wp2-p2-8b0b6c13", "wp2-p2m-6967f096", "wp2-p2t-1c86ff70", "wp2-p2o-c7541b6a", "wp2-p2b-b76e0c08", "wp2-p3-bf79ef0e", "wp2-p3m-dba45e6c", "wp2-control-38068e5a"], "probe_leftover_order_ids": [], "final_available_base": "5.8E-7", "final_locked_base": "0", "base_delta_vs_baseline": "2.4E-7", "clean": true}
+[2026-09-11T18:26:10.593Z] VERDICT = {
+  "P1": {
+    "accepted": false,
+    "ret_code": 170003,
+    "ret_msg": "bybit_api_error:170003:An unknown parameter was sent.",
+    "rows_created": [],
+    "locked_after_create": null
+  },
+  "P2": {
+    "accepted": false,
+    "ret_code": 170202,
+    "ret_msg": "bybit_api_error:170202:Please enter the trigger price.",
+    "rows_created": [],
+    "locked_after_create": null
+  },
+  "P2M": {
+    "accepted": false,
+    "ret_code": 170202,
+    "ret_msg": "bybit_api_error:170202:Please enter the trigger price.",
+    "rows_created": [],
+    "locked_after_create": null
+  },
+  "P2T": {
+    "accepted": false,
+    "ret_code": 170130,
+    "ret_msg": "bybit_api_error:170130:Data sent for paramter '' is not valid.",
+    "rows_created": [],
+    "locked_after_create": null
+  },
+  "P2O": {
+    "accepted": true,
+    "ret_code": 0,
+    "ret_msg": "OK",
+    "rows_created": [
+      {
+        "orderId": "2301960888829349120",
+        "orderLinkId": "wp2-p2o-c7541b6a",
+        "side": "Sell",
+        "orderType": "Limit",
+        "orderStatus": "New",
+        "stopOrderType": "",
+        "triggerDirection": 0,
+        "qty": "0.000194",
+        "price": "81000.7",
+        "triggerPrice": "0.0",
+        "takeProfit": "0",
+        "stopLoss": "0",
+        "tpLimitPrice": "0",
+        "slLimitPrice": "0",
+        "tpTriggerBy": "",
+        "slTriggerBy": "",
+        "isLeverage": "0",
+        "_listed_under": "default"
+      }
+    ],
+    "locked_after_create": "0.000194"
+  },
+  "P2B": {
+    "accepted": false,
+    "ret_code": 170003,
+    "ret_msg": "bybit_api_error:170003:An unknown parameter was sent.",
+    "rows_created": [],
+    "locked_after_create": null
+  },
+  "P3": {
+    "accepted": true,
+    "ret_code": 0,
+    "ret_msg": "OK",
+    "rows_created": [
+      {
+        "orderId": "2301961027056831744",
+        "orderLinkId": "wp2-p3-bf79ef0e",
+        "side": "Sell",
+        "orderType": "Limit",
+        "orderStatus": "Untriggered",
+        "stopOrderType": "tpslOrder",
+        "triggerDirection": 0,
+        "qty": "0.000194",
+        "price": "73286.5",
+        "triggerPrice": "73286.5",
+        "takeProfit": "0",
+        "stopLoss": "0",
+        "tpLimitPrice": "0",
+        "slLimitPrice": "0",
+        "tpTriggerBy": "",
+        "slTriggerBy": "",
+        "isLeverage": "0",
+        "_listed_under": "default"
+      }
+    ],
+    "locked_after_create": "0.000194"
+  },
+  "P3M": {
+    "accepted": true,
+    "ret_code": 0,
+    "ret_msg": "OK",
+    "rows_created": [
+      {
+        "orderId": "2301961102512360704",
+        "orderLinkId": "wp2-p3m-dba45e6c",
+        "side": "Sell",
+        "orderType": "Market",
+        "orderStatus": "Untriggered",
+        "stopOrderType": "tpslOrder",
+        "triggerDirection": 0,
+        "qty": "0.000194",
+        "price": "0",
+        "triggerPrice": "73286.5",
+        "takeProfit": "0",
+        "stopLoss": "0",
+        "tpLimitPrice": "0",
+        "slLimitPrice": "0",
+        "tpTriggerBy": "",
+        "slTriggerBy": "",
+        "isLeverage": "0",
+        "_listed_under": "default"
+      }
+    ],
+    "locked_after_create": "0.000194"
+  },
+  "CONTROL": {
+    "accepted": true,
+    "ret_code": 0,
+    "ret_msg": "OK",
+    "rows_created": [
+      {
+        "orderId": "2301961183789583616",
+        "orderLinkId": "wp2-control-38068e5a",
+        "side": "Sell",
+        "orderType": "Limit",
+        "orderStatus": "New",
+        "stopOrderType": "",
+        "triggerDirection": 0,
+        "qty": "0.000194",
+        "price": "81000.7",
+        "triggerPrice": "0.0",
+        "takeProfit": "0",
+        "stopLoss": "0",
+        "tpLimitPrice": "0",
+        "slLimitPrice": "0",
+        "tpTriggerBy": "",
+        "slTriggerBy": "",
+        "isLeverage": "0",
+        "_listed_under": "default"
+      }
+    ],
+    "locked_after_create": "0.000194"
+  }
+}

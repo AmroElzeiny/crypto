@@ -1,0 +1,968 @@
+﻿[0m
+> crypto-direct-write ┬╖ glm-5.3
+[0m
+[0mтЖТ [0mRead .crypto-orchestrator/current/MISSION.md
+[0mтЖТ [0mRead .crypto-orchestrator/current/MIGRATION_CONTRACT.md
+[0mтЖТ [0mRead .crypto-orchestrator/policy/EXCHANGE_SAFETY.md
+[0m
+[0m$ [0mGet-ChildItem -Recurse "C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot" | Select-Object FullName, Length | Format-Table -AutoSize
+FullName                                                                                                               
+--------                                                                                                               
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\__pycache__                        
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\account.py                         
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\config.py                          
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\connectivity.py                    
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\correlation.py                     
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\cost.py                            
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\execution.py                       
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\io.py                              
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\market_data.py                     
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\models.py                          
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\README.md                          
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\requirements.txt                   
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\rest.py                            
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\service.py                         
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\state.py                           
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\universe.py                        
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\volume.py                          
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\__init__.py                        
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\__pycache__\account.cpython-311.pyc
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\__pycache__\account.cpython-312.pyc
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\__pycache__\config.cpython-311.pyc 
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\__pycache__\config.cpython-312.pyc 
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\__pycache__\connectivity.cpython...
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\__pycache__\connectivity.cpython...
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\__pycache__\correlation.cpython-...
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\__pycache__\cost.cpython-311.pyc   
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\__pycache__\execution.cpython-31...
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\__pycache__\execution.cpython-31...
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\__pycache__\io.cpython-311.pyc     
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\__pycache__\io.cpython-312.pyc     
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\__pycache__\market_data.cpython-...
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\__pycache__\market_data.cpython-...
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\__pycache__\models.cpython-311.pyc 
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\__pycache__\models.cpython-312.pyc 
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\__pycache__\probe_wp2.cpython-31...
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\__pycache__\probe_wp2.cpython-31...
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\__pycache__\probe_wp2_attach_sha...
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\__pycache__\probe_wp2_limit.cpyt...
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\__pycache__\rest.cpython-311.pyc   
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\__pycache__\rest.cpython-312.pyc   
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\__pycache__\service.cpython-311.pyc
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\__pycache__\service.cpython-312.pyc
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\__pycache__\state.cpython-311.pyc  
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\__pycache__\state.cpython-312.pyc  
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\__pycache__\universe.cpython-311...
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\__pycache__\universe.cpython-312...
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\__pycache__\volume.cpython-311.pyc 
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\__pycache__\wp7_demo_e2e.cpython...
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\__pycache__\wp7_demo_e2e.cpython...
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\__pycache__\__init__.cpython-311...
+C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot\__pycache__\__init__.cpython-312...
+[0m
+[0mтЖТ [0mRead python/bybit_spot/account.py
+[0mтЖТ [0mRead python/bybit_spot/cost.py
+[0mтЖТ [0mRead python/bybit_spot/config.py
+[0mтЖТ [0mRead python/bybit_spot/universe.py
+[0mтЬ▒ [0mGrep "size_buy|_marketable_limit_entry|submit_approved_plan|_order_link|orderbook_impact_rate|expected_cost_json|170131|insufficient_quote_balance|risk_budget_exceeds|execution_cost_r_too_high|max_total_cost_r|FeeRateBook|rates\("[90m in python/bybit_spot/execution.py ┬╖ 67 matches[0m
+[0mтЬ▒ [0mGrep "def |class "[90m in python/bybit_spot/execution.py ┬╖ 100 matches[0m
+[0mтЖТ [0mRead python/bybit_spot/execution.py[90m [limit=120, offset=1][0m
+[0mтЖТ [0mRead python/bybit_spot/execution.py[90m [limit=340, offset=460][0m
+[0mтЬ▒ [0mGrep "impact|fee_rate|slippage_rate|def __init__|self\.clock_ms|MARKET_MODE|refresh|wallet"[90m in python/bybit_spot/execution.py ┬╖ 100 matches[0m
+[0mтЖТ [0mRead python/bybit_spot/execution.py[90m [limit=340, offset=121][0m
+[0mтЖТ [0mRead python/bybit_spot/service.py
+[0mтЖТ [0mRead python/bybit_spot/state.py[90m [limit=360, offset=56][0m
+[0mтЬ▒ [0mGrep "wallet_balance|update_wallet|refresh_wallet"[90m in python/bybit_spot ┬╖ 8 matches[0m
+[0mтЖТ [0mRead python/bybit_spot/execution.py[90m [limit=60, offset=1790][0m
+[0mтЖТ [0mRead python/bybit_spot/execution.py[90m [limit=110, offset=2850][0m
+[0mтЖТ [0mRead .crypto-orchestrator/runs/20260912T-mission-b/reference/bybit_spot_python/execution.py[90m [limit=100, offset=2040][0m
+[0mтЖТ [0mRead .crypto-orchestrator/runs/20260912T-mission-b/reference/bybit_spot_python/execution.py[90m [limit=130, offset=2340][0m
+[0mтЖТ [0mRead python/bybit_spot/models.py
+[0m
+[0m$ [0mGet-Content "C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\bybit_spot_env.example"
+# Safe template. Copy these lines into python/.env; never commit real credentials.
+EXECUTION_VENUE=MT5
+BYBIT_API_KEY=
+BYBIT_API_SECRET=
+# Environment authority: demo | testnet | mainnet (BYBIT_ENV wins when set).
+# demo = Bybit Demo Trading: private traffic to api-demo.bybit.com; public
+# market data read from the mainnet public stream (demo publishes none).
+BYBIT_ENV=demo
+# Required, and must equal true, before BYBIT_ENV=mainnet can resolve.
+# Leave unset unless the operator intends REAL funds.
+BYBIT_ALLOW_MAINNET=
+# Legacy switch, used only when BYBIT_ENV is absent:
+# true -> testnet; a bare false no longer resolves to mainnet, it raises
+# an explicit startup error demanding BYBIT_ENV.
+BYBIT_TESTNET=true
+BYBIT_SCAN_ENABLED=true
+BYBIT_QUOTE=USDT
+BYBIT_TOP_GAINERS=10
+BYBIT_TOP_LOSERS=10
+BYBIT_TOP_VOLUME=10
+BYBIT_UNIVERSE_REFRESH_SEC=300
+BYBIT_UNIVERSE_EXCLUDE=
+BYBIT_HISTORY_M1_BARS=180000
+BYBIT_STALE_AFTER_SEC=15
+BYBIT_REST_TIMEOUT_SEC=8
+BYBIT_REST_RETRIES=3
+BYBIT_RECV_WINDOW_MS=5000
+BYBIT_EXECUTION_POLL_MS=250
+BYBIT_ESTIMATED_TAKER_FEE_RATE=0.001
+BYBIT_ESTIMATED_SLIPPAGE_RATE=0.001
+BYBIT_MAX_OPEN_TRADES=55
+# Spot MARKET entry protection.  Live demo evidence (WP2, 2026-09-11) proved
+# that Bybit Spot cannot attach a combined TP+SL to inventory bought at market;
+# the only accepted native shape is a single SELL tpslOrder stop.
+#   DEGRADED_SL_ONLY  a market fill is protected by a native stop for the filled
+#                     quantity, read back from Bybit; the take profit is
+#                     strategy-managed by this service.  Logged loudly at
+#                     startup and on every such trade, in every environment.
+#   DISABLED          every MARKET entry is refused before any exposure.
+# Limit entries are unaffected: they keep native attached TP/SL.
+BYBIT_MARKET_PROTECTION_MODE=DEGRADED_SL_ONLY
+# Seconds a filled market position (or a strategy take-profit exit) may run
+# without a read-back-verified native stop before it is declared UNPROTECTED
+# and every new entry is blocked.  Minimum 3.
+BYBIT_PROTECTION_DEADLINE_SEC=15
+# Seconds strategy inventory may stay without a verified native stop before it
+# is sold at market (software stop and dwell flatten).  0 disables the flatten:
+# the inventory is then held, entries stay blocked, and startup says so loudly.
+BYBIT_UNPROTECTED_MAX_SEC=300
+# M1 history bootstrap.  <symbol>.history.csv is reused as a validated cache
+# (sidecar digest + REST overlap check) so a restart fetches only the delta.
+# Workers share one rate limit; every page has its own deadline.
+BYBIT_KLINE_BOOTSTRAP_CONCURRENCY=4
+BYBIT_KLINE_RATE_LIMIT_PER_SEC=20
+BYBIT_KLINE_REST_TIMEOUT_SEC=8
+# Optional absolute MT5 Common/Files directory. Default uses the current user.
+COMMON_FILES_DIR=
+BYBIT_BUS_ROOT=PO3_AI_BUS
+BYBIT_STATE_DB=
+[0m
+[0m$ [0mgit status --porcelain; git log --oneline -5
+M CLAUDE.md
+ M "MT5_PO3_Codex Experts/PO3_AIGate_ScannerEA.mq5"
+ M "MT5_PO3_Codex Experts/PO3_JsonIndexSelfTest.mq5"
+ M "MT5_PO3_Codex Include/AIGateBridge.mqh"
+ M "MT5_PO3_Codex Include/BybitBridge.mqh"
+ M "MT5_PO3_Codex Include/Config.mqh"
+ M "MT5_PO3_Codex Include/MarketWatchScanner.mqh"
+ M "MT5_PO3_Codex Include/TradeEngine.mqh"
+ M python/ai_gate.py
+ M python/bybit_spot/account.py
+ M python/bybit_spot/config.py
+ M python/bybit_spot/connectivity.py
+ M python/bybit_spot/execution.py
+ M python/bybit_spot/market_data.py
+ M python/bybit_spot/models.py
+ M python/bybit_spot/rest.py
+ M python/bybit_spot/service.py
+ M python/bybit_spot/state.py
+ M python/bybit_spot/universe.py
+ M python/bybit_spot_env.example
+ M python/data/unknown_setup_taxonomy.jsonl
+ M python/logs/ai_cost_report.jsonl
+ M python/tests/test_authoritative_response_contract.py
+ M python/tests/test_bus_cohort_and_parity.py
+ M python/tests/test_bybit_config_rest.py
+ M python/tests/test_bybit_mql_contract.py
+ M python/tests/test_bybit_spot_account_execution.py
+ M python/tests/test_bybit_spot_end_to_end.py
+ M python/tests/test_bybit_spot_universe_market.py
+ M python/tests/test_canonical_request_wait_contract.py
+ M python/tests/test_decision_integrity.py
+ M python/tests/test_execution_adjustment_contract.py
+ M python/tests/test_governance_contracts.py
+ M python/tests/test_version_z_reliability.py
+ M python/tools/mql_source_manifest.py
+ M python/tools/verify_v_next_controls.py
+?? .claude/
+?? .crypto-orchestrator/
+?? .opencode/
+?? python/bybit_spot/correlation.py
+?? python/bybit_spot/cost.py
+?? python/bybit_spot/volume.py
+?? python/requirements-dev.txt
+?? python/requirements.txt
+?? python/tests/mql_sources.py
+?? python/tests/test_dependency_declarations.py
+?? python/tests/test_mql_source_hermeticity.py
+?? tools/
+a61feec first commit
+[0m
+[0m$ [0mGet-ChildItem "C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\tests" -Filter "test_bybit*" | Select-Object Name, Length | Format-Table -AutoSize
+Name                                 Length
+----                                 ------
+test_bybit_config_rest.py              9449
+test_bybit_mql_contract.py             8064
+test_bybit_spot_account_execution.py 100185
+test_bybit_spot_end_to_end.py         16717
+test_bybit_spot_universe_market.py    19628
+[0m
+[0mтЬ▒ [0mGrep "^class |^def |    def "[90m in python/tests/test_bybit_spot_account_execution.py ┬╖ 100 matches[0m
+[0mтЬ▒ [0mGrep "^(class|def) |^    def (test_|_)?"[90m in python/tests/test_bybit_spot_account_execution.py ┬╖ 100 matches[0m
+[0m
+[0m$ [0mrg -n "^(class|def) |^    def " "python/tests/test_bybit_spot_account_execution.py" | Select-Object -First 120
+rg : The term 'rg' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the 
+spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ rg -n "^(class|def) |^    def " "python/tests/test_bybit_spot_account ...
++ ~~
+    + CategoryInfo          : ObjectNotFound: (rg:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+[0m
+[0m$ [0mSelect-String -Path "python\tests\test_bybit_spot_account_execution.py" -Pattern "^(class |def |    def )" | ForEach-Object { "$($_.LineNumber): $($_.Line)" } | Select-Object -First 150
+17: def instrument() -> Instrument:
+32: def wallet(usdt: str = "1000", btc: str = "2", *, locked: str = "0", borrow: str = "0") -> dict[str, Any]:
+41: def _matches(row: Mapping[str, Any], symbol: str | None, order_filter: str | None) -> bool:
+49: class FakeRest:
+50:     def __init__(self) -> None:
+70:     def wallet_balance(self) -> dict[str, Any]:
+73:     def ticker(self, symbol: str) -> dict[str, Any]:
+76:     def orderbook(
+89:     def open_orders(
+94:     def order_history(
+100:     def executions(self, **kwargs: object) -> list[dict[str, Any]]:
+104:     def place_spot_order(self, payload: Mapping[str, Any]) -> dict[str, Any]:
+128:     def cancel_spot_order(self, payload: Mapping[str, Any]) -> dict[str, Any]:
+140:     def amend_spot_order(self, payload: Mapping[str, Any]) -> dict[str, Any]:
+159: class Clock:
+162:     def __init__(self, now_ms: int = 1_000_000) -> None:
+165:     def __call__(self) -> int:
+168:     def advance(self, ms: int) -> None:
+172: class Quote:
+175:     def __init__(self, bid: str = "99.5", ask: str = "99.6") -> None:
+178:     def __call__(self, symbol: str) -> tuple[Decimal, Decimal] | None:
+181:     def set(self, bid: str, ask: str) -> None:
+184:     def clear(self) -> None:
+188: def request(
+226: def stack(tmp_path: Path):
+244: def build_market_stack(
+277: def market_stack(tmp_path: Path):
+284: def fill_market_entry(
+317: def stop_payloads(rest: FakeRest) -> list[dict[str, Any]]:
+321: def test_spot_account_balance_inventory_and_sizing_are_bybit_owned(stack) -> None:
+342: def test_insufficient_funds_minimums_and_borrowing_fail_closed(tmp_path: Path) -> None:
+358: def test_wallet_reconciliation_uses_persisted_base_identity_and_aggregate_quantity(tmp_path: Path) -> None:
+384: def test_limit_buy_attaches_native_spot_protection_and_is_idempotent(stack) -> None:
+404: def test_market_buy_without_a_live_price_is_refused_before_any_exposure(stack) -> None:
+414: def _fill_entry(rest: FakeRest, adapter: BybitSpotExecutionAdapter, response: Mapping[str, Any], qty: str, exec_id: str) -> None:
+434: def test_partial_fills_are_incremental_fee_tracked_protected_and_deduplicated(stack) -> None:
+454: def test_duplicate_native_protection_is_cancelled_and_blocks_entries(stack) -> None:
+471: def test_single_native_oco_row_can_verify_a_fully_filled_entry(stack) -> None:
+489: def test_exchange_child_reusing_parent_link_is_stored_separately_and_execution_uses_order_id(stack) -> None:
+511: def test_partial_tp_fill_does_not_cancel_sl_until_managed_inventory_closes(stack) -> None:
+531: def test_tp_or_sl_fill_cancels_sibling_without_oversell(stack, filled_role: str, sibling_role: str) -> None:
+568: def test_sell_exit_uses_only_strategy_owned_inventory(stack) -> None:
+598: def test_restart_reconciliation_uses_identities_and_recovers_protection(tmp_path: Path) -> None:
+628: def test_reconciliation_recognizes_closed_trade_history_without_resurrecting_it(stack) -> None:
+645: def test_reconciliation_replays_offline_exit_before_final_wallet_inventory_check(tmp_path: Path) -> None:
+702: def test_long_only_derivative_fields_and_unprotected_recovery_fail_closed(stack) -> None:
+729: def test_missing_native_protection_on_active_entry_blocks_reconciliation(stack) -> None:
+741: def test_oversell_execution_is_persisted_and_blocks_new_entries(stack) -> None:
+763: def test_create_timeout_plus_lookup_timeout_stays_ambiguous_and_never_retries_blindly(stack, monkeypatch) -> None:
+766:     def timeout(*_args: object, **_kwargs: object):
+790: def attached_protection_row(
+817: def test_exchange_generated_attached_protection_row_is_adopted_and_verifies(stack) -> None:
+849: def test_attached_protection_row_is_adopted_through_reconciliation_too(stack) -> None:
+869: def test_attached_protection_adoption_refuses_to_guess_between_two_owners(stack) -> None:
+893: def test_attached_protection_is_cancelled_under_its_own_order_filter(stack) -> None:
+908: def test_attached_protection_arriving_before_its_entry_execution_is_kept(stack) -> None:
+930: def test_foreign_fill_on_a_managed_symbol_is_never_claimed_and_does_not_block(stack) -> None:
+959: def test_unbound_fill_carrying_a_strategy_identity_blocks_until_reconciled(stack) -> None:
+978: def test_foreign_sell_locking_owned_inventory_blocks_as_encroachment(stack) -> None:
+1012: def marketable_stack(tmp_path: Path):
+1021: def test_market_intent_is_sent_as_an_ioc_limit_at_the_worst_tolerated_price(
+1049: def test_marketable_fill_is_protected_by_the_exchange_with_no_post_fill_stop(
+1067: def test_the_170003_entry_shape_can_never_be_sent(marketable_stack) -> None:
+1086: def test_a_take_profit_at_or_below_the_order_price_can_never_be_sent(marketable_stack) -> None:
+1100: def test_a_disabled_market_mode_still_refuses_before_any_exposure(tmp_path: Path) -> None:
+1122: def _arm(market_stack, *, qty: str = "0.501") -> Mapping[str, Any]:
+1131: def test_market_entry_is_bounded_at_the_exchange_and_sized_at_the_live_ask(market_stack) -> None:
+1156: def test_market_fill_installs_a_native_stop_and_verifies_it_from_bybits_own_report(
+1183: def test_partial_market_fill_is_protected_once_for_the_final_acquired_quantity(
+1217: def test_native_stop_rejection_stays_unprotected_and_blocks_further_exposure(
+1224:     def refuse(payload: Mapping[str, Any]) -> None:
+1244: def test_protection_deadline_without_an_executable_stop_declares_unprotected(
+1263: def test_stop_quantity_above_managed_inventory_is_cancelled_and_blocked(market_stack) -> None:
+1277: def test_unexpected_native_take_profit_on_a_degraded_trade_is_cancelled_and_blocked(
+1295: def test_native_stop_with_a_foreign_trigger_price_is_cancelled_and_blocked(market_stack) -> None:
+1306: def test_stop_install_timeout_is_resent_under_the_same_deterministic_identity(
+1313:     def timeout(payload: Mapping[str, Any]) -> None:
+1334: def test_restart_reinstalls_the_missing_native_stop_from_persisted_identity(
+1354: def test_strategy_take_profit_cancels_the_stop_then_sells_and_closes(market_stack) -> None:
+1403: def test_only_settled_dust_is_retired_from_the_open_set(market_stack) -> None:
+1451: def test_bid_through_the_stop_exits_at_market_instead_of_placing_a_late_stop(
+1469: def test_a_refused_strategy_exit_sell_falls_back_to_reinstalling_the_native_stop(
+1476:     def refuse_sell(payload: Mapping[str, Any]) -> None:
+1503: def test_market_entry_price_outside_the_strategy_contract_is_refused(
+1514: def test_a_market_stop_below_the_exchange_minimum_is_refused_before_exposure(
+1526: def test_disabled_protection_mode_refuses_market_entries_and_keeps_limit_entries(
+1543: def test_pending_native_protection_blocks_every_new_entry(market_stack) -> None:
+1555: def _refuse_native_stops(payload: Mapping[str, Any]) -> None:
+1560: def _plain_sells(rest: FakeRest) -> list[dict[str, Any]]:
+1567: def _unprotected_market_trade(market_stack_parts) -> str:
+1583: def test_unprotected_inventory_is_flattened_once_the_dwell_limit_passes(
+1640: def test_a_disabled_dwell_flatten_holds_unprotected_inventory_and_keeps_entries_blocked(
+1661: def test_software_stop_reads_the_rest_book_when_the_public_feed_is_down(
+1680: def test_a_restored_native_stop_clears_the_exposure_clock(market_stack) -> None:
+1697: def test_attached_limit_inventory_losing_its_protection_is_guarded_by_the_software_stop(
+1736: def test_a_stop_going_terminal_mid_exit_wakes_the_main_loop(tmp_path: Path, wake_raises: bool) -> None:
+1739:     def wake() -> None:
+1751:     def acknowledge_only(payload: Mapping[str, Any]) -> dict[str, Any]:
+1785: def test_strategy_take_profit_uses_the_rest_book_when_the_public_feed_is_down(
+1801: def test_a_stale_or_future_rest_book_never_triggers_a_take_profit(
+1819: def test_the_rest_management_quote_is_cached_and_refreshed_on_its_own_clock(
+1842: def test_a_refused_rest_book_is_not_re_read_faster_than_its_refresh_interval(
+1865: def test_reconciliation_history_window_starts_at_the_earliest_open_trade(tmp_path: Path) -> None:
+1925: def test_an_unproven_order_shape_never_reaches_the_exchange(
+1934: def test_the_proven_order_shapes_pass_the_shape_gate(market_stack) -> None:
+1941: def test_a_stop_the_exchange_reports_as_a_plain_limit_order_is_cancelled_and_blocked(
+1966: def test_a_silently_retyped_stop_is_found_by_the_default_listing_read_back(market_stack) -> None:
+1970:     def retype_stops(payload: Mapping[str, Any]) -> dict[str, Any]:
+1998: def test_a_limit_whose_net_inventory_could_never_carry_a_stop_is_refused(market_stack) -> None:
+2008: def test_an_unprotectable_residual_is_held_without_blocking_and_keeps_its_take_profit(
+2048: def test_a_remainder_above_the_minimum_gets_its_own_tranche_stop(market_stack) -> None:
+2064: def test_a_remainder_too_small_for_its_own_stop_grows_the_live_stop(
+2103: def test_a_grown_stop_never_exceeds_what_the_wallet_actually_holds(market_stack) -> None:
+2121: def test_an_unverified_stop_is_never_grown(market_stack) -> None:
+2158: def test_a_refused_exit_sell_is_retried_under_a_new_identity(market_stack) -> None:
+2163:     def refuse_first_sell(payload: Mapping[str, Any]) -> None:
+2183: def _ambiguous_peer(store: BybitStateStore, symbol: str, base: str) -> str:
+2207: def test_a_protective_exit_is_held_only_by_ambiguity_on_its_own_base(
+2230: def test_an_ordinary_sell_is_held_by_any_ambiguity_a_protective_one_only_by_its_own_base(
+[0m
+[0mтЖТ [0mRead python/tests/test_bybit_spot_account_execution.py[90m [limit=420, offset=1][0m
+[0m
+[0m$ [0mSelect-String -Path "python\tests\*.py","python\bybit_spot\*.py" -Pattern "size_buy" | ForEach-Object { "$($_.Path | Split-Path -Leaf):$($_.LineNumber): $($_.Line.Trim())" }
+test_bybit_spot_account_execution.py:326: qty = account.size_buy(
+test_bybit_spot_account_execution.py:347: account.size_buy(
+account.py:122: def size_buy(
+execution.py:514: qty = self.account.size_buy(
+[0m
+[0m$ [0mSelect-String -Path "python\tests\*.py","python\bybit_spot\*.py" -Pattern "expected_cost_json|max_total_cost_r|per_base_cost|expected_trade_cost|fee_rate=|FeeRateBook" | ForEach-Object { "$($_.Path | Split-Path -Leaf):$($_.LineNumber): $($_.Line.Trim())" } | Select-Object -First 60
+test_bybit_spot_account_execution.py:334: fee_rate=Decimal("0.001"),
+test_bybit_spot_account_execution.py:350: fee_rate=Decimal("0.001"), slippage_rate=Decimal("0.001"), market=False,
+test_bybit_spot_end_to_end.py:91: poll_ms=50, estimated_taker_fee_rate=Decimal("0.001"),
+config.py:194: " fee_rate_refresh_sec=%d max_total_cost_r=%s"
+config.py:195: " exit_slippage_multiplier=%s fallback_taker_fee_rate=%s"
+config.py:199: config.max_total_cost_r,
+config.py:359: max_total_cost_r: Decimal = Decimal("0.24")
+config.py:444: estimated_taker_fee_rate=_decimal(env, "BYBIT_ESTIMATED_TAKER_FEE_RATE", "0.001"),
+config.py:465: max_total_cost_r=_decimal(env, "BYBIT_MAX_TOTAL_COST_R", "0.24", "0.0001"),
+cost.py:24: so ``per_base_loss`` below is ``(entry - stop) + per_base_cost`` and the risk
+cost.py:96: class FeeRateBook:
+cost.py:260: per_base_cost: Decimal
+cost.py:299: def per_base_cost(
+cost.py:321: def expected_trade_cost(
+cost.py:348: unit_cost = per_base_cost(
+cost.py:351: taker_fee_rate=rates.taker,
+cost.py:376: per_base_cost=unit_cost,
+cost.py:378: maker_fee_rate=rates.maker,
+cost.py:379: taker_fee_rate=rates.taker,
+execution.py:522: fee_rate=self.fee_rate,
+service.py:26: from .cost import FeeRateBook, TRADE_COST_MODEL_VERSION
+service.py:187: self.fees = FeeRateBook(
+service.py:211: fee_rate=config.estimated_taker_fee_rate,
+service.py:381: except Exception as exc:  # defensive: FeeRateBook already traps REST
+service.py:591: "max_total_cost_r": str(self.config.max_total_cost_r),
+state.py:203: ("expected_cost_json", "TEXT NOT NULL DEFAULT '{}'"),
+state.py:343: "expected_cost_json",
+[0m
+[0mтЖТ [0mRead python/bybit_spot/execution.py[90m [limit=130, offset=880][0m
+[0mтЖТ [0mRead python/bybit_spot/execution.py[90m [limit=100, offset=2946][0m
+[0mтЖТ [0mRead python/bybit_spot/state.py[90m [limit=115, offset=570][0m
+[0mтЖТ [0mRead python/bybit_spot/state.py[90m [limit=64, offset=680][0m
+[0mтЖТ [0mRead python/bybit_spot/state.py[90m [limit=56, offset=1][0m
+[0mтЖТ [0mRead python/bybit_spot/state.py[90m [limit=30, offset=825][0m
+[0mтЖТ [0mRead python/bybit_spot/rest.py
+[0m
+[0m$ [0mSelect-String -Path "MT5_PO3_Codex Include\BybitBridge.mqh","MT5_PO3_Codex Include\TradeEngine.mqh" -Pattern "order_link_id|order_id" | Select-Object -First 30 | ForEach-Object { "$($_.Filename):$($_.LineNumber): $($_.Line.Trim())" }
+TradeEngine.mqh:16412: pending.narrative_state = "pending_order_identity_unavailable";
+TradeEngine.mqh:16416: "pending_order_accepted_missing_order_identity");
+[0m
+[0m$ [0mSelect-String -Path "python\tests\test_bybit_spot_account_execution.py" -Pattern "order_link_id|bybit_order_rejected|reconcile\(\)" | Select-Object -First 40 | ForEach-Object { "$($_.LineNumber): $($_.Line.Trim())" }
+239: assert adapter.reconcile()["complete"] is True
+272: assert adapter.reconcile()["complete"] is True
+305: "orderLinkId": str(response["order_link_id"]),
+415: link = str(response["order_link_id"])
+444: "execId": "exec-1", "orderId": response["order_id"], "orderLinkId": response["order_link_id"],
+606: adapter1.reconcile()
+611: "execId": "restart-fill", "orderId": response["order_id"], "orderLinkId": response["order_link_id"],
+621: result = adapter2.reconcile()
+635: "orderId": response["order_id"], "orderLinkId": response["order_link_id"],
+639: result = adapter.reconcile()
+655: assert adapter1.reconcile()["complete"] is True
+670: "orderId": response["order_id"], "orderLinkId": response["order_link_id"],
+679: "orderLinkId": response["order_link_id"], "side": "Buy", "execQty": "0.2",
+695: result = adapter2.reconcile()
+857: result = adapter.reconcile()
+952: result = adapter.reconcile()
+973: result = adapter.reconcile()
+982: assert adapter.reconcile()["complete"] is True
+990: result = adapter.reconcile()
+996: result = adapter.reconcile()
+1203: "orderLinkId": str(response["order_link_id"]), "side": "Buy", "execQty": "0.2",
+1694: assert adapter.reconcile()["complete"] is True
+1884: adapter.reconcile()
+2140: "orderLinkId": str(row["order_link_id"]),
+[0m
+[0m$ [0mGet-Content "MT5_PO3_Codex Include\TradeEngine.mqh" -Encoding UTF8 | Select-Object -Skip 16380 -First 60
+if(!pending.broker_request_accepted){
+         pending.narrative_state = "broker_request_rejected";
+         _SetExecutionAuthority(pending, "BROKER_REQUEST_REJECTED", false,
+                                "pending_order_rejected:" + _TradeRetcodeText());
+         _WriteTradeMeta(pending, pending.result_order_ticket);
+         return _RejectPlacement(pending, "pending order rejected: " + _TradeRetcodeText());
+      }
+      m_funnel_pending_orders_placed++;
+      m_total_orders_placed++;
+System.Management.Automation.RemoteException
+      pending.planned_entry = pending_entry;
+      pending.planned_sl = pending.sl;
+      pending.planned_tp1 = pending.tp1;
+      pending.planned_tp2 = pending.tp2;
+      pending.planned_at = _NowServerOrLocal();
+      pending.initial_volume = vol;
+      _CaptureEntryRiskContext(pending, vol, pending_entry, pending.sl);
+      pending.narrative_state = "pending_order";
+      pending.tp1_done = false;
+      pending.bars_waited = 0;
+      pending.last_confirm_bar_time = _LastClosedBarTime(pending.symbol, pending.confirm_tf);
+      ulong order_ticket = pending.result_order_ticket;
+      pending.result_order_ticket = order_ticket;
+      pending.account_position_mode = m_account_position_mode;
+      pending.execution_identity_verified = false;
+      pending.execution_identity_quarantined = false;
+      pending.execution_identity_reason = "pending_order_awaiting_fill";
+      pending.final_execution_success = false;
+      _SetExecutionAuthority(pending, "ORDER_ACCEPTED_PENDING", true,
+                             "pending_order_accepted_awaiting_fill");
+      if(order_ticket == 0){
+         pending.narrative_state = "pending_order_identity_unavailable";
+         pending.execution_authority_state = "ORDER_ACCEPTED_IDENTITY_QUARANTINED";
+         _QuarantineExecutionIdentity(pending, "missing_result_order_ticket_after_pending_submit", 0, 0);
+         _SetExecutionAuthority(pending, "ORDER_ACCEPTED_IDENTITY_QUARANTINED", true,
+                                "pending_order_accepted_missing_order_identity");
+      }
+      _WriteTradeMeta(pending, order_ticket);
+      _WriteShadowDecisionUpdate(pending, pending.ai, "mql_pending_order_accepted",
+                                 pending.mql_decision_reasons, true);
+      _Journal("[decision_authority] model_raw_allow=" + (pending.model_raw_allow ? "true" : "false")
+               + " python_final_allow=" + (pending.python_final_allow ? "true" : "false")
+               + " mql_final_allow=true authority_state=" + pending.execution_authority_state
+               + " python_reasons=" + pending.python_decision_reasons
+               + " mql_reasons=" + pending.mql_decision_reasons);
+      _Journal(p.symbol + " pending limit placed key=" + trade_key
+               + " comment=" + trade_comment
+               + " entry_session=" + pending.session_code
+               + " entry_killzone=" + pending.killzone_code
+               + " entry_time=" + TimeToString(pending_entry_time, TIME_DATE|TIME_MINUTES)
+               + " vol=" + DoubleToString(vol, 2)
+               + " entry=" + _FmtPrice(p.symbol, pending_entry)
+               + " sl=" + _FmtPrice(p.symbol, pending.sl)
+               + " tp2=" + _FmtPrice(p.symbol, pending.tp2)
+               + " rr2=" + DoubleToString(pending_rr2, 2)
+               + " expiry_minutes=" + IntegerToString(expiry_minutes)
+               + " expiry=" + TimeToString(expiry, TIME_DATE|TIME_MINUTES));
+      return true;
+   }
+[0m
+[0m$ [0mSelect-String -Path "MT5_PO3_Codex Include\TradeEngine.mqh","MT5_PO3_Codex Include\BybitBridge.mqh" -Pattern "execution_id|REST_ACK|execution_response|bybit_spot_execution_response" | Select-Object -First 30 | ForEach-Object { "$($_.Filename):$($_.LineNumber): $($_.Line.Trim())" }
+TradeEngine.mqh:446: return m_bus.LogDir() + "\\execution_identity_quarantine";
+TradeEngine.mqh:4591: + " attribution_verified=" + (meta.execution_identity_verified ? "true" : "false")
+TradeEngine.mqh:4592: + " quarantine=" + (meta.execution_identity_quarantined ? "true" : "false")
+TradeEngine.mqh:4598: state == "EXECUTION_IDENTITY_VERIFIED" ||
+TradeEngine.mqh:4619: event += JsonKVBool("execution_identity_verified", meta.execution_identity_verified) + ",";
+TradeEngine.mqh:4620: event += JsonKVBool("execution_identity_quarantined", meta.execution_identity_quarantined) + ",";
+TradeEngine.mqh:7736: meta.learning_eligible && meta.execution_identity_verified &&
+TradeEngine.mqh:14144: meta.execution_identity_verified = false;
+TradeEngine.mqh:14145: meta.execution_identity_quarantined = true;
+TradeEngine.mqh:14146: meta.execution_identity_reason = reason;
+TradeEngine.mqh:14174: _Journal("[execution_identity_quarantine] reason=" + reason
+TradeEngine.mqh:14357: meta.execution_identity_verified = true;
+TradeEngine.mqh:14358: meta.execution_identity_quarantined = false;
+TradeEngine.mqh:14359: meta.execution_identity_reason = "verified_order_deal_position_chain";
+TradeEngine.mqh:14368: _Journal("[execution_identity] order_ticket=" + IntegerToString((long)order_ticket)
+TradeEngine.mqh:14404: if(meta.execution_identity_verified && !meta.execution_identity_quarantined) return true;
+TradeEngine.mqh:14525: if(meta.execution_identity_verified && !meta.execution_identity_quarantined)
+TradeEngine.mqh:14528: if(meta.execution_identity_verified && !meta.execution_identity_quarantined)
+TradeEngine.mqh:14657: row += JsonKVBool("execution_identity_verified", meta.execution_identity_verified) + ",";
+TradeEngine.mqh:14937: _Journal("[execution_identity_quarantine] reason=closed_trade_metadata_missing"
+TradeEngine.mqh:14943: if(!meta.execution_identity_verified || meta.execution_identity_quarantined ||
+TradeEngine.mqh:14945: _Journal("[execution_identity_quarantine] reason=closed_trade_identity_not_verified"
+TradeEngine.mqh:15255: if(!meta.execution_identity_verified || meta.execution_identity_quarantined){
+TradeEngine.mqh:15256: _AppendLedgerIntegrityReason(data_integrity_reasons, integrity_count, "execution_identity_not_verified");
+TradeEngine.mqh:15361: meta.attribution_status = (meta.execution_identity_verified ? "VERIFIED" : "QUARANTINED");
+TradeEngine.mqh:15363: bool clean_eligible = (data_integrity_status == "CLEAN" && meta.execution_identity_verified &&
+TradeEngine.mqh:15430: j += JsonKVBool("execution_identity_verified", meta.execution_identity_verified) + ",";
+TradeEngine.mqh:15431: j += JsonKVBool("execution_identity_quarantined", meta.execution_identity_quarantined) + ",";
+TradeEngine.mqh:15814: return _RejectPlacement(p, "bybit_execution_identity_incomplete");
+TradeEngine.mqh:15934: live.execution_identity_verified = false;
+[0m
+[0m$ [0mSelect-String -Path "python\tests\test_bybit_spot_end_to_end.py" -Pattern "order_link_id|state|REST_ACK" | Select-Object -First 25 | ForEach-Object { "$($_.LineNumber): $($_.Line.Trim())" }
+93: max_open_trades=55, bus_root=bus, state_db=bus / "bybit" / "state" / "state.sqlite3",
+165: assert trade["protection_state"] == "VERIFIED_NATIVE_ATTACHED"
+258: state = service.market.states["BTCUSDT"]
+260: assert state.last_event_ms == state.last_ticker_ms == 0
+348: assert service.market.states["BTCUSDT"].history_ready is False
+355: assert service.market.states["BTCUSDT"].history_ready is True
+374: state = service.market.states["BTCUSDT"]
+375: assert state.history_ready is False
+376: assert state.fault == "history_bootstrap_failed:TimeoutError"
+[0m
+[0m$ [0mGet-Content "MT5_PO3_Codex Include\TradeEngine.mqh" -Encoding UTF8 | Select-Object -Skip 15900 -First 110
+return _RejectPlacement(p, "bybit_risk_multiplier_invalid");
+System.Management.Automation.RemoteException
+      string request_id = "", queue_reason = "";
+      m_last_order_construction_attempted = true;
+      bool queued = m_bybit.QueueOpen(live.symbol,
+                                      bybit_order_type,
+                                      live.req_id,
+                                      live.candidate_hash,
+                                      live.final_execution_fingerprint,
+                                      live.entry_est,
+                                      live.sl,
+                                      live.tp2,
+                                      max_entry_price,
+                                      InpRiskPerTradeMoney,
+                                      InpRiskPerTradePct,
+                                      InpMaxRiskPerTradePct,
+                                      strategy_multiplier,
+                                      ai_multiplier,
+                                      request_id,
+                                      queue_reason);
+      if(!queued) return _RejectPlacement(p, queue_reason);
+System.Management.Automation.RemoteException
+      live.planned_entry = live.entry_est;
+      live.planned_sl = live.sl;
+      live.planned_tp1 = live.tp1;
+      live.planned_tp2 = live.tp2;
+      live.planned_at = _NowServerOrLocal();
+      live.intended_order_type = (market_ok ? "BYBIT_SPOT_MARKET_BUY" : "BYBIT_SPOT_LIMIT_BUY");
+      live.model_raw_allow = live.ai.model_raw_allow;
+      live.python_final_allow = live.ai.python_final_allow;
+      live.broker_submission_attempted = false;
+      live.broker_request_accepted = false;
+      live.final_execution_success = false;
+      live.execution_identity_verified = false;
+      live.account_position_mode = "BYBIT_SPOT_IDENTITY_LEDGER";
+      live.narrative_state = "bybit_execution_request_queued";
+      _SetExecutionAuthority(live, "BYBIT_PYTHON_EXECUTION_PENDING", true,
+                             "approved_plan_queued_python_is_account_and_execution_authority");
+      _WriteTradeMeta(live);
+      _WriteShadowDecisionUpdate(live, live.ai, "mql_bybit_execution_request_queued",
+                                 live.mql_decision_reasons, true);
+      _Journal("[bybit_execution] request_id=" + request_id
+               + " symbol=" + live.symbol
+               + " category=spot side=BUY order_type=" + bybit_order_type
+               + " mt5_broker_submission_attempted=false"
+               + " authority=python_bybit_spot");
+      return true;
+   }
+System.Management.Automation.RemoteException
+bool _PlaceMarket(const TradePlan &p, const bool ignore_symbol_pending=false, const bool force_market_only=false) {
+      m_last_execution_reject_reason = "";
+      m_last_execution_failure_class = "";
+      m_last_execution_spread = 0.0;
+      m_last_order_construction_attempted = false;
+      bool tester_bootstrap = _IsTesterBootstrapPlan(p);
+      bool full_structured = (p.ai.decision_quality_tier == "FULL_STRUCTURED" || p.ai.decision_quality_tier == "CACHE_OF_FULL_STRUCTURED");
+      if(!tester_bootstrap){
+         if(!full_structured || !p.ai.mandatory_fields_complete || p.ai.decision_state != "APPROVE" ||
+            !p.ai.python_final_allow || !p.ai.model_raw_allow)
+            return _RejectPlacement(p, (!full_structured ? "degraded_ai_response_non_trading" : "ai_quality_schema_incomplete"));
+         if(p.ai.decision_state == "ABSTAIN") return _RejectPlacement(p, "ai_abstain");
+         if(p.ai.repeatability_schema_version != REPEATABILITY_SCHEMA_VERSION ||
+            p.ai.hierarchical_prior_schema_version != HIERARCHICAL_PRIOR_SCHEMA_VERSION)
+            return _RejectPlacement(p, "ai_quality_schema_incomplete");
+         if(p.ai.repeatability_required_live &&
+            (p.ai.repeatability_status != "REPEATABLE" || !p.ai.repeatability_trading_eligible))
+            return _RejectPlacement(p, StringLen(p.ai.repeatability_rejection_code) > 0
+                                    ? p.ai.repeatability_rejection_code
+                                    : "repeatability_unavailable");
+      }
+      if(p.candidate_hash != p.ai_selected_candidate_hash || p.candidate_hash != p.ai.selected_candidate_hash)
+         return _RejectPlacement(p, "candidate_hash_mismatch");
+      if(p.request_execution_fingerprint != p.ai.request_execution_fingerprint ||
+         _AssessedFingerprintFromDecision(p, p.ai) != p.assessed_execution_fingerprint)
+         return _RejectPlacement(p, "execution_fingerprint_mismatch");
+      if(InpExecutionVenue == PO3_EXECUTION_BYBIT)
+         return _PlaceBybitSpot(p);
+      string rollover_reason = "";
+      if(PO3EntryBlockedByRollover(_NowServerOrLocal(), rollover_reason))
+         return _RejectPlacement(p, rollover_reason);
+      if(!_ExclusiveModelPreExecutionOk(p)) return false;
+      if(_ShouldSkipForGlobalOpenPositions()) return _RejectPlacement(p, "another managed position is already open");
+      if(m_force_one_managed_trade_per_symbol && _SymbolHasOpenPosition(p.symbol))
+         return _RejectPlacement(p, "netting_mode_one_managed_trade_per_symbol");
+      if(m_force_one_managed_trade_per_symbol && !ignore_symbol_pending && _SymbolHasPendingOrder(p.symbol))
+         return _RejectPlacement(p, "netting_mode_one_managed_trade_per_symbol");
+      if(InpSkipIfSymbolOpen && _SymbolHasOpenPosition(p.symbol)) return _RejectPlacement(p, "symbol already has an open managed position");
+      if(!ignore_symbol_pending && _HasBlockingPendingOrderForPlan(p)) return _RejectPlacement(p, "symbol already has a pending managed order");
+      if(_CountOpenPositions() >= InpMaxOpenPositions) return _RejectPlacement(p, "max open positions reached");
+      PO3State place_state = (p.po3.state != PO3_IDLE ? p.po3.state : PO3StateFromString(p.po3.po3_state));
+      if(InpRequireConfirmedPO3ForExecution && place_state != PO3_CONFIRMED)
+         return _RejectPlacement(p, "po3_not_confirmed_" + (StringLen(p.po3.po3_state) > 0 ? p.po3.po3_state : "missing"));
+      string sweep_reason = "";
+      if(_SweepTradeCapReached(p, false, sweep_reason)) return _RejectPlacement(p, sweep_reason);
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+      double bid = SymbolInfoDouble(p.symbol, SYMBOL_BID);
+      double ask = SymbolInfoDouble(p.symbol, SYMBOL_ASK);
+      if(bid <= 0 || ask <= 0) return _RejectPlacement(p, "missing live bid/ask quote");
+      double entry_px = p.is_buy ? ask : bid;
+      double risk_money = CalcDesiredRiskMoney();
+      if(risk_money <= 0) return _RejectPlacement(p, "risk budget resolved to zero");
+System.Management.Automation.RemoteException
+      double planned_risk = MathAbs(p.entry_est - p.sl);
+      if(planned_risk <= 0) return _RejectPlacement(p, "planned risk distance is invalid");
+System.Management.Automation.RemoteException
+      string spread_reject_reason = "";
+      if(!_SpreadWithinLimits(p, bid, ask, planned_risk, spread_reject_reason)){
+         m_last_execution_spread = ask - bid;
+         m_last_execution_failure_class = _ClassifySpreadFailure(p, m_last_execution_spread);
+[0m
+[0m$ [0mSelect-String -Path "MT5_PO3_Codex Include\BybitBridge.mqh" -Pattern "response|state|REJECTED|AMBIGUOUS" | Select-Object -First 50 | ForEach-Object { "$($_.LineNumber): $($_.Line.Trim())" }
+50: void _SetState(const string symbol, const bool ready, const string reason) {
+408: _SetState(mt5_symbol, false, item_reason);
+412: _SetState(mt5_symbol, true, "ok");
+462: _SetState(mt5_symbol, false, sync_reason);
+466: _SetState(mt5_symbol, true, "ok");
+477: _SetState(mt5_symbol, false, "derived_strategy_history_insufficient");
+[0m
+[0m$ [0mSelect-String -Path "MT5_PO3_Codex Include\*.mqh" -Pattern "execution_responses|ExecutionResponse|poll_execution|QueueOpen" | Select-Object -First 30 | ForEach-Object { "$($_.Filename):$($_.LineNumber): $($_.Line.Trim())" }
+BybitBridge.mqh:508: bool QueueOpen(const string mt5_symbol,
+TradeEngine.mqh:15905: bool queued = m_bybit.QueueOpen(live.symbol,
+[0m
+[0m$ [0mGet-Content "MT5_PO3_Codex Include\BybitBridge.mqh" -Encoding UTF8 | Select-Object -Skip 480 -First 120
+reason = "";
+      return true;
+   }
+System.Management.Automation.RemoteException
+   bool Mapping(const string mt5_symbol, string &bybit_symbol, string &reason) {
+      if(!_ReadManifest(reason)) return false;
+      string item = "";
+      if(!_FindManifestItem(mt5_symbol, item)){ reason = "symbol_mapping_missing"; return false; }
+      bybit_symbol = JsonGetString(item, "bybit_symbol", "");
+      if(StringLen(bybit_symbol) == 0){ reason = "bybit_symbol_mapping_invalid"; return false; }
+      return true;
+   }
+System.Management.Automation.RemoteException
+   bool CostRates(const string mt5_symbol, double &fee_rate, double &slippage_rate) {
+      fee_rate = 0.0;
+      slippage_rate = 0.0;
+      string reason = "", item = "";
+      if(!_ReadManifest(reason) || !_FindManifestItem(mt5_symbol, item)) return false;
+      fee_rate = JsonGetNumber(item, "estimated_taker_fee_rate", -1.0);
+      slippage_rate = JsonGetNumber(item, "estimated_slippage_rate", -1.0);
+      return (fee_rate >= 0.0 && slippage_rate >= 0.0 && fee_rate <= 0.05 && slippage_rate <= 0.05);
+   }
+System.Management.Automation.RemoteException
+   // Queues one approved spot BUY.  ``order_type`` is the strategy's genuine
+   // entry intent: MARKET carries the worst price the MT5 market_ok rule
+   // tolerates (``max_entry_price``), which Python bounds exchange-side.  The
+   // LIMIT payload is unchanged, so a limit entry keeps native attached TP/SL.
+   bool QueueOpen(const string mt5_symbol,
+                  const string order_type,
+                  const string system_request_id,
+                  const string candidate_hash,
+                  const string execution_fingerprint,
+                  const double entry,
+                  const double stop_loss,
+                  const double take_profit,
+                  const double max_entry_price,
+                  const double risk_money,
+                  const double risk_percent,
+                  const double max_risk_percent,
+                  const double strategy_multiplier,
+                  const double ai_multiplier,
+                  string &request_id,
+                  string &reason) {
+      string bybit_symbol = "";
+      if(order_type != "MARKET" && order_type != "LIMIT"){
+         reason = "bybit_order_type_invalid";
+         return false;
+      }
+      bool is_market = (order_type == "MARKET");
+      if(!EntryReady(mt5_symbol, reason) || !Mapping(mt5_symbol, bybit_symbol, reason)) return false;
+      if(entry <= 0.0 || stop_loss <= 0.0 || take_profit <= 0.0 || !(stop_loss < entry && entry < take_profit)){
+         reason = "spot_long_protection_geometry_invalid";
+         return false;
+      }
+      if(is_market && !(max_entry_price >= entry && max_entry_price < take_profit)){
+         reason = "bybit_market_entry_tolerance_invalid";
+         return false;
+      }
+      request_id = system_request_id + "_" + StringSubstr(candidate_hash, 0, 16);
+      StringReplace(request_id, "/", "_");
+      StringReplace(request_id, "\\", "_");
+      StringReplace(request_id, ":", "_");
+      long expires_ms = ((long)TimeGMT() + (long)MathMax(10, InpBybitExecutionRequestTtlSec)) * 1000;
+      string json = "{";
+      json += JsonKVStr("schema_version", "bybit_spot_execution_request_v1") + ",";
+      json += JsonKVStr("venue", "BYBIT") + ",";
+      json += JsonKVStr("category", "spot") + ",";
+      json += JsonKVStr("request_id", request_id) + ",";
+      json += JsonKVStr("system_request_id", system_request_id) + ",";
+      json += JsonKVStr("candidate_hash", candidate_hash) + ",";
+      json += JsonKVStr("execution_fingerprint", execution_fingerprint) + ",";
+      json += JsonKVStr("action", "OPEN") + ",";
+      json += JsonKVStr("side", "BUY") + ",";
+      json += JsonKVStr("order_type", order_type) + ",";
+      json += JsonKVStr("bybit_symbol", bybit_symbol) + ",";
+      json += JsonKVStr("mt5_symbol", mt5_symbol) + ",";
+      json += JsonKVNum("entry", entry, 12) + ",";
+      json += JsonKVNum("stop_loss", stop_loss, 12) + ",";
+      json += JsonKVNum("take_profit", take_profit, 12) + ",";
+      // MARKET only: the LIMIT payload must stay byte-identical to the one
+      // Python already accepts for natively attached TP/SL entries.
+      if(is_market) json += JsonKVNum("max_entry_price", max_entry_price, 12) + ",";
+      json += "\"expires_at_ms\":" + IntegerToString(expires_ms) + ",";
+      json += "\"risk\":{";
+      json += JsonKVNum("money", MathMax(0.0, risk_money), 8) + ",";
+      json += JsonKVNum("percent", MathMax(0.0, risk_percent), 8) + ",";
+      json += JsonKVNum("max_percent", MathMax(0.0, max_risk_percent), 8) + ",";
+      json += "\"multipliers\":{" + JsonKVNum("strategy", strategy_multiplier, 8) + "," +
+              JsonKVNum("ai", ai_multiplier, 8) + "}}}";
+      string path = InpBusRoot + "\\bybit\\execution_requests\\" + request_id + ".json";
+      if(!m_bus.WriteText(path, json)){ reason = "bybit_execution_request_write_failed"; return false; }
+      reason = "";
+      return true;
+   }
+};
+System.Management.Automation.RemoteException
+#endif
+[0m
+[0m$ [0mSelect-String -Path "MT5_PO3_Codex Include\*.mqh","MT5_PO3_Codex Experts\*.mq5" -Pattern "execution_response|execution_request|bybit\\\\" | Select-Object -First 20 | ForEach-Object { "$($_.Filename):$($_.LineNumber): $($_.Line.Trim())" }
+BybitBridge.mqh:75: if(!m_bus.ReadText(InpBusRoot + "\\bybit\\active_universe.json", json)){
+BybitBridge.mqh:175: string path = InpBusRoot + "\\bybit\\market\\" + bybit + ".history.csv";
+BybitBridge.mqh:228: if(!m_bus.ReadText(InpBusRoot + "\\bybit\\market\\" + bybit + ".live.json", json)){
+BybitBridge.mqh:345: FolderCreate(InpBusRoot + "\\bybit\\market", FILE_COMMON);
+BybitBridge.mqh:346: FolderCreate(InpBusRoot + "\\bybit\\execution_requests", FILE_COMMON);
+BybitBridge.mqh:545: json += JsonKVStr("schema_version", "bybit_spot_execution_request_v1") + ",";
+BybitBridge.mqh:570: string path = InpBusRoot + "\\bybit\\execution_requests\\" + request_id + ".json";
+BybitBridge.mqh:571: if(!m_bus.WriteText(path, json)){ reason = "bybit_execution_request_write_failed"; return false; }
+TradeEngine.mqh:15936: live.narrative_state = "bybit_execution_request_queued";
+TradeEngine.mqh:15940: _WriteShadowDecisionUpdate(live, live.ai, "mql_bybit_execution_request_queued",
+[0m
+[0m$ [0mSelect-String -Path "python\bybit_spot\execution.py" -Pattern "self\.fee_rate|self\.slippage_rate" | ForEach-Object { "$($_.LineNumber): $($_.Line.Trim())" }
+223: self.fee_rate = fee_rate
+224: self.slippage_rate = slippage_rate
+522: fee_rate=self.fee_rate,
+523: slippage_rate=self.slippage_rate,
+[0m
+[0m$ [0mSelect-String -Path "python\tests\test_bybit_spot_account_execution.py" -Pattern "risk_money|risk.*money|\"money\"" | Select-Object -First 10 | ForEach-Object { "$($_.LineNumber): $($_.Line.Trim())" }; Select-String -Path "python\bybit_spot\execution.py" -Pattern "_read_risk|risk_money" | Select-Object -First 10 | ForEach-Object { "$($_.LineNumber): $($_.Line.Trim())" }
+Select-String : A positional parameter cannot be found that accepts argument 'money\'.
+At line:1 char:1
++ Select-String -Path "python\tests\test_bybit_spot_account_execution.p ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [Select-String], ParameterBindingException
+    + FullyQualifiedErrorId : PositionalParameterNotFound,Microsoft.PowerShell.Commands.SelectStringCommand
+ 
+410: def _read_risk(self, request: Mapping[str, Any]) -> tuple[Decimal, Decimal, Decimal, Decimal]:
+493: risk_money, risk_pct, max_risk_pct, risk_multiplier = self._read_risk(request)
+518: risk_money=risk_money,
+[0m
+[0mтЖТ [0mRead python/tests/test_bybit_spot_account_execution.py[90m [limit=90, offset=1122][0m
+[0mтЖТ [0mRead python/tests/test_bybit_spot_account_execution.py[90m [limit=45, offset=1514][0m
+[0mтЖТ [0mRead python/bybit_spot/state.py[90m [limit=130, offset=416][0m
+[0m
+[0mтЖР [0mWrite C:/Users/amroe/AppData/Local/Temp/opencode/probe_reject_identity.py
+Wrote file successfully.
+[0m
+Before writing the implementation, let me empirically verify two identity behaviors that decide the retry design: what a definitive entry rejection leaves in the ledger today, and how reconcile treats it.
+[0m$ [0m& "C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\.venv\Scripts\python.exe" "C:\Users\amroe\AppData\Local\Temp\opencode\probe_reject_identity.py"
+Traceback (most recent call last):
+  File "C:\Users\amroe\AppData\Local\Temp\opencode\probe_reject_identity.py", line 19, in <module>
+    from bybit_spot.account import BybitSpotAccount
+ModuleNotFoundError: No module named 'bybit_spot'
+[0m
+[0mтЖР [0mEdit C:/Users/amroe/AppData/Local/Temp/opencode/probe_reject_identity.py
+Index: C:\Users\amroe\AppData\Local\Temp\opencode\probe_reject_identity.py
+===================================================================
+--- C:\Users\amroe\AppData\Local\Temp\opencode\probe_reject_identity.py
++++ C:\Users\amroe\AppData\Local\Temp\opencode\probe_reject_identity.py
+@@ -13,9 +13,9 @@
+ from decimal import Decimal
+ from pathlib import Path
+ from typing import Any, Mapping
+ 
+-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "crypto" / "python"))
++sys.path.insert(0, r"C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python")
+ 
+ from bybit_spot.account import BybitSpotAccount
+ from bybit_spot.execution import BybitSpotExecutionAdapter, ExecutionRejected
+ from bybit_spot.models import Instrument
+System.Management.Automation.RemoteException
+[0m
+[0m$ [0m& "C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\.venv\Scripts\python.exe" "C:\Users\amroe\AppData\Local\Temp\opencode\probe_reject_identity.py"
+--- definitive param rejection (code 170135) ---
+submit rejected: execution_reconciliation_incomplete:startup_reconciliation_required
+order rows after rejection: []
+reconcile complete: True | reason: 
+has_ambiguity: False
+--- definitive insufficient balance (170131) (code 170131) ---
+submit rejected: execution_reconciliation_incomplete:startup_reconciliation_required
+order rows after rejection: []
+reconcile complete: True | reason: 
+has_ambiguity: False
+[0m
+[0mтЖР [0mEdit C:/Users/amroe/AppData/Local/Temp/opencode/probe_reject_identity.py
+Index: C:\Users\amroe\AppData\Local\Temp\opencode\probe_reject_identity.py
+===================================================================
+--- C:\Users\amroe\AppData\Local\Temp\opencode\probe_reject_identity.py
++++ C:\Users\amroe\AppData\Local\Temp\opencode\probe_reject_identity.py
+@@ -91,8 +91,9 @@
+ adapter = BybitSpotExecutionAdapter(
+     rest, store, account, {"BTCUSDT": instrument()}, clock_ms=lambda: 1_000_000
+ )
+ adapter.set_private_connected(True)
++assert adapter.reconcile()["complete"] is True
+ print(f"--- {name} (code {code}) ---")
+ try:
+     adapter.submit_approved_plan(request())
+ except ExecutionRejected as exc:
+System.Management.Automation.RemoteException
+[0m
+[0m$ [0m& "C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\.venv\Scripts\python.exe" "C:\Users\amroe\AppData\Local\Temp\opencode\probe_reject_identity.py"
+--- definitive param rejection (code 170135) ---
+submit rejected: bybit_order_rejected:170135
+order rows after rejection: [('p3e8d75e5ffe4e62ccce83ceb9d463b2c', 'entry', 'Created')]
+reconcile complete: False | reason: unprotected_inventory+missing_identity_bound_orders
+has_ambiguity: True
+trade status: REJECTED | recon_state: AMBIGUOUS | ambiguity: active_entry_missing_native_protection
+--- definitive insufficient balance (170131) (code 170131) ---
+submit rejected: bybit_order_rejected:170131
+order rows after rejection: [('p3e8d75e5ffe4e62ccce83ceb9d463b2c', 'entry', 'Created')]
+reconcile complete: False | reason: unprotected_inventory+missing_identity_bound_orders
+has_ambiguity: True
+trade status: REJECTED | recon_state: AMBIGUOUS | ambiguity: active_entry_missing_native_protection
+[0m
+[0mтЖР [0mWrite C:/Users/amroe/AppData/Local/Temp/opencode/probe_retry_identity.py
+Wrote file successfully.
+[0m
+Confirmed: a definitive entry rejection today leaves a phantom `Created` order row that permanently poisons reconciliation (`has_ambiguity=True`, `complete=False`). Now let me probe the retry-identity question тАФ whether a new-link retry with an immutable trade `entry_order_link` false-blocks, and whether updating the trade's entry link to the retry link resolves it:
+[0m$ [0m& "C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\.venv\Scripts\python.exe" "C:\Users\amroe\AppData\Local\Temp\opencode\probe_retry_identity.py"
+--- Case A: rejection + order row marked Rejected ---
+submit rejected: bybit_order_rejected:170131
+reconcile complete: True | reason: 
+open trades: []
+has_ambiguity: False
+--- Case B (original entry link kept) ---
+Traceback (most recent call last):
+  File "C:\Users\amroe\AppData\Local\Temp\opencode\probe_retry_identity.py", line 168, in <module>
+    case_b_and_c(update_link=False)
+  File "C:\Users\amroe\AppData\Local\Temp\opencode\probe_retry_identity.py", line 141, in case_b_and_c
+    rest.place_spot_order(payload)
+  File "C:\Users\amroe\AppData\Local\Temp\opencode\probe_retry_identity.py", line 83, in place_spot_order
+    raise BybitAPIError(170131, "Insufficient balance", retryable=False)
+bybit_spot.rest.BybitAPIError: bybit_api_error:170131:Insufficient balance
+[0m
+[0mтЖР [0mEdit C:/Users/amroe/AppData/Local/Temp/opencode/probe_retry_identity.py
+Index: C:\Users\amroe\AppData\Local\Temp\opencode\probe_retry_identity.py
+===================================================================
+--- C:\Users\amroe\AppData\Local\Temp\opencode\probe_retry_identity.py
++++ C:\Users\amroe\AppData\Local\Temp\opencode\probe_retry_identity.py
+@@ -129,9 +129,8 @@
+ response = adapter.submit_approved_plan(request())
+ execution_id = response["execution_id"]
+ original_link = response["order_link_id"]
+ # simulate the retry: original refused with 170131, retry accepted under a new link
+-rest.next_refuse = 2
+ retry_link = _order_link("entry_r1", execution_id)
+ payload = {
+     "category": "spot", "symbol": "BTCUSDT", "isLeverage": 0, "side": "Buy",
+     "orderType": "Limit", "qty": "0.4", "price": "100", "timeInForce": "GTC",
+System.Management.Automation.RemoteException
+[0m
+[0m$ [0m& "C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\.venv\Scripts\python.exe" "C:\Users\amroe\AppData\Local\Temp\opencode\probe_retry_identity.py"
+--- Case A: rejection + order row marked Rejected ---
+submit rejected: bybit_order_rejected:170131
+reconcile complete: True | reason: 
+open trades: []
+has_ambiguity: False
+--- Case B (original entry link kept) ---
+reconcile complete: True | reason: 
+trade status: New | recon: RECONCILED | ambiguity: 
+has_ambiguity: False
+--- Case C (entry link updated to retry link) ---
+reconcile complete: True | reason: 
+trade status: New | recon: RECONCILED | ambiguity: 
+has_ambiguity: False
+[0m
+[0mтЖР [0mEdit C:/Users/amroe/AppData/Local/Temp/opencode/probe_retry_identity.py
+Index: C:\Users\amroe\AppData\Local\Temp\opencode\probe_retry_identity.py
+===================================================================
+--- C:\Users\amroe\AppData\Local\Temp\opencode\probe_retry_identity.py
++++ C:\Users\amroe\AppData\Local\Temp\opencode\probe_retry_identity.py
+@@ -125,12 +125,21 @@
+ def case_b_and_c(update_link: bool) -> None:
+     tag = "C (entry link updated to retry link)" if update_link else "B (original entry link kept)"
+     print(f"--- Case {tag} ---")
+     store, account, rest, adapter = fresh("b.sqlite")
+-    response = adapter.submit_approved_plan(request())
+-    execution_id = response["execution_id"]
+-    original_link = response["order_link_id"]
+-    # simulate the retry: original refused with 170131, retry accepted under a new link
++    # the original placement is refused with 170131: NO order ever exists under
++    # the original link.  Today's adapter ends the trade REJECTED; simulate the
++    # post-retry state by hand (the retry itself is not implemented yet).
++    rest.next_refuse = 1
++    try:
++        adapter.submit_approved_plan(request())
++    except ExecutionRejected as exc:
++        print("original submit rejected:", exc)
++    execution_id = store.trade_for_order(_order_link("e", "x"))["execution_id"] if False else None
++    # recover the execution id from the ledger (the trade exists, REJECTED)
++    row = store._connection.execute("SELECT execution_id FROM trades").fetchone()
++    execution_id = str(row[0])
++    original_link = _order_link("e", execution_id)
+     retry_link = _order_link("entry_r1", execution_id)
+     payload = {
+         "category": "spot", "symbol": "BTCUSDT", "isLeverage": 0, "side": "Buy",
+         "orderType": "Limit", "qty": "0.4", "price": "100", "timeInForce": "GTC",
+@@ -142,15 +151,18 @@
+         "orderLinkId": retry_link, "side": "Buy", "orderStatus": "New",
+         "qty": "0.4", "cumExecQty": "0", "price": "100",
+         "takeProfit": "120", "stopLoss": "90",
+     })
+-    # original pre-send row terminal (refused)
+     store.upsert_order(execution_id, "entry", {
+         "orderLinkId": original_link, "side": "Buy", "orderStatus": "Rejected",
+         "qty": "0.501", "cumExecQty": "0", "price": "100",
+         "takeProfit": "120", "stopLoss": "90",
+     })
+-    store.update_trade(execution_id, status="REST_ACK", entry_order_id="order-2")
++    # the post-retry trade is alive again, entry order id = the retry exchange id
++    store.update_trade(
++        execution_id, status="REST_ACK", entry_order_id="order-2",
++        reconciliation_state="PENDING", requested_qty="0.4",
++    )
+     if update_link:
+         # requires entry_order_link to be updatable (Option A)
+         store._connection.execute(
+             "UPDATE trades SET entry_order_link=? WHERE execution_id=?", (retry_link, execution_id)
+System.Management.Automation.RemoteException
+[0m
+Case B was invalid тАФ the original link was still live on the exchange because the first submit succeeded. Let me correct the simulation so the original order truly never existed:
+[0m$ [0m& "C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\.venv\Scripts\python.exe" "C:\Users\amroe\AppData\Local\Temp\opencode\probe_retry_identity.py"
+--- Case A: rejection + order row marked Rejected ---
+submit rejected: bybit_order_rejected:170131
+reconcile complete: True | reason: 
+open trades: []
+has_ambiguity: False
+--- Case B (original entry link kept) ---
+original submit rejected: bybit_order_rejected:170131
+reconcile complete: False | reason: missing_identity_bound_orders
+trade status: New | recon: RECONCILED | ambiguity: 
+has_ambiguity: False
+--- Case C (entry link updated to retry link) ---
+original submit rejected: bybit_order_rejected:170131
+reconcile complete: True | reason: 
+trade status: New | recon: RECONCILED | ambiguity: 
+has_ambiguity: False
+[0m
+[0mтЖТ [0mRead python/tests/test_bybit_config_rest.py
+The probes settle the design with evidence. Now let me read the remaining test files I must keep green:

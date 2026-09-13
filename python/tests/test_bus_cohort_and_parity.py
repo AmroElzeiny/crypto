@@ -27,11 +27,9 @@ from bus_cohort_migration import (
     migrate_bus_cohorts,
     read_json_any_encoding,
 )
+from mql_sources import mql_include_root
 
-MQL_INCLUDE = Path(
-    r"C:\Users\amroe\AppData\Roaming\MetaQuotes\Terminal"
-    r"\0148BD5691B65B0F2157627A4231F3DE\MQL5\Include\MT5_PO3_Codex"
-)
+MQL_INCLUDE = mql_include_root()
 
 
 def _current() -> CohortIdentity:

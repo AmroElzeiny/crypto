@@ -163,7 +163,7 @@ PRICE_PER_MILLION_BY_ENDPOINT: Dict[tuple, Dict[str, float]] = {
 # genuinely free; every other provider mode spends real money and must be
 # priced.  Keeping this a set rather than a single ``== "REMOTE_API"`` test is
 # the fix for OpenRouter traffic being recorded at $0.00 by construction.
-BILLED_PROVIDER_MODES = frozenset({"REMOTE_API", "OPENROUTER_API"})
+BILLED_PROVIDER_MODES = frozenset({"REMOTE_API", "OPENROUTER_API", "OPENCODE_API"})
 
 PRICING_STATUS_PRICED = "priced"
 PRICING_STATUS_UPPER_BOUND = "priced_upper_bound"

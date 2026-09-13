@@ -1,0 +1,239 @@
+{
+  "started_at": "2026-09-12T12:36:50.280+00:00",
+  "base_url": "https://api-demo.bybit.com",
+  "symbol": "BTCUSDT",
+  "cases": {
+    "A_resend_while_open": {
+      "first": {
+        "outcome": "accepted",
+        "retCode": 0,
+        "result": {
+          "orderId": "2302510255428603136",
+          "orderLinkId": "p3probeAbfad981e75"
+        }
+      },
+      "resend": {
+        "outcome": "refused",
+        "code": 170141,
+        "message": "bybit_api_error:170141:Duplicate clientOrderId.",
+        "failure": {
+          "schema_version": "20260912_bybit_spot_failure_taxonomy_v1",
+          "category": "DUPLICATE_IDEMPOTENT_KEY",
+          "domain": "venue_rejection",
+          "retryable": false,
+          "mapped": true,
+          "ret_code": 170141,
+          "http_status": 200,
+          "error_kind": "",
+          "detail": "Duplicate clientOrderId."
+        }
+      },
+      "open_rows": 1
+    },
+    "B_resend_after_cancel": {
+      "history_before": [
+        "Cancelled"
+      ],
+      "resend": {
+        "outcome": "refused",
+        "code": 170141,
+        "message": "bybit_api_error:170141:Duplicate clientOrderId.",
+        "failure": {
+          "schema_version": "20260912_bybit_spot_failure_taxonomy_v1",
+          "category": "DUPLICATE_IDEMPOTENT_KEY",
+          "domain": "venue_rejection",
+          "retryable": false,
+          "mapped": true,
+          "ret_code": 170141,
+          "http_status": 200,
+          "error_kind": "",
+          "detail": "Duplicate clientOrderId."
+        }
+      },
+      "rows_with_link_after": [
+        [
+          "2302510255428603136",
+          "Cancelled"
+        ]
+      ],
+      "open_rows_after": 0
+    },
+    "C_resend_after_fill": {
+      "first": {
+        "outcome": "accepted",
+        "retCode": 0,
+        "result": {
+          "orderId": "2302510381123505408",
+          "orderLinkId": "p3probeCbfad981e75"
+        }
+      },
+      "history_before": [
+        [
+          "2302510381123505408",
+          "Filled",
+          "0.000155161445484026"
+        ]
+      ],
+      "resend": {
+        "outcome": "refused",
+        "code": 170141,
+        "message": "bybit_api_error:170141:Duplicate clientOrderId.",
+        "failure": {
+          "schema_version": "20260912_bybit_spot_failure_taxonomy_v1",
+          "category": "DUPLICATE_IDEMPOTENT_KEY",
+          "domain": "venue_rejection",
+          "retryable": false,
+          "mapped": true,
+          "ret_code": 170141,
+          "http_status": 200,
+          "error_kind": "",
+          "detail": "Duplicate clientOrderId."
+        }
+      },
+      "rows_with_link_after": [
+        [
+          "2302510381123505408",
+          "Filled",
+          "0.000155161445484026"
+        ]
+      ]
+    },
+    "D_insufficient_balance": {
+      "notional_vs_balance": "3.000999847588201851103861144",
+      "result": {
+        "outcome": "refused",
+        "code": 170131,
+        "message": "bybit_api_error:170131:Insufficient balance.",
+        "failure": {
+          "schema_version": "20260912_bybit_spot_failure_taxonomy_v1",
+          "category": "INSUFFICIENT_BALANCE",
+          "domain": "venue_rejection",
+          "retryable": false,
+          "mapped": true,
+          "ret_code": 170131,
+          "http_status": 200,
+          "error_kind": "",
+          "detail": "Insufficient balance."
+        }
+      }
+    }
+  },
+  "instrument": {
+    "tickSize": "0.1",
+    "basePrecision": "0.000001",
+    "minOrderAmt": "5",
+    "bid": "77338.8"
+  },
+  "teardown": [
+    {
+      "sold_back": "0.000155"
+    }
+  ],
+  "open_orders_left_by_this_run": [],
+  "mutations": [
+    {
+      "op": "place",
+      "base_url": "https://api-demo.bybit.com",
+      "payload": {
+        "category": "spot",
+        "symbol": "BTCUSDT",
+        "side": "Buy",
+        "orderType": "Limit",
+        "qty": "0.000258",
+        "price": "46403.2",
+        "timeInForce": "GTC",
+        "orderLinkId": "p3probeAbfad981e75"
+      }
+    },
+    {
+      "op": "place",
+      "base_url": "https://api-demo.bybit.com",
+      "payload": {
+        "category": "spot",
+        "symbol": "BTCUSDT",
+        "side": "Buy",
+        "orderType": "Limit",
+        "qty": "0.000258",
+        "price": "46403.2",
+        "timeInForce": "GTC",
+        "orderLinkId": "p3probeAbfad981e75"
+      }
+    },
+    {
+      "op": "cancel",
+      "base_url": "https://api-demo.bybit.com",
+      "payload": {
+        "category": "spot",
+        "symbol": "BTCUSDT",
+        "orderLinkId": "p3probeAbfad981e75"
+      }
+    },
+    {
+      "op": "place",
+      "base_url": "https://api-demo.bybit.com",
+      "payload": {
+        "category": "spot",
+        "symbol": "BTCUSDT",
+        "side": "Buy",
+        "orderType": "Limit",
+        "qty": "0.000258",
+        "price": "46403.2",
+        "timeInForce": "GTC",
+        "orderLinkId": "p3probeAbfad981e75"
+      }
+    },
+    {
+      "op": "place",
+      "base_url": "https://api-demo.bybit.com",
+      "payload": {
+        "category": "spot",
+        "symbol": "BTCUSDT",
+        "side": "Buy",
+        "orderType": "Market",
+        "qty": "12",
+        "marketUnit": "quoteCoin",
+        "orderLinkId": "p3probeCbfad981e75"
+      }
+    },
+    {
+      "op": "place",
+      "base_url": "https://api-demo.bybit.com",
+      "payload": {
+        "category": "spot",
+        "symbol": "BTCUSDT",
+        "side": "Buy",
+        "orderType": "Market",
+        "qty": "12",
+        "marketUnit": "quoteCoin",
+        "orderLinkId": "p3probeCbfad981e75"
+      }
+    },
+    {
+      "op": "place",
+      "base_url": "https://api-demo.bybit.com",
+      "payload": {
+        "category": "spot",
+        "symbol": "BTCUSDT",
+        "side": "Buy",
+        "orderType": "Limit",
+        "qty": "6.466410",
+        "price": "46403.2",
+        "timeInForce": "GTC",
+        "orderLinkId": "p3probeDbfad981e75"
+      }
+    },
+    {
+      "op": "place",
+      "base_url": "https://api-demo.bybit.com",
+      "payload": {
+        "category": "spot",
+        "symbol": "BTCUSDT",
+        "side": "Sell",
+        "orderType": "Market",
+        "qty": "0.000155",
+        "orderLinkId": "p3probeSbfad981e75"
+      }
+    }
+  ],
+  "finished_at": "2026-09-12T12:37:24.569+00:00"
+}

@@ -1,0 +1,14 @@
+﻿{
+  "run_id": "20260910T070143Z-82bd8b89",
+  "status": "running",
+  "current_work_package": "WP2",
+  "active_role": "worker_fast",
+  "active_model": "crypto-worker-fast",
+  "completed_work_packages": ["WP1 (verified-from-tree, prior run; 42/42 re-confirmed this run)"],
+  "current_action": "WP2: prior run 064532Z died at 07:00Z right after a market BUY fill (0.0001913 BTC @ 78404), leaving a failed probe (executions aggregation returned 0) and no protection attempts / no cleanup. Fast worker is hardening probe_wp2.py (execution-event polling with fallback, per-attempt cancel, cleanup robustness) before a supervised probe rerun.",
+  "updated_at_utc": "2026-09-10T07:12:00Z",
+  "notes": [
+    "Baseline: 1 failed / 1023 passed / 11 skipped / 584 subtests; sole failure is pre-existing OPENCODE_API drift (out of scope).",
+    "R10 config-side model verified complete in config.py (three-way env, fail-closed mainnet, demo public-stream split, banner)."
+  ]
+}

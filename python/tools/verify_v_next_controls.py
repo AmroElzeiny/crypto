@@ -33,8 +33,11 @@ from tools import repair_trade_ledger
 
 
 MQL_ROOT = Path(r"C:\Users\amroe\AppData\Roaming\MetaQuotes\Terminal\0148BD5691B65B0F2157627A4231F3DE\MQL5")
-EA_FILE = MQL_ROOT / "Experts" / "MT5_PO3_Codex" / "PO3_AIGate_ScannerEA.mq5"
-TRADE_ENGINE_FILE = MQL_ROOT / "Include" / "MT5_PO3_Codex" / "TradeEngine.mqh"
+# This fork's namespace in the shared FxPro terminal; MT5_PO3_Codex there is the
+# sibling MT5 fork's live build.
+MQL_PROJECT_DIR = "CRYPTO_PO3_Codex"
+EA_FILE = MQL_ROOT / "Experts" / MQL_PROJECT_DIR / "PO3_AIGate_ScannerEA.mq5"
+TRADE_ENGINE_FILE = MQL_ROOT / "Include" / MQL_PROJECT_DIR / "TradeEngine.mqh"
 
 
 def _assert(condition: bool, message: str) -> None:
@@ -931,9 +934,9 @@ def test_mql_target_safety_source() -> None:
     _assert(TRADE_ENGINE_FILE.exists(), f"TradeEngine missing: {TRADE_ENGINE_FILE}")
     src = TRADE_ENGINE_FILE.read_text(encoding="utf-8", errors="ignore")
     ea_src = EA_FILE.read_text(encoding="utf-8", errors="ignore")
-    bridge_src = (MQL_ROOT / "Include" / "MT5_PO3_Codex" / "AIGateBridge.mqh").read_text(encoding="utf-8", errors="ignore")
-    config_src = (MQL_ROOT / "Include" / "MT5_PO3_Codex" / "Config.mqh").read_text(encoding="utf-8", errors="ignore")
-    risk_src = (MQL_ROOT / "Include" / "MT5_PO3_Codex" / "Risk.mqh").read_text(encoding="utf-8", errors="ignore")
+    bridge_src = (MQL_ROOT / "Include" / MQL_PROJECT_DIR / "AIGateBridge.mqh").read_text(encoding="utf-8", errors="ignore")
+    config_src = (MQL_ROOT / "Include" / MQL_PROJECT_DIR / "Config.mqh").read_text(encoding="utf-8", errors="ignore")
+    risk_src = (MQL_ROOT / "Include" / MQL_PROJECT_DIR / "Risk.mqh").read_text(encoding="utf-8", errors="ignore")
     required = [
         "ValidateAiChosenTargetBeforeWatchlist",
         "_RRMeetsFloor",
@@ -1231,7 +1234,7 @@ def test_mql_tester_cache_contract_strict_reject_source() -> None:
 
 def test_entry_time_comment_signature_source() -> None:
     trade_src = TRADE_ENGINE_FILE.read_text(encoding="utf-8", errors="ignore")
-    po3_src = (MQL_ROOT / "Include" / "MT5_PO3_Codex" / "PO3.mqh").read_text(encoding="utf-8", errors="ignore")
+    po3_src = (MQL_ROOT / "Include" / MQL_PROJECT_DIR / "PO3.mqh").read_text(encoding="utf-8", errors="ignore")
     po3_required = [
         "SessionNameAt",
         "SessionCodeAt",
@@ -1961,7 +1964,7 @@ def test_ledger_fixture() -> None:
 
 
 def test_mql_repeatability_risk_management_wiring() -> None:
-    include_root = MQL_ROOT / "Include" / "MT5_PO3_Codex"
+    include_root = MQL_ROOT / "Include" / MQL_PROJECT_DIR
     config = (include_root / "Config.mqh").read_text(encoding="utf-8", errors="ignore")
     bridge = (include_root / "AIGateBridge.mqh").read_text(encoding="utf-8", errors="ignore")
     risk = (include_root / "Risk.mqh").read_text(encoding="utf-8", errors="ignore")
@@ -2073,11 +2076,11 @@ def test_mql_compile(skip: bool) -> None:
     # the production EX5 and turn a valid compile into MetaEditor error 119.
     with tempfile.TemporaryDirectory(prefix="po3_active_mql_compile_") as tmp:
         mirror_mql = Path(tmp) / "MQL5"
-        mirror_ea_dir = mirror_mql / "Experts" / "MT5_PO3_Codex"
-        mirror_include_dir = mirror_mql / "Include" / "MT5_PO3_Codex"
+        mirror_ea_dir = mirror_mql / "Experts" / MQL_PROJECT_DIR
+        mirror_include_dir = mirror_mql / "Include" / MQL_PROJECT_DIR
         mirror_ea_dir.mkdir(parents=True, exist_ok=True)
         shutil.copy2(EA_FILE, mirror_ea_dir / EA_FILE.name)
-        shutil.copytree(MQL_ROOT / "Include" / "MT5_PO3_Codex", mirror_include_dir)
+        shutil.copytree(MQL_ROOT / "Include" / MQL_PROJECT_DIR, mirror_include_dir)
         mirror_ea = mirror_ea_dir / EA_FILE.name
         cmd = [str(metaeditor), f"/compile:{mirror_ea}", f"/log:{log_path}"]
         proc = subprocess.run(cmd, cwd=str(ROOT), timeout=360, capture_output=True, text=True)
@@ -2097,8 +2100,8 @@ def main() -> None:
     )
     args = parser.parse_args()
     MQL_ROOT = Path(args.mql_root).resolve()
-    EA_FILE = MQL_ROOT / "Experts" / "MT5_PO3_Codex" / "PO3_AIGate_ScannerEA.mq5"
-    TRADE_ENGINE_FILE = MQL_ROOT / "Include" / "MT5_PO3_Codex" / "TradeEngine.mqh"
+    EA_FILE = MQL_ROOT / "Experts" / MQL_PROJECT_DIR / "PO3_AIGate_ScannerEA.mq5"
+    TRADE_ENGINE_FILE = MQL_ROOT / "Include" / MQL_PROJECT_DIR / "TradeEngine.mqh"
 
     tests = [
         ("env parsing", test_env_parsing),

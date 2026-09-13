@@ -1,0 +1,319 @@
+﻿[0m
+> crypto-direct-write ┬╖ kimi-k2.7-code
+[0m
+[0mтЖТ [0mRead .crypto-orchestrator/current/MISSION.md
+[0mтЖТ [0mRead python/po3_env.py[90m [limit=200][0m
+[0mтЖТ [0mRead python/openai_usage_logger.py[90m [limit=200][0m
+[0m
+[0m$ [0mGet-ChildItem -LiteralPath 'C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\.crypto-orchestrator\runs\20260912T-mission-b\reference\mt5' | Select-Object Name, Length
+Name                   Length
+----                   ------
+mql                          
+tests                        
+ai_gate.py             639273
+ai_provider.py         163471
+openai_usage_logger.py 34242 
+opencode_routing.py    8906  
+po3_env.py             8797
+[0m
+[0mтЖТ [0mRead .crypto-orchestrator/runs/20260912T-mission-b/reference/mt5/opencode_routing.py
+[0mтЖТ [0mRead .crypto-orchestrator/runs/20260912T-mission-b/reference/mt5/po3_env.py
+[0mтЖТ [0mRead .crypto-orchestrator/runs/20260912T-mission-b/reference/mt5/openai_usage_logger.py[90m [limit=220][0m
+[0mтЬ▒ [0mGrep "PROVIDER_MODE_OPENCODE|OpenCode|opencode_routing|schema_repair_attempts|_wire_responses_kwargs|OpenCodeTransportError|OpenCodeRoutedProvider|OpenCodeResponsesProvider|OpenCodeMessagesProvider|_OpenCodeMessagesClient"[90m in .crypto-orchestrator/runs/20260912T-mission-b/reference/mt5 ┬╖ 100 matches[0m
+[0mтЬ▒ [0mGrep "^PROVIDER_MODE|^PROVIDER_MODES|class RemoteAPIProvider|class LocalOpenAICompatibleProvider|class OpenRouterProvider|_wire_responses_kwargs|schema_repair_attempts|OpenCodeTransportError|OpenCodeRoutedProvider|OpenCodeResponsesProvider|OpenCodeMessagesProvider|_OpenCodeMessagesClient"[90m in python ┬╖ 8 matches[0m
+[0mтЖТ [0mRead python/ai_provider.py[90m [limit=120][0m
+[0m
+[0m$ [0mTest-Path -LiteralPath 'C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\opencode_routing.py'
+False
+[0m
+[0mтЬ▒ [0mGrep "AI_PROVIDER_SELECT|PROVIDER_MODE|provider_mode|openai_remote|openrouter|opencode|_build_provider|is_opencode|OpenCodeRoutingPolicy"[90m in python/ai_gate.py ┬╖ 100 matches[0m
+[0mтЖТ [0mRead python/ai_gate.py[90m [offset=500, limit=200][0m
+[0mтЖТ [0mRead python/ai_provider.py[90m [offset=430, limit=350][0m
+[0mтЬ▒ [0mGrep "class _OpenAICompatibleProviderBase|def _call|def _raw_response|def _chat_completion|def _responses_create|_responses_create|_wire|schema_repair|admission|_admission_rejected|_retry_after|resubmit_ambiguous"[90m in python/ai_provider.py ┬╖ 100 matches[0m
+[0mтЖТ [0mRead python/ai_provider.py[90m [offset=1110, limit=580][0m
+[0mтЖТ [0mRead python/ai_provider.py[90m [offset=1680, limit=730][0m
+[0mтЖТ [0mRead python/ai_provider.py[90m [offset=2400, limit=160][0m
+[0mтЖТ [0mRead .crypto-orchestrator/runs/20260912T-mission-b/reference/mt5/ai_provider.py[90m [offset=30, limit=45][0m
+[0mтЖТ [0mRead .crypto-orchestrator/runs/20260912T-mission-b/reference/mt5/ai_provider.py[90m [offset=1235, limit=90][0m
+[0mтЖТ [0mRead .crypto-orchestrator/runs/20260912T-mission-b/reference/mt5/ai_provider.py[90m [offset=1485, limit=120][0m
+[0mтЖТ [0mRead .crypto-orchestrator/runs/20260912T-mission-b/reference/mt5/ai_provider.py[90m [offset=2600, limit=940][0m
+[0mтЖТ [0mRead python/ai_gate.py[90m [offset=350, limit=180][0m
+[0mтЖТ [0mRead python/ai_gate.py[90m [offset=700, limit=260][0m
+[0mтЖТ [0mRead python/ai_gate.py[90m [offset=960, limit=280][0m
+[0mтЖТ [0mRead python/ai_gate.py[90m [offset=1240, limit=160][0m
+[0mтЬ▒ [0mGrep "def _log_active_config|AI provider|provider_mode == PROVIDER_MODE|selected_provider\.provider_mode|provider_result\.provider_mode|banner|opencode_routing|is_opencode_provider|OPENAI_API_KEY"[90m in python/ai_gate.py ┬╖ 100 matches[0m
+[0mтЬ▒ [0mGrep "_log_active_config|active_config|startup banner|AI runtime config|provider_select=|openrouter_|local_|opencode_"[90m in python/ai_gate.py ┬╖ 100 matches[0m
+[0m
+[0m$ [0m& 'C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\.venv\Scripts\python.exe' -c "import re, pathlib; text=pathlib.Path('python/ai_gate.py').read_text(encoding='utf-8'); m=[(m.start(),m.group(0)) for m in re.finditer(r'active_config|runtime_config|banner|provider_select=|provider_mode=|opencode|is_opencode|OPENAI_API_KEY.*required|fallback_model', text)]; print('\n'.join(f'{p} {g[:80]}' for p,g in m[:100]))"
+13058 fallback_model
+15146 fallback_model
+15797 fallback_model
+19702 fallback_model
+19874 fallback_model
+19907 fallback_model
+24527 fallback_model
+24717 fallback_model
+24756 fallback_model
+25334 fallback_model
+25531 fallback_model
+25575 fallback_model
+25934 provider_select=
+26495 fallback_model
+26511 fallback_model
+35783 fallback_model
+35805 fallback_model
+37941 fallback_model
+37968 fallback_model
+42354 fallback_model
+42377 fallback_model
+46792 fallback_model
+46821 fallback_model
+48815 fallback_model
+48849 fallback_model
+49269 banner
+51629 fallback_model
+56869 fallback_model
+56900 fallback_model
+59018 fallback_model
+59038 fallback_model
+60416 fallback_model
+60442 fallback_model
+62407 fallback_model
+62439 fallback_model
+64778 provider_mode=
+79761 provider_mode=
+84970 provider_mode=
+92866 provider_mode=
+95757 runtime_config
+203731 provider_mode=
+214137 provider_mode=
+224695 provider_mode=
+252762 provider_mode=
+253341 fallback_model
+253372 fallback_model
+262889 provider_mode=
+266402 fallback_model
+266428 fallback_model
+274361 fallback_model
+317020 provider_mode=
+328958 provider_mode=
+362724 provider_mode=
+363265 fallback_model
+363297 fallback_model
+378696 fallback_model
+378726 fallback_model
+393423 runtime_config
+393686 runtime_config
+393864 runtime_config
+394992 runtime_config
+397062 runtime_config
+427434 provider_mode=
+444327 provider_mode=
+461308 provider_mode=
+518947 provider_mode=
+531740 provider_mode=
+535061 fallback_model
+535086 fallback_model
+587623 provider_mode=
+603980 provider_mode=
+604818 runtime_config
+[0m
+[0mтЬЧ [0mRead python/ai_gate.py failed[90m [offset=49240, limit=120][0m
+[91m[1mError: [0mOffset 49240 is out of range for this file (12331 lines)
+[0mтЬ▒ [0mGrep "banner|active_config|runtime_config|AI provider config|provider_select=|provider_mode=|opencode|is_opencode|OPENAI_API_KEY.*required|fallback_model"[90m in python/ai_gate.py ┬╖ 100 matches[0m
+[0mтЖТ [0mRead python/ai_gate.py[90m [offset=2025, limit=160][0m
+[0mтЖТ [0mRead .crypto-orchestrator/runs/20260912T-mission-b/reference/mt5/ai_gate.py[90m [offset=520, limit=60][0m
+[0mтЖТ [0mRead .crypto-orchestrator/runs/20260912T-mission-b/reference/mt5/ai_gate.py[90m [offset=580, limit=480][0m
+[0mтЖТ [0mRead .crypto-orchestrator/runs/20260912T-mission-b/reference/mt5/ai_gate.py[90m [offset=1060, limit=170][0m
+[0mтЖТ [0mRead .crypto-orchestrator/runs/20260912T-mission-b/reference/mt5/ai_gate.py[90m [offset=1360, limit=120][0m
+[0mтЖТ [0mRead .crypto-orchestrator/runs/20260912T-mission-b/reference/mt5/ai_gate.py[90m [offset=4235, limit=40][0m
+[0mтЖТ [0mRead .crypto-orchestrator/runs/20260912T-mission-b/reference/mt5/ai_gate.py[90m [offset=12430, limit=60][0m
+[0mтЖТ [0mRead python/ai_gate.py[90m [offset=2215, limit=50][0m
+[0mтЖТ [0mRead python/ai_gate.py[90m [offset=3955, limit=80][0m
+[0mтЖТ [0mRead python/ai_gate.py[90m [offset=4135, limit=80][0m
+[0mтЖТ [0mRead python/ai_gate.py[90m [offset=4935, limit=80][0m
+[0mтЖТ [0mRead python/ai_gate.py[90m [offset=12145, limit=60][0m
+[0mтЖТ [0mRead python/ai_gate.py[90m [limit=80][0m
+[0mтЬ▒ [0mGrep "BILLED_PROVIDER_MODES|provider_mode|OPENCODE|OPENROUTER_API|REMOTE_API|LOCAL_OPENAI_COMPATIBLE|_canonical_model|PRICE_PER_MILLION|cost_pricing_status"[90m in python/openai_usage_logger.py ┬╖ 100 matches[0m
+[0mтЖТ [0mRead python/openai_usage_logger.py[90m [offset=220, limit=300][0m
+[0mтЖТ [0mRead python/openai_usage_logger.py[90m [offset=520, limit=280][0m
+[0mтЖТ [0mRead .crypto-orchestrator/runs/20260912T-mission-b/reference/mt5/tests/test_opencode_provider_contract.py
+[0mтЖТ [0mRead .crypto-orchestrator/runs/20260912T-mission-b/reference/mt5/tests/test_opencode_provider_contract.py[90m [offset=1188, limit=160][0m
+[0mтЖТ [0mRead python/tests/test_openrouter_provider_contract.py[90m [offset=280, limit=100][0m
+[0mтЬ▒ [0mGrep "MQL_STAGE"[90m in python/tests ┬╖ 87 matches[0m
+[0mтЖТ [0mRead python/tests/test_governance_contracts.py[90m [offset=1, limit=60][0m
+[0mтЬЧ [0mRead python/mql_sources.py failed
+[91m[1mError: [0mFile not found: C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\mql_sources.py
+[0mтЬ▒ [0mGlob "**/mql_sources.py"[90m 1 match[0m
+[0mтЖТ [0mRead python/tests/mql_sources.py
+[0mтЬ▒ [0mGrep "AI_PROVIDER_MODE_OPENCODE|OPENCODE_API"[90m in MT5_PO3_Codex Include/Config.mqh ┬╖ 2 matches[0m
+[0mтЖТ [0mRead python/tests/test_provider_secret_isolation.py
+[0mтЖТ [0mRead python/tests/test_openrouter_provider_contract.py[90m [offset=250, limit=40][0m
+[0mтЬ▒ [0mGrep "_PROVIDER_SECRET_KEYS|PROVIDER_SECRET_KEYS"[90m in python/ai_gate.py ┬╖ 11 matches[0m
+[0mтЖТ [0mRead python/ai_gate.py[90m [offset=145, limit=20][0m
+[0m
+[0mтЖР [0mWrite python/opencode_routing.py
+Wrote file successfully.
+[0m
+[0mтЖР [0mEdit python/po3_env.py
+Index: C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\po3_env.py
+===================================================================
+--- C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\po3_env.py
++++ C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\po3_env.py
+@@ -20,21 +20,38 @@
+ # ---------------------------------------------------------------------------
+ PROVIDER_SELECT_OPENAI = "openai_remote"
+ PROVIDER_SELECT_LOCAL = "local"
+ PROVIDER_SELECT_OPENROUTER = "openrouter"
++PROVIDER_SELECT_OPENCODE = "opencode"
+ PROVIDER_SELECT_VALUES: Tuple[str, ...] = (
+     PROVIDER_SELECT_OPENAI,
+     PROVIDER_SELECT_LOCAL,
+     PROVIDER_SELECT_OPENROUTER,
++    PROVIDER_SELECT_OPENCODE,
+ )
+ 
+ # Credentials owned by each selection.  Everything not owned by the selected
+ # provider is stripped from the environment before any provider is built, so a
+ # stale parent-process secret can never reach a transport that must not see it.
++#
++# ``opencode`` deliberately owns the OpenAI credential as well as its own.  That
++# is not a hole in the isolation contract, it is the contract stating the truth
++# about this selection: the OpenCode mode is defined as "OpenCode Go primary with
++# a mandatory OpenAI Luna fallback", so the OpenAI transport is a declared,
++# required leg of the mode rather than a foreign provider that happened to be
++# left in the process.  Every credential this mode does NOT use -- OpenRouter and
++# the local server -- is still stripped exactly as before, and every other
++# selection still strips ``OPENCODE_GO_API_KEY``.
+ PROVIDER_SECRET_KEYS: Dict[str, Tuple[str, ...]] = {
+     PROVIDER_SELECT_OPENAI: ("OPENAI_API_KEY", "OPENAI_BASE_URL"),
+     PROVIDER_SELECT_LOCAL: ("LOCAL_AI_API_KEY", "LOCAL_AI_MODEL_PATH"),
+     PROVIDER_SELECT_OPENROUTER: ("OPENROUTER_API_KEY", "OPENROUTER_BASE_URL"),
++    PROVIDER_SELECT_OPENCODE: (
++        "OPENCODE_GO_API_KEY",
++        "OPENCODE_GO_BASE_URL",
++        "OPENAI_API_KEY",
++        "OPENAI_BASE_URL",
++    ),
+ }
+ 
+ 
+ def resolve_provider_select(
+System.Management.Automation.RemoteException
+[0m
+[0mтЖР [0mEdit python/po3_env.py
+Index: C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\po3_env.py
+===================================================================
+--- C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\po3_env.py
++++ C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\po3_env.py
+@@ -103,16 +103,26 @@
+     """Secrets that must not exist in the process for this selection.
+ 
+     An unusable selector (``None``) keeps *every* provider secret out: the gate
+     cannot call anything in that state, so nothing needs a credential.
++
++    A credential owned by more than one selection is never excluded from a
++    selection that owns it.  Without that subtraction, adding ``opencode`` --
++    which legitimately needs ``OPENAI_API_KEY`` for its mandatory Luna fallback
++    -- would have stripped that same key from ``openai_remote``, because the
++    key appears under a *different* owner in the map.  The invariant is asserted
++    by ``test_excluded_keys_never_include_the_selected_providers_own``.
+     """
+ 
+-    return tuple(
+-        key
+-        for owner, keys in PROVIDER_SECRET_KEYS.items()
+-        if owner != selection
+-        for key in keys
+-    )
++    owned = set(PROVIDER_SECRET_KEYS.get(selection or "", ()))
++    excluded: list[str] = []
++    for owner, keys in PROVIDER_SECRET_KEYS.items():
++        if owner == selection:
++            continue
++        for key in keys:
++            if key not in owned and key not in excluded:
++                excluded.append(key)
++    return tuple(excluded)
+ 
+ 
+ def bootstrap_provider_env() -> Tuple[str | None, str]:
+     """Load the env file, keeping only the selected provider's secrets.
+System.Management.Automation.RemoteException
+[0m
+[0mтЖР [0mEdit python/openai_usage_logger.py
+Index: C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\openai_usage_logger.py
+===================================================================
+--- C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\openai_usage_logger.py
++++ C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\openai_usage_logger.py
+@@ -162,9 +162,9 @@
+ # Transports that actually bill.  ``LOCAL_OPENAI_COMPATIBLE`` is self-hosted and
+ # genuinely free; every other provider mode spends real money and must be
+ # priced.  Keeping this a set rather than a single ``== "REMOTE_API"`` test is
+ # the fix for OpenRouter traffic being recorded at $0.00 by construction.
+-BILLED_PROVIDER_MODES = frozenset({"REMOTE_API", "OPENROUTER_API"})
++BILLED_PROVIDER_MODES = frozenset({"REMOTE_API", "OPENROUTER_API", "OPENCODE_API"})
+ 
+ PRICING_STATUS_PRICED = "priced"
+ PRICING_STATUS_UPPER_BOUND = "priced_upper_bound"
+ PRICING_STATUS_UNPRICED = "unpriced_model"
+System.Management.Automation.RemoteException
+[0m
+[0mтЖР [0mEdit python/ai_provider.py
+Index: C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\ai_provider.py
+===================================================================
+--- C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\ai_provider.py
++++ C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\ai_provider.py
+@@ -26,8 +26,16 @@
+     LATE_RESULT_QUARANTINE,
+     STAGE_CONNECT,
+     STAGE_RESPONSE_WAIT,
+ )
++from opencode_routing import (
++    IMPORTANCE_CRITICAL,
++    IMPORTANCE_IMPORTANT,
++    IMPORTANCE_NORMAL,
++    ROUTING_POLICY_VERSION,
++    OpenCodeRoutingPolicy,
++    classify_importance,
++)
+ from structured_models import (
+     StructuredCapabilityProbe,
+     StructuredSchemaPreflight,
+     strict_structured_schema,
+System.Management.Automation.RemoteException
+[0m
+[0mтЖР [0mEdit python/ai_provider.py
+Index: C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\ai_provider.py
+===================================================================
+--- C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\ai_provider.py
++++ C:\Users\amroe\Downloads\NovaAIS_Systems\Trading\PO3_Codex\crypto\python\ai_provider.py
+@@ -46,17 +46,24 @@
+ PROVIDER_EXCHANGE_CONTRACT_VERSION = "20260811_provider_exchange_v1"
+ PROVIDER_MODE_REMOTE = "REMOTE_API"
+ PROVIDER_MODE_LOCAL = "LOCAL_OPENAI_COMPATIBLE"
+ PROVIDER_MODE_OPENROUTER = "OPENROUTER_API"
++PROVIDER_MODE_OPENCODE = "OPENCODE_API"
+ PROVIDER_MODE_UNAVAILABLE = "UNAVAILABLE"
+ 
+ # Every mode MQL is willing to bind a decision to.  ``AIGateBridge.mqh`` and
+ # ``StateStore.mqh`` carry the identical literal set; adding a mode here without
+ # adding it there turns a healthy decision into an MQL schema rejection.
++#
++# ``OPENCODE_API`` names the OpenCode Go transport only.  A request that this
++# mode routes to its OpenAI Luna fallback comes back reporting ``REMOTE_API``,
++# because that is the transport that actually answered it -- the routed leg is
++# never relabelled as OpenCode.
+ PROVIDER_MODES_TRADING = (
+     PROVIDER_MODE_REMOTE,
+     PROVIDER_MODE_LOCAL,
+     PROVIDER_MODE_OPENROUTER,
++    PROVIDER_MODE_OPENCODE,
+ )
+ 
+ # Reserved, non-trading request id used by the structured-output capability
+ # probe.  A local OpenAI-compatible server (including the Local AI Review
+System.Management.Automation.RemoteException
+[0m
+[0mтЬЧ [0mEdit python/ai_provider.py failed
+[91m[1mError: [0mFound multiple matches for oldString. Provide more surrounding context to make the match unique.

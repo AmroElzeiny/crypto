@@ -27,18 +27,12 @@ from decision_integrity import (
     validate_candidate_assessment,
     validate_decision_envelope,
 )
+from mql_sources import mql_include_root
 from tools.verify_broker_fill_capture import CAPTURE_ORIGIN, verify_capture
 
 
 ROOT = Path(__file__).resolve().parents[1]
-_STAGED_MQL_INCLUDE = ROOT.parent / "mql_include"
-MQL_INCLUDE = (
-    _STAGED_MQL_INCLUDE
-    if _STAGED_MQL_INCLUDE.is_dir()
-    else Path(
-        r"C:\Users\amroe\AppData\Roaming\MetaQuotes\Terminal\0148BD5691B65B0F2157627A4231F3DE\MQL5\Include\MT5_PO3_Codex"
-    )
-)
+MQL_INCLUDE = mql_include_root()
 
 
 def candidate(index: int = 0, suffix: str = "A") -> dict:

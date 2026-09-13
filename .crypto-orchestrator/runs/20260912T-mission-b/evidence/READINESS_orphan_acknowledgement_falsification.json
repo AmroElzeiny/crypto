@@ -1,0 +1,75 @@
+{
+  "schema_version": "po3_orphan_acknowledgement_falsification_v1",
+  "baseline": "29 passed in 1.92s",
+  "mutations_total": 13,
+  "mutations_caught": 13,
+  "restored_suite_green": true,
+  "restored_suite": "29 passed in 1.80s",
+  "results": [
+    {
+      "mutation": "every_strategy_orphan_treated_as_acknowledged",
+      "caught": true,
+      "pytest": "4 failed, 25 passed in 1.99s"
+    },
+    {
+      "mutation": "acknowledged_order_adopted_instead_of_demoted_to_foreign",
+      "caught": true,
+      "pytest": "2 failed, 27 passed in 1.94s"
+    },
+    {
+      "mutation": "acknowledgement_matched_by_prefix_instead_of_exactly",
+      "caught": true,
+      "pytest": "1 failed, 28 passed in 2.08s"
+    },
+    {
+      "mutation": "live_order_event_ignores_the_acknowledgement",
+      "caught": true,
+      "pytest": "1 failed, 28 passed in 2.25s"
+    },
+    {
+      "mutation": "live_execution_event_ignores_the_acknowledgement",
+      "caught": true,
+      "pytest": "1 failed, 28 passed in 1.99s"
+    },
+    {
+      "mutation": "unreadable_acknowledgement_store_fails_open",
+      "caught": true,
+      "pytest": "1 failed, 28 passed in 2.12s"
+    },
+    {
+      "mutation": "configured_lookback_floor_ignored_by_the_window",
+      "caught": true,
+      "pytest": "2 failed, 27 passed in 1.89s"
+    },
+    {
+      "mutation": "shortened_lookback_not_announced",
+      "caught": true,
+      "pytest": "1 failed, 28 passed in 1.84s"
+    },
+    {
+      "mutation": "lookback_floor_not_clamped_to_a_usable_window",
+      "caught": true,
+      "pytest": "2 failed, 27 passed in 1.86s"
+    },
+    {
+      "mutation": "acknowledgement_accepted_without_operator_or_reason",
+      "caught": true,
+      "pytest": "3 failed, 26 passed in 2.29s"
+    },
+    {
+      "mutation": "acknowledgement_accepted_for_an_empty_identity",
+      "caught": true,
+      "pytest": "1 failed, 28 passed in 2.28s"
+    },
+    {
+      "mutation": "withdrawal_does_not_actually_withdraw",
+      "caught": true,
+      "pytest": "1 failed, 28 passed in 2.18s"
+    },
+    {
+      "mutation": "re_acknowledging_duplicates_instead_of_updating",
+      "caught": true,
+      "pytest": "1 failed, 28 passed in 2.03s"
+    }
+  ]
+}

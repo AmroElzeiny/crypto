@@ -34,15 +34,20 @@ class Instrument:
         return f"BYBIT_{self.symbol}"
 
     @property
-    def tradable(self) -> bool:
+    def metadata_complete(self) -> bool:
         return (
-            self.status == "Trading"
+            bool(self.symbol and self.base_coin and self.quote_coin)
             and self.tick_size > ZERO
             and self.qty_step > ZERO
+            and self.min_qty > ZERO
             and self.max_limit_qty > ZERO
             and self.max_market_qty > ZERO
             and self.min_notional > ZERO
         )
+
+    @property
+    def tradable(self) -> bool:
+        return self.status == "Trading" and self.metadata_complete
 
     @classmethod
     def from_api(cls, raw: dict[str, Any]) -> "Instrument":

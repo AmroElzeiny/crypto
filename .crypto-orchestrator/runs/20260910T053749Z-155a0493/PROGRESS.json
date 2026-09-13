@@ -1,0 +1,15 @@
+﻿{
+    "run_id": "20260910T053749Z-155a0493",
+    "active_role": "supervisor",
+    "active_model": "opencode-go/glm-5.3-flash",
+    "updated_at_utc": "2026-09-10T08:40:00Z",
+    "completed_work_packages": [],
+    "status": "running",
+    "current_action": "WP1 starting: red baseline confirmed (42 tests, 5 failing exactly as mission states); delegated 5-test repair to crypto-worker-strong and authority-map verification to crypto-repo-mapper in parallel.",
+    "current_work_package": "WP1",
+    "notes": [
+        "Prior run 20260910T052446Z-11bb15fd superseded; its WP1 worker is not running and left no completed edits (5 tests still red).",
+        "Working tree baseline diff (~150KB) is pre-existing uncommitted Bybit Spot Part 1 work; preserved as-is.",
+        "Tests must be run from python/ (sys.path)."
+    ]
+}
