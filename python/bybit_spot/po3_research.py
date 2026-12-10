@@ -216,7 +216,7 @@ def replay(
     market: Market, symbol: str, opportunities: list[Opportunity], start: int, end: int,
     price: PriceConfig, volume: VolumeConfig, rules: dict[str, Rule], deposit: float,
     fee_bps: float, slippage_bps: float, tick: float, step: float, min_qty: float,
-    min_order_value: float, max_qty: float, output: Path, name: str,
+    min_order_value: float, max_qty: float, output: Path, name: str, *, ai_gate=None,
 ) -> None:
     candidates = defaultdict(list)
     for entry in opportunities:
@@ -257,6 +257,7 @@ def replay(
                 balance += gain - qty * minute.open * unit_cost
                 position = None
             scanned = []
+            candidate_evidence = {}
             for candidate in candidates.get(stamp, ()):
                 if candidate.key in seen:
                     continue
@@ -274,6 +275,8 @@ def replay(
                     continue
                 actions.writerow(("eligible", candidate.key, 0, stamp, ""))
                 scanned.append((candidate.score + delta, candidate))
+                if ai_gate is not None:
+                    candidate_evidence[candidate.key] = evidence
             if position is None:
                 for _, candidate in sorted(scanned, key=lambda row: (-row[0], row[1].key)):
                     opening = minute.open
@@ -285,6 +288,9 @@ def replay(
                               balance / (opening * (1 + unit_cost)), max_qty)
                     qty = _round_increment(qty, step_decimal, ROUND_FLOOR)
                     if qty < min_qty or qty * opening < min_order_value:
+                        continue
+                    if ai_gate is not None and not ai_gate(candidate, candidate_evidence[candidate.key]):
+                        actions.writerow(("ai_rejected", candidate.key, 0, stamp, "research_ai_veto"))
                         continue
                     target = _round_increment(opening + price.target_rr * risk, tick_decimal, ROUND_CEILING)
                     order_id += 1

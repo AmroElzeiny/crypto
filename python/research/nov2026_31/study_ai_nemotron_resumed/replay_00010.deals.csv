@@ -1,0 +1,3 @@
+time,symbol,position,order,entry,type,quantity,price,profit,commission,swap,fee
+1794959100,CRVUSDT,1,1,DEAL_ENTRY_IN,DEAL_TYPE_BUY,5484.8,0.2096,0,0,0,0
+1795015380,CRVUSDT,1,1,DEAL_ENTRY_OUT,DEAL_TYPE_SELL,5484.8,0.2011,-46.620800000000045,0,0,0
