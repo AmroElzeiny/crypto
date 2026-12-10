@@ -1,0 +1,3 @@
+time,symbol,position,order,entry,type,quantity,price,profit,commission,swap,fee
+1789645500,JUPUSDT,1,1,DEAL_ENTRY_IN,DEAL_TYPE_BUY,4783.1,0.2227,0,0,0,0
+1789685520,JUPUSDT,1,1,DEAL_ENTRY_OUT,DEAL_TYPE_SELL,4783.1,0.2374,70.31156999999996,0,0,0
