@@ -8,5 +8,9 @@
 __pycache__/
 *.py[cod]
 
+# Downloaded market candles and executed-volume snapshots stay local.
+python/research/**/history/*.history.csv
+python/research/**/history/*.volume.bin
+
 # Generated local MetaTrader validation terminals and their logs.
 .codex_validation/
