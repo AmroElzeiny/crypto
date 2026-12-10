@@ -969,17 +969,24 @@ public:
 
          bool want_long = sweep_below;
          int disp_idx = -1;
+         int reaction_first = -1;
+         int reaction_last = -1;
+         bool reaction_finished = false;
          int min_disp_idx = MathMax(1, sweep_idx - InpDispSearchBars);
          bool saw_directional_move = false;
          double best_disp_quality = 0.0;
          for(int i=sweep_idx-1; i>=min_disp_idx; i--){
             bool dir_ok = (want_long ? (rates[i].close > rates[i].open) : (rates[i].close < rates[i].open));
             if(dir_ok){
+               if(!reaction_finished){
+                  if(reaction_first < 0) reaction_first = i;
+                  reaction_last = i;
+               }
                saw_directional_move = true;
                double bf = 0.0, ra = 0.0, vr = 0.0, ss = 0.0, fs = 0.0;
                double q = _DisplacementQuality(rates, got, i, want_long, atr, bf, ra, vr, ss, fs);
                best_disp_quality = MathMax(best_disp_quality, q);
-            }
+            } else if(reaction_first >= 0) reaction_finished = true;
             if(_MatchesDisplacement(rates, got, i, want_long, atr)){
                disp_idx = i;
                break;
@@ -1044,6 +1051,11 @@ public:
          cand.t_disp = (disp_idx >= 0 ? rates[disp_idx].time : 0);
          cand.t_bos = (cand.has_bos ? rates[bos_idx].time : 0);
          cand.t_follow = (cand.has_follow_through ? rates[disp_idx - 1].time : 0);
+         cand.t_accumulation_start = rates[sweep_idx + InpDRLookbackBars].time;
+         cand.t_accumulation_end = rates[sweep_idx + 1].time;
+         cand.t_reaction_start = (reaction_first >= 0 ? rates[reaction_first].time : 0);
+         cand.t_reaction_end = (reaction_last >= 0 ? rates[reaction_last].time : 0);
+         cand.stage_volume_timeframe_seconds = (tf == PERIOD_MN1 ? -1 : PeriodSeconds(tf));
          cand.dr_high = drh;
          cand.dr_low = drl;
          cand.dr_mid = (drh + drl) / 2.0;

@@ -1,38 +1,15 @@
-# Bybit spot scan path — runtime authority contract (2026-09-13)
+﻿# Bybit PO3 volume and replay authority
 
-## Active path established from code and live evidence
+## Source-backed ownership
 
-- **Strategy/decision owner:** `PO3_AIGate_ScannerEA` (deployed as
-  `MQL5\Experts\CRYPTO_PO3_Codex`) in the FxPro terminal
-  `0148BD5691B65B0F2157627A4231F3DE`, with `InpExecutionVenue=BYBIT`
-  (`[execution_venue] venue=BYBIT bybit_category=spot mt5_broker_orders_enabled=false`).
-  AI approval via `python/ai_gate.py` over the `PO3_AI_BUS` file bus.
-- **Market-data owner:** `python -m bybit_spot.service` (`MarketDataBridge`, Bybit REST
-  history + public WebSocket kline.1 / tickers / orderbook.1). It publishes
-  `PO3_AI_BUS\bybit\active_universe.json`, `bybit\market\<SYM>.live.json`,
-  `<SYM>.history.csv` and `PO3_AI_BUS\config\execution_venue.json`.
-- **Market-data consumer:** `CRYPTO_PO3_Codex Include/BybitBridge.mqh` — reads the
-  manifest, imports history/live into custom symbols `BYBIT_<SYM>`, and
-  `LoadScanSnapshot` admits a symbol only when `active_universe`, `allow_new_entries`
-  and `EntryReady` (history_ready, feed_healthy, `_ApplyLive` ok, derived bars
-  M1>=5000, M15>=800, H1>=800, H4>=180, D1>=60, W1>=2) all hold.
-- **Execution owner:** Python `BybitSpotExecutionAdapter` via execution-request
-  artifacts; MQL never sends quantity. Not touched by this mission.
-- **Risk/sizing owner:** Python, from the Bybit wallet. Not touched.
-- **Durable state owner:** `BybitStateStore` at
-  `PO3_AI_BUS\bybit\state\bybit_spot.sqlite3` (WAL). Read-only for this mission.
-- **MT5 status:** strategy host and chart runtime only; MT5 broker orders disabled.
-- **Bybit status:** active, Demo environment; public market data read-only.
+The operator directed historical verification to Python against public Bybit data. The MetaTrader tester pilot was terminated. The existing MetaTrader-hosted scanner remains identifiable in source as the producer of strategy events for the separate Bybit Spot Demo execution adapter. Historical replay makes no signed requests and uses the existing Python PO3/FVG price-sequence primitives. It does not establish full parity with the live scanner's selection, AI or execution rules.
 
-## Boundary under repair
+- The executable strategy and plan decision owner is CRYPTO_PO3_Codex Experts/PO3_AIGate_ScannerEA.mq5, the CTradeEngine/PO3/FVG includes, with Python ai_gate.py for bounded provider judgment. OnInit, OnTimer and OnTick operate the scanner.
+- In the BYBIT venue, python -m bybit_spot.service owns Bybit Spot market data (REST and kline.1 WebSocket), universe/readiness, authenticated execution and venue account/risk/sizing. BybitBridge.mqh imports market data into BYBIT_* MT5 custom symbols and builds the file-bus execution request. MT5 hosts the strategy for this route, while broker submission is disabled. The alternate MT5 broker venue and TESTER_AI_* paths remain genuine conditional paths. This is not a Python-native PO3 runtime.
+- BybitStateStore SQLite is the durable exchange owner. MQL StateStore owns the plan/watchlist artifacts. Preserve durable versioning/compatibility, execution/risk semantics and venue separation. Repo source authority is established; no fresh deployment/restart or private account inspection is authorized.
+- Existing venue-relative Python metrics are in bybit_spot/volume.py and service.py; existing entry relative volume occurs in TradeEngine.mqh and uses qty-step-scaled tick_volume. Python market_data.py parses executed Decimal volume but exports a quantized custom-symbol tick field; BybitBridge.mqh casts real_volume to long/floors it in history and live. MqlRates volume fields cannot carry the raw fractional volume. Carry original numeric volume separately with explicit provenance (or an equivalent demonstrably lossless channel); never derive it back from MqlRates, prices, quote turnover or tick counts.
+- PO3.mqh determines sweep/accumulation/displacement/structural follow-through with context timestamps; TradeEngine.mqh controls candidate assembly, mitigation/entry, pre-AI rejection and scoring; AIGateBridge.mqh serializes evidence; Python evidence_catalog.py and ai_gate.py control provider-facing evidence/identity. Keep price structure and legacy disabled behavior.
+- Historical importer/research uses public Bybit GET only and isolated output. Authoritative comparative claims require the same evaluated stage windows/rules and existing PO3 tester logic; TESTER_AI_RECORD_ONLY -> complete structured cohort -> identity-bound TESTER_AI_CACHE_ONLY for AI-assisted results. Rule-only tests should be explicitly labeled. Do not equate replay validator or an approximate simulator to the production EA. No real or Demo order mutation and no live processes/deployed EA changes.
+- Spot is the existing executable strategy category and quote/base balance model. Public historical data may support spot/linear/inverse independently when provenance and units are known, but never imply execution or performance support where strategy/tester parity is absent. Theme category (meme, etc.) is separate from venue product category. Public candle volume is base for spot and linear; quote for inverse, never merge streams.
+- Public sources: https://bybit-exchange.github.io/docs/v5/market/kline and https://bybit-exchange.github.io/docs/v5/websocket/public/kline. Preserve existing tick/quantity, protection, balance and cost behavior. No Testnet substitute.
 
-Python -> file bus -> MQL JSON contract (manifest field identity, per-clock freshness)
-and Python's own kline ordering/health rules. Serialization stays `sort_keys=True`;
-the consumer must read top-level fields by top-level identity.
-
-## Semantics that must not drift
-
-Risk, sizing, stop/target meaning, order lifecycle, orphan gate, the 180000-bar history
-requirement, the derived-bar minimums, ticker/quote freshness bounds, the 120 s live-bar
-boundary check. The only intended semantic change is the kline clock bound (R3), which
-aligns with Bybit's documented 1-60 s kline push cadence.

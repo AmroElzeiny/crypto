@@ -16,6 +16,7 @@
 #include "PenaltyWatcher.mqh"
 #include "JsonLite.mqh"
 #include "BybitBridge.mqh"
+#include "PO3Volume.mqh"
 
 // The broker boundary is the only thing a harness build replaces. Every stage
 // above it -- response parsing, identity validation, candidate binding, target
@@ -3343,6 +3344,7 @@ private:
 
    bool _ObjectiveHardPreTradeGate(TradePlan &p, const string stage, string &reason) {
       reason = "";
+      if(!_EvaluatePO3StageVolume(p, stage, reason)) return false;
       string taxonomy_reason = "";
       if(!_ResolveSetupTaxonomy(p, taxonomy_reason)){
          reason = "unknown_setup_taxonomy";
@@ -4128,6 +4130,7 @@ private:
       canonical += p.target_source + "|" + p.target_model + "|" + p.obstacle_kind + "|";
       canonical += p.obstacle_tf + "|" + _CanonicalPrice(p.symbol, p.obstacle_price) + "|";
       canonical += m_ai.DecisionHash() + "|" + ENGINE_INPUT_SCHEMA + "|" + AI_DECISION_SCHEMA_VERSION;
+      if(p.stage_volume_evidence_json != "") canonical += "|" + _IntegrityHash(p.stage_volume_evidence_json);
       return _IntegrityHash(canonical);
    }
 
@@ -5480,6 +5483,67 @@ private:
    //--- base volume quantized by qty_step, at full resolution; real_volume is
    //--- floor(base volume) and is zero for any coin trading under one unit per
    //--- bar, so reading real_volume here would report "no volume" for BTC.
+   bool _EvaluatePO3StageVolume(TradePlan &p, const string step, string &reason) {
+      if(!PO3StageVolumeEnabled() || InpExecutionVenue != PO3_EXECUTION_BYBIT) return true;
+      if(step == "pre_ai_hard_gate" && p.stage_volume_evidence_json != "") return true;
+      datetime decision = TimeGMT();
+      string source_reason = "", symbol = p.symbol;
+      CPO3VolumeFile history, tail;
+      string bridge_reason = "";
+      if(!m_bybit.EntryReady(p.symbol, bridge_reason) || !m_bybit.Mapping(p.symbol, symbol, bridge_reason)){
+         source_reason = "BYBIT_FEED_UNAVAILABLE:" + bridge_reason;
+      } else {
+         string path = InpBusRoot + "\\bybit\\market\\" + symbol;
+         if(history.Open(path + ".volume.bin", 1, source_reason)){
+            string tail_reason = "";
+            if(!tail.Open(path + ".volume-tail.bin", 1, tail_reason) &&
+               tail_reason != "MISSING_VOLUME_SOURCE") source_reason = tail_reason;
+            datetime latest = (history.End() > tail.End() ? history.End() : tail.End());
+            if(decision-latest > MathMax(60, InpBybitKlineMaxAgeSec))
+               source_reason = "STALE_EXECUTED_VOLUME_SOURCE";
+         }
+      }
+      int htf = p.po3.stage_volume_timeframe_seconds;
+      int ltf = (p.ltf == PERIOD_MN1 ? -1 : PeriodSeconds(p.ltf));
+      int ctf = (p.confirm_tf == PERIOD_MN1 ? -1 : PeriodSeconds(p.confirm_tf));
+      PO3VolumeWindow windows[PO3_VOLUME_STAGE_COUNT];
+      windows[0].first = p.po3.t_accumulation_start;
+      windows[0].last = p.po3.t_accumulation_end;
+      windows[0].seconds = htf;
+      windows[1].first = (p.po3.has_sweep && !p.po3.sweep_running ? p.po3.t_sweep : 0);
+      windows[1].last = windows[1].first;
+      windows[1].seconds = htf;
+      windows[2].first = p.po3.t_reaction_start;
+      windows[2].last = p.po3.t_reaction_end;
+      windows[2].seconds = htf;
+      windows[3].first = (p.po3.has_displacement ? p.po3.t_disp : 0);
+      windows[3].last = (p.po3.t_follow > p.po3.t_disp ? p.po3.t_follow : p.po3.t_disp);
+      windows[3].seconds = htf;
+      windows[4].first = (p.fvg.t_first_closed_touch > 0 ? (datetime)(p.fvg.t_form + ltf) : 0);
+      windows[4].last = p.fvg.t_first_closed_touch;
+      windows[4].seconds = ltf;
+      windows[5].first = 0;
+      windows[5].seconds = ctf;
+      if(InpPO3EntryVolumeMode != PO3_VOLUME_DISABLED && _CandleConfirmOk(p.symbol, p, true)){
+         datetime close_bar = _LastClosedBarTime(p.symbol, p.confirm_tf);
+         if(close_bar >= p.fvg.t_form + ltf && p.fvg.t_form > 0) windows[5].first = close_bar;
+      }
+      windows[5].last = windows[5].first;
+
+      string rejection = "";
+      p.stage_volume_evidence_json = PO3EvaluateVolumeStages(history, tail, windows, decision,
+         source_reason, symbol, 1, p.stage_volume_score, rejection);
+      if(rejection != "" || InpVerboseJournal){
+         Print("[PO3_STAGE_VOLUME] {", JsonKVStr("phase", step), ",", JsonKVStr("symbol", p.symbol),
+               ",\"setup_timestamp\":", IntegerToString((long)p.fvg.t_form),
+               ",\"volume\":", p.stage_volume_evidence_json, "}");
+      }
+      if(rejection == "") return true;
+      reason = rejection;
+      _LogSetupReject(p.symbol, step, reason, "source=bybit_executed_volume");
+      return false;
+   }
+
    void _ComputeBybitVolumeFeatures(TradePlan &p) {
       p.bybit_volume_state = "";
       p.bybit_relative_volume = 0.0;
@@ -13231,7 +13295,7 @@ private:
       score += p.fvg.retest_score * 0.6;
       if(StringFind(p.obstacle_kind, "htf_opposing_imbalance") >= 0) score -= 4.0;
       else if(StringLen(p.obstacle_kind) > 0) score -= 1.5;
-      return score;
+      return score + p.stage_volume_score;
    }
 
    bool _TryBuildCandidateFromBranch(const TradePlan &base, const FVGZone &zone, const string branch,
@@ -13323,6 +13387,7 @@ private:
 
       _LoadActivePolicyIfNeeded();
       _PopulateDerivedPlanFields(out_plan);
+      if(!_EvaluatePO3StageVolume(out_plan, "candidate_generation", reason)) return false;
       out_plan.setup_score = _SetupScore(out_plan);
       string subtype_reason = "";
       if(!_ApplySubtypeEvidence(out_plan, subtype_reason)){
@@ -17085,8 +17150,8 @@ bool _PlaceMarket(const TradePlan &p, const bool ignore_symbol_pending=false, co
       return true;
    }
 
-   bool _CandleConfirmOk(const string symbol, const TradePlan &p) {
-      if(!InpWaitCandleConfirm) return true;
+   bool _CandleConfirmOk(const string symbol, const TradePlan &p, const bool force_closed_confirmation=false) {
+      if(!InpWaitCandleConfirm && !force_closed_confirmation) return true;
       MqlRates r[];
       ArraySetAsSeries(r, true);
       int got = CopyRates(symbol, p.confirm_tf, 0, 3, r);
@@ -18242,6 +18307,7 @@ public:
       ctx.has_bos = false;
       ctx.t_sweep = 0;
       ctx.t_disp = rates[best_idx].time;
+      ctx.stage_volume_timeframe_seconds = PeriodSeconds(PO3EffectiveEntryTF());
       ctx.sweep_side = "none_continuation";
       ctx.structure_type = "micro_continuation";
       ctx.htf_structure_type = "micro_synthetic";
@@ -18307,6 +18373,9 @@ public:
       ctx.has_bos = false;
       ctx.t_sweep = rates[reclaim_idx].time;
       ctx.t_disp = rates[reclaim_idx].time;
+      ctx.t_reaction_start = ctx.t_disp;
+      ctx.t_reaction_end = ctx.t_disp;
+      ctx.stage_volume_timeframe_seconds = PeriodSeconds(PO3EffectiveEntryTF());
       ctx.sweep_side = (is_buy ? "failed_breakout_below_range_reclaim" : "failed_breakout_above_range_reclaim");
       ctx.structure_type = "micro_failed_breakout_reclaim";
       ctx.htf_structure_type = "micro_synthetic";

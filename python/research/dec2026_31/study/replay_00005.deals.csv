@@ -1,0 +1,3 @@
+time,symbol,position,order,entry,type,quantity,price,profit,commission,swap,fee
+1796802300,AXSUSDT,1,1,DEAL_ENTRY_IN,DEAL_TYPE_BUY,4876.64,0.522,0,0,0,0
+1796808420,AXSUSDT,1,1,DEAL_ENTRY_OUT,DEAL_TYPE_SELL,4876.64,0.5133,-42.4267680000002,0,0,0

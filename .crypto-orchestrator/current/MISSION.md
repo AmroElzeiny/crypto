@@ -1,78 +1,26 @@
-# Mission: validated kline cache is rejected on every service start
+﻿# Mission: deterministic Bybit PO3 stage volume, historical replay and PDF
 
-## Symptom (front-end evidence, 2026-09-13 — do not rediscover)
+Operator asks to make DeepSeek V4.1 Flash Free primary and OpenCode Go the main resource, then ship production stage RVOL, historical coin/theme backtests and performance PDFs. Risk: Deep for cross-language live/test/AI determinism and execution isolation. Front-end Codex, Offline. Public unsigned GET for history and category metadata permitted. No publishing, authenticated exchange mutation, running/restarting live services, modifying active secret files, deploying to a live terminal, or touching live buses. Preserve dirty python/bybit_spot_env.example edits, including existing history/performance settings. Never include secret values in evidence. Read migration contract, existing tests and repo docs before editing. Working areas PO3 MQL includes/entrypoint, Bybit package, existing Python AI provider/evidence and backtest paths, focused tests and docs, workspace model config if needed. No speculative execution changes.
 
-`python -m bybit_spot.service` starts, then for EVERY active symbol logs
-`kline_cache_invalid symbol=<SYM> reason=cache_overlap_mismatch cached_bars=180000 action=full_fetch`
-(20 of 20 at the 00:59 start, 3 of 3 so far at the 04:42 start) and re-downloads
-180000 M1 bars per symbol (`history_bootstrap_complete ... origin=rest_full rest_pages=180
-elapsed_ms=213186`). With 29 symbols at concurrency 4 this keeps `history_ready=false` for
-~25 minutes after every restart and produces storms of
-`[kline_page_retry] ... BybitDeadlineExceeded` / `[execution_failure] ... TRANSPORT_TIMEOUT`.
-The EA cannot scan a symbol until its history is ready.
+Current operator instruction: Codex implements directly. The user enabled Direct mode and subsequently specified Python/Bybit testing, with no MetaTrader tester. The first delegated attempt stopped at expired Go authentication before changing product files. The Free model responded successfully. The original scope below is retained for traceability. Native tester and delegation steps below are superseded. Spot orders remain with the existing Bybit Demo adapter. Historical replay uses public Bybit data and no private account requests.
 
-The cache is `PO3_AI_BUS\bybit\market\<SYM>.history.csv`
-(`C:\Users\amroe\AppData\Roaming\MetaQuotes\Terminal\Common\Files\PO3_AI_BUS\bybit\market\`).
-Sample rows (AAVEUSDT, written 02:26:01 local):
-```
-1778455560,102.11,102.2,102.11,102.18,2071025,207.1025,21151.959949
-1789255500,125.4,125.49,125.4,125.49,66984,6.6984,840.514306
-```
-The check that fires is `python/bybit_spot/market_data.py::fetch_m1_delta`
-(lines ~181-245): `cached_by_start.get(start) != bar` over the REST overlap, or a traded
-cached minute missing from REST. A cache that always fails this check is never used, so
-the delta path is dead code in production.
+## WP1 — M1 Model and resource
+- M1: Catalog shows exact Free model opencode/deepseek-v4.1-flash-free under OpenCode Console, while Go separately exposes opencode-go/deepseek-v4.1-flash over Go chat/completions. Official docs https://opencode.ai/docs/console/models/ and https://dev.opencode.ai/docs/go/. Set project primary model to exact Free where supported, Go default delegated coding resource and explicitly configured Go route as applicable. Existing AI Gate supports OPENCODE_API with Responses/Messages/routed legs; use compatible chat protocol if extending product routing, preserve structured output/identity, explicit fallback semantics and existing callers. No implicit paid substitution for requested Free default. Distinguish project/user-facing default and AI gate runtime configuration from coding delegation. Document exact effective path, prove a safe non-processing smoke if supported and report provider auth/quota/availability, no live reload. Do not alter credentials. Deep Go supervisor and normal Go review workers are already repository's main engineering resource.
 
-## Requirements
+## WP2 — V1/V2/V3/V4 shared canonical strategy validation
+- V1: Use Bybit actual unquantized executed volume, preserve float precision end to end, per symbol/product/timeframe/unit, completed bars strictly before decision and historical baseline before event start. Default rolling 48 and 30 valid same-duration historical observations, support SMA/EMA/median/trimmed mean, optimize 20/30/48/72/96/144/200. Clarify 20 vs minimum 30 with explicit experimental min-observation override or visible invalid combination; default reject insufficient history. Compute matched-duration historical sums for multi-candle events, no overlapping current event.
+- V2: Use existing price-stage events only, align accumulation/confirmed sweep/reaction/displacement/retracement/entry confirmation, certify exact stage timestamps and separate sweep vs reaction vs displacement through entire lifecycle, no replacement of PO3 logic. Initial thresholds max 1.0, min 1.2, min 1.3, min 1.5, max 1.0, min 1.2 in that order. Use full confirmed price-selected window where reaction/displacement spans bars; unavailable stages cannot silently pass hard enforcement.
+- V3: Independent DISABLED, OBSERVATION_ONLY, SOFT_FILTER reward/penalty, HARD_FILTER. Preserve legacy all-disabled behavior and provide explicit experimental strict configuration for sweep/reaction/displacement (others independently configurable). Hard failures terminate before any gate request and cannot be overridden, including cache/replay. Feed bounded soft score once per correlated underlying event; no legacy absolute/quantized metric silently used as stage substitute. Use canonical shared code for live/test (prefer strategy-side same MQL module and exact raw market-data channel for both; do not introduce a second divergent engine).
+- V4: Percentile, acceleration, anomaly where mathematically available, normalized reaction/sweep and retracement/displacement, optional percentile filters (required for research variant), optional time-of-week adjustment only if practical. No raw cross-symbol or bullish-from-volume inference. Explicit missing source/stale/zero or invalid baseline/short history/new listing/incomplete/duplicates/gaps/spikes/unit mismatch with structured reasons and mandatory fail-closed. Test boundary clock, ordering, reconnect/reloads and absent data. Keep reported precision sufficient to reproduce decisions.
 
-- **R1 — root cause, with proof.** Determine exactly which field(s)/minute(s) differ
-  between the cached `Kline` (as loaded from the CSV by the cache loader) and the REST
-  `Kline` (`parse_rest_kline`) in the overlap. Suggested method: load the deployed
-  `AAVEUSDT.history.csv` READ-ONLY (copy it to a temp dir first), fetch the matching
-  overlap from Bybit PUBLIC `GET https://api.bybit.com/v5/market/kline?category=spot&symbol=AAVEUSDT&interval=1&limit=1000`
-  (unauthenticated, read-only; Offline mode permits public market data), parse both
-  through the production functions and diff them field by field. Candidates to test,
-  not assume: `confirmed` flag, volume/turnover scaling or precision in the CSV writer
-  vs reader, the forming-minute handling (only the newest cached bar is dropped — a
-  bar written by the live WebSocket path before its minute closed may sit deeper in the
-  tail), Bybit revising the last minutes, timestamp units. Record the exact diff in the
-  evidence file.
-- **R2 — fix the root cause, not the check.** The overlap must still prove identity:
-  a genuinely different cached bar must still raise `HistoryCacheInvalid` and force a
-  full fetch. Do not loosen equality to "close enough" unless the evidence proves a
-  lossless representation difference (then compare the canonical representation), and
-  do not skip the overlap. If unconfirmed/forming bars can reach the cache, fix where
-  they are written or trimmed, not by ignoring mismatches.
-- **R3 — regression tests** in `python/tests/` reproducing the production mismatch shape
-  from R1 (fails before the fix, passes after), plus: a real content mismatch still
-  invalidates; a cache written by the production writer and re-read by the production
-  reader round-trips equal to the REST-parsed bars. Falsify against the pre-fix code.
-  Run the FULL suite from `python/` (`.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider`);
-  baseline is 1511 passed / 12 skipped / 0 failed.
-- **R4 — no semantic drift.** 180000-bar requirement, contiguity normalization, history
-  CSV schema consumed by the EA (`BybitBridge.mqh` imports these CSVs — if the CSV
-  format must change, STOP and escalate; MQL is out of scope this run), kline ordering
-  and health rules from the previous run all unchanged.
+## WP3 — A1 deterministic AI and logs
+- A1: Include per-stage raw event volume, historical baseline/RVOL/threshold/percentile/mode/result/reason/unit/sample count/data quality and soft score impact with normalized ratios in existing AI evidence flow where eligible. Synchronize Python provider evidence whitelist and MQL payload/canonical decision identity, cache/cohort behavior and persist/revalidate where required. AI receives code-owned values, reasons for penalty and normalized comparison guidance. Hard rejection evidence stays in structured deterministic logs and cannot reach AI as eligible. Preserve legacy requests/cache when disabled where justified, otherwise audit explicit compatibility. Add focused contract and pre-AI veto tests.
 
-## Work packages
+## WP4 — B1/B2/B3 historical import and offline report
+- B1: Provide usable CLI/config entry point for one/list of symbols or thematic category (meme example), venue product, timeframe/date UTC range, warmup and parameters. Resolve thematic symbols against Bybit instrument identities; disclose taxonomy source/dated membership, coverage, unsupported/missing/delisted assets and survivorship limitations. Use public unsigned paginated Bybit data with bounded retry/rate and reversible isolated outputs. Exclude open/future/duplicates and handle incomplete histories explicitly. Allow replay of imports without network. Preserve exact original volume. Verify at least one actual public-data retrieval when host access permits. Do not turn the example into a claim of full meme universe when coverage cannot be established.
+- B2: Real strategy tester path reusing stage logic; no double implementation of PO3 presented as full fidelity. Separate any rule-only run from authoritative AI replay. Support eight configurations (legacy, sweep-only, reaction-only, displacement-only, combined hard, combined soft, percentile adaptive, low-volume-sweep/strong-displacement) and independent optimization of all configured thresholds, lookback, method, stage modes, rewards/penalties. Isolation from any live state/order handlers. Reproducible deterministic inputs, cost model fees/slippage, conservative bar ambiguity and comparable opportunities. Out-of-sample and walk-forward separation, parameter stability and robustness, no future information or data leakage.
+- B3: Full PDF (ReportLab preferred, machine-readable results alongside if useful) with net fees/slippage, PF, expectancy, max drawdown, Sharpe/Sortino with methodology, frequency, filtered opportunities, false rejection estimated via paired comparable baseline outcomes (explicit denominator/undefined cases), cross-coins/regimes, walk-forward and OOS. Data/methodology/cost/config metadata and actual evidence; if comparison cannot run, show evidence and scope without invented returns. Produce sample real-data run if possible with stated dates/config, render and inspect sample pages (Poppler or PyMuPDF) and do PDF text checks. Repo-generated reports under output/pdf where appropriate.
 
-1. **WP1 reproduce (R1)** — worker produces the field-level diff with evidence.
-2. **WP2 fix + tests (R2, R3)**.
-3. **WP3 review (R2, R4)** — one logic reviewer: identity proof preserved, no CSV
-   contract change, test integrity.
+## WP5 — T1 implementation evidence and independent review
+- T1: Add unit and integration tests and updated configuration/operation docs, detailed change report, actual commands/results, MQL compile where available without writing active install or replacing deployed builds, existing contract/target test suites, test integrity and independent reviewer(s). Require explicit acceptance/evidence per stable ID M1,V1,V2,V3,V4,A1,B1,B2,B3,T1 in both supervisor reports. Validate all eight configurations including disabled parity, hard gate cannot be overridden, quantity precision, lookahead and same-duration windows. Preserve unrelated dirty file edits, avoid reusing stale architect instruction (Part 2 was a prior run), do not manufacture test artifacts to pass. If any requirement cannot be completed, document exact blocker and scoped escalation with no unsupported implementation/performance claims.
 
-## Constraints
-
-- ExchangeMode Offline. Only unauthenticated public GET market-data requests; no
-  authenticated call, no demo mutation, no secrets read or printed.
-- Do NOT start/stop/restart `bybit_spot.service`, `ai_gate.py`, the MT5 terminal or the
-  Strategy Tester; do not edit, copy or compile any MQL file (a user backtest is running).
-- Never write to anything under `PO3_AI_BUS` (history CSVs, state DB, manifests); work on
-  temp copies only. Never run `bybit_spot.orphans` write commands.
-- Working tree is heavily dirty with unrelated changes; touch only files this mission
-  needs; never revert others.
-- Supervisor report must satisfy `.crypto-orchestrator/policy/supervisor-report.schema.json`
-  (the previous run's report failed validation for missing `diff_audit`, `reviews`,
-  `budget`, `live_action_audit` (must be empty for Offline), `uncertainties`, and a
-  non-empty `requirements` array with valid statuses). Validate it with
-  `tools/crypto-orchestrator/validate-report.py` before finishing.

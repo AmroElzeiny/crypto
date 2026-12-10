@@ -1,5 +1,9 @@
 # Bybit Spot authority service
 
+See [Bybit PO3 volume and historical replay](../docs/bybit_po3_volume_research.md)
+for the executed-volume stage settings, public candle import, offline Python
+backtesting and performance PDFs.
+
 This package implements the Part 1 boundary without porting PO3, FVG, setup,
 indicator, or AI strategy logic out of MT5.
 

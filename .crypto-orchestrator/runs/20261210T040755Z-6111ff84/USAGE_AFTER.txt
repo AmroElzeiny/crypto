@@ -1,0 +1,111 @@
+﻿┌────────────────────────────────────────────────────────┐
+│                       OVERVIEW                         │
+├────────────────────────────────────────────────────────┤
+│Sessions                                             34 │
+│Messages                                          1,105 │
+│Days                                                 91 │
+└────────────────────────────────────────────────────────┘
+
+┌────────────────────────────────────────────────────────┐
+│                    COST & TOKENS                       │
+├────────────────────────────────────────────────────────┤
+│Total Cost                                        $8.77 │
+│Avg Cost/Day                                      $0.10 │
+│Avg Tokens/Session                                 3.6M │
+│Median Tokens/Session                              1.4M │
+│Input                                              3.7M │
+│Output                                           613.1K │
+│Cache Read                                       116.3M │
+│Cache Write                                      767.6K │
+└────────────────────────────────────────────────────────┘
+
+┌────────────────────────────────────────────────────────┐
+│                      MODEL USAGE                       │
+├────────────────────────────────────────────────────────┤
+│ opencode-go/qwen3.8-flash                              │
+│  Messages                                          298 │
+│  Input Tokens                                     1.8K │
+│  Output Tokens                                  251.6K │
+│  Cache Read                                      28.3M │
+│  Cache Write                                    767.6K │
+│  Cost                                          $0.7242 │
+├────────────────────────────────────────────────────────┤
+│ opencode-go/minimax-m3                                 │
+│  Messages                                          273 │
+│  Input Tokens                                   578.8K │
+│  Output Tokens                                  137.0K │
+│  Cache Read                                      25.7M │
+│  Cache Write                                         0 │
+│  Cost                                          $2.0675 │
+├────────────────────────────────────────────────────────┤
+│ opencode-go/glm-5.3-flash                              │
+│  Messages                                          174 │
+│  Input Tokens                                     1.7M │
+│  Output Tokens                                  106.8K │
+│  Cache Read                                      17.6M │
+│  Cache Write                                         0 │
+│  Cost                                          $0.8364 │
+├────────────────────────────────────────────────────────┤
+│ opencode-go/deepseek-v4.1-flash                        │
+│  Messages                                          155 │
+│  Input Tokens                                   481.0K │
+│  Output Tokens                                  214.3K │
+│  Cache Read                                      24.0M │
+│  Cache Write                                         0 │
+│  Cost                                          $0.2727 │
+├────────────────────────────────────────────────────────┤
+│ opencode-go/kimi-k2.7-code                             │
+│  Messages                                           71 │
+│  Input Tokens                                   392.2K │
+│  Output Tokens                                   34.2K │
+│  Cache Read                                       8.3M │
+│  Cache Write                                         0 │
+│  Cost                                          $2.0909 │
+├────────────────────────────────────────────────────────┤
+│ opencode-go/glm-5.3                                    │
+│  Messages                                           49 │
+│  Input Tokens                                   158.9K │
+│  Output Tokens                                   57.1K │
+│  Cache Read                                       7.0M │
+│  Cache Write                                         0 │
+│  Cost                                          $2.3037 │
+├────────────────────────────────────────────────────────┤
+│ opencode-go/deepseek-v4-flash                          │
+│  Messages                                           38 │
+│  Input Tokens                                   309.0K │
+│  Output Tokens                                   38.9K │
+│  Cache Read                                       4.6M │
+│  Cache Write                                         0 │
+│  Cost                                          $0.0836 │
+├────────────────────────────────────────────────────────┤
+│ opencode-go/qwen3.8-max                                │
+│  Messages                                           12 │
+│  Input Tokens                                   101.3K │
+│  Output Tokens                                    2.2K │
+│  Cache Read                                     716.8K │
+│  Cache Write                                         0 │
+│  Cost                                          $0.3951 │
+├────────────────────────────────────────────────────────┤
+│ opencode-go/kimi-k3                                    │
+│  Messages                                            1 │
+│  Input Tokens                                        0 │
+│  Output Tokens                                       0 │
+│  Cache Read                                          0 │
+│  Cache Write                                         0 │
+│  Cost                                          $0.0000 │
+├────────────────────────────────────────────────────────┤
+[1A└────────────────────────────────────────────────────────┘
+
+┌────────────────────────────────────────────────────────┐
+│                      TOOL USAGE                        │
+├────────────────────────────────────────────────────────┤
+│ bash               ████████████████████ 565 (37.3%)    │
+│ read               ███████████████████  541 (35.7%)    │
+│ edit               ████                 141 ( 9.3%)    │
+│ grep               ████                 132 ( 8.7%)    │
+│ write              █                     55 ( 3.6%)    │
+│ glob               █                     51 ( 3.4%)    │
+│ task               █                     16 ( 1.1%)    │
+│ todowrite          █                     14 ( 0.9%)    │
+└────────────────────────────────────────────────────────┘
+

@@ -235,6 +235,45 @@ input double InpBybitMinEntryRelativeVolume = 0.0;
 // 0 disables it.  The 24h turnover floor stays Python-side (it decides the
 // universe); this decides one candidate.
 input double InpBybitMinManifestRelativeVolume = 0.0;
+
+enum ENUM_PO3_VOLUME_MODE {
+   PO3_VOLUME_DISABLED = 0,
+   PO3_VOLUME_OBSERVATION_ONLY = 1,
+   PO3_VOLUME_SOFT_FILTER = 2,
+   PO3_VOLUME_HARD_FILTER = 3
+};
+enum ENUM_PO3_VOLUME_BASELINE {
+   PO3_VOLUME_SMA = 0,
+   PO3_VOLUME_EMA = 1,
+   PO3_VOLUME_MEDIAN = 2,
+   PO3_VOLUME_TRIMMED_MEAN = 3
+};
+input group "PO3 executed volume"
+input ENUM_PO3_VOLUME_BASELINE InpPO3VolumeBaseline = PO3_VOLUME_SMA;
+input int InpPO3VolumeLookback = 48;
+input int InpPO3VolumeMinSamples = 30;
+input double InpPO3VolumeTrimFraction = 0.10;
+input ENUM_PO3_VOLUME_MODE InpPO3AccumulationVolumeMode = PO3_VOLUME_DISABLED;
+input ENUM_PO3_VOLUME_MODE InpPO3SweepVolumeMode = PO3_VOLUME_DISABLED;
+input ENUM_PO3_VOLUME_MODE InpPO3ReactionVolumeMode = PO3_VOLUME_DISABLED;
+input ENUM_PO3_VOLUME_MODE InpPO3DisplacementVolumeMode = PO3_VOLUME_DISABLED;
+input ENUM_PO3_VOLUME_MODE InpPO3RetracementVolumeMode = PO3_VOLUME_DISABLED;
+input ENUM_PO3_VOLUME_MODE InpPO3EntryVolumeMode = PO3_VOLUME_DISABLED;
+input double InpPO3AccumulationMaxRVOL = 1.0;
+input double InpPO3SweepMinRVOL = 1.2;
+input double InpPO3ReactionMinRVOL = 1.3;
+input double InpPO3DisplacementMinRVOL = 1.5;
+input double InpPO3RetracementMaxRVOL = 1.0;
+input double InpPO3EntryMinRVOL = 1.2;
+input double InpPO3AccumulationMaxPercentile = -1.0;
+input double InpPO3SweepMinPercentile = -1.0;
+input double InpPO3ReactionMinPercentile = -1.0;
+input double InpPO3DisplacementMinPercentile = -1.0;
+input double InpPO3RetracementMaxPercentile = -1.0;
+input double InpPO3EntryMinPercentile = -1.0;
+input double InpPO3VolumeReward = 2.0;
+input double InpPO3VolumePenalty = 2.0;
+input group "Bybit execution and scanner"
 input ENUM_STRATEGY_MODE InpStrategyMode = STRATEGY_HYBRID;
 input string InpStrategyPreset       = "swing_po3";
 input int   InpScanIntervalMinutes   = 15;

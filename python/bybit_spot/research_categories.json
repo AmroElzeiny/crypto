@@ -1,0 +1,35 @@
+{
+  "categories": {
+    "layer1": {
+      "source": "Project research selection of base-layer networks",
+      "as_of": "2026-12-10",
+      "scope": "curated_current_snapshot",
+      "symbols": ["BTC", "ETH", "SOL", "ADA", "AVAX", "SUI"]
+    },
+    "layer2": {
+      "source": "Project research selection of Ethereum scaling networks",
+      "as_of": "2026-12-10",
+      "scope": "curated_current_snapshot",
+      "symbols": ["ARB", "OP", "STRK", "ZK"]
+    },
+    "defi": {
+      "source": "Project research selection of decentralized finance protocols",
+      "as_of": "2026-12-10",
+      "scope": "curated_current_snapshot",
+      "symbols": ["AAVE", "UNI", "CRV", "JUP"]
+    },
+    "gaming": {
+      "source": "Project research selection of gaming and virtual-world projects",
+      "as_of": "2026-12-10",
+      "scope": "curated_current_snapshot",
+      "symbols": ["AXS", "SAND", "GALA", "MANA"]
+    },
+    "meme": {
+      "source": "Curated starter universe from Bybit Learn Memes and Bybit Spot Directory. Replace with a dated complete taxonomy for exhaustive comparisons.",
+      "references": ["https://www.bybit.com/en/learn/memes", "https://www.bybit.com/sitemap/spot/en.html"],
+      "as_of": "2026-12-10",
+      "scope": "curated_current_snapshot",
+      "symbols": ["DOGE", "SHIB", "PEPE", "BONK", "FLOKI", "WIF", "BRETT", "BOME", "MEME", "POPCAT", "MEW", "MOG", "PNUT", "GOAT", "NEIROCTO", "TOSHI", "CHILLGUY", "DOGS", "DEGEN", "BABYDOGE", "PENGU"]
+    }
+  }
+}

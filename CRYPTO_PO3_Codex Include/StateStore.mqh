@@ -83,6 +83,10 @@ private:
       j += JsonKVNum("bybit_cost_per_base", p.bybit_cost_per_base, 10) + ",";
       j += JsonKVNum("bybit_max_total_cost_r", p.bybit_max_total_cost_r, 6) + ",";
       j += JsonKVStr("bybit_volume_state", p.bybit_volume_state) + ",";
+      if(p.stage_volume_evidence_json != ""){
+         j += "\"stage_volume_evidence\":" + p.stage_volume_evidence_json + ",";
+         j += JsonKVNum("stage_volume_score", p.stage_volume_score, 12) + ",";
+      }
       j += JsonKVNum("bybit_relative_volume", p.bybit_relative_volume, 6) + ",";
       j += JsonKVNum("bybit_volume_acceleration", p.bybit_volume_acceleration, 6) + ",";
       j += JsonKVNum("bybit_abnormal_volume_score", p.bybit_abnormal_volume_score, 6) + ",";
@@ -770,6 +774,7 @@ private:
       j += "\"fvg\":{";
       j += JsonKVBool("bullish", p.fvg.bullish) + ",";
       j += JsonKVInt("t_form", (int)p.fvg.t_form) + ",";
+      if(p.fvg.t_first_closed_touch > 0) j += JsonKVInt("t_first_closed_touch", (int)p.fvg.t_first_closed_touch) + ",";
       j += JsonKVNum("lower", p.fvg.lower, 8) + ",";
       j += JsonKVNum("upper", p.fvg.upper, 8) + ",";
       j += JsonKVNum("mid", p.fvg.mid, 8) + ",";
@@ -859,6 +864,13 @@ private:
       j += JsonKVInt("t_disp", (int)p.po3.t_disp) + ",";
       j += JsonKVInt("t_bos", (int)p.po3.t_bos) + ",";
       j += JsonKVInt("t_follow", (int)p.po3.t_follow) + ",";
+      if(p.po3.stage_volume_timeframe_seconds > 0){
+         j += JsonKVInt("stage_volume_timeframe_seconds", p.po3.stage_volume_timeframe_seconds) + ",";
+         j += JsonKVInt("t_accumulation_start", (int)p.po3.t_accumulation_start) + ",";
+         j += JsonKVInt("t_accumulation_end", (int)p.po3.t_accumulation_end) + ",";
+         j += JsonKVInt("t_reaction_start", (int)p.po3.t_reaction_start) + ",";
+         j += JsonKVInt("t_reaction_end", (int)p.po3.t_reaction_end) + ",";
+      }
       j += JsonKVNum("bos_level", p.po3.bos_level, 8) + ",";
       j += JsonKVNum("sweep_strength", p.po3.sweep_strength, 6) + ",";
       j += JsonKVNum("displacement_score", p.po3.displacement_score, 4) + ",";
@@ -1012,6 +1024,8 @@ private:
       p.bybit_cost_per_base = JsonGetNumber(json, "bybit_cost_per_base", 0);
       p.bybit_max_total_cost_r = JsonGetNumber(json, "bybit_max_total_cost_r", 0);
       p.bybit_volume_state = JsonGetString(json, "bybit_volume_state", "");
+      p.stage_volume_evidence_json = JsonGetObject(json, "stage_volume_evidence", "");
+      p.stage_volume_score = JsonGetNumber(json, "stage_volume_score", 0);
       p.bybit_relative_volume = JsonGetNumber(json, "bybit_relative_volume", 0);
       p.bybit_volume_acceleration = JsonGetNumber(json, "bybit_volume_acceleration", 0);
       p.bybit_abnormal_volume_score = JsonGetNumber(json, "bybit_abnormal_volume_score", 0);
@@ -1787,6 +1801,7 @@ private:
       if(StringLen(fvg_json) == 0) fvg_json = json;
       p.fvg.bullish = JsonGetBool(fvg_json, "bullish", p.is_buy);
       p.fvg.t_form = (datetime)(int)JsonGetNumber(fvg_json, "t_form", 0);
+      p.fvg.t_first_closed_touch = (datetime)JsonGetNumber(fvg_json, "t_first_closed_touch", 0);
       p.fvg.lower = JsonGetNumber(fvg_json, "lower", 0);
       p.fvg.upper = JsonGetNumber(fvg_json, "upper", 0);
       p.fvg.mid   = JsonGetNumber(fvg_json, "mid", 0);
@@ -1878,6 +1893,11 @@ private:
       p.po3.t_disp = (datetime)(int)JsonGetNumber(po3_json, "t_disp", 0);
       p.po3.t_bos = (datetime)(int)JsonGetNumber(po3_json, "t_bos", 0);
       p.po3.t_follow = (datetime)(int)JsonGetNumber(po3_json, "t_follow", 0);
+      p.po3.stage_volume_timeframe_seconds = (int)JsonGetNumber(po3_json, "stage_volume_timeframe_seconds", 0);
+      p.po3.t_accumulation_start = (datetime)JsonGetNumber(po3_json, "t_accumulation_start", 0);
+      p.po3.t_accumulation_end = (datetime)JsonGetNumber(po3_json, "t_accumulation_end", 0);
+      p.po3.t_reaction_start = (datetime)JsonGetNumber(po3_json, "t_reaction_start", 0);
+      p.po3.t_reaction_end = (datetime)JsonGetNumber(po3_json, "t_reaction_end", 0);
       p.po3.bos_level = JsonGetNumber(po3_json, "bos_level", 0);
       p.po3.sweep_strength = JsonGetNumber(po3_json, "sweep_strength", 0);
       p.po3.displacement_score = JsonGetNumber(po3_json, "displacement_score", 0);

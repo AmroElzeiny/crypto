@@ -238,6 +238,7 @@ private:
    void _UpdateHistoricalState(const MqlRates &rates[], const int n, const int idx_newer,
                                const double lower, const double upper, FVGZone &z) const {
       z.touched = false;
+      z.t_first_closed_touch = 0;
       z.mid_mitigated = false;
       z.fully_filled = false;
       z.invalidated = false;
@@ -254,7 +255,10 @@ private:
       _RetraceBand(z, band_low, band_high);
 
       for(int i=1; i<idx_newer && i<n; i++){
-         if(_OverlapsRange(rates[i].low, rates[i].high, lower, upper)) z.touched = true;
+         if(_OverlapsRange(rates[i].low, rates[i].high, lower, upper)){
+            z.touched = true;
+            z.t_first_closed_touch = rates[i].time;
+         }
          if(_OverlapsRange(rates[i].low, rates[i].high, band_low, band_high)) z.mid_mitigated = true;
 
          double depth_frac = 0.0;

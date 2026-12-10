@@ -1,0 +1,2414 @@
+﻿diff --git a/.crypto-orchestrator/current/MIGRATION_CONTRACT.md b/.crypto-orchestrator/current/MIGRATION_CONTRACT.md
+index 80b5eff..b47fae5 100644
+--- a/.crypto-orchestrator/current/MIGRATION_CONTRACT.md
++++ b/.crypto-orchestrator/current/MIGRATION_CONTRACT.md
+@@ -1,38 +1,13 @@
+-# Bybit spot scan path — runtime authority contract (2026-09-13)
++﻿# Bybit PO3 volume and replay authority
+ 
+-## Active path established from code and live evidence
++## Source-backed ownership
+ 
+-- **Strategy/decision owner:** `PO3_AIGate_ScannerEA` (deployed as
+-  `MQL5\Experts\CRYPTO_PO3_Codex`) in the FxPro terminal
+-  `0148BD5691B65B0F2157627A4231F3DE`, with `InpExecutionVenue=BYBIT`
+-  (`[execution_venue] venue=BYBIT bybit_category=spot mt5_broker_orders_enabled=false`).
+-  AI approval via `python/ai_gate.py` over the `PO3_AI_BUS` file bus.
+-- **Market-data owner:** `python -m bybit_spot.service` (`MarketDataBridge`, Bybit REST
+-  history + public WebSocket kline.1 / tickers / orderbook.1). It publishes
+-  `PO3_AI_BUS\bybit\active_universe.json`, `bybit\market\<SYM>.live.json`,
+-  `<SYM>.history.csv` and `PO3_AI_BUS\config\execution_venue.json`.
+-- **Market-data consumer:** `CRYPTO_PO3_Codex Include/BybitBridge.mqh` — reads the
+-  manifest, imports history/live into custom symbols `BYBIT_<SYM>`, and
+-  `LoadScanSnapshot` admits a symbol only when `active_universe`, `allow_new_entries`
+-  and `EntryReady` (history_ready, feed_healthy, `_ApplyLive` ok, derived bars
+-  M1>=5000, M15>=800, H1>=800, H4>=180, D1>=60, W1>=2) all hold.
+-- **Execution owner:** Python `BybitSpotExecutionAdapter` via execution-request
+-  artifacts; MQL never sends quantity. Not touched by this mission.
+-- **Risk/sizing owner:** Python, from the Bybit wallet. Not touched.
+-- **Durable state owner:** `BybitStateStore` at
+-  `PO3_AI_BUS\bybit\state\bybit_spot.sqlite3` (WAL). Read-only for this mission.
+-- **MT5 status:** strategy host and chart runtime only; MT5 broker orders disabled.
+-- **Bybit status:** active, Demo environment; public market data read-only.
++- The executable strategy and plan decision owner is CRYPTO_PO3_Codex Experts/PO3_AIGate_ScannerEA.mq5, the CTradeEngine/PO3/FVG includes, with Python ai_gate.py for bounded provider judgment. OnInit, OnTimer and OnTick operate the scanner.
++- In the BYBIT venue, python -m bybit_spot.service owns Bybit Spot market data (REST and kline.1 WebSocket), universe/readiness, authenticated execution and venue account/risk/sizing. BybitBridge.mqh imports market data into BYBIT_* MT5 custom symbols and builds the file-bus execution request. MT5 hosts the strategy for this route, while broker submission is disabled. The alternate MT5 broker venue and TESTER_AI_* paths remain genuine conditional paths. This is not a Python-native PO3 runtime.
++- BybitStateStore SQLite is the durable exchange owner. MQL StateStore owns the plan/watchlist artifacts. Preserve durable versioning/compatibility, execution/risk semantics and venue separation. Repo source authority is established; no fresh deployment/restart or private account inspection is authorized.
++- Existing venue-relative Python metrics are in bybit_spot/volume.py and service.py; existing entry relative volume occurs in TradeEngine.mqh and uses qty-step-scaled tick_volume. Python market_data.py parses executed Decimal volume but exports a quantized custom-symbol tick field; BybitBridge.mqh casts real_volume to long/floors it in history and live. MqlRates volume fields cannot carry the raw fractional volume. Carry original numeric volume separately with explicit provenance (or an equivalent demonstrably lossless channel); never derive it back from MqlRates, prices, quote turnover or tick counts.
++- PO3.mqh determines sweep/accumulation/displacement/structural follow-through with context timestamps; TradeEngine.mqh controls candidate assembly, mitigation/entry, pre-AI rejection and scoring; AIGateBridge.mqh serializes evidence; Python evidence_catalog.py and ai_gate.py control provider-facing evidence/identity. Keep price structure and legacy disabled behavior.
++- Historical importer/research uses public Bybit GET only and isolated output. Authoritative comparative claims require the same evaluated stage windows/rules and existing PO3 tester logic; TESTER_AI_RECORD_ONLY -> complete structured cohort -> identity-bound TESTER_AI_CACHE_ONLY for AI-assisted results. Rule-only tests should be explicitly labeled. Do not equate replay validator or an approximate simulator to the production EA. No real or Demo order mutation and no live processes/deployed EA changes.
++- Spot is the existing executable strategy category and quote/base balance model. Public historical data may support spot/linear/inverse independently when provenance and units are known, but never imply execution or performance support where strategy/tester parity is absent. Theme category (meme, etc.) is separate from venue product category. Public candle volume is base for spot and linear; quote for inverse, never merge streams.
++- Public sources: https://bybit-exchange.github.io/docs/v5/market/kline and https://bybit-exchange.github.io/docs/v5/websocket/public/kline. Preserve existing tick/quantity, protection, balance and cost behavior. No Testnet substitute.
+ 
+-## Boundary under repair
+-
+-Python -> file bus -> MQL JSON contract (manifest field identity, per-clock freshness)
+-and Python's own kline ordering/health rules. Serialization stays `sort_keys=True`;
+-the consumer must read top-level fields by top-level identity.
+-
+-## Semantics that must not drift
+-
+-Risk, sizing, stop/target meaning, order lifecycle, orphan gate, the 180000-bar history
+-requirement, the derived-bar minimums, ticker/quote freshness bounds, the 120 s live-bar
+-boundary check. The only intended semantic change is the kline clock bound (R3), which
+-aligns with Bybit's documented 1-60 s kline push cadence.
+diff --git a/.crypto-orchestrator/current/MISSION.md b/.crypto-orchestrator/current/MISSION.md
+index e081753..6006254 100644
+--- a/.crypto-orchestrator/current/MISSION.md
++++ b/.crypto-orchestrator/current/MISSION.md
+@@ -1,78 +1,24 @@
+-# Mission: validated kline cache is rejected on every service start
++﻿# Mission: deterministic Bybit PO3 stage volume, historical replay and PDF
+ 
+-## Symptom (front-end evidence, 2026-09-13 — do not rediscover)
++Operator asks to make DeepSeek V4.1 Flash Free primary and OpenCode Go the main resource, then ship production stage RVOL, historical coin/theme backtests and performance PDFs. Risk: Deep for cross-language live/test/AI determinism and execution isolation. Front-end Codex, Offline. Public unsigned GET for history and category metadata permitted. No publishing, authenticated exchange mutation, running/restarting live services, modifying active secret files, deploying to a live terminal, or touching live buses. Preserve dirty python/bybit_spot_env.example edits, including existing history/performance settings. Never include secret values in evidence. Read migration contract, existing tests and repo docs before editing. Working areas PO3 MQL includes/entrypoint, Bybit package, existing Python AI provider/evidence and backtest paths, focused tests and docs, workspace model config if needed. No speculative execution changes.
+ 
+-`python -m bybit_spot.service` starts, then for EVERY active symbol logs
+-`kline_cache_invalid symbol=<SYM> reason=cache_overlap_mismatch cached_bars=180000 action=full_fetch`
+-(20 of 20 at the 00:59 start, 3 of 3 so far at the 04:42 start) and re-downloads
+-180000 M1 bars per symbol (`history_bootstrap_complete ... origin=rest_full rest_pages=180
+-elapsed_ms=213186`). With 29 symbols at concurrency 4 this keeps `history_ready=false` for
+-~25 minutes after every restart and produces storms of
+-`[kline_page_retry] ... BybitDeadlineExceeded` / `[execution_failure] ... TRANSPORT_TIMEOUT`.
+-The EA cannot scan a symbol until its history is ready.
++## WP1 — M1 Model and resource
++- M1: Catalog shows exact Free model opencode/deepseek-v4.1-flash-free under OpenCode Console, while Go separately exposes opencode-go/deepseek-v4.1-flash over Go chat/completions. Official docs https://opencode.ai/docs/console/models/ and https://dev.opencode.ai/docs/go/. Set project primary model to exact Free where supported, Go default delegated coding resource and explicitly configured Go route as applicable. Existing AI Gate supports OPENCODE_API with Responses/Messages/routed legs; use compatible chat protocol if extending product routing, preserve structured output/identity, explicit fallback semantics and existing callers. No implicit paid substitution for requested Free default. Distinguish project/user-facing default and AI gate runtime configuration from coding delegation. Document exact effective path, prove a safe non-processing smoke if supported and report provider auth/quota/availability, no live reload. Do not alter credentials. Deep Go supervisor and normal Go review workers are already repository's main engineering resource.
+ 
+-The cache is `PO3_AI_BUS\bybit\market\<SYM>.history.csv`
+-(`C:\Users\amroe\AppData\Roaming\MetaQuotes\Terminal\Common\Files\PO3_AI_BUS\bybit\market\`).
+-Sample rows (AAVEUSDT, written 02:26:01 local):
+-```
+-1778455560,102.11,102.2,102.11,102.18,2071025,207.1025,21151.959949
+-1789255500,125.4,125.49,125.4,125.49,66984,6.6984,840.514306
+-```
+-The check that fires is `python/bybit_spot/market_data.py::fetch_m1_delta`
+-(lines ~181-245): `cached_by_start.get(start) != bar` over the REST overlap, or a traded
+-cached minute missing from REST. A cache that always fails this check is never used, so
+-the delta path is dead code in production.
++## WP2 — V1/V2/V3/V4 shared canonical strategy validation
++- V1: Use Bybit actual unquantized executed volume, preserve float precision end to end, per symbol/product/timeframe/unit, completed bars strictly before decision and historical baseline before event start. Default rolling 48 and 30 valid same-duration historical observations, support SMA/EMA/median/trimmed mean, optimize 20/30/48/72/96/144/200. Clarify 20 vs minimum 30 with explicit experimental min-observation override or visible invalid combination; default reject insufficient history. Compute matched-duration historical sums for multi-candle events, no overlapping current event.
++- V2: Use existing price-stage events only, align accumulation/confirmed sweep/reaction/displacement/retracement/entry confirmation, certify exact stage timestamps and separate sweep vs reaction vs displacement through entire lifecycle, no replacement of PO3 logic. Initial thresholds max 1.0, min 1.2, min 1.3, min 1.5, max 1.0, min 1.2 in that order. Use full confirmed price-selected window where reaction/displacement spans bars; unavailable stages cannot silently pass hard enforcement.
++- V3: Independent DISABLED, OBSERVATION_ONLY, SOFT_FILTER reward/penalty, HARD_FILTER. Preserve legacy all-disabled behavior and provide explicit experimental strict configuration for sweep/reaction/displacement (others independently configurable). Hard failures terminate before any gate request and cannot be overridden, including cache/replay. Feed bounded soft score once per correlated underlying event; no legacy absolute/quantized metric silently used as stage substitute. Use canonical shared code for live/test (prefer strategy-side same MQL module and exact raw market-data channel for both; do not introduce a second divergent engine).
++- V4: Percentile, acceleration, anomaly where mathematically available, normalized reaction/sweep and retracement/displacement, optional percentile filters (required for research variant), optional time-of-week adjustment only if practical. No raw cross-symbol or bullish-from-volume inference. Explicit missing source/stale/zero or invalid baseline/short history/new listing/incomplete/duplicates/gaps/spikes/unit mismatch with structured reasons and mandatory fail-closed. Test boundary clock, ordering, reconnect/reloads and absent data. Keep reported precision sufficient to reproduce decisions.
+ 
+-## Requirements
++## WP3 — A1 deterministic AI and logs
++- A1: Include per-stage raw event volume, historical baseline/RVOL/threshold/percentile/mode/result/reason/unit/sample count/data quality and soft score impact with normalized ratios in existing AI evidence flow where eligible. Synchronize Python provider evidence whitelist and MQL payload/canonical decision identity, cache/cohort behavior and persist/revalidate where required. AI receives code-owned values, reasons for penalty and normalized comparison guidance. Hard rejection evidence stays in structured deterministic logs and cannot reach AI as eligible. Preserve legacy requests/cache when disabled where justified, otherwise audit explicit compatibility. Add focused contract and pre-AI veto tests.
+ 
+-- **R1 — root cause, with proof.** Determine exactly which field(s)/minute(s) differ
+-  between the cached `Kline` (as loaded from the CSV by the cache loader) and the REST
+-  `Kline` (`parse_rest_kline`) in the overlap. Suggested method: load the deployed
+-  `AAVEUSDT.history.csv` READ-ONLY (copy it to a temp dir first), fetch the matching
+-  overlap from Bybit PUBLIC `GET https://api.bybit.com/v5/market/kline?category=spot&symbol=AAVEUSDT&interval=1&limit=1000`
+-  (unauthenticated, read-only; Offline mode permits public market data), parse both
+-  through the production functions and diff them field by field. Candidates to test,
+-  not assume: `confirmed` flag, volume/turnover scaling or precision in the CSV writer
+-  vs reader, the forming-minute handling (only the newest cached bar is dropped — a
+-  bar written by the live WebSocket path before its minute closed may sit deeper in the
+-  tail), Bybit revising the last minutes, timestamp units. Record the exact diff in the
+-  evidence file.
+-- **R2 — fix the root cause, not the check.** The overlap must still prove identity:
+-  a genuinely different cached bar must still raise `HistoryCacheInvalid` and force a
+-  full fetch. Do not loosen equality to "close enough" unless the evidence proves a
+-  lossless representation difference (then compare the canonical representation), and
+-  do not skip the overlap. If unconfirmed/forming bars can reach the cache, fix where
+-  they are written or trimmed, not by ignoring mismatches.
+-- **R3 — regression tests** in `python/tests/` reproducing the production mismatch shape
+-  from R1 (fails before the fix, passes after), plus: a real content mismatch still
+-  invalidates; a cache written by the production writer and re-read by the production
+-  reader round-trips equal to the REST-parsed bars. Falsify against the pre-fix code.
+-  Run the FULL suite from `python/` (`.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider`);
+-  baseline is 1511 passed / 12 skipped / 0 failed.
+-- **R4 — no semantic drift.** 180000-bar requirement, contiguity normalization, history
+-  CSV schema consumed by the EA (`BybitBridge.mqh` imports these CSVs — if the CSV
+-  format must change, STOP and escalate; MQL is out of scope this run), kline ordering
+-  and health rules from the previous run all unchanged.
++## WP4 — B1/B2/B3 historical import and offline report
++- B1: Provide usable CLI/config entry point for one/list of symbols or thematic category (meme example), venue product, timeframe/date UTC range, warmup and parameters. Resolve thematic symbols against Bybit instrument identities; disclose taxonomy source/dated membership, coverage, unsupported/missing/delisted assets and survivorship limitations. Use public unsigned paginated Bybit data with bounded retry/rate and reversible isolated outputs. Exclude open/future/duplicates and handle incomplete histories explicitly. Allow replay of imports without network. Preserve exact original volume. Verify at least one actual public-data retrieval when host access permits. Do not turn the example into a claim of full meme universe when coverage cannot be established.
++- B2: Real strategy tester path reusing stage logic; no double implementation of PO3 presented as full fidelity. Separate any rule-only run from authoritative AI replay. Support eight configurations (legacy, sweep-only, reaction-only, displacement-only, combined hard, combined soft, percentile adaptive, low-volume-sweep/strong-displacement) and independent optimization of all configured thresholds, lookback, method, stage modes, rewards/penalties. Isolation from any live state/order handlers. Reproducible deterministic inputs, cost model fees/slippage, conservative bar ambiguity and comparable opportunities. Out-of-sample and walk-forward separation, parameter stability and robustness, no future information or data leakage.
++- B3: Full PDF (ReportLab preferred, machine-readable results alongside if useful) with net fees/slippage, PF, expectancy, max drawdown, Sharpe/Sortino with methodology, frequency, filtered opportunities, false rejection estimated via paired comparable baseline outcomes (explicit denominator/undefined cases), cross-coins/regimes, walk-forward and OOS. Data/methodology/cost/config metadata and actual evidence; if comparison cannot run, show evidence and scope without invented returns. Produce sample real-data run if possible with stated dates/config, render and inspect sample pages (Poppler or PyMuPDF) and do PDF text checks. Repo-generated reports under output/pdf where appropriate.
+ 
+-## Work packages
++## WP5 — T1 implementation evidence and independent review
++- T1: Add unit and integration tests and updated configuration/operation docs, detailed change report, actual commands/results, MQL compile where available without writing active install or replacing deployed builds, existing contract/target test suites, test integrity and independent reviewer(s). Require explicit acceptance/evidence per stable ID M1,V1,V2,V3,V4,A1,B1,B2,B3,T1 in both supervisor reports. Validate all eight configurations including disabled parity, hard gate cannot be overridden, quantity precision, lookahead and same-duration windows. Preserve unrelated dirty file edits, avoid reusing stale architect instruction (Part 2 was a prior run), do not manufacture test artifacts to pass. If any requirement cannot be completed, document exact blocker and scoped escalation with no unsupported implementation/performance claims.
+ 
+-1. **WP1 reproduce (R1)** — worker produces the field-level diff with evidence.
+-2. **WP2 fix + tests (R2, R3)**.
+-3. **WP3 review (R2, R4)** — one logic reviewer: identity proof preserved, no CSV
+-   contract change, test integrity.
+-
+-## Constraints
+-
+-- ExchangeMode Offline. Only unauthenticated public GET market-data requests; no
+-  authenticated call, no demo mutation, no secrets read or printed.
+-- Do NOT start/stop/restart `bybit_spot.service`, `ai_gate.py`, the MT5 terminal or the
+-  Strategy Tester; do not edit, copy or compile any MQL file (a user backtest is running).
+-- Never write to anything under `PO3_AI_BUS` (history CSVs, state DB, manifests); work on
+-  temp copies only. Never run `bybit_spot.orphans` write commands.
+-- Working tree is heavily dirty with unrelated changes; touch only files this mission
+-  needs; never revert others.
+-- Supervisor report must satisfy `.crypto-orchestrator/policy/supervisor-report.schema.json`
+-  (the previous run's report failed validation for missing `diff_audit`, `reviews`,
+-  `budget`, `live_action_audit` (must be empty for Offline), `uncertainties`, and a
+-  non-empty `requirements` array with valid statuses). Validate it with
+-  `tools/crypto-orchestrator/validate-report.py` before finishing.
+diff --git a/.crypto-orchestrator/current/RUN.json b/.crypto-orchestrator/current/RUN.json
+index aac87ad..85251b6 100644
+--- a/.crypto-orchestrator/current/RUN.json
++++ b/.crypto-orchestrator/current/RUN.json
+@@ -1,8 +1,8 @@
+ ﻿{
+-    "front_end":  "Claude",
+-    "started_utc":  "2026-09-13T01:47:53.6050063Z",
++    "front_end":  "Codex",
++    "started_utc":  "2026-12-10T04:07:55.4859218Z",
+     "mode":  "Offline",
+-    "run_dir":  ".crypto-orchestrator/runs/20260913T014753Z-80ccc16c",
++    "run_dir":  ".crypto-orchestrator/runs/20261210T040755Z-6111ff84",
+     "tier":  "Deep",
+-    "run_id":  "20260913T014753Z-80ccc16c"
++    "run_id":  "20261210T040755Z-6111ff84"
+ }
+diff --git a/.crypto-orchestrator/models/LIVE_MODELS.md b/.crypto-orchestrator/models/LIVE_MODELS.md
+index 8c7d846..a857d79 100644
+--- a/.crypto-orchestrator/models/LIVE_MODELS.md
++++ b/.crypto-orchestrator/models/LIVE_MODELS.md
+@@ -1,33 +1,37 @@
+ ﻿# Live OpenCode Go model snapshot
+ 
+-Generated UTC: 2026-09-12T21:04:56.8636968Z
++Generated UTC: 2026-12-10T04:06:23.5645778Z
+ 
+ The local OpenCode CLI is authority.
+ 
++- `opencode-go/beam-contributor`
++- `opencode-go/claude-haiku-5-5`
+ - `opencode-go/deepseek-v4.1-flash`
+-- `opencode-go/deepseek-v4-flash`
+-- `opencode-go/deepseek-v4-flash-vision-exp`
+ - `opencode-go/deepseek-v4-pro`
+-- `opencode-go/glm-5.1`
+-- `opencode-go/glm-5.2`
++- `opencode-go/gemini-4-argon`
+ - `opencode-go/glm-5.3`
+ - `opencode-go/glm-5.3-flash`
++- `opencode-go/glm-5.4`
+ - `opencode-go/gpt-5.6-luna`
+-- `opencode-go/grok-4.6`
+-- `opencode-go/hy3`
+-- `opencode-go/hy4-preview`
+-- `opencode-go/kimi-k2.6`
+-- `opencode-go/kimi-k2.7-code`
++- `opencode-go/gpt-6-luna`
++- `opencode-go/grok-4.7`
++- `opencode-go/hy4`
++- `opencode-go/hy4-flash`
++- `opencode-go/iceman-contributor-free`
+ - `opencode-go/kimi-k3`
+-- `opencode-go/longcat-2.0`
+-- `opencode-go/mimo-v2.5`
+-- `opencode-go/mimo-v2.5-pro`
+-- `opencode-go/minimax-m2.7`
++- `opencode-go/kimi-k3.1-pro`
++- `opencode-go/longcat-2.5`
++- `opencode-go/mimo-v2.6-flash`
++- `opencode-go/mimo-v2.6-pro`
+ - `opencode-go/minimax-m3`
++- `opencode-go/minimax-m3.1-flash`
++- `opencode-go/minimax-m4`
++- `opencode-go/muse-ember-1.1-free`
+ - `opencode-go/muse-spark-1.2-contributor`
+ - `opencode-go/muse-spark-1.3-contributor`
+-- `opencode-go/qwen3.6-plus`
+-- `opencode-go/qwen3.7-max`
+ - `opencode-go/qwen3.7-plus`
+ - `opencode-go/qwen3.8-flash`
+ - `opencode-go/qwen3.8-max`
++- `opencode-go/qwen4-max`
++- `opencode-go/step-5`
++- `opencode-go/subq-savant-1.4-free`
+diff --git a/.crypto-orchestrator/models/LIVE_MODELS_VERBOSE.txt b/.crypto-orchestrator/models/LIVE_MODELS_VERBOSE.txt
+index 7c1b9fa..6be58e0 100644
+--- a/.crypto-orchestrator/models/LIVE_MODELS_VERBOSE.txt
++++ b/.crypto-orchestrator/models/LIVE_MODELS_VERBOSE.txt
+@@ -1,28 +1,28 @@
+-﻿opencode-go/deepseek-v4-flash
++﻿opencode-go/beam-contributor
+ {
+-  "id": "deepseek-v4-flash",
++  "id": "beam-contributor",
+   "providerID": "opencode-go",
+-  "name": "DeepSeek V4 Flash",
+-  "family": "deepseek-flash",
++  "name": "Beam Contributor",
++  "family": "beam",
+   "api": {
+-    "id": "deepseek-v4-flash",
+-    "url": "https://opencode.ai/zen/go/v1",
++    "id": "beam-contributor",
++    "url": "https://opencode.ai/inference/go/openai/v1",
+     "npm": "@ai-sdk/openai-compatible"
+   },
+   "status": "active",
+   "headers": {},
+   "options": {},
+   "cost": {
+-    "input": 0.15,
+-    "output": 0.6,
++    "input": 0,
++    "output": 0,
+     "cache": {
+-      "read": 0.003,
++      "read": 0,
+       "write": 0
+     }
+   },
+   "limit": {
+-    "context": 1000000,
+-    "output": 384000
++    "context": 1048576,
++    "output": 131072
+   },
+   "capabilities": {
+     "temperature": true,
+@@ -47,47 +47,67 @@
+       "field": "reasoning_content"
+     }
+   },
+-  "release_date": "2026-07-31",
++  "release_date": "2026-12-01",
+   "variants": {
+     "low": {
+       "reasoningEffort": "low"
+     },
++    "medium": {
++      "reasoningEffort": "medium"
++    },
+     "high": {
+       "reasoningEffort": "high"
+     },
++    "xhigh": {
++      "reasoningEffort": "xhigh"
++    },
+     "max": {
+       "reasoningEffort": "max"
+     }
+   }
+ }
+-opencode-go/deepseek-v4-flash-vision-exp
++opencode-go/claude-haiku-5-5
+ {
+-  "id": "deepseek-v4-flash-vision-exp",
++  "id": "claude-haiku-5-5",
+   "providerID": "opencode-go",
+-  "name": "DeepSeek V4 Flash Vision Exp",
+-  "family": "deepseek-flash",
++  "name": "Claude Haiku 5.5",
++  "family": "claude-haiku",
+   "api": {
+-    "id": "deepseek-v4-flash-vision-exp",
+-    "url": "https://opencode.ai/zen/go/v1",
+-    "npm": "@ai-sdk/openai-compatible"
++    "id": "claude-haiku-5-5",
++    "url": "https://opencode.ai/inference/go/anthropic/v1",
++    "npm": "@ai-sdk/anthropic"
+   },
+   "status": "active",
+   "headers": {},
+   "options": {},
+   "cost": {
+-    "input": 0.15,
+-    "output": 0.6,
++    "input": 0.1,
++    "output": 0.5,
+     "cache": {
+-      "read": 0.003,
+-      "write": 0
+-    }
++      "read": 0.01,
++      "write": 0.125
++    },
++    "tiers": [
++      {
++        "input": 0.5,
++        "output": 2.5,
++        "cache": {
++          "read": 0.05,
++          "write": 0.625
++        },
++        "tier": {
++          "type": "context",
++          "size": 100000
++        }
++      }
++    ]
+   },
+   "limit": {
+     "context": 1000000,
+-    "output": 384000
++    "output": 128000
+   },
+   "capabilities": {
+-    "temperature": true,
++    "temperature": false,
+     "reasoning": true,
+     "attachment": true,
+     "toolcall": true,
+@@ -96,7 +116,7 @@ opencode-go/deepseek-v4-flash-vision-exp
+       "audio": false,
+       "image": true,
+       "video": false,
+-      "pdf": false
++      "pdf": true
+     },
+     "output": {
+       "text": true,
+@@ -105,20 +125,44 @@ opencode-go/deepseek-v4-flash-vision-exp
+       "video": false,
+       "pdf": false
+     },
+-    "interleaved": {
+-      "field": "reasoning_content"
+-    }
++    "interleaved": false
+   },
+-  "release_date": "2026-08-21",
++  "release_date": "2026-10-07",
+   "variants": {
+     "low": {
+-      "reasoningEffort": "low"
++      "thinking": {
++        "type": "adaptive",
++        "display": "summarized"
++      },
++      "effort": "low"
++    },
++    "medium": {
++      "thinking": {
++        "type": "adaptive",
++        "display": "summarized"
++      },
++      "effort": "medium"
+     },
+     "high": {
+-      "reasoningEffort": "high"
++      "thinking": {
++        "type": "adaptive",
++        "display": "summarized"
++      },
++      "effort": "high"
++    },
++    "xhigh": {
++      "thinking": {
++        "type": "adaptive",
++        "display": "summarized"
++      },
++      "effort": "xhigh"
+     },
+     "max": {
+-      "reasoningEffort": "max"
++      "thinking": {
++        "type": "adaptive",
++        "display": "summarized"
++      },
++      "effort": "max"
+     }
+   }
+ }
+@@ -126,11 +170,11 @@ opencode-go/deepseek-v4-pro
+ {
+   "id": "deepseek-v4-pro",
+   "providerID": "opencode-go",
+-  "name": "DeepSeek V4 Pro (New)",
+-  "family": "deepseek-thinking",
++  "name": "DeepSeek V4 Pro",
++  "family": "deepseek-pro",
+   "api": {
+     "id": "deepseek-v4-pro",
+-    "url": "https://opencode.ai/zen/go/v1",
++    "url": "https://opencode.ai/inference/go/openai/v1",
+     "npm": "@ai-sdk/openai-compatible"
+   },
+   "status": "active",
+@@ -185,11 +229,11 @@ opencode-go/deepseek-v4.1-flash
+ {
+   "id": "deepseek-v4.1-flash",
+   "providerID": "opencode-go",
+-  "name": "DeepSeek V4.1 Flash",
++  "name": "DeepSeek V4.1 Flash 1017",
+   "family": "deepseek-flash",
+   "api": {
+     "id": "deepseek-v4.1-flash",
+-    "url": "https://opencode.ai/zen/go/v1",
++    "url": "https://opencode.ai/inference/go/openai/v1",
+     "npm": "@ai-sdk/openai-compatible"
+   },
+   "status": "active",
+@@ -230,7 +274,7 @@ opencode-go/deepseek-v4.1-flash
+       "field": "reasoning_content"
+     }
+   },
+-  "release_date": "2026-09-10",
++  "release_date": "2026-10-17",
+   "variants": {
+     "low": {
+       "reasoningEffort": "low"
+@@ -243,43 +287,43 @@ opencode-go/deepseek-v4.1-flash
+     }
+   }
+ }
+-opencode-go/glm-5.1
++opencode-go/gemini-4-argon
+ {
+-  "id": "glm-5.1",
++  "id": "gemini-4-argon",
+   "providerID": "opencode-go",
+-  "name": "GLM-5.1",
+-  "family": "glm",
++  "name": "Gemini 4 Argon",
++  "family": "gemini",
+   "api": {
+-    "id": "glm-5.1",
+-    "url": "https://opencode.ai/zen/go/v1",
+-    "npm": "@ai-sdk/openai-compatible"
++    "id": "gemini-4-argon",
++    "url": "https://opencode.ai/inference/go/google/v1beta",
++    "npm": "@ai-sdk/google"
+   },
+   "status": "active",
+   "headers": {},
+   "options": {},
+   "cost": {
+-    "input": 1.4,
+-    "output": 4.4,
++    "input": 4,
++    "output": 20,
+     "cache": {
+-      "read": 0.26,
++      "read": 0.2,
+       "write": 0
+     }
+   },
+   "limit": {
+-    "context": 202752,
+-    "output": 32768
++    "context": 1048576,
++    "output": 65536
+   },
+   "capabilities": {
+-    "temperature": true,
++    "temperature": false,
+     "reasoning": true,
+-    "attachment": false,
++    "attachment": true,
+     "toolcall": true,
+     "input": {
+       "text": true,
+-      "audio": false,
+-      "image": false,
+-      "video": false,
+-      "pdf": false
++      "audio": true,
++      "image": true,
++      "video": true,
++      "pdf": true
+     },
+     "output": {
+       "text": true,
+@@ -288,22 +332,39 @@ opencode-go/glm-5.1
+       "video": false,
+       "pdf": false
+     },
+-    "interleaved": {
+-      "field": "reasoning_content"
+-    }
++    "interleaved": false
+   },
+-  "release_date": "2026-04-07",
+-  "variants": {}
++  "release_date": "2026-10-13",
++  "variants": {
++    "low": {
++      "thinkingConfig": {
++        "includeThoughts": true,
++        "thinkingLevel": "low"
++      }
++    },
++    "medium": {
++      "thinkingConfig": {
++        "includeThoughts": true,
++        "thinkingLevel": "medium"
++      }
++    },
++    "high": {
++      "thinkingConfig": {
++        "includeThoughts": true,
++        "thinkingLevel": "high"
++      }
++    }
++  }
+ }
+-opencode-go/glm-5.2
++opencode-go/glm-5.3
+ {
+-  "id": "glm-5.2",
++  "id": "glm-5.3",
+   "providerID": "opencode-go",
+-  "name": "GLM-5.2",
++  "name": "GLM-5.3",
+   "family": "glm",
+   "api": {
+-    "id": "glm-5.2",
+-    "url": "https://opencode.ai/zen/go/v1",
++    "id": "glm-5.3",
++    "url": "https://opencode.ai/inference/go/openai/v1",
+     "npm": "@ai-sdk/openai-compatible"
+   },
+   "status": "active",
+@@ -344,8 +405,11 @@ opencode-go/glm-5.2
+       "field": "reasoning_content"
+     }
+   },
+-  "release_date": "2026-06-13",
++  "release_date": "2026-08-14",
+   "variants": {
++    "low": {
++      "reasoningEffort": "low"
++    },
+     "high": {
+       "reasoningEffort": "high"
+     },
+@@ -354,25 +418,25 @@ opencode-go/glm-5.2
+     }
+   }
+ }
+-opencode-go/glm-5.3
++opencode-go/glm-5.3-flash
+ {
+-  "id": "glm-5.3",
++  "id": "glm-5.3-flash",
+   "providerID": "opencode-go",
+-  "name": "GLM-5.3",
+-  "family": "glm",
++  "name": "GLM-5.3-Flash",
++  "family": "glm-flash",
+   "api": {
+-    "id": "glm-5.3",
+-    "url": "https://opencode.ai/zen/go/v1",
++    "id": "glm-5.3-flash",
++    "url": "https://opencode.ai/inference/go/openai/v1",
+     "npm": "@ai-sdk/openai-compatible"
+   },
+   "status": "active",
+   "headers": {},
+   "options": {},
+   "cost": {
+-    "input": 1.4,
+-    "output": 4.4,
++    "input": 0.15,
++    "output": 0.5,
+     "cache": {
+-      "read": 0.26,
++      "read": 0.03,
+       "write": 0
+     }
+   },
+@@ -383,13 +447,13 @@ opencode-go/glm-5.3
+   "capabilities": {
+     "temperature": true,
+     "reasoning": true,
+-    "attachment": false,
++    "attachment": true,
+     "toolcall": true,
+     "input": {
+       "text": true,
+       "audio": false,
+-      "image": false,
+-      "video": false,
++      "image": true,
++      "video": true,
+       "pdf": false
+     },
+     "output": {
+@@ -403,7 +467,7 @@ opencode-go/glm-5.3
+       "field": "reasoning_content"
+     }
+   },
+-  "release_date": "2026-08-14",
++  "release_date": "2026-08-26",
+   "variants": {
+     "low": {
+       "reasoningEffort": "low"
+@@ -416,25 +480,25 @@ opencode-go/glm-5.3
+     }
+   }
+ }
+-opencode-go/glm-5.3-flash
++opencode-go/glm-5.4
+ {
+-  "id": "glm-5.3-flash",
++  "id": "glm-5.4",
+   "providerID": "opencode-go",
+-  "name": "GLM-5.3-Flash",
++  "name": "GLM-5.4",
+   "family": "glm",
+   "api": {
+-    "id": "glm-5.3-flash",
+-    "url": "https://opencode.ai/zen/go/v1",
++    "id": "glm-5.4",
++    "url": "https://opencode.ai/inference/go/openai/v1",
+     "npm": "@ai-sdk/openai-compatible"
+   },
+   "status": "active",
+   "headers": {},
+   "options": {},
+   "cost": {
+-    "input": 0.15,
+-    "output": 0.5,
++    "input": 1.4,
++    "output": 4.4,
+     "cache": {
+-      "read": 0.03,
++      "read": 0.26,
+       "write": 0
+     }
+   },
+@@ -451,7 +515,7 @@ opencode-go/glm-5.3-flash
+       "text": true,
+       "audio": false,
+       "image": true,
+-      "video": true,
++      "video": false,
+       "pdf": true
+     },
+     "output": {
+@@ -465,7 +529,7 @@ opencode-go/glm-5.3-flash
+       "field": "reasoning_content"
+     }
+   },
+-  "release_date": "2026-08-26",
++  "release_date": "2026-12-03",
+   "variants": {
+     "low": {
+       "reasoningEffort": "low"
+@@ -486,7 +550,7 @@ opencode-go/gpt-5.6-luna
+   "family": "gpt-luna",
+   "api": {
+     "id": "gpt-5.6-luna",
+-    "url": "https://opencode.ai/zen/go/v1",
++    "url": "https://opencode.ai/inference/go/openai/v1",
+     "npm": "@ai-sdk/openai"
+   },
+   "status": "active",
+@@ -528,7 +592,7 @@ opencode-go/gpt-5.6-luna
+     "output": 128000
+   },
+   "capabilities": {
+-    "temperature": false,
++    "temperature": true,
+     "reasoning": true,
+     "attachment": true,
+     "toolcall": true,
+@@ -594,53 +658,54 @@ opencode-go/gpt-5.6-luna
+     }
+   }
+ }
+-opencode-go/grok-4.6
++opencode-go/gpt-6-luna
+ {
+-  "id": "grok-4.6",
++  "id": "gpt-6-luna",
+   "providerID": "opencode-go",
+-  "name": "Grok 4.6",
+-  "family": "grok",
++  "name": "GPT-6 Luna",
++  "family": "gpt-luna",
+   "api": {
+-    "id": "grok-4.6",
+-    "url": "https://opencode.ai/zen/go/v1",
++    "id": "gpt-6-luna",
++    "url": "https://opencode.ai/inference/go/openai/v1",
+     "npm": "@ai-sdk/openai"
+   },
+   "status": "active",
+   "headers": {},
+   "options": {},
+   "cost": {
+-    "input": 2,
+-    "output": 6,
++    "input": 0.1,
++    "output": 0.5,
+     "cache": {
+-      "read": 0.5,
+-      "write": 0
++      "read": 0.01,
++      "write": 0.125
+     },
+     "tiers": [
+       {
+-        "input": 4,
+-        "output": 12,
++        "input": 0.2,
++        "output": 0.75,
+         "cache": {
+-          "read": 1,
+-          "write": 0
++          "read": 0.02,
++          "write": 0.25
+         },
+         "tier": {
+           "type": "context",
+-          "size": 200000
++          "size": 272000
+         }
+       }
+     ],
+     "experimentalOver200K": {
+       "cache": {
+-        "read": 1,
+-        "write": 0
++        "read": 0.02,
++        "write": 0.25
+       },
+-      "input": 4,
+-      "output": 12
++      "input": 0.2,
++      "output": 0.75
+     }
+   },
+   "limit": {
+-    "context": 500000,
+-    "output": 500000
++    "context": 1050000,
++    "input": 922000,
++    "output": 128000
+   },
+   "capabilities": {
+     "temperature": true,
+@@ -652,7 +717,7 @@ opencode-go/grok-4.6
+       "audio": false,
+       "image": true,
+       "video": false,
+-      "pdf": false
++      "pdf": true
+     },
+     "output": {
+       "text": true,
+@@ -663,8 +728,15 @@ opencode-go/grok-4.6
+     },
+     "interleaved": false
+   },
+-  "release_date": "2026-08-12",
++  "release_date": "2026-09-22",
+   "variants": {
++    "none": {
++      "reasoningEffort": "none",
++      "reasoningSummary": "auto",
++      "include": [
++        "reasoning.encrypted_content"
++      ]
++    },
+     "low": {
+       "reasoningEffort": "low",
+       "reasoningSummary": "auto",
+@@ -692,45 +764,73 @@ opencode-go/grok-4.6
+       "include": [
+         "reasoning.encrypted_content"
+       ]
++    },
++    "max": {
++      "reasoningEffort": "max",
++      "reasoningSummary": "auto",
++      "include": [
++        "reasoning.encrypted_content"
++      ]
+     }
+   }
+ }
+-opencode-go/hy3
++opencode-go/grok-4.7
+ {
+-  "id": "hy3",
++  "id": "grok-4.7",
+   "providerID": "opencode-go",
+-  "name": "Hy3",
+-  "family": "Hy",
++  "name": "Grok 4.7",
++  "family": "grok",
+   "api": {
+-    "id": "hy3",
+-    "url": "https://opencode.ai/zen/go/v1",
+-    "npm": "@ai-sdk/openai-compatible"
++    "id": "grok-4.7",
++    "url": "https://opencode.ai/inference/go/openai/v1",
++    "npm": "@ai-sdk/openai"
+   },
+   "status": "active",
+   "headers": {},
+   "options": {},
+   "cost": {
+-    "input": 0.14,
+-    "output": 0.58,
++    "input": 2,
++    "output": 6,
+     "cache": {
+-      "read": 0.035,
++      "read": 0.5,
+       "write": 0
++    },
++    "tiers": [
++      {
++        "input": 4,
++        "output": 12,
++        "cache": {
++          "read": 1,
++          "write": 0
++        },
++        "tier": {
++          "type": "context",
++          "size": 200000
++        }
++      }
++    ],
++    "experimentalOver200K": {
++      "cache": {
++        "read": 1,
++        "write": 0
++      },
++      "input": 4,
++      "output": 12
+     }
+   },
+   "limit": {
+-    "context": 256000,
+-    "input": 192000,
+-    "output": 128000
++    "context": 500000,
++    "output": 500000
+   },
+   "capabilities": {
+     "temperature": true,
+     "reasoning": true,
+-    "attachment": false,
++    "attachment": true,
+     "toolcall": true,
+     "input": {
+       "text": true,
+       "audio": false,
+-      "image": false,
++      "image": true,
+       "video": false,
+       "pdf": false
+     },
+@@ -743,28 +843,47 @@ opencode-go/hy3
+     },
+     "interleaved": false
+   },
+-  "release_date": "2026-07-06",
++  "release_date": "2026-09-21",
+   "variants": {
+-    "none": {
+-      "reasoningEffort": "none"
+-    },
+     "low": {
+-      "reasoningEffort": "low"
++      "reasoningEffort": "low",
++      "reasoningSummary": "auto",
++      "include": [
++        "reasoning.encrypted_content"
++      ]
++    },
++    "medium": {
++      "reasoningEffort": "medium",
++      "reasoningSummary": "auto",
++      "include": [
++        "reasoning.encrypted_content"
++      ]
+     },
+     "high": {
+-      "reasoningEffort": "high"
++      "reasoningEffort": "high",
++      "reasoningSummary": "auto",
++      "include": [
++        "reasoning.encrypted_content"
++      ]
++    },
++    "xhigh": {
++      "reasoningEffort": "xhigh",
++      "reasoningSummary": "auto",
++      "include": [
++        "reasoning.encrypted_content"
++      ]
+     }
+   }
+ }
+-opencode-go/hy4-preview
++opencode-go/hy4
+ {
+-  "id": "hy4-preview",
++  "id": "hy4",
+   "providerID": "opencode-go",
+-  "name": "Hy4 preview",
+-  "family": "Hy",
++  "name": "Hy4",
++  "family": "hy",
+   "api": {
+-    "id": "hy4-preview",
+-    "url": "https://opencode.ai/zen/go/v1",
++    "id": "hy4",
++    "url": "https://opencode.ai/inference/go/openai/v1",
+     "npm": "@ai-sdk/openai-compatible"
+   },
+   "status": "active",
+@@ -779,18 +898,19 @@ opencode-go/hy4-preview
+     }
+   },
+   "limit": {
+-    "context": 1024000,
+-    "output": 64000
++    "context": 1048576,
++    "input": 983040,
++    "output": 65536
+   },
+   "capabilities": {
+     "temperature": true,
+     "reasoning": true,
+-    "attachment": false,
++    "attachment": true,
+     "toolcall": true,
+     "input": {
+       "text": true,
+       "audio": false,
+-      "image": false,
++      "image": true,
+       "video": false,
+       "pdf": false
+     },
+@@ -801,9 +921,11 @@ opencode-go/hy4-preview
+       "video": false,
+       "pdf": false
+     },
+-    "interleaved": false
+-  },
+-  "release_date": "2026-08-28",
++    "interleaved": {
++      "field": "reasoning_content"
++    }
++  },
++  "release_date": "2026-11-04",
+   "variants": {
+     "none": {
+       "reasoningEffort": "none"
+@@ -813,30 +935,31 @@ opencode-go/hy4-preview
+     }
+   }
+ }
+-opencode-go/kimi-k2.6
++opencode-go/hy4-flash
+ {
+-  "id": "kimi-k2.6",
++  "id": "hy4-flash",
+   "providerID": "opencode-go",
+-  "name": "Kimi K2.6",
+-  "family": "kimi-k2",
++  "name": "Hy4 flash",
++  "family": "hy-flash",
+   "api": {
+-    "id": "kimi-k2.6",
+-    "url": "https://opencode.ai/zen/go/v1",
++    "id": "hy4-flash",
++    "url": "https://opencode.ai/inference/go/openai/v1",
+     "npm": "@ai-sdk/openai-compatible"
+   },
+   "status": "active",
+   "headers": {},
+   "options": {},
+   "cost": {
+-    "input": 0.95,
+-    "output": 4,
++    "input": 0.07,
++    "output": 0.281,
+     "cache": {
+-      "read": 0.16,
++      "read": 0.003,
+       "write": 0
+     }
+   },
+   "limit": {
+-    "context": 262144,
++    "context": 1048576,
++    "input": 983040,
+     "output": 65536
+   },
+   "capabilities": {
+@@ -848,7 +971,7 @@ opencode-go/kimi-k2.6
+       "text": true,
+       "audio": false,
+       "image": true,
+-      "video": true,
++      "video": false,
+       "pdf": false
+     },
+     "output": {
+@@ -862,45 +985,51 @@ opencode-go/kimi-k2.6
+       "field": "reasoning_content"
+     }
+   },
+-  "release_date": "2026-04-21",
+-  "variants": {}
++  "release_date": "2026-11-30",
++  "variants": {
++    "none": {
++      "reasoningEffort": "none"
++    },
++    "high": {
++      "reasoningEffort": "high"
++    }
++  }
+ }
+-opencode-go/kimi-k2.7-code
++opencode-go/iceman-contributor-free
+ {
+-  "id": "kimi-k2.7-code",
++  "id": "iceman-contributor-free",
+   "providerID": "opencode-go",
+-  "name": "Kimi K2.7 Code",
+-  "family": "kimi-k2",
++  "name": "Iceman Contributor Free",
+   "api": {
+-    "id": "kimi-k2.7-code",
+-    "url": "https://opencode.ai/zen/go/v1",
++    "id": "iceman-contributor-free",
++    "url": "https://opencode.ai/inference/go/openai/v1",
+     "npm": "@ai-sdk/openai-compatible"
+   },
+   "status": "active",
+   "headers": {},
+   "options": {},
+   "cost": {
+-    "input": 0.95,
+-    "output": 4,
++    "input": 0,
++    "output": 0,
+     "cache": {
+-      "read": 0.19,
++      "read": 0,
+       "write": 0
+     }
+   },
+   "limit": {
+     "context": 262144,
+-    "output": 262144
++    "output": 131072
+   },
+   "capabilities": {
+     "temperature": false,
+     "reasoning": true,
+-    "attachment": true,
++    "attachment": false,
+     "toolcall": true,
+     "input": {
+       "text": true,
+       "audio": false,
+-      "image": true,
+-      "video": true,
++      "image": false,
++      "video": false,
+       "pdf": false
+     },
+     "output": {
+@@ -911,10 +1040,10 @@ opencode-go/kimi-k2.7-code
+       "pdf": false
+     },
+     "interleaved": {
+-      "field": "reasoning_content"
++      "field": "reasoning_details"
+     }
+   },
+-  "release_date": "2026-06-12",
++  "release_date": "2026-10-24",
+   "variants": {}
+ }
+ opencode-go/kimi-k3
+@@ -922,10 +1051,10 @@ opencode-go/kimi-k3
+   "id": "kimi-k3",
+   "providerID": "opencode-go",
+   "name": "Kimi K3",
+-  "family": "kimi-k3",
++  "family": "kimi",
+   "api": {
+     "id": "kimi-k3",
+-    "url": "https://opencode.ai/zen/go/v1",
++    "url": "https://opencode.ai/inference/go/openai/v1",
+     "npm": "@ai-sdk/openai-compatible"
+   },
+   "status": "active",
+@@ -936,12 +1065,12 @@ opencode-go/kimi-k3
+     "output": 15,
+     "cache": {
+       "read": 0.3,
+-      "write": 0
++      "write": 3
+     }
+   },
+   "limit": {
+     "context": 1048576,
+-    "output": 131072
++    "output": 1048576
+   },
+   "capabilities": {
+     "temperature": false,
+@@ -973,42 +1102,42 @@ opencode-go/kimi-k3
+     }
+   }
+ }
+-opencode-go/longcat-2.0
++opencode-go/kimi-k3.1-pro
+ {
+-  "id": "longcat-2.0",
++  "id": "kimi-k3.1-pro",
+   "providerID": "opencode-go",
+-  "name": "LongCat-2.0",
+-  "family": "longcat",
++  "name": "Kimi K3.1 Pro",
++  "family": "kimi-pro",
+   "api": {
+-    "id": "longcat-2.0",
+-    "url": "https://opencode.ai/zen/go/v1",
++    "id": "kimi-k3.1-pro",
++    "url": "https://opencode.ai/inference/go/openai/v1",
+     "npm": "@ai-sdk/openai-compatible"
+   },
+   "status": "active",
+   "headers": {},
+   "options": {},
+   "cost": {
+-    "input": 0.3,
+-    "output": 1.2,
++    "input": 2,
++    "output": 10,
+     "cache": {
+-      "read": 0.006,
+-      "write": 0
++      "read": 0.2,
++      "write": 2
+     }
+   },
+   "limit": {
+-    "context": 1000000,
+-    "output": 131072
++    "context": 1048576,
++    "output": 1048576
+   },
+   "capabilities": {
+-    "temperature": true,
++    "temperature": false,
+     "reasoning": true,
+-    "attachment": false,
++    "attachment": true,
+     "toolcall": true,
+     "input": {
+       "text": true,
+       "audio": false,
+-      "image": false,
+-      "video": false,
++      "image": true,
++      "video": true,
+       "pdf": false
+     },
+     "output": {
+@@ -1022,55 +1151,55 @@ opencode-go/longcat-2.0
+       "field": "reasoning_content"
+     }
+   },
+-  "release_date": "2026-06-30",
++  "release_date": "2026-10-23",
+   "variants": {
+     "low": {
+       "reasoningEffort": "low"
+     },
+-    "medium": {
+-      "reasoningEffort": "medium"
+-    },
+     "high": {
+       "reasoningEffort": "high"
++    },
++    "max": {
++      "reasoningEffort": "max"
+     }
+   }
+ }
+-opencode-go/mimo-v2.5
++opencode-go/longcat-2.5
+ {
+-  "id": "mimo-v2.5",
++  "id": "longcat-2.5",
+   "providerID": "opencode-go",
+-  "name": "MiMo V2.5",
+-  "family": "mimo-v2.5",
++  "name": "LongCat-2.5",
++  "family": "longcat",
+   "api": {
+-    "id": "mimo-v2.5",
+-    "url": "https://opencode.ai/zen/go/v1",
++    "id": "longcat-2.5",
++    "url": "https://opencode.ai/inference/go/openai/v1",
+     "npm": "@ai-sdk/openai-compatible"
+   },
+   "status": "active",
+   "headers": {},
+   "options": {},
+   "cost": {
+-    "input": 0.14,
+-    "output": 0.28,
++    "input": 0.3,
++    "output": 1.2,
+     "cache": {
+-      "read": 0.0028,
++      "read": 0.006,
+       "write": 0
+     }
+   },
+   "limit": {
+     "context": 1000000,
+-    "output": 128000
++    "output": 262144
+   },
+   "capabilities": {
+-    "temperature": true,
++    "temperature": false,
+     "reasoning": true,
+     "attachment": true,
+     "toolcall": true,
+     "input": {
+       "text": true,
+-      "audio": true,
++      "audio": false,
+       "image": true,
+-      "video": true,
++      "video": false,
+       "pdf": false
+     },
+     "output": {
+@@ -1084,34 +1213,44 @@ opencode-go/mimo-v2.5
+       "field": "reasoning_content"
+     }
+   },
+-  "release_date": "2026-04-22",
+-  "variants": {}
++  "release_date": "2026-11-02",
++  "variants": {
++    "low": {
++      "reasoningEffort": "low"
++    },
++    "medium": {
++      "reasoningEffort": "medium"
++    },
++    "high": {
++      "reasoningEffort": "high"
++    }
++  }
+ }
+-opencode-go/mimo-v2.5-pro
++opencode-go/mimo-v2.6-flash
+ {
+-  "id": "mimo-v2.5-pro",
++  "id": "mimo-v2.6-flash",
+   "providerID": "opencode-go",
+-  "name": "MiMo V2.5 Pro",
+-  "family": "mimo-v2.5-pro",
++  "name": "MiMo-V2.6-Flash",
++  "family": "mimo-flash",
+   "api": {
+-    "id": "mimo-v2.5-pro",
+-    "url": "https://opencode.ai/zen/go/v1",
++    "id": "mimo-v2.6-flash",
++    "url": "https://opencode.ai/inference/go/openai/v1",
+     "npm": "@ai-sdk/openai-compatible"
+   },
+   "status": "active",
+   "headers": {},
+   "options": {},
+   "cost": {
+-    "input": 0.435,
+-    "output": 0.87,
++    "input": 0.14,
++    "output": 0.28,
+     "cache": {
+-      "read": 0.003625,
++      "read": 0.0028,
+       "write": 0
+     }
+   },
+   "limit": {
+     "context": 1048576,
+-    "output": 128000
++    "output": 131072
+   },
+   "capabilities": {
+     "temperature": true,
+@@ -1120,9 +1259,9 @@ opencode-go/mimo-v2.5-pro
+     "toolcall": true,
+     "input": {
+       "text": true,
+-      "audio": false,
+-      "image": false,
+-      "video": false,
++      "audio": true,
++      "image": true,
++      "video": true,
+       "pdf": false
+     },
+     "output": {
+@@ -1136,45 +1275,45 @@ opencode-go/mimo-v2.5-pro
+       "field": "reasoning_content"
+     }
+   },
+-  "release_date": "2026-04-22",
++  "release_date": "2026-09-22",
+   "variants": {}
+ }
+-opencode-go/minimax-m2.7
++opencode-go/mimo-v2.6-pro
+ {
+-  "id": "minimax-m2.7",
++  "id": "mimo-v2.6-pro",
+   "providerID": "opencode-go",
+-  "name": "MiniMax-M2.7",
+-  "family": "minimax-m2.7",
++  "name": "MiMo-V2.6-Pro",
++  "family": "mimo-pro",
+   "api": {
+-    "id": "minimax-m2.7",
+-    "url": "https://opencode.ai/zen/go/v1",
+-    "npm": "@ai-sdk/anthropic"
++    "id": "mimo-v2.6-pro",
++    "url": "https://opencode.ai/inference/go/openai/v1",
++    "npm": "@ai-sdk/openai-compatible"
+   },
+   "status": "active",
+   "headers": {},
+   "options": {},
+   "cost": {
+-    "input": 0.3,
+-    "output": 1.2,
++    "input": 0.435,
++    "output": 0.87,
+     "cache": {
+-      "read": 0.06,
++      "read": 0.003625,
+       "write": 0
+     }
+   },
+   "limit": {
+-    "context": 204800,
++    "context": 1048576,
+     "output": 131072
+   },
+   "capabilities": {
+     "temperature": true,
+     "reasoning": true,
+-    "attachment": false,
++    "attachment": true,
+     "toolcall": true,
+     "input": {
+       "text": true,
+-      "audio": false,
+-      "image": false,
+-      "video": false,
++      "audio": true,
++      "image": true,
++      "video": true,
+       "pdf": false
+     },
+     "output": {
+@@ -1184,9 +1323,11 @@ opencode-go/minimax-m2.7
+       "video": false,
+       "pdf": false
+     },
+-    "interleaved": false
++    "interleaved": {
++      "field": "reasoning_content"
++    }
+   },
+-  "release_date": "2026-03-18",
++  "release_date": "2026-09-22",
+   "variants": {}
+ }
+ opencode-go/minimax-m3
+@@ -1194,10 +1335,10 @@ opencode-go/minimax-m3
+   "id": "minimax-m3",
+   "providerID": "opencode-go",
+   "name": "MiniMax-M3",
+-  "family": "minimax-m3",
++  "family": "minimax-m",
+   "api": {
+     "id": "minimax-m3",
+-    "url": "https://opencode.ai/zen/go/v1",
++    "url": "https://opencode.ai/inference/go/anthropic/v1",
+     "npm": "@ai-sdk/anthropic"
+   },
+   "status": "active",
+@@ -1240,7 +1381,7 @@ opencode-go/minimax-m3
+   "capabilities": {
+     "temperature": true,
+     "reasoning": true,
+-    "attachment": false,
++    "attachment": true,
+     "toolcall": true,
+     "input": {
+       "text": true,
+@@ -1258,7 +1399,7 @@ opencode-go/minimax-m3
+     },
+     "interleaved": false
+   },
+-  "release_date": "2026-05-31",
++  "release_date": "2026-06-01",
+   "variants": {
+     "none": {
+       "thinking": {
+@@ -1272,31 +1413,31 @@ opencode-go/minimax-m3
+     }
+   }
+ }
+-opencode-go/muse-spark-1.2-contributor
++opencode-go/minimax-m3.1-flash
+ {
+-  "id": "muse-spark-1.2-contributor",
++  "id": "minimax-m3.1-flash",
+   "providerID": "opencode-go",
+-  "name": "Muse Spark 1.2 Contributor",
+-  "family": "muse",
++  "name": "MiniMax M3.1 Flash",
++  "family": "minimax-m-flash",
+   "api": {
+-    "id": "muse-spark-1.2-contributor",
+-    "url": "https://opencode.ai/zen/go/v1",
+-    "npm": "@ai-sdk/openai"
++    "id": "minimax-m3.1-flash",
++    "url": "https://opencode.ai/inference/go/openai/v1",
++    "npm": "@ai-sdk/openai-compatible"
+   },
+   "status": "active",
+   "headers": {},
+   "options": {},
+   "cost": {
+-    "input": 0.1,
+-    "output": 0.2,
++    "input": 0.15,
++    "output": 0.6,
+     "cache": {
+-      "read": 0.002,
++      "read": 0.015,
+       "write": 0
+     }
+   },
+   "limit": {
+-    "context": 1048576,
+-    "output": 131072
++    "context": 1000000,
++    "output": 524288
+   },
+   "capabilities": {
+     "temperature": true,
+@@ -1305,10 +1446,10 @@ opencode-go/muse-spark-1.2-contributor
+     "toolcall": true,
+     "input": {
+       "text": true,
+-      "audio": true,
++      "audio": false,
+       "image": true,
+       "video": true,
+-      "pdf": true
++      "pdf": false
+     },
+     "output": {
+       "text": true,
+@@ -1317,72 +1458,122 @@ opencode-go/muse-spark-1.2-contributor
+       "video": false,
+       "pdf": false
+     },
+-    "interleaved": false
++    "interleaved": {
++      "field": "reasoning_content"
++    }
+   },
+-  "release_date": "2026-08-05",
++  "release_date": "2026-10-19",
+   "variants": {
+-    "minimal": {
+-      "reasoningEffort": "minimal",
+-      "reasoningSummary": "auto",
+-      "include": [
+-        "reasoning.encrypted_content"
+-      ]
++    "low": {
++      "reasoningEffort": "low"
++    },
++    "medium": {
++      "reasoningEffort": "medium"
++    },
++    "high": {
++      "reasoningEffort": "high"
++    },
++    "xhigh": {
++      "reasoningEffort": "xhigh"
++    },
++    "max": {
++      "reasoningEffort": "max"
++    }
++  }
++}
++opencode-go/minimax-m4
++{
++  "id": "minimax-m4",
++  "providerID": "opencode-go",
++  "name": "MiniMax M4",
++  "family": "minimax-m",
++  "api": {
++    "id": "minimax-m4",
++    "url": "https://opencode.ai/inference/go/openai/v1",
++    "npm": "@ai-sdk/openai-compatible"
++  },
++  "status": "active",
++  "headers": {},
++  "options": {},
++  "cost": {
++    "input": 0.8,
++    "output": 3.1,
++    "cache": {
++      "read": 0.05,
++      "write": 0
++    }
++  },
++  "limit": {
++    "context": 1000000,
++    "output": 262144
++  },
++  "capabilities": {
++    "temperature": false,
++    "reasoning": true,
++    "attachment": true,
++    "toolcall": true,
++    "input": {
++      "text": true,
++      "audio": false,
++      "image": true,
++      "video": false,
++      "pdf": false
++    },
++    "output": {
++      "text": true,
++      "audio": false,
++      "image": false,
++      "video": false,
++      "pdf": false
+     },
++    "interleaved": {
++      "field": "reasoning_content"
++    }
++  },
++  "release_date": "2026-12-03",
++  "variants": {
+     "low": {
+-      "reasoningEffort": "low",
+-      "reasoningSummary": "auto",
+-      "include": [
+-        "reasoning.encrypted_content"
+-      ]
++      "reasoningEffort": "low"
+     },
+     "medium": {
+-      "reasoningEffort": "medium",
+-      "reasoningSummary": "auto",
+-      "include": [
+-        "reasoning.encrypted_content"
+-      ]
++      "reasoningEffort": "medium"
+     },
+     "high": {
+-      "reasoningEffort": "high",
+-      "reasoningSummary": "auto",
+-      "include": [
+-        "reasoning.encrypted_content"
+-      ]
++      "reasoningEffort": "high"
+     },
+     "xhigh": {
+-      "reasoningEffort": "xhigh",
+-      "reasoningSummary": "auto",
+-      "include": [
+-        "reasoning.encrypted_content"
+-      ]
++      "reasoningEffort": "xhigh"
++    },
++    "max": {
++      "reasoningEffort": "max"
+     }
+   }
+ }
+-opencode-go/muse-spark-1.3-contributor
++opencode-go/muse-ember-1.1-free
+ {
+-  "id": "muse-spark-1.3-contributor",
++  "id": "muse-ember-1.1-free",
+   "providerID": "opencode-go",
+-  "name": "Muse Spark 1.3 Contributor",
+-  "family": "muse",
++  "name": "Muse Ember 1.1 Free",
++  "family": "muse-ember-free",
+   "api": {
+-    "id": "muse-spark-1.3-contributor",
+-    "url": "https://opencode.ai/zen/go/v1",
++    "id": "muse-ember-1.1-free",
++    "url": "https://opencode.ai/inference/go/openai/v1",
+     "npm": "@ai-sdk/openai"
+   },
+   "status": "active",
+   "headers": {},
+   "options": {},
+   "cost": {
+-    "input": 0.1,
+-    "output": 0.2,
++    "input": 0,
++    "output": 0,
+     "cache": {
+-      "read": 0.002,
++      "read": 0,
+       "write": 0
+     }
+   },
+   "limit": {
+     "context": 1048576,
+-    "output": 131072
++    "output": 270000
+   },
+   "capabilities": {
+     "temperature": true,
+@@ -1391,7 +1582,7 @@ opencode-go/muse-spark-1.3-contributor
+     "toolcall": true,
+     "input": {
+       "text": true,
+-      "audio": true,
++      "audio": false,
+       "image": true,
+       "video": true,
+       "pdf": true
+@@ -1405,7 +1596,7 @@ opencode-go/muse-spark-1.3-contributor
+     },
+     "interleaved": false
+   },
+-  "release_date": "2026-09-02",
++  "release_date": "2026-12-09",
+   "variants": {
+     "minimal": {
+       "reasoningEffort": "minimal",
+@@ -1441,56 +1632,41 @@ opencode-go/muse-spark-1.3-contributor
+       "include": [
+         "reasoning.encrypted_content"
+       ]
++    },
++    "max": {
++      "reasoningEffort": "max",
++      "reasoningSummary": "auto",
++      "include": [
++        "reasoning.encrypted_content"
++      ]
+     }
+   }
+ }
+-opencode-go/qwen3.6-plus
++opencode-go/muse-spark-1.2-contributor
+ {
+-  "id": "qwen3.6-plus",
++  "id": "muse-spark-1.2-contributor",
+   "providerID": "opencode-go",
+-  "name": "Qwen3.6 Plus",
+-  "family": "qwen3.6",
++  "name": "Muse Spark 1.2 Contributor",
++  "family": "muse-spark",
+   "api": {
+-    "id": "qwen3.6-plus",
+-    "url": "https://opencode.ai/zen/go/v1",
+-    "npm": "@ai-sdk/openai-compatible"
++    "id": "muse-spark-1.2-contributor",
++    "url": "https://opencode.ai/inference/go/openai/v1",
++    "npm": "@ai-sdk/openai"
+   },
+   "status": "active",
+   "headers": {},
+   "options": {},
+   "cost": {
+-    "input": 0.5,
+-    "output": 3,
++    "input": 0.1,
++    "output": 0.2,
+     "cache": {
+-      "read": 0.05,
+-      "write": 0.625
+-    },
+-    "tiers": [
+-      {
+-        "input": 2,
+-        "output": 6,
+-        "cache": {
+-          "read": 0.2,
+-          "write": 2.5
+-        },
+-        "tier": {
+-          "type": "context",
+-          "size": 256000
+-        }
+-      }
+-    ],
+-    "experimentalOver200K": {
+-      "cache": {
+-        "read": 0.2,
+-        "write": 2.5
+-      },
+-      "input": 2,
+-      "output": 6
++      "read": 0.002,
++      "write": 0
+     }
+   },
+   "limit": {
+-    "context": 1000000,
+-    "output": 65536
++    "context": 1048576,
++    "output": 131072
+   },
+   "capabilities": {
+     "temperature": true,
+@@ -1499,10 +1675,10 @@ opencode-go/qwen3.6-plus
+     "toolcall": true,
+     "input": {
+       "text": true,
+-      "audio": false,
++      "audio": true,
+       "image": true,
+       "video": true,
+-      "pdf": false
++      "pdf": true
+     },
+     "output": {
+       "text": true,
+@@ -1513,46 +1689,82 @@ opencode-go/qwen3.6-plus
+     },
+     "interleaved": false
+   },
+-  "release_date": "2026-04-02",
+-  "variants": {}
++  "release_date": "2026-08-05",
++  "variants": {
++    "minimal": {
++      "reasoningEffort": "minimal",
++      "reasoningSummary": "auto",
++      "include": [
++        "reasoning.encrypted_content"
++      ]
++    },
++    "low": {
++      "reasoningEffort": "low",
++      "reasoningSummary": "auto",
++      "include": [
++        "reasoning.encrypted_content"
++      ]
++    },
++    "medium": {
++      "reasoningEffort": "medium",
++      "reasoningSummary": "auto",
++      "include": [
++        "reasoning.encrypted_content"
++      ]
++    },
++    "high": {
++      "reasoningEffort": "high",
++      "reasoningSummary": "auto",
++      "include": [
++        "reasoning.encrypted_content"
++      ]
++    },
++    "xhigh": {
++      "reasoningEffort": "xhigh",
++      "reasoningSummary": "auto",
++      "include": [
++        "reasoning.encrypted_content"
++      ]
++    }
++  }
+ }
+-opencode-go/qwen3.7-max
++opencode-go/muse-spark-1.3-contributor
+ {
+-  "id": "qwen3.7-max",
++  "id": "muse-spark-1.3-contributor",
+   "providerID": "opencode-go",
+-  "name": "Qwen3.7 Max",
+-  "family": "qwen3.7-max",
++  "name": "Muse Spark 1.3 Contributor",
++  "family": "muse-spark",
+   "api": {
+-    "id": "qwen3.7-max",
+-    "url": "https://opencode.ai/zen/go/v1",
+-    "npm": "@ai-sdk/openai-compatible"
++    "id": "muse-spark-1.3-contributor",
++    "url": "https://opencode.ai/inference/go/openai/v1",
++    "npm": "@ai-sdk/openai"
+   },
+   "status": "active",
+   "headers": {},
+   "options": {},
+   "cost": {
+-    "input": 2.5,
+-    "output": 7.5,
++    "input": 0.1,
++    "output": 0.2,
+     "cache": {
+-      "read": 0.5,
+-      "write": 3.125
++      "read": 0.002,
++      "write": 0
+     }
+   },
+   "limit": {
+-    "context": 1000000,
+-    "output": 65536
++    "context": 1048576,
++    "output": 131072
+   },
+   "capabilities": {
+     "temperature": true,
+     "reasoning": true,
+-    "attachment": false,
++    "attachment": true,
+     "toolcall": true,
+     "input": {
+       "text": true,
+-      "audio": false,
+-      "image": false,
+-      "video": false,
+-      "pdf": false
++      "audio": true,
++      "image": true,
++      "video": true,
++      "pdf": true
+     },
+     "output": {
+       "text": true,
+@@ -1563,19 +1775,55 @@ opencode-go/qwen3.7-max
+     },
+     "interleaved": false
+   },
+-  "release_date": "2026-05-21",
+-  "variants": {}
++  "release_date": "2026-09-02",
++  "variants": {
++    "minimal": {
++      "reasoningEffort": "minimal",
++      "reasoningSummary": "auto",
++      "include": [
++        "reasoning.encrypted_content"
++      ]
++    },
++    "low": {
++      "reasoningEffort": "low",
++      "reasoningSummary": "auto",
++      "include": [
++        "reasoning.encrypted_content"
++      ]
++    },
++    "medium": {
++      "reasoningEffort": "medium",
++      "reasoningSummary": "auto",
++      "include": [
++        "reasoning.encrypted_content"
++      ]
++    },
++    "high": {
++      "reasoningEffort": "high",
++      "reasoningSummary": "auto",
++      "include": [
++        "reasoning.encrypted_content"
++      ]
++    },
++    "xhigh": {
++      "reasoningEffort": "xhigh",
++      "reasoningSummary": "auto",
++      "include": [
++        "reasoning.encrypted_content"
++      ]
++    }
++  }
+ }
+ opencode-go/qwen3.7-plus
+ {
+   "id": "qwen3.7-plus",
+   "providerID": "opencode-go",
+   "name": "Qwen3.7 Plus",
+-  "family": "qwen3.7-plus",
++  "family": "qwen-plus",
+   "api": {
+     "id": "qwen3.7-plus",
+-    "url": "https://opencode.ai/zen/go/v1",
+-    "npm": "@ai-sdk/openai-compatible"
++    "url": "https://opencode.ai/inference/go/anthropic/v1",
++    "npm": "@ai-sdk/anthropic"
+   },
+   "status": "active",
+   "headers": {},
+@@ -1636,17 +1884,30 @@ opencode-go/qwen3.7-plus
+     "interleaved": false
+   },
+   "release_date": "2026-06-02",
+-  "variants": {}
++  "variants": {
++    "high": {
++      "thinking": {
++        "type": "enabled",
++        "budgetTokens": 16000
++      }
++    },
++    "max": {
++      "thinking": {
++        "type": "enabled",
++        "budgetTokens": 31999
++      }
++    }
++  }
+ }
+ opencode-go/qwen3.8-flash
+ {
+   "id": "qwen3.8-flash",
+   "providerID": "opencode-go",
+   "name": "Qwen3.8 Flash",
+-  "family": "qwen",
++  "family": "qwen-flash",
+   "api": {
+     "id": "qwen3.8-flash",
+-    "url": "https://opencode.ai/zen/go/v1",
++    "url": "https://opencode.ai/inference/go/anthropic/v1",
+     "npm": "@ai-sdk/anthropic"
+   },
+   "status": "active",
+@@ -1703,11 +1964,11 @@ opencode-go/qwen3.8-max
+   "id": "qwen3.8-max",
+   "providerID": "opencode-go",
+   "name": "Qwen3.8 Max",
+-  "family": "qwen3.8-max",
++  "family": "qwen-max",
+   "api": {
+     "id": "qwen3.8-max",
+-    "url": "https://opencode.ai/zen/go/v1",
+-    "npm": "@ai-sdk/openai-compatible"
++    "url": "https://opencode.ai/inference/go/anthropic/v1",
++    "npm": "@ai-sdk/anthropic"
+   },
+   "status": "active",
+   "headers": {},
+@@ -1748,13 +2009,198 @@ opencode-go/qwen3.8-max
+   "release_date": "2026-08-03",
+   "variants": {
+     "low": {
+-      "reasoningEffort": "low"
++      "effort": "low"
+     },
+     "medium": {
+-      "reasoningEffort": "medium"
++      "effort": "medium"
+     },
+     "xhigh": {
+-      "reasoningEffort": "xhigh"
++      "effort": "xhigh"
++    }
++  }
++}
++opencode-go/qwen4-max
++{
++  "id": "qwen4-max",
++  "providerID": "opencode-go",
++  "name": "Qwen4 Max",
++  "family": "qwen-max",
++  "api": {
++    "id": "qwen4-max",
++    "url": "https://opencode.ai/inference/go/anthropic/v1",
++    "npm": "@ai-sdk/anthropic"
++  },
++  "status": "active",
++  "headers": {},
++  "options": {},
++  "cost": {
++    "input": 1.5,
++    "output": 4.5,
++    "cache": {
++      "read": 0.075,
++      "write": 1.875
++    }
++  },
++  "limit": {
++    "context": 1000000,
++    "output": 262144
++  },
++  "capabilities": {
++    "temperature": true,
++    "reasoning": true,
++    "attachment": true,
++    "toolcall": true,
++    "input": {
++      "text": true,
++      "audio": false,
++      "image": true,
++      "video": true,
++      "pdf": false
++    },
++    "output": {
++      "text": true,
++      "audio": false,
++      "image": false,
++      "video": false,
++      "pdf": false
++    },
++    "interleaved": false
++  },
++  "release_date": "2026-11-16",
++  "variants": {
++    "low": {
++      "effort": "low"
++    },
++    "high": {
++      "effort": "high"
++    },
++    "xhigh": {
++      "effort": "xhigh"
++    }
++  }
++}
++opencode-go/step-5
++{
++  "id": "step-5",
++  "providerID": "opencode-go",
++  "name": "Step 5",
++  "family": "step",
++  "api": {
++    "id": "step-5",
++    "url": "https://opencode.ai/inference/go/openai/v1",
++    "npm": "@ai-sdk/openai-compatible"
++  },
++  "status": "active",
++  "headers": {},
++  "options": {},
++  "cost": {
++    "input": 1,
++    "output": 2.7,
++    "cache": {
++      "read": 0.1,
++      "write": 0
++    }
++  },
++  "limit": {
++    "context": 1000000,
++    "input": 1000000,
++    "output": 65536
++  },
++  "capabilities": {
++    "temperature": false,
++    "reasoning": true,
++    "attachment": true,
++    "toolcall": true,
++    "input": {
++      "text": true,
++      "audio": false,
++      "image": true,
++      "video": true,
++      "pdf": false
++    },
++    "output": {
++      "text": true,
++      "audio": false,
++      "image": false,
++      "video": false,
++      "pdf": false
++    },
++    "interleaved": {
++      "field": "reasoning_content"
++    }
++  },
++  "release_date": "2026-11-30",
++  "variants": {}
++}
++opencode-go/subq-savant-1.4-free
++{
++  "id": "subq-savant-1.4-free",
++  "providerID": "opencode-go",
++  "name": "SubQ Savant 1.4 Free",
++  "family": "subq-savant",
++  "api": {
++    "id": "subq-savant-1.4-free",
++    "url": "https://opencode.ai/inference/go/openai/v1",
++    "npm": "@ai-sdk/openai"
++  },
++  "status": "beta",
++  "headers": {},
++  "options": {},
++  "cost": {
++    "input": 0,
++    "output": 0,
++    "cache": {
++      "read": 0,
++      "write": 0
++    }
++  },
++  "limit": {
++    "context": 4194304,
++    "output": 4194304
++  },
++  "capabilities": {
++    "temperature": false,
++    "reasoning": true,
++    "attachment": true,
++    "toolcall": true,
++    "input": {
++      "text": true,
++      "audio": false,
++      "image": true,
++      "video": false,
++      "pdf": true
++    },
++    "output": {
++      "text": true,
++      "audio": false,
++      "image": false,
++      "video": false,
++      "pdf": false
++    },
++    "interleaved": false
++  },
++  "release_date": "2026-12-06",
++  "variants": {
++    "low": {
++      "reasoningEffort": "low",
++      "reasoningSummary": "auto",
++      "include": [
++        "reasoning.encrypted_content"
++      ]
++    },
++    "high": {
++      "reasoningEffort": "high",
++      "reasoningSummary": "auto",
++      "include": [
++        "reasoning.encrypted_content"
++      ]
++    },
++    "max": {
++      "reasoningEffort": "max",
++      "reasoningSummary": "auto",
++      "include": [
++        "reasoning.encrypted_content"
++      ]
+     }
+   }
+ }
+diff --git a/.crypto-orchestrator/models/LIVE_MODEL_IDS.txt b/.crypto-orchestrator/models/LIVE_MODEL_IDS.txt
+index 3534ea5..4338742 100644
+--- a/.crypto-orchestrator/models/LIVE_MODEL_IDS.txt
++++ b/.crypto-orchestrator/models/LIVE_MODEL_IDS.txt
+@@ -1,27 +1,31 @@
+-﻿opencode-go/deepseek-v4-flash
+-opencode-go/deepseek-v4-flash-vision-exp
++﻿opencode-go/beam-contributor
++opencode-go/claude-haiku-5-5
+ opencode-go/deepseek-v4-pro
+ opencode-go/deepseek-v4.1-flash
+-opencode-go/glm-5.1
+-opencode-go/glm-5.2
++opencode-go/gemini-4-argon
+ opencode-go/glm-5.3
+ opencode-go/glm-5.3-flash
++opencode-go/glm-5.4
+ opencode-go/gpt-5.6-luna
+-opencode-go/grok-4.6
+-opencode-go/hy3
+-opencode-go/hy4-preview
+-opencode-go/kimi-k2.6
+-opencode-go/kimi-k2.7-code
++opencode-go/gpt-6-luna
++opencode-go/grok-4.7
++opencode-go/hy4
++opencode-go/hy4-flash
++opencode-go/iceman-contributor-free
+ opencode-go/kimi-k3
+-opencode-go/longcat-2.0
+-opencode-go/mimo-v2.5
+-opencode-go/mimo-v2.5-pro
+-opencode-go/minimax-m2.7
++opencode-go/kimi-k3.1-pro
++opencode-go/longcat-2.5
++opencode-go/mimo-v2.6-flash
++opencode-go/mimo-v2.6-pro
+ opencode-go/minimax-m3
++opencode-go/minimax-m3.1-flash
++opencode-go/minimax-m4
++opencode-go/muse-ember-1.1-free
+ opencode-go/muse-spark-1.2-contributor
+ opencode-go/muse-spark-1.3-contributor
+-opencode-go/qwen3.6-plus
+-opencode-go/qwen3.7-max
+ opencode-go/qwen3.7-plus
+ opencode-go/qwen3.8-flash
+ opencode-go/qwen3.8-max
++opencode-go/qwen4-max
++opencode-go/step-5
++opencode-go/subq-savant-1.4-free
+diff --git a/python/bybit_spot_env.example b/python/bybit_spot_env.example
+index b8b5993..e19350a 100644
+--- a/python/bybit_spot_env.example
++++ b/python/bybit_spot_env.example
+@@ -2,24 +2,147 @@
+ EXECUTION_VENUE=MT5
+ BYBIT_API_KEY=
+ BYBIT_API_SECRET=
++# Environment authority: demo | testnet | mainnet (BYBIT_ENV wins when set).
++# demo = Bybit Demo Trading: private traffic to api-demo.bybit.com; public
++# market data read from the mainnet public stream (demo publishes none).
++BYBIT_ENV=demo
++# Required, and must equal true, before BYBIT_ENV=mainnet can resolve.
++# Leave unset unless the operator intends REAL funds.
++BYBIT_ALLOW_MAINNET=
++# Legacy switch, used only when BYBIT_ENV is absent:
++# true -> testnet; a bare false no longer resolves to mainnet, it raises
++# an explicit startup error demanding BYBIT_ENV.
+ BYBIT_TESTNET=true
+ BYBIT_SCAN_ENABLED=true
+ BYBIT_QUOTE=USDT
+ BYBIT_TOP_GAINERS=10
+ BYBIT_TOP_LOSERS=10
+ BYBIT_TOP_VOLUME=10
+-BYBIT_UNIVERSE_REFRESH_SEC=300
++# Coin-scan cadence: seconds between universe rankings (top gainers, losers,
++# volume).  900 = every 15 minutes, the EA's InpScanIntervalMinutes.  Minimum 30.
++# The manifest itself is still republished every second.
++BYBIT_UNIVERSE_REFRESH_SEC=900
++# Refreshes run on the UTC wall clock, this many seconds BEFORE each interval
++# boundary (with 900/300: hh:10, hh:25, hh:40, hh:55), so a coin that just
++# entered the ranking has its M1 history fetched and imported into MT5 before
++# the EA's scan at hh:00/15/30/45 needs it.  0 refreshes on the boundary itself.
++BYBIT_UNIVERSE_REFRESH_LEAD_SEC=300
+ BYBIT_UNIVERSE_EXCLUDE=
+ BYBIT_HISTORY_M1_BARS=180000
+ BYBIT_STALE_AFTER_SEC=15
++# Kline stream staleness bound.  Bybit pushes kline.1 every 1-60 s, so a kline
++# clock measured against BYBIT_STALE_AFTER_SEC would mark a healthy feed stale
++# between pushes.  Ticker/quote keep BYBIT_STALE_AFTER_SEC.  Minimum 60.
++BYBIT_KLINE_STALE_AFTER_SEC=75
+ BYBIT_REST_TIMEOUT_SEC=8
+ BYBIT_REST_RETRIES=3
+ BYBIT_RECV_WINDOW_MS=5000
+ BYBIT_EXECUTION_POLL_MS=250
++# FALLBACK rates only: used until the account's real per-symbol Spot fee table
++# is read, and for any symbol missing from it.  Every persisted cost
++# expectation names its fee_rate_source (account_fee_rate | configured_fallback).
+ BYBIT_ESTIMATED_TAKER_FEE_RATE=0.001
+ BYBIT_ESTIMATED_SLIPPAGE_RATE=0.001
+-BYBIT_PROTECTION_VERIFY_TIMEOUT_SEC=10
+ BYBIT_MAX_OPEN_TRADES=55
++# --- Execution cost: one round-trip model (bybit_spot/cost.py) --------------
++# Seconds between reads of the account fee table.  Minimum 60.
++BYBIT_FEE_RATE_REFRESH_SEC=900
++# A plan whose expected round-trip cost (entry fee + slippage, stop-exit fee +
++# slippage) exceeds this share of its own risk unit (1R = entry - stop) is
++# refused as execution_cost_r_too_high.  Minimum 0.0001.
++BYBIT_MAX_TOTAL_COST_R=0.24
++# The stop exit is a market sell into a falling book, so its slippage is priced
++# at this multiple of BYBIT_ESTIMATED_SLIPPAGE_RATE.  Minimum 1.
++BYBIT_COST_SLIPPAGE_EXIT_MULTIPLIER=1.5
++# --- Sizing: maximum-balance fallback ----------------------------------------
++# When the risk-sized BUY costs more than the free quote balance:
++#   true   size to BYBIT_MAX_BALANCE_FALLBACK_PCT of the free balance instead.
++#          Risk falls below the request, never above it; every such trade logs
++#          [sizing_balance_fallback] with requested and actual risk.
++#   false  refuse the plan (risk_budget_exceeds_available_balance).
++# A Bybit 170131 "insufficient balance" on the entry re-reads the wallet and
++# resends ONE smaller order; a second refusal ends the execution rejected.
++BYBIT_USE_MAX_BALANCE_ON_RISK_SHORTFALL=true
++# Share of the free quote balance the fallback may spend, in (0, 1].
++BYBIT_MAX_BALANCE_FALLBACK_PCT=0.99
++# --- Sizing: one entry split into child orders -------------------------------
++# Bybit refuses a single Spot order above maxLimitOrderQty / maxMarketOrderQty.
++#   true   an approved quantity above that ceiling is placed as up to
++#          BYBIT_MAX_CHILD_ORDERS children whose sizes sum to it exactly, so
++#          the risk the plan sized is the risk that reaches the book.  Each
++#          child carries its own attached TP/SL and clears the per-order
++#          minimum quantity and minimum notional on its own.  Logged as
++#          [order_split].
++#   false  the quantity is capped at one order's worth and the risk falls.
++# A child refused after an earlier one was accepted leaves the accepted
++# exposure in place (it is protected) and marks the entry split state PARTIAL.
++BYBIT_ORDER_SPLIT_ENABLED=true
++# Optional tighter per-child notional, in BYBIT_QUOTE.  0 = only the exchange's
++# own per-order maximum binds.
++BYBIT_MAX_CHILD_ORDER_NOTIONAL=0
++# Maximum children per entry, and therefore the aggregate placeable ceiling
++# (per-order cap x this).  Minimum 1, which disarms the split.
++BYBIT_MAX_CHILD_ORDERS=5
++# --- Universe: 24h liquidity floor -------------------------------------------
++# Minimum 24h quote turnover (turnover24h, in BYBIT_QUOTE) a coin needs before
++# it may enter the gainer, loser or turnover ranking.  0 disables the floor.
++# Symbols the strategy already manages are exempt: they stay managed-only rows.
++BYBIT_UNIVERSE_MIN_TURNOVER_24H=1000000
++# --- Duplicated exposure: returns-based correlation filter --------------------
++# Published to the EA in the universe manifest; the EA applies these numbers.
++BYBIT_CORRELATION_ENABLED=true
++# Kline interval of the return series, one of Bybit's intervals (60 = H1).
++BYBIT_CORRELATION_TF=60
++# Synchronized bars per estimate (168 H1 bars = one week).  Minimum 10.
++BYBIT_CORRELATION_LOOKBACK=168
++# Log-return correlation at or above this marks a pair duplicated.  0 to 1.
++BYBIT_CORRELATION_THRESHOLD=0.85
++# Minimum synchronized return samples a pair needs before its correlation is
++# used.  Minimum 5.
++BYBIT_CORRELATION_MIN_SAMPLES=30
++# Spot MARKET entry protection.  One of the three shapes proven on live demo:
++#   MARKETABLE_LIMIT_ATTACHED  (default) a MARKET intent is sent as an IOC Limit
++#                     BUY at the plan's max_entry_price carrying takeProfit +
++#                     stopLoss (tpOrderType/slOrderType=Market).  Bybit creates
++#                     the protection atomically with the fill, so there is no
++#                     unprotected window (WP2-Limit, 2026-09-12).
++#   DEGRADED_SL_ONLY  a true market BUY, then a native SELL tpslOrder stop for
++#                     the filled quantity, read back from Bybit; the take profit
++#                     is strategy-managed by this service (WP2, 2026-09-11
++#                     proved no combined TP+SL exists for inventory bought at
++#                     market).  Logged loudly at startup and on every trade.
++#   DISABLED          every MARKET entry is refused before any exposure.
++# Limit entries are unaffected: they keep native attached TP/SL.
++BYBIT_MARKET_PROTECTION_MODE=MARKETABLE_LIMIT_ATTACHED
++# Seconds a filled market position (or a strategy take-profit exit) may run
++# without a read-back-verified native stop before it is declared UNPROTECTED
++# and every new entry is blocked.  Minimum 3.
++BYBIT_PROTECTION_DEADLINE_SEC=15
++# Seconds strategy inventory may stay without a verified native stop before it
++# is sold at market (software stop and dwell flatten).  0 disables the flatten:
++# the inventory is then held, entries stay blocked, and startup says so loudly.
++BYBIT_UNPROTECTED_MAX_SEC=300
++# Weak-trade management: the MT5 PenaltyWatcher ported to Spot.  A held trade
++# that goes stuck, gives back, breaches its MAE trigger or loses its structural
++# thesis is reduced (partial cut, then a native stop plus the strategy take
++# profit for the remainder) or closed at close_strikes.  The profile comes from
++# the EA's request (management block); a request without one uses the
++# Config.mqh defaults and every log line says policy_source=python_defaults.
++# Every finished trade is recorded once to <bus>/bybit/trade_outcomes/.
++# false: held trades keep only their original stop and target (recording stays on).
++BYBIT_PENALTY_ENABLED=true
++# Startup reconciliation reads Bybit order history back at least this many
++# seconds (minimum 60; the adapter clamps it to 7 days).  86400 (24 h) is what
++# guarantees a restart never re-places an order it already placed; a lower
++# value narrows that guarantee to the window chosen.  An order someone placed by
++# hand is retired with "python -m bybit_spot.orphans", not by lowering this.
++BYBIT_RECONCILE_MIN_LOOKBACK_SEC=86400
++# M1 history bootstrap.  <symbol>.history.csv is reused as a validated cache
++# (sidecar digest + REST overlap check) so a restart fetches only the delta.
++# Workers share one rate limit; every page has its own deadline.
++BYBIT_KLINE_BOOTSTRAP_CONCURRENCY=4
++BYBIT_KLINE_RATE_LIMIT_PER_SEC=20
++BYBIT_KLINE_REST_TIMEOUT_SEC=8
+ # Optional absolute MT5 Common/Files directory. Default uses the current user.
+ COMMON_FILES_DIR=
+ BYBIT_BUS_ROOT=PO3_AI_BUS

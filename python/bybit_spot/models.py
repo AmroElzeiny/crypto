@@ -142,6 +142,7 @@ class Kline:
     volume: Decimal
     turnover: Decimal
     confirmed: bool = True
+    volume_observed: bool = True
 
     def validate(self) -> None:
         if self.start_ms <= 0 or self.start_ms % 60_000:
@@ -150,7 +151,7 @@ class Kline:
             raise ValueError("invalid_ohlc_non_positive")
         if self.high < max(self.open, self.close) or self.low > min(self.open, self.close):
             raise ValueError("invalid_ohlc_geometry")
-        if self.volume < ZERO or self.turnover < ZERO:
+        if not self.volume.is_finite() or not self.turnover.is_finite() or self.volume < ZERO or self.turnover < ZERO:
             raise ValueError("invalid_volume")
 
 

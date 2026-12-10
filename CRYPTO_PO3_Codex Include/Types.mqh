@@ -62,6 +62,7 @@ string SetupTaxonomyToString(const ENUM_SETUP_TAXONOMY value) {
 struct FVGZone {
    bool   bullish;
    datetime t_form;
+   datetime t_first_closed_touch;
    double lower;    // price lower boundary
    double upper;    // price upper boundary
    double mid;
@@ -153,6 +154,11 @@ struct PO3Context {
    datetime t_disp;
    datetime t_bos;
    datetime t_follow;
+   datetime t_accumulation_start;
+   datetime t_accumulation_end;
+   datetime t_reaction_start;
+   datetime t_reaction_end;
+   int    stage_volume_timeframe_seconds;
    double bos_level;
    double sweep_strength;
    double displacement_score;
@@ -625,6 +631,8 @@ struct TradePlan {
    double bybit_cost_per_base;
    double bybit_max_total_cost_r;
    string bybit_volume_state;
+   string stage_volume_evidence_json;
+   double stage_volume_score;
    double bybit_relative_volume;
    double bybit_volume_acceleration;
    double bybit_abnormal_volume_score;

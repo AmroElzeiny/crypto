@@ -143,6 +143,9 @@ private:
       s += JsonKVStr("entry_authority", "ea_measured_entry_timeframe_not_a_venue_feature");
       s += "},";
 
+      if(c.stage_volume_evidence_json != "")
+         s += "\"stage_volume\":" + c.stage_volume_evidence_json + ",";
+
       s += "\"correlation\":{";
       s += JsonKVStr("schema_version", BYBIT_CORRELATION_MATRIX_VERSION) + ",";
       s += JsonKVStr("verdict", c.bybit_correlation_state) + ",";

@@ -290,12 +290,12 @@ class BybitRestClient:
             raise BybitAPIError("SCHEMA", "result_list_missing")
         return [row for row in rows if isinstance(row, dict)]
 
-    def instruments(self) -> list[dict[str, Any]]:
+    def instruments(self, *, category: str = "spot") -> list[dict[str, Any]]:
         output: list[dict[str, Any]] = []
         cursor = ""
         seen: set[str] = set()
         while True:
-            params: dict[str, Any] = {"category": "spot", "limit": 1000}
+            params: dict[str, Any] = {"category": category, "limit": 1000}
             if cursor:
                 params["cursor"] = cursor
             response = self.request("GET", "/v5/market/instruments-info", params)
@@ -357,9 +357,10 @@ class BybitRestClient:
         start_ms: int | None = None,
         end_ms: int | None = None,
         timeout_sec: float | None = None,
+        category: str = "spot",
     ) -> list[list[str]]:
         params: dict[str, Any] = {
-            "category": "spot",
+            "category": category,
             "symbol": symbol,
             "interval": interval,
             "limit": min(1000, max(1, limit)),
@@ -376,6 +377,9 @@ class BybitRestClient:
         raw = response.get("result", {}).get("list", [])
         if not isinstance(raw, list) or any(not isinstance(row, list) for row in raw):
             raise BybitAPIError("SCHEMA", "kline_list_invalid")
+        result = response["result"]
+        if result.get("category", category) != category or result.get("symbol", symbol) != symbol:
+            raise BybitAPIError("SCHEMA", "kline_identity_mismatch")
         return raw
 
     def wallet_balance(self) -> dict[str, Any]:

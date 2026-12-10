@@ -1,0 +1,16 @@
+InpPO3VolumeBaseline=0
+InpPO3VolumeLookback=48
+InpPO3VolumeMinSamples=30
+InpPO3VolumeTrimFraction=0.10
+InpPO3AccumulationVolumeMode=0
+InpPO3SweepVolumeMode=3
+InpPO3ReactionVolumeMode=3
+InpPO3DisplacementVolumeMode=3
+InpPO3RetracementVolumeMode=0
+InpPO3EntryVolumeMode=0
+InpPO3AccumulationMaxRVOL=1.0
+InpPO3SweepMinRVOL=1.2
+InpPO3ReactionMinRVOL=1.3
+InpPO3DisplacementMinRVOL=1.5
+InpPO3RetracementMaxRVOL=1.0
+InpPO3EntryMinRVOL=1.2

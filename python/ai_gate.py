@@ -3111,6 +3111,24 @@ def _freeze_request_for_provider(
     payload: Mapping[str, Any],
     provider: AIProvider,
 ) -> FrozenAIRequest:
+    rows = payload.get("candidates")
+    volume_candidates = (payload, *(rows if isinstance(rows, (list, tuple)) else ()))
+    for candidate in volume_candidates:
+        if not isinstance(candidate, Mapping):
+            continue
+        venue = candidate.get("bybit_context")
+        volume = venue.get("stage_volume") if isinstance(venue, Mapping) else None
+        if not isinstance(volume, Mapping):
+            continue
+        stages = volume.get("stages")
+        if volume.get("hard_rejection") or (
+            isinstance(stages, Mapping) and any(
+                isinstance(stage, Mapping) and stage.get("mode") == "PO3_VOLUME_HARD_FILTER"
+                and (stage.get("data_quality") != "OK" or stage.get("result") != "PASS")
+                for stage in stages.values()
+            )
+        ):
+            raise ValueError("deterministic_stage_volume_rejection_before_provider")
     provider_identity = provider.generation_identity(
         "analyst",
         _provider_request_metadata(dict(payload), provider),
@@ -5681,6 +5699,33 @@ def _compact_bybit_context(context: Any) -> Dict[str, Any]:
         block = context.get(section)
         if isinstance(block, dict):
             out[section] = {field: block.get(field) for field in fields}
+    stage_volume = context.get("stage_volume")
+    if isinstance(stage_volume, dict) and stage_volume.get("schema_version") == "po3_stage_volume_v1":
+        top_fields = (
+            "schema_version", "symbol", "product", "unit", "baseline_method", "lookback",
+            "hard_rejection", "score_delta", "reaction_to_sweep_rvol",
+            "retracement_to_displacement_rvol",
+        )
+        stage_fields = (
+            "mode", "data_quality", "result", "reason", "start", "last_start",
+            "timeframe_seconds", "baseline_sample_size", "missing_baseline_windows",
+            "maximum", "rvol_threshold", "percentile_threshold", "event_volume",
+            "baseline_volume", "rvol", "historical_percentile", "volume_acceleration",
+            "anomaly_score", "baseline_spike_present",
+        )
+        evidence = {field: stage_volume.get(field) for field in top_fields}
+        evidence["interpretation"] = (
+            "Use the supplied symbol-specific normalization alongside price direction and structure. "
+            "Do not calculate RVOL or compare raw volume between symbols."
+        )
+        stages = stage_volume.get("stages")
+        if isinstance(stages, dict):
+            evidence["stages"] = {
+                name: {field: stages[name].get(field) for field in stage_fields}
+                for name in ("accumulation", "liquidity_sweep", "reaction", "displacement", "retracement", "entry_confirmation")
+                if isinstance(stages.get(name), dict)
+            }
+        out["stage_volume"] = evidence
     return out
 
 

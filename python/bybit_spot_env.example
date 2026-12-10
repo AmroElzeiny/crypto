@@ -2,24 +2,147 @@
 EXECUTION_VENUE=MT5
 BYBIT_API_KEY=
 BYBIT_API_SECRET=
+# Environment authority: demo | testnet | mainnet (BYBIT_ENV wins when set).
+# demo = Bybit Demo Trading: private traffic to api-demo.bybit.com; public
+# market data read from the mainnet public stream (demo publishes none).
+BYBIT_ENV=demo
+# Required, and must equal true, before BYBIT_ENV=mainnet can resolve.
+# Leave unset unless the operator intends REAL funds.
+BYBIT_ALLOW_MAINNET=
+# Legacy switch, used only when BYBIT_ENV is absent:
+# true -> testnet; a bare false no longer resolves to mainnet, it raises
+# an explicit startup error demanding BYBIT_ENV.
 BYBIT_TESTNET=true
 BYBIT_SCAN_ENABLED=true
 BYBIT_QUOTE=USDT
 BYBIT_TOP_GAINERS=10
 BYBIT_TOP_LOSERS=10
 BYBIT_TOP_VOLUME=10
-BYBIT_UNIVERSE_REFRESH_SEC=300
+# Coin-scan cadence: seconds between universe rankings (top gainers, losers,
+# volume).  900 = every 15 minutes, the EA's InpScanIntervalMinutes.  Minimum 30.
+# The manifest itself is still republished every second.
+BYBIT_UNIVERSE_REFRESH_SEC=900
+# Refreshes run on the UTC wall clock, this many seconds BEFORE each interval
+# boundary (with 900/300: hh:10, hh:25, hh:40, hh:55), so a coin that just
+# entered the ranking has its M1 history fetched and imported into MT5 before
+# the EA's scan at hh:00/15/30/45 needs it.  0 refreshes on the boundary itself.
+BYBIT_UNIVERSE_REFRESH_LEAD_SEC=300
 BYBIT_UNIVERSE_EXCLUDE=
 BYBIT_HISTORY_M1_BARS=180000
 BYBIT_STALE_AFTER_SEC=15
+# Kline stream staleness bound.  Bybit pushes kline.1 every 1-60 s, so a kline
+# clock measured against BYBIT_STALE_AFTER_SEC would mark a healthy feed stale
+# between pushes.  Ticker/quote keep BYBIT_STALE_AFTER_SEC.  Minimum 60.
+BYBIT_KLINE_STALE_AFTER_SEC=75
 BYBIT_REST_TIMEOUT_SEC=8
 BYBIT_REST_RETRIES=3
 BYBIT_RECV_WINDOW_MS=5000
 BYBIT_EXECUTION_POLL_MS=250
+# FALLBACK rates only: used until the account's real per-symbol Spot fee table
+# is read, and for any symbol missing from it.  Every persisted cost
+# expectation names its fee_rate_source (account_fee_rate | configured_fallback).
 BYBIT_ESTIMATED_TAKER_FEE_RATE=0.001
 BYBIT_ESTIMATED_SLIPPAGE_RATE=0.001
-BYBIT_PROTECTION_VERIFY_TIMEOUT_SEC=10
 BYBIT_MAX_OPEN_TRADES=55
+# --- Execution cost: one round-trip model (bybit_spot/cost.py) --------------
+# Seconds between reads of the account fee table.  Minimum 60.
+BYBIT_FEE_RATE_REFRESH_SEC=900
+# A plan whose expected round-trip cost (entry fee + slippage, stop-exit fee +
+# slippage) exceeds this share of its own risk unit (1R = entry - stop) is
+# refused as execution_cost_r_too_high.  Minimum 0.0001.
+BYBIT_MAX_TOTAL_COST_R=0.24
+# The stop exit is a market sell into a falling book, so its slippage is priced
+# at this multiple of BYBIT_ESTIMATED_SLIPPAGE_RATE.  Minimum 1.
+BYBIT_COST_SLIPPAGE_EXIT_MULTIPLIER=1.5
+# --- Sizing: maximum-balance fallback ----------------------------------------
+# When the risk-sized BUY costs more than the free quote balance:
+#   true   size to BYBIT_MAX_BALANCE_FALLBACK_PCT of the free balance instead.
+#          Risk falls below the request, never above it; every such trade logs
+#          [sizing_balance_fallback] with requested and actual risk.
+#   false  refuse the plan (risk_budget_exceeds_available_balance).
+# A Bybit 170131 "insufficient balance" on the entry re-reads the wallet and
+# resends ONE smaller order; a second refusal ends the execution rejected.
+BYBIT_USE_MAX_BALANCE_ON_RISK_SHORTFALL=true
+# Share of the free quote balance the fallback may spend, in (0, 1].
+BYBIT_MAX_BALANCE_FALLBACK_PCT=0.99
+# --- Sizing: one entry split into child orders -------------------------------
+# Bybit refuses a single Spot order above maxLimitOrderQty / maxMarketOrderQty.
+#   true   an approved quantity above that ceiling is placed as up to
+#          BYBIT_MAX_CHILD_ORDERS children whose sizes sum to it exactly, so
+#          the risk the plan sized is the risk that reaches the book.  Each
+#          child carries its own attached TP/SL and clears the per-order
+#          minimum quantity and minimum notional on its own.  Logged as
+#          [order_split].
+#   false  the quantity is capped at one order's worth and the risk falls.
+# A child refused after an earlier one was accepted leaves the accepted
+# exposure in place (it is protected) and marks the entry split state PARTIAL.
+BYBIT_ORDER_SPLIT_ENABLED=true
+# Optional tighter per-child notional, in BYBIT_QUOTE.  0 = only the exchange's
+# own per-order maximum binds.
+BYBIT_MAX_CHILD_ORDER_NOTIONAL=0
+# Maximum children per entry, and therefore the aggregate placeable ceiling
+# (per-order cap x this).  Minimum 1, which disarms the split.
+BYBIT_MAX_CHILD_ORDERS=5
+# --- Universe: 24h liquidity floor -------------------------------------------
+# Minimum 24h quote turnover (turnover24h, in BYBIT_QUOTE) a coin needs before
+# it may enter the gainer, loser or turnover ranking.  0 disables the floor.
+# Symbols the strategy already manages are exempt: they stay managed-only rows.
+BYBIT_UNIVERSE_MIN_TURNOVER_24H=1000000
+# --- Duplicated exposure: returns-based correlation filter --------------------
+# Published to the EA in the universe manifest; the EA applies these numbers.
+BYBIT_CORRELATION_ENABLED=true
+# Kline interval of the return series, one of Bybit's intervals (60 = H1).
+BYBIT_CORRELATION_TF=60
+# Synchronized bars per estimate (168 H1 bars = one week).  Minimum 10.
+BYBIT_CORRELATION_LOOKBACK=168
+# Log-return correlation at or above this marks a pair duplicated.  0 to 1.
+BYBIT_CORRELATION_THRESHOLD=0.85
+# Minimum synchronized return samples a pair needs before its correlation is
+# used.  Minimum 5.
+BYBIT_CORRELATION_MIN_SAMPLES=30
+# Spot MARKET entry protection.  One of the three shapes proven on live demo:
+#   MARKETABLE_LIMIT_ATTACHED  (default) a MARKET intent is sent as an IOC Limit
+#                     BUY at the plan's max_entry_price carrying takeProfit +
+#                     stopLoss (tpOrderType/slOrderType=Market).  Bybit creates
+#                     the protection atomically with the fill, so there is no
+#                     unprotected window (WP2-Limit, 2026-09-12).
+#   DEGRADED_SL_ONLY  a true market BUY, then a native SELL tpslOrder stop for
+#                     the filled quantity, read back from Bybit; the take profit
+#                     is strategy-managed by this service (WP2, 2026-09-11
+#                     proved no combined TP+SL exists for inventory bought at
+#                     market).  Logged loudly at startup and on every trade.
+#   DISABLED          every MARKET entry is refused before any exposure.
+# Limit entries are unaffected: they keep native attached TP/SL.
+BYBIT_MARKET_PROTECTION_MODE=MARKETABLE_LIMIT_ATTACHED
+# Seconds a filled market position (or a strategy take-profit exit) may run
+# without a read-back-verified native stop before it is declared UNPROTECTED
+# and every new entry is blocked.  Minimum 3.
+BYBIT_PROTECTION_DEADLINE_SEC=15
+# Seconds strategy inventory may stay without a verified native stop before it
+# is sold at market (software stop and dwell flatten).  0 disables the flatten:
+# the inventory is then held, entries stay blocked, and startup says so loudly.
+BYBIT_UNPROTECTED_MAX_SEC=300
+# Weak-trade management: the MT5 PenaltyWatcher ported to Spot.  A held trade
+# that goes stuck, gives back, breaches its MAE trigger or loses its structural
+# thesis is reduced (partial cut, then a native stop plus the strategy take
+# profit for the remainder) or closed at close_strikes.  The profile comes from
+# the EA's request (management block); a request without one uses the
+# Config.mqh defaults and every log line says policy_source=python_defaults.
+# Every finished trade is recorded once to <bus>/bybit/trade_outcomes/.
+# false: held trades keep only their original stop and target (recording stays on).
+BYBIT_PENALTY_ENABLED=true
+# Startup reconciliation reads Bybit order history back at least this many
+# seconds (minimum 60; the adapter clamps it to 7 days).  86400 (24 h) is what
+# guarantees a restart never re-places an order it already placed; a lower
+# value narrows that guarantee to the window chosen.  An order someone placed by
+# hand is retired with "python -m bybit_spot.orphans", not by lowering this.
+BYBIT_RECONCILE_MIN_LOOKBACK_SEC=86400
+# M1 history bootstrap.  <symbol>.history.csv is reused as a validated cache
+# (sidecar digest + REST overlap check) so a restart fetches only the delta.
+# Workers share one rate limit; every page has its own deadline.
+BYBIT_KLINE_BOOTSTRAP_CONCURRENCY=4
+BYBIT_KLINE_RATE_LIMIT_PER_SEC=20
+BYBIT_KLINE_REST_TIMEOUT_SEC=8
 # Optional absolute MT5 Common/Files directory. Default uses the current user.
 COMMON_FILES_DIR=
 BYBIT_BUS_ROOT=PO3_AI_BUS

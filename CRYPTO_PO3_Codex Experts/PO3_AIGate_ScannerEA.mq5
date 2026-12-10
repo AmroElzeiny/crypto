@@ -177,6 +177,10 @@ bool _WaitForPendingAIInTester() {
 }
 
 int OnInit() {
+   if(!PO3StageVolumeInputsValid()){
+      Print("[PO3_STAGE_VOLUME] invalid executed-volume inputs");
+      return INIT_PARAMETERS_INCORRECT;
+   }
    Print("[PO3_AIGate] ENGINE_VERSION=", ENGINE_VERSION, " input_schema=", ENGINE_INPUT_SCHEMA);
    Print("[PO3_AIGate] [contract_compatibility] compatible=awaiting_python_request_validation",
          " manifest_hash=", PO3ContractManifestHash(),

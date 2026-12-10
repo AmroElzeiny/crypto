@@ -24,6 +24,9 @@ and the *rank* that matters for liquidity is the turnover rank.
 
 from __future__ import annotations
 
+import math
+import struct
+
 from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation
 from typing import Any, Iterable, Mapping, Sequence
@@ -243,6 +246,30 @@ def compute_volume_features(
         turnover_24h=ticker.turnover_24h if ticker else ZERO,
         price_change_24h=ticker.change_24h if ticker else ZERO,
     )
+
+
+def encode_executed_volume_series(bars: Sequence[Kline], category: str = "spot") -> bytes:
+    """Versioned little-endian M1 volume stream. A negative sample marks absent data."""
+    category_id = {"spot": 1, "linear": 2, "inverse": 3}[category]
+    if not bars:
+        raise ValueError("empty_volume_series")
+    first_ms = bars[0].start_ms
+    if first_ms <= 0 or first_ms % 60_000:
+        raise ValueError("invalid_volume_series_start")
+    last_ms = first_ms - 60_000
+    samples: list[float] = []
+    for bar in bars:
+        gap = bar.start_ms - last_ms
+        if gap <= 0 or gap % 60_000 or not bar.confirmed:
+            raise ValueError("invalid_volume_series_order_or_confirmation")
+        samples.extend([-1.0] * (gap // 60_000 - 1))
+        sample = float(bar.volume) if bar.volume_observed else -1.0
+        if not math.isfinite(sample) or (bar.volume_observed and sample < 0):
+            raise ValueError("invalid_executed_volume")
+        samples.append(sample)
+        last_ms = bar.start_ms
+    header = struct.pack("<4sIqI", b"PV01", category_id, first_ms // 1000, len(samples))
+    return header + struct.pack(f"<{len(samples)}d", *samples)
 
 
 def assign_universe_ranks(

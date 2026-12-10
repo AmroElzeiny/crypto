@@ -9,12 +9,13 @@ import threading
 import time
 from collections import deque
 from dataclasses import dataclass, field
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Any, Protocol
 
 from .io import atomic_write_bytes, atomic_write_json
 from .models import Instrument, Kline, dec
+from .volume import encode_executed_volume_series
 
 
 LOGGER = logging.getLogger("po3.bybit")
@@ -22,7 +23,7 @@ LOGGER = logging.getLogger("po3.bybit")
 #: Sidecar describing ``<symbol>.history.csv`` so a restart can reuse it.  The
 #: CSV stays the one file MQL reads; the sidecar is what makes it trustworthy
 #: as a cache (digest, bar count, first/last minute).
-HISTORY_CACHE_SCHEMA = "bybit_spot_m1_history_cache_v1"
+HISTORY_CACHE_SCHEMA = "bybit_spot_m1_history_cache_v2"
 
 
 class HistoryCacheInvalid(ValueError):
@@ -66,12 +67,22 @@ def parse_rest_kline(raw: list[Any]) -> Kline:
         high=dec(raw[2]),
         low=dec(raw[3]),
         close=dec(raw[4]),
-        volume=dec(raw[5]),
-        turnover=dec(raw[6]),
+        volume=_executed_volume(raw[5]),
+        turnover=_executed_volume(raw[6]),
         confirmed=True,
     )
     bar.validate()
     return bar
+
+
+def _executed_volume(value: Any) -> Decimal:
+    try:
+        number = Decimal(str(value))
+    except InvalidOperation as exc:
+        raise ValueError("invalid_executed_volume") from exc
+    if not number.is_finite() or number < 0:
+        raise ValueError("invalid_executed_volume")
+    return number
 
 
 def normalize_contiguous_bars(bars: list[Kline], *, limit: int) -> list[Kline]:
@@ -112,6 +123,7 @@ def normalize_contiguous_bars(bars: list[Kline], *, limit: int) -> list[Kline]:
                     volume=Decimal("0"),
                     turnover=Decimal("0"),
                     confirmed=True,
+                    volume_observed=False,
                 )
             )
         output.append(bar)
@@ -259,8 +271,10 @@ class _CountingKlineSource:
 
 @dataclass
 class FeedState:
+    confirmed_volume_tail: deque[Kline] = field(default_factory=lambda: deque(maxlen=1440), init=False)
     instrument: Instrument
     history: list[Kline] = field(default_factory=list)
+    history_retrieval_started_ms: int = 0
     history_generation: int = 0
     last_kline: Kline | None = None
     last_event_ms: int = 0
@@ -329,6 +343,7 @@ class MarketDataBridge:
 
     def bootstrap(self, source: KlineSource, instrument: Instrument, *, bars_required: int) -> FeedState:
         state = self.register(instrument)
+        volume_as_of = self.clock_ms()
         counter = _CountingKlineSource(source)
         history: list[Kline] | None = None
         origin = "rest_full"
@@ -377,6 +392,7 @@ class MarketDataBridge:
             # generation from another thread and the EA imports whatever file
             # sits under the generation it reads; bumping first let it import
             # the previous file as the new generation and never look again.
+            state.history_retrieval_started_ms = volume_as_of
             self._write_history(state)
             state.history_generation += 1
             self._write_live(state)
@@ -406,6 +422,10 @@ class MarketDataBridge:
         if hashlib.sha256(raw).hexdigest() != meta.get("sha256"):
             raise HistoryCacheInvalid("cache_digest_mismatch")
         bars: list[Kline] = []
+        missing = meta.get("missing_volume_epochs")
+        if not isinstance(missing, list) or not all(type(epoch) is int for epoch in missing):
+            raise HistoryCacheInvalid("cache_volume_provenance_missing")
+        missing_epochs = set(missing)
         try:
             for row in csv.reader(io.StringIO(raw.decode("ascii"), newline="")):
                 if len(row) != 8:
@@ -424,6 +444,7 @@ class MarketDataBridge:
                     volume=values[4],
                     turnover=values[5],
                     confirmed=True,
+                    volume_observed=int(row[0]) not in missing_epochs,
                 )
                 bar.validate()
                 bars.append(bar)
@@ -453,6 +474,7 @@ class MarketDataBridge:
 
     def resync(self, source: KlineSource, instrument: Instrument) -> FeedState:
         state = self.register(instrument)
+        volume_as_of = self.clock_ms()
         with self._lock:
             if not state.history:
                 raise ValueError("reconnect_history_missing")
@@ -481,6 +503,7 @@ class MarketDataBridge:
             state.bid = state.ask = state.last = Decimal("0")
             state.fault = ""
             # File before generation, as in bootstrap.
+            state.history_retrieval_started_ms = volume_as_of
             self._write_history(state)
             state.history_generation += 1
             self._write_live(state)
@@ -513,6 +536,14 @@ class MarketDataBridge:
         # CSV first, sidecar second: a crash between the two leaves a digest
         # that no longer matches, which the next start refuses as a cache.
         atomic_write_bytes(csv_path, payload)
+        # A REST response can contain the forming bar. Use the clock from
+        # before the request, even if file publication crosses a boundary.
+        closed = [bar for bar in state.history if bar.start_ms + 60_000 <= state.history_retrieval_started_ms]
+        if closed:
+            atomic_write_bytes(
+                csv_path.with_name(f"{state.instrument.symbol}.volume.bin"),
+                encode_executed_volume_series(closed),
+            )
         atomic_write_json(
             meta_path,
             {
@@ -521,6 +552,7 @@ class MarketDataBridge:
                 "bars": len(state.history),
                 "first_start_ms": state.history[0].start_ms,
                 "last_start_ms": state.history[-1].start_ms,
+                "missing_volume_epochs": [bar.start_ms // 1000 for bar in state.history if not bar.volume_observed],
                 "sha256": hashlib.sha256(payload).hexdigest(),
                 "written_at_ms": self.clock_ms(),
             },
@@ -715,9 +747,9 @@ class MarketDataBridge:
                     high=dec(raw["high"]),
                     low=dec(raw["low"]),
                     close=dec(raw["close"]),
-                    volume=dec(raw["volume"]),
-                    turnover=dec(raw["turnover"]),
-                    confirmed=bool(raw.get("confirm", False)),
+                    volume=_executed_volume(raw["volume"]),
+                    turnover=_executed_volume(raw["turnover"]),
+                    confirmed=raw.get("confirm") is True,
                 )
                 bar.validate()
             except (KeyError, TypeError, ValueError):
@@ -771,6 +803,21 @@ class MarketDataBridge:
                 state.fault = "live_kline_gap"
                 self._write_live(state)
                 return False
+            if bar.confirmed:
+                previous = state.confirmed_volume_tail[-1] if state.confirmed_volume_tail else None
+                if previous and bar.start_ms <= previous.start_ms:
+                    if previous != bar:
+                        state.fault = "conflicting_confirmed_volume"
+                        self._write_live(state)
+                        return False
+                else:
+                    tail = state.confirmed_volume_tail.copy()
+                    tail.append(bar)
+                    atomic_write_bytes(
+                        self.market_dir / f"{symbol}.volume-tail.bin",
+                        encode_executed_volume_series(tail),
+                    )
+                    state.confirmed_volume_tail = tail
             state.last_kline = bar
             state.last_event_ms = event_ms
             if state.fault in {
@@ -779,6 +826,7 @@ class MarketDataBridge:
                 "stale_kline_boundary",
                 "duplicate_kline",
                 "out_of_order_kline",
+                "conflicting_confirmed_volume",
             }:
                 state.fault = ""
             self._write_live(state)

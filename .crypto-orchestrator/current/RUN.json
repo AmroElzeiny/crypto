@@ -1,8 +1,8 @@
 ﻿{
-    "front_end":  "Claude",
-    "started_utc":  "2026-09-13T01:47:53.6050063Z",
+    "front_end":  "Codex",
+    "started_utc":  "2026-12-10T04:07:55.4859218Z",
     "mode":  "Offline",
-    "run_dir":  ".crypto-orchestrator/runs/20260913T014753Z-80ccc16c",
+    "run_dir":  ".crypto-orchestrator/runs/20261210T040755Z-6111ff84",
     "tier":  "Deep",
-    "run_id":  "20260913T014753Z-80ccc16c"
+    "run_id":  "20261210T040755Z-6111ff84"
 }
