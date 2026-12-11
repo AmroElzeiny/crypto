@@ -1,0 +1,3 @@
+time,symbol,position,order,entry,type,quantity,price,profit,commission,swap,fee
+1795276800,SOLUSDT,1,1,DEAL_ENTRY_IN,DEAL_TYPE_BUY,9.4161,70.43,0,0,0,0
+1795443960,SOLUSDT,1,1,DEAL_ENTRY_OUT,DEAL_TYPE_SELL,9.4161,78.4,75.04631699999999,0,0,0

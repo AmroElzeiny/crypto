@@ -250,6 +250,8 @@ def prepare_history(
                 "history_sha256": hashlib.sha256(csv_data).hexdigest(),
                 "volume_sha256": hashlib.sha256(volume).hexdigest(),
             }
+            if market == "linear":
+                result.update(contract_type=row.get("contractType"), settle_coin=row.get("settleCoin"))
         except (ValueError, KeyError, ArithmeticError, BybitAPIError, TimeoutError) as exc:
             result = {"status": "unavailable", "reason": str(exc)}
         manifest["symbols"][symbol] = result

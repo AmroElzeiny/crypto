@@ -1,4 +1,4 @@
-"""Bybit-candle PO3 replay and long-only spot execution simulation."""
+"""PO3 replay on Bybit Spot and USDT perpetual candles."""
 
 from __future__ import annotations
 
@@ -60,6 +60,34 @@ class Opportunity:
     stop: float
     score: float
     windows: dict[str, Window | None]
+    side: str = "long"
+
+
+@dataclass(frozen=True)
+class Position:
+    entry: float
+    stop: float
+    target: float
+    quantity: float
+    order: int
+    side: str
+
+    @property
+    def exit_type(self) -> str:
+        return "DEAL_TYPE_SELL" if self.side == "long" else "DEAL_TYPE_BUY"
+
+    def profit_at(self, closing: float) -> float:
+        return self.quantity * (closing - self.entry if self.side == "long" else self.entry - closing)
+
+    def protective_exit(self, minute: Bar) -> float | None:
+        # Stop wins when both levels trade in one minute. Use the adverse open at a gap.
+        if self.side == "long":
+            if minute.low <= self.stop:
+                return min(self.stop, minute.open)
+            return self.target if minute.high >= self.target else None
+        if minute.high >= self.stop:
+            return max(self.stop, minute.open)
+        return self.target if minute.low <= self.target else None
 
 
 @dataclass(frozen=True)
@@ -107,19 +135,22 @@ def load_market(path: Path, expected_digest: str, period: int) -> Market:
     return Market(minutes, tuple(aggregated), tuple(bar.volume if bar else None for bar in aggregated), first, period)
 
 
-def _entry_confirmation(current: Bar, prior: Bar) -> bool:
+def _entry_confirmation(current: Bar, prior: Bar, direction: str) -> bool:
     candle_range = current.high - current.low
-    return bool(
-        candle_range > 0 and current.close > current.open and _body_frac(current) >= 0.55
-        and (current.high - current.close) / candle_range <= 0.35
-        and (current.close > prior.high or (current.close > prior.open and current.open <= prior.close))
-    )
+    if candle_range <= 0 or _body_frac(current) < 0.55:
+        return False
+    if direction == "bull":
+        return (current.close > current.open and (current.high - current.close) / candle_range <= 0.35
+                and (current.close > prior.high or (current.close > prior.open and current.open <= prior.close)))
+    return (current.close < current.open and (current.close - current.low) / candle_range <= 0.35
+            and (current.close < prior.low or (current.close < prior.open and current.open >= prior.close)))
 
 
-def _reaction(bars: list[Bar], sweep: int, displacement: int, offset: int) -> Window | None:
+def _reaction(bars: list[Bar], sweep: int, displacement: int, offset: int, direction: str) -> Window | None:
     first = last = -1
+    sign = 1 if direction == "bull" else -1
     for index in range(sweep + 1, displacement + 1):
-        if bars[index].close > bars[index].open:
+        if sign * (bars[index].close - bars[index].open) > 0:
             first = index if first < 0 else first
             last = index
         elif first >= 0:
@@ -132,10 +163,13 @@ def _round_increment(value: float, increment: Decimal, direction: str) -> float:
     return float(units * increment)
 
 
-def find_opportunities(market: Market, symbol: str, config: PriceConfig) -> list[Opportunity]:
+def find_opportunities(
+    market: Market, symbol: str, config: PriceConfig, *, sides: tuple[str, ...] = ("long",)
+) -> list[Opportunity]:
     # Keep every context bounded. A missing minute breaks price continuity and
     # invalidates pending setups on that timeframe.
     opportunities, active, block = [], [], []
+    directions = tuple(direction for side, direction in (("long", "bull"), ("short", "bear")) if side in sides)
     offset = 0
     for index, bar in enumerate(market.timeframe_bars):
         if bar is None:
@@ -149,13 +183,17 @@ def find_opportunities(market: Market, symbol: str, config: PriceConfig) -> list
             continue
         atr = _atr(block, idx)
         remaining = []
-        confirmations = _entry_confirmation(bar, block[idx - 1])
+        confirmations = {
+            direction: _entry_confirmation(bar, block[idx - 1], direction) for direction in directions
+        }
         for context in active:
             setup = context.setup
+            direction = setup.direction
+            bullish = direction == "bull"
             if idx - setup.sweep_idx > config.max_setup_bars:
                 continue
             if setup.displacement_idx < 0:
-                if _is_displacement(bar, block[idx - 1], "bull", atr,
+                if _is_displacement(bar, block[idx - 1], direction, atr,
                                     config.minimum_displacement_atr, config.minimum_displacement_body):
                     setup.displacement_idx = idx
                     context.displacement_end = idx
@@ -163,7 +201,9 @@ def find_opportunities(market: Market, symbol: str, config: PriceConfig) -> list
                 continue
             if idx == setup.displacement_idx + 1:
                 impulse = block[setup.displacement_idx]
-                if bar.close > bar.open and bar.close > impulse.high and _body_frac(bar) >= 0.35:
+                follow_through = (bar.close > bar.open and bar.close > impulse.high if bullish
+                                  else bar.close < bar.open and bar.close < impulse.low)
+                if follow_through and _body_frac(bar) >= 0.35:
                     context.displacement_end = idx
             if setup.bos_idx < 0:
                 confirmed, structure, _ = _structure_break(block, idx, setup, config.swing_span)
@@ -172,7 +212,7 @@ def find_opportunities(market: Market, symbol: str, config: PriceConfig) -> list
                 remaining.append(context)
                 continue
             if setup.fvg_idx < 0:
-                bounds = _detect_fvg(block, idx, "bull")
+                bounds = _detect_fvg(block, idx, direction)
                 if bounds:
                     setup.fvg_idx = idx
                     setup.fvg_lower, setup.fvg_upper = bounds
@@ -184,31 +224,40 @@ def find_opportunities(market: Market, symbol: str, config: PriceConfig) -> list
             _update_fvg_state(setup, bar)
             if setup.invalidation_reason != "ok" or setup.fvg_state in {"fully_mitigated", "structure_invalidated"}:
                 continue
-            if setup.target_price > 0 and bar.high >= setup.target_price and context.first_retrace < 0:
+            target_hit = bar.high >= setup.target_price if bullish else bar.low <= setup.target_price
+            if setup.target_price > 0 and target_hit and context.first_retrace < 0:
                 continue
             if setup.entry_zone != "none" and context.first_retrace < 0:
                 context.first_retrace = idx
-            if context.first_retrace >= 0 and (idx == context.first_retrace or confirmations):
+            confirmed = confirmations[direction]
+            if context.first_retrace >= 0 and (idx == context.first_retrace or confirmed):
                 sweep = setup.sweep_idx + offset
                 fvg = setup.fvg_idx + offset
                 impulse = setup.displacement_idx + offset
                 windows = {
                     "accumulation": Window(sweep - config.lookback, sweep - 1),
                     "liquidity_sweep": Window(sweep, sweep),
-                    "reaction": _reaction(block, setup.sweep_idx, setup.displacement_idx, offset),
+                    "reaction": _reaction(block, setup.sweep_idx, setup.displacement_idx, offset, direction),
                     "displacement": Window(impulse, context.displacement_end + offset),
                     "retracement": Window(fvg + 1, context.first_retrace + offset),
-                    "entry_confirmation": Window(index, index) if confirmations else None,
+                    "entry_confirmation": Window(index, index) if confirmed else None,
                 }
-                key = f"{symbol}|buy|{block[setup.fvg_idx].time}|{block[setup.sweep_idx].time}|{block[setup.displacement_idx].time}"
-                stop = min(block[setup.sweep_idx].low, setup.fvg_lower) * (1 - config.stop_buffer_bps / 10_000)
+                side, entry = ("long", "buy") if bullish else ("short", "sell")
+                key = f"{symbol}|{entry}|{block[setup.fvg_idx].time}|{block[setup.sweep_idx].time}|{block[setup.displacement_idx].time}"
+                buffer = config.stop_buffer_bps / 10_000
+                stop = (min(block[setup.sweep_idx].low, setup.fvg_lower) * (1 - buffer) if bullish
+                        else max(block[setup.sweep_idx].high, setup.fvg_upper) * (1 + buffer))
                 score = 4.0 + 2.0 * _body_frac(block[setup.displacement_idx])
-                opportunities.append(Opportunity(key, int(bar.time) + market.period, index, stop, score, windows))
+                opportunities.append(Opportunity(key, int(bar.time) + market.period, index, stop, score, windows, side))
             remaining.append(context)
         active = remaining
         high, low = _range_high_low(block, idx, config.lookback)
-        if bar.low < low < bar.close and not (bar.high > high and bar.close < high):
+        sell_sweep = bar.low < low < bar.close
+        buy_sweep = bar.high > high > bar.close
+        if "long" in sides and sell_sweep and not buy_sweep:
             active.append(Context(ReplaySetup(direction="bull", sweep_idx=idx, target_price=2 * high - low)))
+        if "short" in sides and buy_sweep and not sell_sweep:
+            active.append(Context(ReplaySetup(direction="bear", sweep_idx=idx, target_price=2 * low - high)))
     return opportunities
 
 
@@ -216,10 +265,12 @@ def replay(
     market: Market, symbol: str, opportunities: list[Opportunity], start: int, end: int,
     price: PriceConfig, volume: VolumeConfig, rules: dict[str, Rule], deposit: float,
     fee_bps: float, slippage_bps: float, tick: float, step: float, min_qty: float,
-    min_order_value: float, max_qty: float, output: Path, name: str, *, ai_gate=None,
+    min_order_value: float, max_qty: float, output: Path, name: str, *, ai_gate=None, product: str = "spot",
 ) -> None:
     candidates = defaultdict(list)
     for entry in opportunities:
+        if entry.side == "short" and product != "linear":
+            raise ValueError("short replay requires linear perpetual history")
         if start <= entry.time < end:
             candidates[entry.time].append(entry)
     position = None
@@ -231,7 +282,7 @@ def replay(
     tick_decimal = Decimal(str(tick))
     step_decimal = Decimal(str(step))
     if tick_decimal <= 0 or step_decimal <= 0 or min_qty <= 0 or max_qty < min_qty:
-        raise ValueError(f"{symbol}: invalid spot order increments")
+        raise ValueError(f"{symbol}: invalid order increments")
     volume_enabled = any(rule.mode for rule in rules.values())
     with (output / f"{name}.deals.csv").open("w", newline="", encoding="ascii") as deals, (
         output / f"{name}.trace.csv"
@@ -241,6 +292,13 @@ def replay(
         fills, actions = csv.writer(deals), csv.writer(trace)
         fills.writerow(("time", "symbol", "position", "order", "entry", "type", "quantity",
                         "price", "profit", "commission", "swap", "fee"))
+
+        def close_position(open_position: Position, closing: float, stamp: int) -> float:
+            gain = open_position.profit_at(closing)
+            fills.writerow((stamp, symbol, open_position.order, open_position.order, "DEAL_ENTRY_OUT",
+                            open_position.exit_type, open_position.quantity, closing, gain, 0, 0, 0))
+            return gain - open_position.quantity * closing * unit_cost
+
         for stamp in range(start, end, 60):
             minute = market.minutes.get(stamp)
             if minute is None:
@@ -250,11 +308,7 @@ def replay(
             gap_open = last_minute is not None and stamp != int(last_minute.time) + 60
             last_minute = minute
             if position and gap_open:
-                entry, stop, target, qty, order = position
-                gain = qty * (minute.open - entry)
-                fills.writerow((stamp, symbol, order, order, "DEAL_ENTRY_OUT", "DEAL_TYPE_SELL",
-                                qty, minute.open, gain, 0, 0, 0))
-                balance += gain - qty * minute.open * unit_cost
+                balance += close_position(position, minute.open, stamp)
                 position = None
             scanned = []
             candidate_evidence = {}
@@ -264,7 +318,7 @@ def replay(
                 evidence = evaluate(market.volume, candidate.windows, candidate.bar_index, volume, rules,
                                     market.first, market.period) if volume_enabled else {}
                 if evidence:
-                    diagnostic.write(json.dumps({**evidence, "symbol": symbol, "product": "spot", "unit": "base_coin",
+                    diagnostic.write(json.dumps({**evidence, "symbol": symbol, "product": product, "unit": "base_coin",
                                                  "decision_epoch": stamp, "setup": candidate.key}, allow_nan=False) + "\n")
                 delta = evidence.get("score_delta", 0.0)
                 rejection = evidence.get("hard_rejection") or ""
@@ -280,9 +334,15 @@ def replay(
             if position is None:
                 for _, candidate in sorted(scanned, key=lambda row: (-row[0], row[1].key)):
                     opening = minute.open
-                    stop = _round_increment(candidate.stop, tick_decimal, ROUND_FLOOR)
-                    risk = opening - stop
+                    is_long = candidate.side == "long"
+                    stop = _round_increment(candidate.stop, tick_decimal, ROUND_FLOOR if is_long else ROUND_CEILING)
+                    risk = opening - stop if is_long else stop - opening
                     if risk <= 0 or stop <= 0 or balance <= 0:
+                        continue
+                    target_distance = price.target_rr * risk
+                    target = _round_increment(opening + target_distance if is_long else opening - target_distance,
+                                              tick_decimal, ROUND_CEILING if is_long else ROUND_FLOOR)
+                    if target <= 0:
                         continue
                     qty = min(balance * price.risk_fraction / (risk + (opening + stop) * unit_cost),
                               balance / (opening * (1 + unit_cost)), max_qty)
@@ -292,28 +352,19 @@ def replay(
                     if ai_gate is not None and not ai_gate(candidate, candidate_evidence[candidate.key]):
                         actions.writerow(("ai_rejected", candidate.key, 0, stamp, "research_ai_veto"))
                         continue
-                    target = _round_increment(opening + price.target_rr * risk, tick_decimal, ROUND_CEILING)
                     order_id += 1
-                    position = opening, stop, target, qty, order_id
+                    position = Position(opening, stop, target, qty, order_id, candidate.side)
                     seen.add(candidate.key)
-                    fills.writerow((stamp, symbol, order_id, order_id, "DEAL_ENTRY_IN", "DEAL_TYPE_BUY",
+                    entry_type = "DEAL_TYPE_BUY" if is_long else "DEAL_TYPE_SELL"
+                    fills.writerow((stamp, symbol, order_id, order_id, "DEAL_ENTRY_IN", entry_type,
                                     qty, opening, 0, 0, 0, 0))
                     actions.writerow(("order", candidate.key, order_id, stamp, ""))
                     balance -= qty * opening * unit_cost
                     break
             if position:
-                entry, stop, target, qty, order = position
-                # Stop first if both limits are touched within the same M1 bar.
-                # At a gap down, use the adverse observed open.
-                closing = min(stop, minute.open) if minute.low <= stop else target if minute.high >= target else None
+                closing = position.protective_exit(minute)
                 if closing is not None:
-                    gain = qty * (closing - entry)
-                    fills.writerow((stamp, symbol, order, order, "DEAL_ENTRY_OUT", "DEAL_TYPE_SELL",
-                                    qty, closing, gain, 0, 0, 0))
-                    balance += gain - qty * closing * unit_cost
+                    balance += close_position(position, closing, stamp)
                     position = None
         if position and last_minute is not None:
-            entry, _, _, qty, order = position
-            closing = last_minute.close
-            fills.writerow((int(last_minute.time) + 60, symbol, order, order, "DEAL_ENTRY_OUT", "DEAL_TYPE_SELL",
-                            qty, closing, qty * (closing - entry), 0, 0, 0))
+            close_position(position, last_minute.close, int(last_minute.time) + 60)

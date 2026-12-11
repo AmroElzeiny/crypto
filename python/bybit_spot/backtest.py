@@ -18,6 +18,7 @@ from .stage_volume import Baseline, Mode, Rule, STAGE_NAMES, VolumeConfig
 STAGES = ("Accumulation", "Sweep", "Reaction", "Displacement", "Retracement", "Entry")
 MODES = {stage: f"InpPO3{stage}VolumeMode" for stage in STAGES}
 PERIODS = {"M1": 60, "M3": 180, "M5": 300, "M15": 900, "M30": 1800, "H1": 3600, "H4": 14400, "D1": 86400}
+SIDES = {"long": ("long",), "short": ("short",), "both": ("long", "short")}
 
 
 def _modes(mode: int, *stages: str) -> dict[str, int]:
@@ -127,8 +128,17 @@ def _volume_config(inputs: dict[str, Any]) -> tuple[VolumeConfig, dict[str, Rule
 def run_experiments(args: argparse.Namespace) -> dict[str, Any]:
     history = args.history.resolve()
     manifest = _load_json(history / "history.json")
-    if manifest.get("format") != "po3_bybit_history_v1" or manifest["product"] != "spot":
-        raise ValueError("the PO3 replay uses Bybit Spot long-only execution semantics")
+    if manifest.get("format") != "po3_bybit_history_v1":
+        raise ValueError("unsupported Bybit history manifest")
+    product = manifest["product"]
+    if product not in ("spot", "linear") or (product == "linear" and manifest["quote"] != "USDT"):
+        raise ValueError("PO3 replay supports Spot and linear USDT perpetual history")
+    side = getattr(args, "side", None) or ("both" if product == "linear" else "long")
+    if side not in SIDES:
+        raise ValueError("side must be long, short, or both")
+    if product == "spot" and side != "long":
+        raise ValueError("short replay requires linear USDT perpetual history")
+    sides = SIDES[side]
     if not all(math.isfinite(x) and x >= 0 for x in (args.fee_bps, args.slippage_bps)) or not math.isfinite(args.deposit) or args.deposit <= 0:
         raise ValueError("deposit must be positive and execution costs nonnegative and finite")
     start, end = date.fromisoformat(manifest["start"]), date.fromisoformat(manifest["end_exclusive"])
@@ -150,21 +160,37 @@ def run_experiments(args: argparse.Namespace) -> dict[str, Any]:
         ticker: row for ticker, row in manifest["symbols"].items()
         if row["status"] == "ready" or (args.allow_partial and row["status"] == "partial")
     }
+    excluded_contracts = []
+    if product == "linear":
+        for ticker, row in list(eligible.items()):
+            if row.get("contract_type") != "LinearPerpetual" or row.get("settle_coin") != "USDT":
+                excluded_contracts.append(ticker)
+                del eligible[ticker]
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
     record: dict[str, Any] = {
         "format": "po3_bybit_replay_v1", "history": manifest, "source_history": str(history),
         "account_currency": manifest["quote"], "deposit_per_symbol": args.deposit,
         "fee_bps_per_side": args.fee_bps, "slippage_bps_per_side": args.slippage_bps,
-        "period": args.period, "model": "Python PO3/FVG price-sequence replay on Bybit Spot candles; deterministic long-only fills and no AI",
+        "period": args.period, "side": side,
+        "model": (
+            "Python PO3/FVG price-sequence replay on Bybit Spot candles; deterministic long-only fills and no AI"
+            if product == "spot" else
+            "Python PO3/FVG price-sequence replay on Bybit USDT perpetual candles with deterministic fills and no AI. "
+            "One position per symbol, entry notional capped at 1x available capital, with no funding or liquidation model."
+        ),
         "base_inputs": supplied, "configurations": configurations, "runs": [],
         "symbols": list(eligible),
         "excluded_partial_symbols": [ticker for ticker, row in manifest["symbols"].items()
-                                     if row["status"] == "partial" and ticker not in eligible],
+                                     if row["status"] == "partial" and not args.allow_partial],
+        "excluded_unsupported_contracts": excluded_contracts,
     }
     manifest_path = output / "runs.json"
     if not eligible:
-        record["replay_error"] = "No instrument met the history coverage requirement."
+        record["replay_error"] = (
+            "No eligible linear USDT perpetual instrument. Re-import any history missing verified contract metadata."
+            if excluded_contracts else "No instrument met the history coverage requirement."
+        )
         atomic_write_json(manifest_path, record)
         return record
     atomic_write_json(manifest_path, record)
@@ -173,7 +199,7 @@ def run_experiments(args: argparse.Namespace) -> dict[str, Any]:
         if alias != "P3_" + symbol or not symbol.isascii() or not symbol.isalnum():
             raise ValueError(f"invalid manifest instrument identity {symbol!r}")
         market = load_market(history / f"{alias}.history.csv", row["history_sha256"], PERIODS[args.period])
-        candidates = find_opportunities(market, symbol, price)
+        candidates = find_opportunities(market, symbol, price, sides=sides)
         for (variant, (volume, rules)), (segment, left, right) in itertools.product(calibrated.items(), segments):
             name = f"replay_{len(record['runs']) + 1:05}"
             result = {
@@ -187,7 +213,7 @@ def run_experiments(args: argparse.Namespace) -> dict[str, Any]:
                    price, volume, rules, args.deposit, args.fee_bps, args.slippage_bps, float(row["tick_size"]),
                    float(row["quantity_step"]), float(row["minimum_quantity"]),
                    float(row.get("min_order_value") or 0), float(row.get("max_quantity") or float("inf")),
-                   output, name)
+                   output, name, product=product)
             result["status"] = "completed"
             atomic_write_json(manifest_path, record)
         print(f"{symbol} | {len(candidates)} causal PO3 price opportunities before time and volume filters", flush=True)
@@ -208,10 +234,11 @@ def main(argv: list[str] | None = None) -> int:
     prepare.add_argument("--end", type=date.fromisoformat, required=True, help="exclusive UTC date")
     prepare.add_argument("--warmup-days", type=int, default=14)
     prepare.add_argument("--output", type=Path, required=True)
-    run = sub.add_parser("run", help="run an offline spot backtest and generate a PDF")
+    run = sub.add_parser("run", help="run an offline Spot or linear USDT perpetual backtest and generate a PDF")
     run.add_argument("--history", type=Path, required=True)
     run.add_argument("--output", type=Path, required=True)
     run.add_argument("--period", choices=PERIODS, default="M15")
+    run.add_argument("--side", choices=SIDES, help="trade direction (default: long for Spot, both for USDT perpetuals)")
     run.add_argument("--parameters", type=Path, help="JSON object of PO3 price and stage-volume inputs")
     run.add_argument("--grid", type=Path, help="JSON object mapping volume inputs to lists of values")
     run.add_argument("--variants", nargs="+", choices=(*VOLUME_VARIANTS, "custom"), default=list(VOLUME_VARIANTS))

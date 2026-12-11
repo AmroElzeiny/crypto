@@ -11,6 +11,14 @@ __pycache__/
 # Downloaded market candles and executed-volume snapshots stay local.
 python/research/**/history/*.history.csv
 python/research/**/history/*.volume.bin
+python/research/**/history/**/*.history.csv
+python/research/**/history/**/*.volume.bin
+python/research/**/pages/
+python/research/**/cache/**/*.npy
+python/research/**/resume*_stdout.log
+python/research/**/resume*_stderr.log
+python/research/**/finalize_stdout.log
+python/research/**/finalize_stderr.log
 
 # Generated local MetaTrader validation terminals and their logs.
 .codex_validation/

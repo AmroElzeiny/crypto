@@ -26,7 +26,14 @@ Use `--theme meme --category-source coingecko` to enumerate the latest available
 }
 ```
 
-The historical importer supports Spot, linear and inverse candle data. The local execution model in this report is Bybit Spot long-only. Inverse contract volume uses the quote coin. Spot and linear use base coin volume. Streams remain independent.
+The historical importer supports Spot, linear and inverse candle data. Spot replay opens longs. On a linear USDT perpetual import, replay opens longs and shorts, with one simulated position per symbol. Select `--side long` or `--side short` to test one direction. `--side both` is the perpetual default. Pass the venue's exact contract symbol. For example, Bybit's USDT perpetual for PEPE is `1000PEPEUSDT`. Re-import older linear snapshots to record the contract type and settlement coin.
+
+```powershell
+python -m bybit_spot.backtest prepare --market linear --symbols ETHUSDT --start 2026-10-01 --end 2026-12-10 --output .\research\eth_perpetual_history
+python -m bybit_spot.backtest run --history .\research\eth_perpetual_history --period M15 --side both --fee-bps 0 --slippage-bps 0 --output .\research\eth_perpetual_replay
+```
+
+Short signals mirror the long PO3 sequence with a buy-side sweep and bearish reaction, displacement, structure break and FVG. The same volume rules apply to both. Short entries sell and exits buy back. Stops are above the short entry and targets are below it. The report shows trade counts and net P&L by direction. The perpetual research model caps entry notional at available simulated capital and omits funding and exchange liquidation mechanics. Inverse contract volume uses the quote coin. Spot and linear use base coin volume. Streams remain independent.
 
 ## Price and volume settings
 

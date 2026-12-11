@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
 import struct
 from datetime import date
@@ -11,11 +12,12 @@ from types import SimpleNamespace
 import pytest
 
 from ai_gate import _compact_bybit_context, _freeze_request_for_provider
-from bybit_spot.backtest import MODES, VOLUME_VARIANTS, variants, windows
+from bybit_spot.backtest import MODES, VOLUME_VARIANTS, main, variants, windows
 from bybit_spot.backtesting.report import Trade, generate_report, metrics, summarize, trade_outcomes
 from bybit_spot import historical
 from bybit_spot.historical import fetch_history, select_instruments
 from bybit_spot.market_data import MarketDataBridge, normalize_contiguous_bars, parse_rest_kline
+from bybit_spot.po3_research import Bar, Market, Opportunity, PriceConfig, find_opportunities, replay
 from bybit_spot.stage_volume import Baseline, Mode, Rule, STAGE_NAMES, VolumeConfig, Window, evaluate, measure
 from bybit_spot.volume import encode_executed_volume_series
 from tests.test_bybit_spot_universe_market import instrument
@@ -221,6 +223,124 @@ def test_actual_deal_export_pipeline_costs_partials_and_trade_pairing(tmp_path):
               "metrics": metrics([], [], 1000, date(2025, 1, 1), date(2025, 1, 4))}
     summary, _ = summarize([original, strict], 1000)
     assert summary[1]["false_rejection_percent"] == 50
+
+
+_LONG_SEQUENCE = [(105, 110, 100, 105)] * 3 + [
+    (105, 109, 97, 103),
+    (103, 110, 103, 109),
+    (109, 113, 109, 112),
+    (112, 117, 112, 116),
+    (115, 117, 111, 113),
+    (113, 115, 112, 113),
+]
+_SHORT_SEQUENCE = [(300 - o, 300 - low, 300 - high, 300 - c) for o, high, low, c in _LONG_SEQUENCE]
+
+
+def test_short_price_sequence_matches_mirrored_long_and_requires_closed_retrace():
+    price = PriceConfig(lookback=3, swing_span=2, minimum_displacement_atr=0.35, stop_buffer_bps=0)
+
+    def scan(sequence, sides=("long", "short")):
+        bars = tuple(Bar(str(i * 60), *prices, 1) for i, prices in enumerate(sequence))
+        return find_opportunities(Market({}, bars, (1,) * len(bars), 0, 60), "TESTUSDT", price, sides=sides)
+
+    long, = scan(_LONG_SEQUENCE)
+    short, = scan(_SHORT_SEQUENCE)
+    assert (long.side, short.side) == ("long", "short")
+    assert long.time == short.time == 8 * 60
+    assert short.windows == long.windows
+    assert short.stop == 300 - long.stop
+    assert short.key == long.key.replace("|buy|", "|sell|")
+    assert not scan(_SHORT_SEQUENCE[:7])
+    assert not scan(_SHORT_SEQUENCE, ("long",))
+
+
+@pytest.mark.parametrize(
+    "minutes, close, closed_at, costs",
+    [
+        ([(60, 100, 104, 83, 90)], 84.0, 60, (10, 5)),
+        ([(60, 100, 113, 83, 90)], 110.5, 60, (0, 0)),
+        ([(60, 100, 104, 90, 99), (120, 114, 116, 113, 115)], 114, 120, (0, 0)),
+        ([(60, 100, 104, 90, 99), (180, 98, 102, 97, 101)], 98, 180, (0, 0)),
+        ([(60, 100, 104, 90, 99)], 99, 120, (0, 0)),
+    ],
+)
+def test_short_fills_use_signed_profit_and_buy_to_close(tmp_path, minutes, close, closed_at, costs):
+    bars = {stamp: Bar(str(stamp), o, high, low, c, 1) for stamp, o, high, low, c in minutes}
+    market = Market(bars, (), (), 0, 60)
+    candidate = Opportunity("TESTUSDT|sell|0|0|0", 60, 0, 110.1, 5, {}, "short")
+    fee, slippage = costs
+    replay(market, "TESTUSDT", [candidate], 60, max(bars) + 60,
+           PriceConfig(risk_fraction=0.1), VolumeConfig(), {}, 1000, fee, slippage, 0.5, 0.1,
+           0.1, 5, 100, tmp_path, "short", product="linear")
+    ledger = tmp_path / "short.deals.csv"
+    with ledger.open(newline="") as stream:
+        opened, closed = list(csv.DictReader(stream))
+    assert opened["type"] == "DEAL_TYPE_SELL"
+    assert closed["type"] == "DEAL_TYPE_BUY"
+    assert float(closed["price"]) == close
+    trades, _, unclosed = trade_outcomes(ledger, {}, fee, slippage)
+    trade, = trades
+    quantity = float(opened["quantity"])
+    assert quantity == (9.2 if fee else 9.5)
+    assert (trade.side, trade.closed, unclosed) == ("short", closed_at, 0)
+    assert trade.gross == pytest.approx((100 - close) * quantity)
+    assert trade.cost == pytest.approx(quantity * (100 + close) * (fee + slippage) / 10_000)
+
+
+def test_cli_runs_both_perpetual_directions_and_blocks_spot_shorts(tmp_path):
+    date_start = date(2026, 10, 1)
+    start = historical.epoch_ms(date_start) // 1000
+    history = tmp_path / "history"
+    history.mkdir()
+    manifest = {
+        "format": "po3_bybit_history_v1", "product": "linear", "quote": "USDT",
+        "start": str(date_start), "end_exclusive": "2026-10-02", "symbols": {},
+        "universe_note": "Synthetic fixture", "missing_or_ambiguous_symbols": [],
+    }
+    for symbol, sequence in (("TESTLONGUSDT", _LONG_SEQUENCE), ("TESTSHORTUSDT", _SHORT_SEQUENCE)):
+        native = "P3_" + symbol
+        candles = "".join(
+            f"{start + i * 60},{o},{high},{low},{c},1,1\n" for i, (o, high, low, c) in enumerate(sequence)
+        ).encode("ascii")
+        (history / f"{native}.history.csv").write_bytes(candles)
+        manifest["symbols"][symbol] = {
+            "status": "ready", "native_symbol": native, "history_sha256": hashlib.sha256(candles).hexdigest(),
+            "tick_size": "0.01", "quantity_step": "0.001", "minimum_quantity": "0.001",
+            "contract_type": "LinearPerpetual", "settle_coin": "USDT",
+        }
+    (history / "history.json").write_text(json.dumps(manifest), encoding="utf-8")
+    parameters = tmp_path / "params.json"
+    parameters.write_text(json.dumps({"lookback": 3, "minimum_displacement_atr": 0.35}), encoding="utf-8")
+    args = [
+        "run", "--history", str(history), "--period", "M1", "--parameters", str(parameters),
+        "--variants", "original", "--fee-bps", "0", "--slippage-bps", "0",
+    ]
+    output = tmp_path / "linear"
+    assert main([*args, "--output", str(output)]) == 0
+    performance = json.loads((output / "performance.json").read_text())
+    assert performance["experiment"]["side"] == "both"
+    comparison, = performance["comparison"]
+    assert (comparison["trades"], comparison["long_trades"], comparison["short_trades"]) == (2, 1, 1)
+    assert (output / "performance.pdf").is_file()
+    short_output = tmp_path / "short_only"
+    assert main([*args, "--output", str(short_output), "--side", "short"]) == 0
+    result, = json.loads((short_output / "performance.json").read_text())["comparison"]
+    assert (result["long_trades"], result["short_trades"]) == (0, 1)
+
+    manifest["symbols"]["TESTLONGUSDT"]["contract_type"] = "LinearFutures"
+    (history / "history.json").write_text(json.dumps(manifest), encoding="utf-8")
+    perpetual_output = tmp_path / "perpetual_only"
+    assert main([*args, "--output", str(perpetual_output)]) == 0
+    audited = json.loads((perpetual_output / "runs.json").read_text())
+    assert audited["symbols"] == ["TESTSHORTUSDT"]
+    assert audited["excluded_unsupported_contracts"] == ["TESTLONGUSDT"]
+
+    manifest["product"] = "spot"
+    (history / "history.json").write_text(json.dumps(manifest), encoding="utf-8")
+    spot_output = tmp_path / "spot"
+    with pytest.raises(ValueError, match="short replay requires linear"):
+        main([*args, "--output", str(spot_output), "--side", "both"])
+    assert not spot_output.exists()
 
 
 def test_missing_replay_creates_pdf_without_fabricated_trades(tmp_path):

@@ -24,6 +24,7 @@ class Trade:
     opportunity: str
     gross: float
     cost: float
+    side: str = "long"
 
     @property
     def net(self) -> float:
@@ -66,13 +67,27 @@ def trade_outcomes(
     for rows in grouped.values():
         ordered = sorted(rows, key=lambda row: row[0])
         first, last = ordered[0], ordered[-1]
-        buy = math.fsum(float(item["quantity"]) for _, item, _, _ in rows if item["type"] == "DEAL_TYPE_BUY")
-        sell = math.fsum(float(item["quantity"]) for _, item, _, _ in rows if item["type"] == "DEAL_TYPE_SELL")
-        if first[1]["entry"] != "DEAL_ENTRY_IN" or not math.isclose(buy, sell, rel_tol=1e-8, abs_tol=1e-10):
+        entry_type = first[1]["type"]
+        exit_type = {"DEAL_TYPE_BUY": "DEAL_TYPE_SELL", "DEAL_TYPE_SELL": "DEAL_TYPE_BUY"}.get(entry_type)
+        if first[1]["entry"] != "DEAL_ENTRY_IN" or exit_type is None:
             unclosed += 1
             continue
+        opened, closed = [], []
+        valid = True
+        for _, item, _, _ in ordered:
+            if item["entry"] == "DEAL_ENTRY_IN" and item["type"] == entry_type:
+                opened.append(float(item["quantity"]))
+            elif item["entry"] in ("DEAL_ENTRY_OUT", "DEAL_ENTRY_OUT_BY") and item["type"] == exit_type:
+                closed.append(float(item["quantity"]))
+            else:
+                valid = False
+                break
+        if not valid or not closed or not math.isclose(math.fsum(opened), math.fsum(closed), rel_tol=1e-8, abs_tol=1e-10):
+            unclosed += 1
+            continue
+        side = "long" if entry_type == "DEAL_TYPE_BUY" else "short"
         trades.append(Trade(first[1]["symbol"], first[0], last[0], orders.get(first[1]["order"], ""),
-                            math.fsum(row[2] for row in rows), math.fsum(row[3] for row in rows)))
+                            math.fsum(row[2] for row in rows), math.fsum(row[3] for row in rows), side))
     return sorted(trades, key=lambda trade: trade.closed), cashflows, unclosed
 
 
@@ -98,8 +113,12 @@ def metrics(
     mean = statistics.fmean(returns)
     std = statistics.stdev(returns) if days > 1 else 0.0
     downside = math.sqrt(statistics.fmean(min(0.0, item) ** 2 for item in returns))
+    longs = [trade for trade in trades if trade.side == "long"]
+    shorts = [trade for trade in trades if trade.side == "short"]
     return {
         "trades": len(trades), "trades_per_week": len(trades) * 7 / days,
+        "long_trades": len(longs), "long_net": math.fsum(trade.net for trade in longs),
+        "short_trades": len(shorts), "short_net": math.fsum(trade.net for trade in shorts),
         "net": equity - deposit, "costs_closed_trades": math.fsum(trade.cost for trade in trades),
         "net_return_percent": 100 * (equity - deposit) / deposit,
         "profit_factor": win / loss if loss else None,
@@ -258,6 +277,8 @@ def generate_report(run_file: Path, output: Path) -> Path:
     paragraph("PO3 backtest performance", "Title")
     paragraph(f"Bybit {dataset['product']} | {dataset['quote']} | {manifest.get('period', 'Unspecified timeframe')} | "
               f"{dataset['start']} to {dataset['end_exclusive']} (UTC, end exclusive)")
+    if "side" in manifest:
+        paragraph(f"Trade direction: {manifest['side']}")
     paragraph(f"{len(results)} completed tests, {len(incomplete)} incomplete attempts | "
               f"{manifest['fee_bps_per_side']} bps fee and {manifest['slippage_bps_per_side']} bps slippage per side | "
               f"{_num(manifest['deposit_per_symbol'])} starting capital per symbol")
@@ -291,6 +312,12 @@ def generate_report(run_file: Path, output: Path) -> Path:
             _num(row["metrics"]["net_return_percent"]), _num(row["metrics"]["max_drawdown_percent"]),
             row["unclosed_positions"]] for row in results],
           [83, 171, 75, 58, 68, 61, 58, 58, 54])
+    if dataset["product"] == "linear":
+        paragraph("Profit and loss by trade direction", "Heading2")
+        table(["Coin", "Variant", "Window", "Long trades", "Long net P&L", "Short trades", "Short net P&L"],
+              [[row["symbol"], row["variant"].replace("_", " "), row["segment"], row["metrics"]["long_trades"],
+                _num(row["metrics"]["long_net"]), row["metrics"]["short_trades"], _num(row["metrics"]["short_net"])]
+               for row in results], [90, 150, 70, 75, 105, 75, 105])
     paragraph("Market regimes", "Heading2")
     table(["Coin", "Variant", "Window", "Regime at entry", "Trades", "Net closed P&L"],
           [[row["symbol"], row["variant"].replace("_", " "), row["segment"], regime, len(trades),
@@ -304,6 +331,8 @@ def generate_report(run_file: Path, output: Path) -> Path:
         paragraph(f"Theme {dataset['theme']} | taxonomy date {taxonomy['as_of']} | {taxonomy['source']}")
     if dataset["missing_or_ambiguous_symbols"]:
         paragraph("Missing or ambiguous instruments: " + ", ".join(dataset["missing_or_ambiguous_symbols"]))
+    if manifest.get("excluded_unsupported_contracts"):
+        paragraph("Unsupported or unverified contracts: " + ", ".join(manifest["excluded_unsupported_contracts"]))
     table(["Instrument", "Status", "Observed minutes", "Missing minutes", "Warmup minutes", "Import issue"],
           [[coin, row["status"], row.get("observed_minutes", "N/A"), row.get("missing_minutes", "N/A"),
             row.get("warmup_observations", "N/A"), row.get("reason", "")]
