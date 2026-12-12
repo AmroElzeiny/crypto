@@ -1,0 +1,310 @@
+{
+  "retrieved_utc": "2026-12-11T13:16:07.018279+00:00",
+  "historical": false,
+  "response": {
+    "category": "linear",
+    "list": [
+      {
+        "id": 386,
+        "symbol": "SANDUSDT",
+        "riskLimitValue": "5000",
+        "maintenanceMargin": "0.01",
+        "initialMargin": "0.0133",
+        "isLowestRisk": 1,
+        "maxLeverage": "75.00",
+        "mmDeduction": ""
+      },
+      {
+        "id": 387,
+        "symbol": "SANDUSDT",
+        "riskLimitValue": "7000",
+        "maintenanceMargin": "0.01",
+        "initialMargin": "0.0143",
+        "isLowestRisk": 0,
+        "maxLeverage": "70.00",
+        "mmDeduction": ""
+      },
+      {
+        "id": 388,
+        "symbol": "SANDUSDT",
+        "riskLimitValue": "10000",
+        "maintenanceMargin": "0.01",
+        "initialMargin": "0.0154",
+        "isLowestRisk": 0,
+        "maxLeverage": "65.00",
+        "mmDeduction": ""
+      },
+      {
+        "id": 389,
+        "symbol": "SANDUSDT",
+        "riskLimitValue": "12000",
+        "maintenanceMargin": "0.01",
+        "initialMargin": "0.0182",
+        "isLowestRisk": 0,
+        "maxLeverage": "55.00",
+        "mmDeduction": ""
+      },
+      {
+        "id": 390,
+        "symbol": "SANDUSDT",
+        "riskLimitValue": "15000",
+        "maintenanceMargin": "0.01",
+        "initialMargin": "0.02",
+        "isLowestRisk": 0,
+        "maxLeverage": "50.00",
+        "mmDeduction": ""
+      },
+      {
+        "id": 391,
+        "symbol": "SANDUSDT",
+        "riskLimitValue": "20000",
+        "maintenanceMargin": "0.0111",
+        "initialMargin": "0.0222",
+        "isLowestRisk": 0,
+        "maxLeverage": "45.00",
+        "mmDeduction": "16.5"
+      },
+      {
+        "id": 392,
+        "symbol": "SANDUSDT",
+        "riskLimitValue": "25000",
+        "maintenanceMargin": "0.0125",
+        "initialMargin": "0.025",
+        "isLowestRisk": 0,
+        "maxLeverage": "40.00",
+        "mmDeduction": "44.5"
+      },
+      {
+        "id": 393,
+        "symbol": "SANDUSDT",
+        "riskLimitValue": "35000",
+        "maintenanceMargin": "0.0143",
+        "initialMargin": "0.0286",
+        "isLowestRisk": 0,
+        "maxLeverage": "35.00",
+        "mmDeduction": "89.5"
+      },
+      {
+        "id": 394,
+        "symbol": "SANDUSDT",
+        "riskLimitValue": "40000",
+        "maintenanceMargin": "0.0167",
+        "initialMargin": "0.0333",
+        "isLowestRisk": 0,
+        "maxLeverage": "30.00",
+        "mmDeduction": "173.5"
+      },
+      {
+        "id": 395,
+        "symbol": "SANDUSDT",
+        "riskLimitValue": "50000",
+        "maintenanceMargin": "0.02",
+        "initialMargin": "0.04",
+        "isLowestRisk": 0,
+        "maxLeverage": "25.00",
+        "mmDeduction": "305.5"
+      },
+      {
+        "id": 396,
+        "symbol": "SANDUSDT",
+        "riskLimitValue": "100000",
+        "maintenanceMargin": "0.025",
+        "initialMargin": "0.05",
+        "isLowestRisk": 0,
+        "maxLeverage": "20.00",
+        "mmDeduction": "555.5"
+      },
+      {
+        "id": 397,
+        "symbol": "SANDUSDT",
+        "riskLimitValue": "110000",
+        "maintenanceMargin": "0.0263",
+        "initialMargin": "0.0526",
+        "isLowestRisk": 0,
+        "maxLeverage": "19.00",
+        "mmDeduction": "685.5"
+      },
+      {
+        "id": 398,
+        "symbol": "SANDUSDT",
+        "riskLimitValue": "120000",
+        "maintenanceMargin": "0.0278",
+        "initialMargin": "0.0556",
+        "isLowestRisk": 0,
+        "maxLeverage": "18.00",
+        "mmDeduction": "850.5"
+      },
+      {
+        "id": 399,
+        "symbol": "SANDUSDT",
+        "riskLimitValue": "130000",
+        "maintenanceMargin": "0.0294",
+        "initialMargin": "0.0588",
+        "isLowestRisk": 0,
+        "maxLeverage": "17.00",
+        "mmDeduction": "1042.5"
+      },
+      {
+        "id": 400,
+        "symbol": "SANDUSDT",
+        "riskLimitValue": "140000",
+        "maintenanceMargin": "0.0313",
+        "initialMargin": "0.0625",
+        "isLowestRisk": 0,
+        "maxLeverage": "16.00",
+        "mmDeduction": "1289.5"
+      },
+      {
+        "id": 401,
+        "symbol": "SANDUSDT",
+        "riskLimitValue": "150000",
+        "maintenanceMargin": "0.0333",
+        "initialMargin": "0.0667",
+        "isLowestRisk": 0,
+        "maxLeverage": "15.00",
+        "mmDeduction": "1569.5"
+      },
+      {
+        "id": 402,
+        "symbol": "SANDUSDT",
+        "riskLimitValue": "170000",
+        "maintenanceMargin": "0.0357",
+        "initialMargin": "0.0714",
+        "isLowestRisk": 0,
+        "maxLeverage": "14.00",
+        "mmDeduction": "1929.5"
+      },
+      {
+        "id": 403,
+        "symbol": "SANDUSDT",
+        "riskLimitValue": "200000",
+        "maintenanceMargin": "0.0385",
+        "initialMargin": "0.0769",
+        "isLowestRisk": 0,
+        "maxLeverage": "13.00",
+        "mmDeduction": "2405.5"
+      },
+      {
+        "id": 404,
+        "symbol": "SANDUSDT",
+        "riskLimitValue": "220000",
+        "maintenanceMargin": "0.0417",
+        "initialMargin": "0.0833",
+        "isLowestRisk": 0,
+        "maxLeverage": "12.00",
+        "mmDeduction": "3045.5"
+      },
+      {
+        "id": 405,
+        "symbol": "SANDUSDT",
+        "riskLimitValue": "240000",
+        "maintenanceMargin": "0.0455",
+        "initialMargin": "0.0909",
+        "isLowestRisk": 0,
+        "maxLeverage": "11.00",
+        "mmDeduction": "3881.5"
+      },
+      {
+        "id": 406,
+        "symbol": "SANDUSDT",
+        "riskLimitValue": "250000",
+        "maintenanceMargin": "0.05",
+        "initialMargin": "0.1",
+        "isLowestRisk": 0,
+        "maxLeverage": "10.00",
+        "mmDeduction": "4961.5"
+      },
+      {
+        "id": 407,
+        "symbol": "SANDUSDT",
+        "riskLimitValue": "500000",
+        "maintenanceMargin": "0.0556",
+        "initialMargin": "0.1111",
+        "isLowestRisk": 0,
+        "maxLeverage": "9.00",
+        "mmDeduction": "6361.5"
+      },
+      {
+        "id": 408,
+        "symbol": "SANDUSDT",
+        "riskLimitValue": "1000000",
+        "maintenanceMargin": "0.0625",
+        "initialMargin": "0.125",
+        "isLowestRisk": 0,
+        "maxLeverage": "8.00",
+        "mmDeduction": "9811.5"
+      },
+      {
+        "id": 409,
+        "symbol": "SANDUSDT",
+        "riskLimitValue": "1500000",
+        "maintenanceMargin": "0.0714",
+        "initialMargin": "0.1429",
+        "isLowestRisk": 0,
+        "maxLeverage": "7.00",
+        "mmDeduction": "18711.5"
+      },
+      {
+        "id": 410,
+        "symbol": "SANDUSDT",
+        "riskLimitValue": "2000000",
+        "maintenanceMargin": "0.0833",
+        "initialMargin": "0.1667",
+        "isLowestRisk": 0,
+        "maxLeverage": "6.00",
+        "mmDeduction": "36561.5"
+      },
+      {
+        "id": 411,
+        "symbol": "SANDUSDT",
+        "riskLimitValue": "2500000",
+        "maintenanceMargin": "0.1",
+        "initialMargin": "0.2",
+        "isLowestRisk": 0,
+        "maxLeverage": "5.00",
+        "mmDeduction": "69961.5"
+      },
+      {
+        "id": 412,
+        "symbol": "SANDUSDT",
+        "riskLimitValue": "4000000",
+        "maintenanceMargin": "0.125",
+        "initialMargin": "0.25",
+        "isLowestRisk": 0,
+        "maxLeverage": "4.00",
+        "mmDeduction": "132461.5"
+      },
+      {
+        "id": 413,
+        "symbol": "SANDUSDT",
+        "riskLimitValue": "5000000",
+        "maintenanceMargin": "0.1667",
+        "initialMargin": "0.3333",
+        "isLowestRisk": 0,
+        "maxLeverage": "3.00",
+        "mmDeduction": "299261.5"
+      },
+      {
+        "id": 414,
+        "symbol": "SANDUSDT",
+        "riskLimitValue": "6000000",
+        "maintenanceMargin": "0.25",
+        "initialMargin": "0.5",
+        "isLowestRisk": 0,
+        "maxLeverage": "2.00",
+        "mmDeduction": "715761.5"
+      },
+      {
+        "id": 415,
+        "symbol": "SANDUSDT",
+        "riskLimitValue": "7500000",
+        "maintenanceMargin": "0.5",
+        "initialMargin": "1",
+        "isLowestRisk": 0,
+        "maxLeverage": "1.00",
+        "mmDeduction": "2215761.5"
+      }
+    ],
+    "nextPageCursor": ""
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "retrieved_utc": "2026-12-11T13:15:17.498056+00:00",
+  "historical": false,
+  "response": {
+    "category": "linear",
+    "list": [
+      {
+        "id": 1,
+        "symbol": "PENGUUSDT",
+        "riskLimitValue": "5000",
+        "maintenanceMargin": "0.0067",
+        "initialMargin": "0.0133",
+        "isLowestRisk": 1,
+        "maxLeverage": "75.00",
+        "mmDeduction": ""
+      },
+      {
+        "id": 2,
+        "symbol": "PENGUUSDT",
+        "riskLimitValue": "10000",
+        "maintenanceMargin": "0.01",
+        "initialMargin": "0.02",
+        "isLowestRisk": 0,
+        "maxLeverage": "50.00",
+        "mmDeduction": "16.5"
+      },
+      {
+        "id": 3,
+        "symbol": "PENGUUSDT",
+        "riskLimitValue": "30000",
+        "maintenanceMargin": "0.02",
+        "initialMargin": "0.04",
+        "isLowestRisk": 0,
+        "maxLeverage": "25.00",
+        "mmDeduction": "116.5"
+      },
+      {
+        "id": 4,
+        "symbol": "PENGUUSDT",
+        "riskLimitValue": "50000",
+        "maintenanceMargin": "0.025",
+        "initialMargin": "0.05",
+        "isLowestRisk": 0,
+        "maxLeverage": "20.00",
+        "mmDeduction": "266.5"
+      },
+      {
+        "id": 5,
+        "symbol": "PENGUUSDT",
+        "riskLimitValue": "250000",
+        "maintenanceMargin": "0.05",
+        "initialMargin": "0.1",
+        "isLowestRisk": 0,
+        "maxLeverage": "10.00",
+        "mmDeduction": "1516.5"
+      },
+      {
+        "id": 6,
+        "symbol": "PENGUUSDT",
+        "riskLimitValue": "500000",
+        "maintenanceMargin": "0.1",
+        "initialMargin": "0.2",
+        "isLowestRisk": 0,
+        "maxLeverage": "5.00",
+        "mmDeduction": "14016.5"
+      },
+      {
+        "id": 7,
+        "symbol": "PENGUUSDT",
+        "riskLimitValue": "850000",
+        "maintenanceMargin": "0.125",
+        "initialMargin": "0.25",
+        "isLowestRisk": 0,
+        "maxLeverage": "4.00",
+        "mmDeduction": "26516.5"
+      },
+      {
+        "id": 8,
+        "symbol": "PENGUUSDT",
+        "riskLimitValue": "1500000",
+        "maintenanceMargin": "0.25",
+        "initialMargin": "0.5",
+        "isLowestRisk": 0,
+        "maxLeverage": "2.00",
+        "mmDeduction": "132766.5"
+      },
+      {
+        "id": 9,
+        "symbol": "PENGUUSDT",
+        "riskLimitValue": "2500000",
+        "maintenanceMargin": "0.5",
+        "initialMargin": "1",
+        "isLowestRisk": 0,
+        "maxLeverage": "1.00",
+        "mmDeduction": "507766.5"
+      }
+    ],
+    "nextPageCursor": ""
+  }
+}

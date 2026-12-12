@@ -1,0 +1,310 @@
+{
+  "retrieved_utc": "2026-12-11T13:14:09.595467+00:00",
+  "historical": false,
+  "response": {
+    "category": "linear",
+    "list": [
+      {
+        "id": 1,
+        "symbol": "MEMEUSDT",
+        "riskLimitValue": "5000",
+        "maintenanceMargin": "0.015",
+        "initialMargin": "0.02",
+        "isLowestRisk": 1,
+        "maxLeverage": "50.00",
+        "mmDeduction": ""
+      },
+      {
+        "id": 2,
+        "symbol": "MEMEUSDT",
+        "riskLimitValue": "10000",
+        "maintenanceMargin": "0.02",
+        "initialMargin": "0.04",
+        "isLowestRisk": 0,
+        "maxLeverage": "25.00",
+        "mmDeduction": "25"
+      },
+      {
+        "id": 3,
+        "symbol": "MEMEUSDT",
+        "riskLimitValue": "11000",
+        "maintenanceMargin": "0.0208",
+        "initialMargin": "0.0417",
+        "isLowestRisk": 0,
+        "maxLeverage": "24.00",
+        "mmDeduction": "33"
+      },
+      {
+        "id": 4,
+        "symbol": "MEMEUSDT",
+        "riskLimitValue": "12000",
+        "maintenanceMargin": "0.0217",
+        "initialMargin": "0.0435",
+        "isLowestRisk": 0,
+        "maxLeverage": "23.00",
+        "mmDeduction": "42.9"
+      },
+      {
+        "id": 5,
+        "symbol": "MEMEUSDT",
+        "riskLimitValue": "13000",
+        "maintenanceMargin": "0.0227",
+        "initialMargin": "0.0455",
+        "isLowestRisk": 0,
+        "maxLeverage": "22.00",
+        "mmDeduction": "54.9"
+      },
+      {
+        "id": 6,
+        "symbol": "MEMEUSDT",
+        "riskLimitValue": "14000",
+        "maintenanceMargin": "0.0238",
+        "initialMargin": "0.0476",
+        "isLowestRisk": 0,
+        "maxLeverage": "21.00",
+        "mmDeduction": "69.2"
+      },
+      {
+        "id": 7,
+        "symbol": "MEMEUSDT",
+        "riskLimitValue": "15000",
+        "maintenanceMargin": "0.025",
+        "initialMargin": "0.05",
+        "isLowestRisk": 0,
+        "maxLeverage": "20.00",
+        "mmDeduction": "86"
+      },
+      {
+        "id": 8,
+        "symbol": "MEMEUSDT",
+        "riskLimitValue": "20000",
+        "maintenanceMargin": "0.0263",
+        "initialMargin": "0.0526",
+        "isLowestRisk": 0,
+        "maxLeverage": "19.00",
+        "mmDeduction": "105.5"
+      },
+      {
+        "id": 9,
+        "symbol": "MEMEUSDT",
+        "riskLimitValue": "25000",
+        "maintenanceMargin": "0.0278",
+        "initialMargin": "0.0556",
+        "isLowestRisk": 0,
+        "maxLeverage": "18.00",
+        "mmDeduction": "135.5"
+      },
+      {
+        "id": 10,
+        "symbol": "MEMEUSDT",
+        "riskLimitValue": "30000",
+        "maintenanceMargin": "0.0294",
+        "initialMargin": "0.0588",
+        "isLowestRisk": 0,
+        "maxLeverage": "17.00",
+        "mmDeduction": "175.5"
+      },
+      {
+        "id": 11,
+        "symbol": "MEMEUSDT",
+        "riskLimitValue": "35000",
+        "maintenanceMargin": "0.0313",
+        "initialMargin": "0.0625",
+        "isLowestRisk": 0,
+        "maxLeverage": "16.00",
+        "mmDeduction": "232.5"
+      },
+      {
+        "id": 12,
+        "symbol": "MEMEUSDT",
+        "riskLimitValue": "40000",
+        "maintenanceMargin": "0.0333",
+        "initialMargin": "0.0667",
+        "isLowestRisk": 0,
+        "maxLeverage": "15.00",
+        "mmDeduction": "302.5"
+      },
+      {
+        "id": 13,
+        "symbol": "MEMEUSDT",
+        "riskLimitValue": "45000",
+        "maintenanceMargin": "0.0357",
+        "initialMargin": "0.0714",
+        "isLowestRisk": 0,
+        "maxLeverage": "14.00",
+        "mmDeduction": "398.5"
+      },
+      {
+        "id": 14,
+        "symbol": "MEMEUSDT",
+        "riskLimitValue": "50000",
+        "maintenanceMargin": "0.0385",
+        "initialMargin": "0.0769",
+        "isLowestRisk": 0,
+        "maxLeverage": "13.00",
+        "mmDeduction": "524.5"
+      },
+      {
+        "id": 15,
+        "symbol": "MEMEUSDT",
+        "riskLimitValue": "55000",
+        "maintenanceMargin": "0.0417",
+        "initialMargin": "0.0833",
+        "isLowestRisk": 0,
+        "maxLeverage": "12.00",
+        "mmDeduction": "684.5"
+      },
+      {
+        "id": 16,
+        "symbol": "MEMEUSDT",
+        "riskLimitValue": "60000",
+        "maintenanceMargin": "0.0455",
+        "initialMargin": "0.0909",
+        "isLowestRisk": 0,
+        "maxLeverage": "11.00",
+        "mmDeduction": "893.5"
+      },
+      {
+        "id": 17,
+        "symbol": "MEMEUSDT",
+        "riskLimitValue": "65000",
+        "maintenanceMargin": "0.05",
+        "initialMargin": "0.1",
+        "isLowestRisk": 0,
+        "maxLeverage": "10.00",
+        "mmDeduction": "1163.5"
+      },
+      {
+        "id": 18,
+        "symbol": "MEMEUSDT",
+        "riskLimitValue": "75000",
+        "maintenanceMargin": "0.0556",
+        "initialMargin": "0.1111",
+        "isLowestRisk": 0,
+        "maxLeverage": "9.00",
+        "mmDeduction": "1527.5"
+      },
+      {
+        "id": 19,
+        "symbol": "MEMEUSDT",
+        "riskLimitValue": "85000",
+        "maintenanceMargin": "0.0625",
+        "initialMargin": "0.125",
+        "isLowestRisk": 0,
+        "maxLeverage": "8.00",
+        "mmDeduction": "2045"
+      },
+      {
+        "id": 20,
+        "symbol": "MEMEUSDT",
+        "riskLimitValue": "95000",
+        "maintenanceMargin": "0.0714",
+        "initialMargin": "0.1429",
+        "isLowestRisk": 0,
+        "maxLeverage": "7.00",
+        "mmDeduction": "2801.5"
+      },
+      {
+        "id": 21,
+        "symbol": "MEMEUSDT",
+        "riskLimitValue": "105000",
+        "maintenanceMargin": "0.0833",
+        "initialMargin": "0.1667",
+        "isLowestRisk": 0,
+        "maxLeverage": "6.00",
+        "mmDeduction": "3932"
+      },
+      {
+        "id": 22,
+        "symbol": "MEMEUSDT",
+        "riskLimitValue": "120000",
+        "maintenanceMargin": "0.1",
+        "initialMargin": "0.2",
+        "isLowestRisk": 0,
+        "maxLeverage": "5.00",
+        "mmDeduction": "5685.5"
+      },
+      {
+        "id": 23,
+        "symbol": "MEMEUSDT",
+        "riskLimitValue": "160000",
+        "maintenanceMargin": "0.1111",
+        "initialMargin": "0.2222",
+        "isLowestRisk": 0,
+        "maxLeverage": "4.50",
+        "mmDeduction": "7017.5"
+      },
+      {
+        "id": 24,
+        "symbol": "MEMEUSDT",
+        "riskLimitValue": "200000",
+        "maintenanceMargin": "0.125",
+        "initialMargin": "0.25",
+        "isLowestRisk": 0,
+        "maxLeverage": "4.00",
+        "mmDeduction": "9241.5"
+      },
+      {
+        "id": 25,
+        "symbol": "MEMEUSDT",
+        "riskLimitValue": "350000",
+        "maintenanceMargin": "0.1429",
+        "initialMargin": "0.2857",
+        "isLowestRisk": 0,
+        "maxLeverage": "3.50",
+        "mmDeduction": "12821.5"
+      },
+      {
+        "id": 26,
+        "symbol": "MEMEUSDT",
+        "riskLimitValue": "500000",
+        "maintenanceMargin": "0.1667",
+        "initialMargin": "0.3333",
+        "isLowestRisk": 0,
+        "maxLeverage": "3.00",
+        "mmDeduction": "21151.5"
+      },
+      {
+        "id": 27,
+        "symbol": "MEMEUSDT",
+        "riskLimitValue": "750000",
+        "maintenanceMargin": "0.2",
+        "initialMargin": "0.4",
+        "isLowestRisk": 0,
+        "maxLeverage": "2.50",
+        "mmDeduction": "37801.5"
+      },
+      {
+        "id": 28,
+        "symbol": "MEMEUSDT",
+        "riskLimitValue": "1250000",
+        "maintenanceMargin": "0.25",
+        "initialMargin": "0.5",
+        "isLowestRisk": 0,
+        "maxLeverage": "2.00",
+        "mmDeduction": "75301.5"
+      },
+      {
+        "id": 29,
+        "symbol": "MEMEUSDT",
+        "riskLimitValue": "2500000",
+        "maintenanceMargin": "0.3333",
+        "initialMargin": "0.6667",
+        "isLowestRisk": 0,
+        "maxLeverage": "1.50",
+        "mmDeduction": "179426.5"
+      },
+      {
+        "id": 30,
+        "symbol": "MEMEUSDT",
+        "riskLimitValue": "5000000",
+        "maintenanceMargin": "0.5",
+        "initialMargin": "1",
+        "isLowestRisk": 0,
+        "maxLeverage": "1.00",
+        "mmDeduction": "596176.5"
+      }
+    ],
+    "nextPageCursor": ""
+  }
+}

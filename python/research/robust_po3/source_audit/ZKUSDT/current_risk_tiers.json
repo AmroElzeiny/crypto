@@ -1,0 +1,310 @@
+{
+  "retrieved_utc": "2026-12-11T13:17:35.556222+00:00",
+  "historical": false,
+  "response": {
+    "category": "linear",
+    "list": [
+      {
+        "id": 1,
+        "symbol": "ZKUSDT",
+        "riskLimitValue": "5000",
+        "maintenanceMargin": "0.02",
+        "initialMargin": "0.04",
+        "isLowestRisk": 1,
+        "maxLeverage": "25.00",
+        "mmDeduction": ""
+      },
+      {
+        "id": 2,
+        "symbol": "ZKUSDT",
+        "riskLimitValue": "25000",
+        "maintenanceMargin": "0.025",
+        "initialMargin": "0.05",
+        "isLowestRisk": 0,
+        "maxLeverage": "20.00",
+        "mmDeduction": "25"
+      },
+      {
+        "id": 3,
+        "symbol": "ZKUSDT",
+        "riskLimitValue": "50000",
+        "maintenanceMargin": "0.03",
+        "initialMargin": "0.06",
+        "isLowestRisk": 0,
+        "maxLeverage": "16.67",
+        "mmDeduction": "150"
+      },
+      {
+        "id": 4,
+        "symbol": "ZKUSDT",
+        "riskLimitValue": "75000",
+        "maintenanceMargin": "0.035",
+        "initialMargin": "0.07",
+        "isLowestRisk": 0,
+        "maxLeverage": "14.29",
+        "mmDeduction": "400"
+      },
+      {
+        "id": 5,
+        "symbol": "ZKUSDT",
+        "riskLimitValue": "100000",
+        "maintenanceMargin": "0.04",
+        "initialMargin": "0.08",
+        "isLowestRisk": 0,
+        "maxLeverage": "12.50",
+        "mmDeduction": "775"
+      },
+      {
+        "id": 6,
+        "symbol": "ZKUSDT",
+        "riskLimitValue": "125000",
+        "maintenanceMargin": "0.045",
+        "initialMargin": "0.09",
+        "isLowestRisk": 0,
+        "maxLeverage": "11.12",
+        "mmDeduction": "1275"
+      },
+      {
+        "id": 7,
+        "symbol": "ZKUSDT",
+        "riskLimitValue": "150000",
+        "maintenanceMargin": "0.05",
+        "initialMargin": "0.1",
+        "isLowestRisk": 0,
+        "maxLeverage": "10.00",
+        "mmDeduction": "1900"
+      },
+      {
+        "id": 8,
+        "symbol": "ZKUSDT",
+        "riskLimitValue": "175000",
+        "maintenanceMargin": "0.055",
+        "initialMargin": "0.11",
+        "isLowestRisk": 0,
+        "maxLeverage": "9.10",
+        "mmDeduction": "2650"
+      },
+      {
+        "id": 9,
+        "symbol": "ZKUSDT",
+        "riskLimitValue": "200000",
+        "maintenanceMargin": "0.06",
+        "initialMargin": "0.12",
+        "isLowestRisk": 0,
+        "maxLeverage": "8.34",
+        "mmDeduction": "3525"
+      },
+      {
+        "id": 10,
+        "symbol": "ZKUSDT",
+        "riskLimitValue": "225000",
+        "maintenanceMargin": "0.065",
+        "initialMargin": "0.13",
+        "isLowestRisk": 0,
+        "maxLeverage": "7.70",
+        "mmDeduction": "4525"
+      },
+      {
+        "id": 11,
+        "symbol": "ZKUSDT",
+        "riskLimitValue": "250000",
+        "maintenanceMargin": "0.07",
+        "initialMargin": "0.14",
+        "isLowestRisk": 0,
+        "maxLeverage": "7.15",
+        "mmDeduction": "5650"
+      },
+      {
+        "id": 12,
+        "symbol": "ZKUSDT",
+        "riskLimitValue": "275000",
+        "maintenanceMargin": "0.075",
+        "initialMargin": "0.15",
+        "isLowestRisk": 0,
+        "maxLeverage": "6.67",
+        "mmDeduction": "6900"
+      },
+      {
+        "id": 13,
+        "symbol": "ZKUSDT",
+        "riskLimitValue": "300000",
+        "maintenanceMargin": "0.08",
+        "initialMargin": "0.16",
+        "isLowestRisk": 0,
+        "maxLeverage": "6.25",
+        "mmDeduction": "8275"
+      },
+      {
+        "id": 14,
+        "symbol": "ZKUSDT",
+        "riskLimitValue": "325000",
+        "maintenanceMargin": "0.085",
+        "initialMargin": "0.17",
+        "isLowestRisk": 0,
+        "maxLeverage": "5.89",
+        "mmDeduction": "9775"
+      },
+      {
+        "id": 15,
+        "symbol": "ZKUSDT",
+        "riskLimitValue": "350000",
+        "maintenanceMargin": "0.09",
+        "initialMargin": "0.18",
+        "isLowestRisk": 0,
+        "maxLeverage": "5.56",
+        "mmDeduction": "11400"
+      },
+      {
+        "id": 16,
+        "symbol": "ZKUSDT",
+        "riskLimitValue": "800000",
+        "maintenanceMargin": "0.11",
+        "initialMargin": "0.22",
+        "isLowestRisk": 0,
+        "maxLeverage": "4.55",
+        "mmDeduction": "18400"
+      },
+      {
+        "id": 17,
+        "symbol": "ZKUSDT",
+        "riskLimitValue": "900000",
+        "maintenanceMargin": "0.13",
+        "initialMargin": "0.26",
+        "isLowestRisk": 0,
+        "maxLeverage": "3.85",
+        "mmDeduction": "34400"
+      },
+      {
+        "id": 18,
+        "symbol": "ZKUSDT",
+        "riskLimitValue": "1000000",
+        "maintenanceMargin": "0.15",
+        "initialMargin": "0.3",
+        "isLowestRisk": 0,
+        "maxLeverage": "3.34",
+        "mmDeduction": "52400"
+      },
+      {
+        "id": 19,
+        "symbol": "ZKUSDT",
+        "riskLimitValue": "1100000",
+        "maintenanceMargin": "0.17",
+        "initialMargin": "0.34",
+        "isLowestRisk": 0,
+        "maxLeverage": "2.95",
+        "mmDeduction": "72400"
+      },
+      {
+        "id": 20,
+        "symbol": "ZKUSDT",
+        "riskLimitValue": "1200000",
+        "maintenanceMargin": "0.19",
+        "initialMargin": "0.38",
+        "isLowestRisk": 0,
+        "maxLeverage": "2.64",
+        "mmDeduction": "94400"
+      },
+      {
+        "id": 21,
+        "symbol": "ZKUSDT",
+        "riskLimitValue": "1300000",
+        "maintenanceMargin": "0.21",
+        "initialMargin": "0.42",
+        "isLowestRisk": 0,
+        "maxLeverage": "2.39",
+        "mmDeduction": "118400"
+      },
+      {
+        "id": 22,
+        "symbol": "ZKUSDT",
+        "riskLimitValue": "1400000",
+        "maintenanceMargin": "0.23",
+        "initialMargin": "0.46",
+        "isLowestRisk": 0,
+        "maxLeverage": "2.18",
+        "mmDeduction": "144400"
+      },
+      {
+        "id": 23,
+        "symbol": "ZKUSDT",
+        "riskLimitValue": "1500000",
+        "maintenanceMargin": "0.25",
+        "initialMargin": "0.5",
+        "isLowestRisk": 0,
+        "maxLeverage": "2.00",
+        "mmDeduction": "172400"
+      },
+      {
+        "id": 24,
+        "symbol": "ZKUSDT",
+        "riskLimitValue": "1600000",
+        "maintenanceMargin": "0.27",
+        "initialMargin": "0.54",
+        "isLowestRisk": 0,
+        "maxLeverage": "1.86",
+        "mmDeduction": "202400"
+      },
+      {
+        "id": 25,
+        "symbol": "ZKUSDT",
+        "riskLimitValue": "1700000",
+        "maintenanceMargin": "0.29",
+        "initialMargin": "0.58",
+        "isLowestRisk": 0,
+        "maxLeverage": "1.73",
+        "mmDeduction": "234400"
+      },
+      {
+        "id": 26,
+        "symbol": "ZKUSDT",
+        "riskLimitValue": "1800000",
+        "maintenanceMargin": "0.31",
+        "initialMargin": "0.62",
+        "isLowestRisk": 0,
+        "maxLeverage": "1.62",
+        "mmDeduction": "268400"
+      },
+      {
+        "id": 27,
+        "symbol": "ZKUSDT",
+        "riskLimitValue": "1900000",
+        "maintenanceMargin": "0.33",
+        "initialMargin": "0.66",
+        "isLowestRisk": 0,
+        "maxLeverage": "1.52",
+        "mmDeduction": "304400"
+      },
+      {
+        "id": 28,
+        "symbol": "ZKUSDT",
+        "riskLimitValue": "2000000",
+        "maintenanceMargin": "0.35",
+        "initialMargin": "0.7",
+        "isLowestRisk": 0,
+        "maxLeverage": "1.43",
+        "mmDeduction": "342400"
+      },
+      {
+        "id": 29,
+        "symbol": "ZKUSDT",
+        "riskLimitValue": "2100000",
+        "maintenanceMargin": "0.45",
+        "initialMargin": "0.9",
+        "isLowestRisk": 0,
+        "maxLeverage": "1.12",
+        "mmDeduction": "542400"
+      },
+      {
+        "id": 30,
+        "symbol": "ZKUSDT",
+        "riskLimitValue": "2500000",
+        "maintenanceMargin": "0.6",
+        "initialMargin": "1",
+        "isLowestRisk": 0,
+        "maxLeverage": "1.00",
+        "mmDeduction": "857400"
+      }
+    ],
+    "nextPageCursor": ""
+  }
+}

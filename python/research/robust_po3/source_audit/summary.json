@@ -1,0 +1,261 @@
+{
+  "AAVEUSDT": {
+    "contract": "AAVEUSDT",
+    "funding_events": 1029,
+    "funding_sha256": "957a9825921be28ae36b3e75cf9fca291ef04f9ec48dd7087587ebbf174d2b68",
+    "mark_sample_rows": 1,
+    "historical_maintenance_tiers": false
+  },
+  "ADAUSDT": {
+    "contract": "ADAUSDT",
+    "funding_events": 1029,
+    "funding_sha256": "0392b530a4359b331c8dc888e6dec0942ac3afbc1e2fdd72c8b4c44a337953f2",
+    "mark_sample_rows": 1,
+    "historical_maintenance_tiers": false
+  },
+  "ARBUSDT": {
+    "contract": "ARBUSDT",
+    "funding_events": 1029,
+    "funding_sha256": "cf2942c6c018234654435e545825dbc983edfe5955f1d719f672cee93b6b1f13",
+    "mark_sample_rows": 1,
+    "historical_maintenance_tiers": false
+  },
+  "AVAXUSDT": {
+    "contract": "AVAXUSDT",
+    "funding_events": 1029,
+    "funding_sha256": "12363f84a3bbc370a5e6fc8f221a5671f6e729d166b05bdf84a9e6efc34d5845",
+    "mark_sample_rows": 1,
+    "historical_maintenance_tiers": false
+  },
+  "AXSUSDT": {
+    "contract": "AXSUSDT",
+    "funding_events": 2023,
+    "funding_sha256": "df5501175f44287964ac3bd0a018291a5c387c0de23faab70a996a488a3dca0f",
+    "mark_sample_rows": 1,
+    "historical_maintenance_tiers": false
+  },
+  "BABYDOGEUSDT": {
+    "contract": "1000000BABYDOGEUSDT",
+    "funding_events": 2058,
+    "funding_sha256": "ac1df1b9122c23fb65c00e3d18eb252b6e30ab5ef34920d128b490f74bc82e14",
+    "mark_sample_rows": 1,
+    "historical_maintenance_tiers": false
+  },
+  "BOMEUSDT": {
+    "contract": "BOMEUSDT",
+    "funding_events": 2058,
+    "funding_sha256": "7099203e5ba00020d6c8b59d944154283658adcc14101fab70c64859464e75e8",
+    "mark_sample_rows": 1,
+    "historical_maintenance_tiers": false
+  },
+  "BONKUSDT": {
+    "contract": "1000BONKUSDT",
+    "funding_events": 2058,
+    "funding_sha256": "dc8c664fb43ecec094dd4d731c523b587c6476874551e65f34bce5f8046bb6a5",
+    "mark_sample_rows": 1,
+    "historical_maintenance_tiers": false
+  },
+  "BRETTUSDT": {
+    "contract": "BRETTUSDT",
+    "funding_events": 2058,
+    "funding_sha256": "4e2aea2a294a6078dcf0819bba3fec690de9060357c74e9594b0c2815caed5de",
+    "mark_sample_rows": 1,
+    "historical_maintenance_tiers": false
+  },
+  "BTCUSDT": {
+    "contract": "BTCUSDT",
+    "funding_events": 1029,
+    "funding_sha256": "0ca22f2a20e87e7d61180ecd1c105e5cbbd731ecfcc9fb017775633b37865d6b",
+    "mark_sample_rows": 1,
+    "historical_maintenance_tiers": false
+  },
+  "CHILLGUYUSDT": {
+    "contract": "CHILLGUYUSDT",
+    "funding_events": 2058,
+    "funding_sha256": "b0713c1a0022891bdddf2b4b85de178f7cd41984d00d4dfe14b4cd195e3c74e4",
+    "mark_sample_rows": 1,
+    "historical_maintenance_tiers": false
+  },
+  "CRVUSDT": {
+    "contract": "CRVUSDT",
+    "funding_events": 1029,
+    "funding_sha256": "d9cfd7dc560fa1cc85d2d5b0ec420c8c06507599092ad51a6839aaf9e8647662",
+    "mark_sample_rows": 1,
+    "historical_maintenance_tiers": false
+  },
+  "DOGEUSDT": {
+    "contract": "DOGEUSDT",
+    "funding_events": 1029,
+    "funding_sha256": "bb613e70f830db058c6bd9f1ea3c392b050785504e75f365248218457b68dc33",
+    "mark_sample_rows": 1,
+    "historical_maintenance_tiers": false
+  },
+  "ETHUSDT": {
+    "contract": "ETHUSDT",
+    "funding_events": 1029,
+    "funding_sha256": "06170583cacdf8f82648628a9b82d6d4aa12babfe1e3f4b925de9d11db0c3f7f",
+    "mark_sample_rows": 1,
+    "historical_maintenance_tiers": false
+  },
+  "FLOKIUSDT": {
+    "contract": "1000FLOKIUSDT",
+    "funding_events": 1029,
+    "funding_sha256": "27f194eefa77b47b6bc63f7330b42a1f1c109c32e9986563c90b1d72b4bb6db5",
+    "mark_sample_rows": 1,
+    "historical_maintenance_tiers": false
+  },
+  "GALAUSDT": {
+    "contract": "GALAUSDT",
+    "funding_events": 1029,
+    "funding_sha256": "e33647a6c2c1584c326748050ce89772d181c999e334e3d55cef609391c707d1",
+    "mark_sample_rows": 1,
+    "historical_maintenance_tiers": false
+  },
+  "GOATUSDT": {
+    "contract": "GOATUSDT",
+    "funding_events": 2058,
+    "funding_sha256": "27afbd99fac04b227e7aaece8e98a7b9767a571efd6c14f7ed5cf098538fc3b9",
+    "mark_sample_rows": 1,
+    "historical_maintenance_tiers": false
+  },
+  "JUPUSDT": {
+    "contract": "JUPUSDT",
+    "funding_events": 2058,
+    "funding_sha256": "93ab8b07849a76671e11b88e39330ab9a360fa389d25fa9659a04b57933aaecf",
+    "mark_sample_rows": 1,
+    "historical_maintenance_tiers": false
+  },
+  "MANAUSDT": {
+    "contract": "MANAUSDT",
+    "funding_events": 1057,
+    "funding_sha256": "5ba7d515312f1d0bc264d80e22c17a163aef819cf253858e470f1ae51a9ee6b0",
+    "mark_sample_rows": 1,
+    "historical_maintenance_tiers": false
+  },
+  "MEMEUSDT": {
+    "contract": "MEMEUSDT",
+    "funding_events": 2855,
+    "funding_sha256": "646dfbf9c3cc3e63e979659252a681e378a7e0e1910c4b9e9b6e8cd23725fe73",
+    "mark_sample_rows": 1,
+    "historical_maintenance_tiers": false
+  },
+  "MEWUSDT": {
+    "contract": "MEWUSDT",
+    "funding_events": 2058,
+    "funding_sha256": "0e90d6c71da6488886654abd83a9bf863d9f6fcb3851893ed17783267d48402c",
+    "mark_sample_rows": 1,
+    "historical_maintenance_tiers": false
+  },
+  "MOGUSDT": {
+    "contract": "1000000MOGUSDT",
+    "funding_events": 2058,
+    "funding_sha256": "135738a02d29c5e7ed0d7e18361237e7700c85bfa5c35a400b8d0b3a3a9d4838",
+    "mark_sample_rows": 1,
+    "historical_maintenance_tiers": false
+  },
+  "NEIROCTOUSDT": {
+    "contract": "1000NEIROCTOUSDT",
+    "funding_events": 2058,
+    "funding_sha256": "e85e535b67867a8f4d36caf7d3acb09a64edab97defe7f35bb57556f8c87cb66",
+    "mark_sample_rows": 1,
+    "historical_maintenance_tiers": false
+  },
+  "OPUSDT": {
+    "contract": "OPUSDT",
+    "funding_events": 1029,
+    "funding_sha256": "2f7c09a1d52944837f5b1ddcf4bb12d5ab192ba2b088f7358cc60715140d1825",
+    "mark_sample_rows": 1,
+    "historical_maintenance_tiers": false
+  },
+  "PENGUUSDT": {
+    "contract": "PENGUUSDT",
+    "funding_events": 2058,
+    "funding_sha256": "ca648c85460707f2669ab195f7c441e1ea054fbe7b4e24826d939a8430d38b16",
+    "mark_sample_rows": 1,
+    "historical_maintenance_tiers": false
+  },
+  "PEPEUSDT": {
+    "contract": "1000PEPEUSDT",
+    "funding_events": 1029,
+    "funding_sha256": "b78f61db6aa6eec3e7ad4381c3f0df6380de6cfa9691e79720eaeb0c405df3a9",
+    "mark_sample_rows": 1,
+    "historical_maintenance_tiers": false
+  },
+  "PNUTUSDT": {
+    "contract": "PNUTUSDT",
+    "funding_events": 2058,
+    "funding_sha256": "6aa2a3bc9bb5a5ee8f7e29835c5ffd33115feda00b9e6908ef894909d9c5396c",
+    "mark_sample_rows": 1,
+    "historical_maintenance_tiers": false
+  },
+  "POPCATUSDT": {
+    "contract": "POPCATUSDT",
+    "funding_events": 2058,
+    "funding_sha256": "93a907220e17a79e890ad4e354efb561012fda9c66d4330e13613be2bec1d726",
+    "mark_sample_rows": 1,
+    "historical_maintenance_tiers": false
+  },
+  "SANDUSDT": {
+    "contract": "SANDUSDT",
+    "funding_events": 1196,
+    "funding_sha256": "f9370993e993800d3dbf88774ee5cf3e67200e84026c79d7b2cfaa629ed84d0d",
+    "mark_sample_rows": 1,
+    "historical_maintenance_tiers": false
+  },
+  "SHIBUSDT": {
+    "contract": "SHIB1000USDT",
+    "funding_events": 1029,
+    "funding_sha256": "abe46ad1de88abc83d36db4454215fb8ba5e170b11bdaeaf1f5bb7424e89ebef",
+    "mark_sample_rows": 1,
+    "historical_maintenance_tiers": false
+  },
+  "SOLUSDT": {
+    "contract": "SOLUSDT",
+    "funding_events": 1029,
+    "funding_sha256": "f779fa43b77fb94deaf827fcc1e20efb5b4e2b11e1a9c89e5690ee49f1e4206d",
+    "mark_sample_rows": 1,
+    "historical_maintenance_tiers": false
+  },
+  "STRKUSDT": {
+    "contract": "STRKUSDT",
+    "funding_events": 2058,
+    "funding_sha256": "25997b5510ae7831eec44a146a4537f853c56e542aff13d4d8df02429130e0f3",
+    "mark_sample_rows": 1,
+    "historical_maintenance_tiers": false
+  },
+  "SUIUSDT": {
+    "contract": "SUIUSDT",
+    "funding_events": 1029,
+    "funding_sha256": "c7c5bba19f040e70010d7429e843fd14da7c0447f3680f5acbd6f98bef3a9fbe",
+    "mark_sample_rows": 1,
+    "historical_maintenance_tiers": false
+  },
+  "TOSHIUSDT": {
+    "contract": "1000TOSHIUSDT",
+    "funding_events": 3128,
+    "funding_sha256": "101cc35b0cefa61d456050cd541d7916cb5e643577a5aa69836682763deff6cb",
+    "mark_sample_rows": 1,
+    "historical_maintenance_tiers": false
+  },
+  "UNIUSDT": {
+    "contract": "UNIUSDT",
+    "funding_events": 1029,
+    "funding_sha256": "7294622f52f673492e5610651c6d12be835416a7a1b6882d0d045abe99a4bcfb",
+    "mark_sample_rows": 1,
+    "historical_maintenance_tiers": false
+  },
+  "WIFUSDT": {
+    "contract": "WIFUSDT",
+    "funding_events": 2058,
+    "funding_sha256": "2a1860be5df94afa9debbb62f1727d29c424e5e5b7c078f3109b77c35069fb6f",
+    "mark_sample_rows": 1,
+    "historical_maintenance_tiers": false
+  },
+  "ZKUSDT": {
+    "contract": "ZKUSDT",
+    "funding_events": 2513,
+    "funding_sha256": "a7282364fba4c14a374912b60444cf560af8d29e7558e2a30f82eb4938a9fc4c",
+    "mark_sample_rows": 1,
+    "historical_maintenance_tiers": false
+  }
+}

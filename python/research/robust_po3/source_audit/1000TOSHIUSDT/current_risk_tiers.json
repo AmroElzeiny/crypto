@@ -1,0 +1,310 @@
+{
+  "retrieved_utc": "2026-12-11T13:16:54.525126+00:00",
+  "historical": false,
+  "response": {
+    "category": "linear",
+    "list": [
+      {
+        "id": 1,
+        "symbol": "1000TOSHIUSDT",
+        "riskLimitValue": "5000",
+        "maintenanceMargin": "0.02",
+        "initialMargin": "0.04",
+        "isLowestRisk": 1,
+        "maxLeverage": "25.00",
+        "mmDeduction": ""
+      },
+      {
+        "id": 2,
+        "symbol": "1000TOSHIUSDT",
+        "riskLimitValue": "10000",
+        "maintenanceMargin": "0.025",
+        "initialMargin": "0.05",
+        "isLowestRisk": 0,
+        "maxLeverage": "20.00",
+        "mmDeduction": "25"
+      },
+      {
+        "id": 3,
+        "symbol": "1000TOSHIUSDT",
+        "riskLimitValue": "12000",
+        "maintenanceMargin": "0.0313",
+        "initialMargin": "0.0625",
+        "isLowestRisk": 0,
+        "maxLeverage": "16.00",
+        "mmDeduction": "88"
+      },
+      {
+        "id": 4,
+        "symbol": "1000TOSHIUSDT",
+        "riskLimitValue": "14000",
+        "maintenanceMargin": "0.0357",
+        "initialMargin": "0.0714",
+        "isLowestRisk": 0,
+        "maxLeverage": "14.00",
+        "mmDeduction": "140.8"
+      },
+      {
+        "id": 5,
+        "symbol": "1000TOSHIUSDT",
+        "riskLimitValue": "16000",
+        "maintenanceMargin": "0.0417",
+        "initialMargin": "0.0833",
+        "isLowestRisk": 0,
+        "maxLeverage": "12.00",
+        "mmDeduction": "224.8"
+      },
+      {
+        "id": 6,
+        "symbol": "1000TOSHIUSDT",
+        "riskLimitValue": "18000",
+        "maintenanceMargin": "0.0455",
+        "initialMargin": "0.0909",
+        "isLowestRisk": 0,
+        "maxLeverage": "11.00",
+        "mmDeduction": "285.6"
+      },
+      {
+        "id": 7,
+        "symbol": "1000TOSHIUSDT",
+        "riskLimitValue": "20000",
+        "maintenanceMargin": "0.05",
+        "initialMargin": "0.1",
+        "isLowestRisk": 0,
+        "maxLeverage": "10.00",
+        "mmDeduction": "366.6"
+      },
+      {
+        "id": 8,
+        "symbol": "1000TOSHIUSDT",
+        "riskLimitValue": "23500",
+        "maintenanceMargin": "0.0556",
+        "initialMargin": "0.1111",
+        "isLowestRisk": 0,
+        "maxLeverage": "9.00",
+        "mmDeduction": "478.6"
+      },
+      {
+        "id": 9,
+        "symbol": "1000TOSHIUSDT",
+        "riskLimitValue": "27000",
+        "maintenanceMargin": "0.0625",
+        "initialMargin": "0.125",
+        "isLowestRisk": 0,
+        "maxLeverage": "8.00",
+        "mmDeduction": "640.75"
+      },
+      {
+        "id": 10,
+        "symbol": "1000TOSHIUSDT",
+        "riskLimitValue": "30500",
+        "maintenanceMargin": "0.0667",
+        "initialMargin": "0.1333",
+        "isLowestRisk": 0,
+        "maxLeverage": "7.50",
+        "mmDeduction": "754.15"
+      },
+      {
+        "id": 11,
+        "symbol": "1000TOSHIUSDT",
+        "riskLimitValue": "34000",
+        "maintenanceMargin": "0.0714",
+        "initialMargin": "0.1429",
+        "isLowestRisk": 0,
+        "maxLeverage": "7.00",
+        "mmDeduction": "897.5"
+      },
+      {
+        "id": 12,
+        "symbol": "1000TOSHIUSDT",
+        "riskLimitValue": "37500",
+        "maintenanceMargin": "0.0769",
+        "initialMargin": "0.1538",
+        "isLowestRisk": 0,
+        "maxLeverage": "6.50",
+        "mmDeduction": "1084.5"
+      },
+      {
+        "id": 13,
+        "symbol": "1000TOSHIUSDT",
+        "riskLimitValue": "41000",
+        "maintenanceMargin": "0.0833",
+        "initialMargin": "0.1667",
+        "isLowestRisk": 0,
+        "maxLeverage": "6.00",
+        "mmDeduction": "1324.5"
+      },
+      {
+        "id": 14,
+        "symbol": "1000TOSHIUSDT",
+        "riskLimitValue": "44500",
+        "maintenanceMargin": "0.0909",
+        "initialMargin": "0.1818",
+        "isLowestRisk": 0,
+        "maxLeverage": "5.50",
+        "mmDeduction": "1636.1"
+      },
+      {
+        "id": 15,
+        "symbol": "1000TOSHIUSDT",
+        "riskLimitValue": "50000",
+        "maintenanceMargin": "0.1",
+        "initialMargin": "0.2",
+        "isLowestRisk": 0,
+        "maxLeverage": "5.00",
+        "mmDeduction": "2041.05"
+      },
+      {
+        "id": 16,
+        "symbol": "1000TOSHIUSDT",
+        "riskLimitValue": "62500",
+        "maintenanceMargin": "0.1053",
+        "initialMargin": "0.2105",
+        "isLowestRisk": 0,
+        "maxLeverage": "4.75",
+        "mmDeduction": "2306.05"
+      },
+      {
+        "id": 17,
+        "symbol": "1000TOSHIUSDT",
+        "riskLimitValue": "75000",
+        "maintenanceMargin": "0.1111",
+        "initialMargin": "0.2222",
+        "isLowestRisk": 0,
+        "maxLeverage": "4.50",
+        "mmDeduction": "2668.55"
+      },
+      {
+        "id": 18,
+        "symbol": "1000TOSHIUSDT",
+        "riskLimitValue": "87500",
+        "maintenanceMargin": "0.1176",
+        "initialMargin": "0.2353",
+        "isLowestRisk": 0,
+        "maxLeverage": "4.25",
+        "mmDeduction": "3156.05"
+      },
+      {
+        "id": 19,
+        "symbol": "1000TOSHIUSDT",
+        "riskLimitValue": "100000",
+        "maintenanceMargin": "0.125",
+        "initialMargin": "0.25",
+        "isLowestRisk": 0,
+        "maxLeverage": "4.00",
+        "mmDeduction": "3803.55"
+      },
+      {
+        "id": 20,
+        "symbol": "1000TOSHIUSDT",
+        "riskLimitValue": "125000",
+        "maintenanceMargin": "0.1333",
+        "initialMargin": "0.2667",
+        "isLowestRisk": 0,
+        "maxLeverage": "3.75",
+        "mmDeduction": "4633.55"
+      },
+      {
+        "id": 21,
+        "symbol": "1000TOSHIUSDT",
+        "riskLimitValue": "150000",
+        "maintenanceMargin": "0.1429",
+        "initialMargin": "0.2857",
+        "isLowestRisk": 0,
+        "maxLeverage": "3.50",
+        "mmDeduction": "5833.55"
+      },
+      {
+        "id": 22,
+        "symbol": "1000TOSHIUSDT",
+        "riskLimitValue": "175000",
+        "maintenanceMargin": "0.1538",
+        "initialMargin": "0.3077",
+        "isLowestRisk": 0,
+        "maxLeverage": "3.25",
+        "mmDeduction": "7468.55"
+      },
+      {
+        "id": 23,
+        "symbol": "1000TOSHIUSDT",
+        "riskLimitValue": "200000",
+        "maintenanceMargin": "0.1667",
+        "initialMargin": "0.3333",
+        "isLowestRisk": 0,
+        "maxLeverage": "3.00",
+        "mmDeduction": "9726.05"
+      },
+      {
+        "id": 24,
+        "symbol": "1000TOSHIUSDT",
+        "riskLimitValue": "250000",
+        "maintenanceMargin": "0.1818",
+        "initialMargin": "0.3636",
+        "isLowestRisk": 0,
+        "maxLeverage": "2.75",
+        "mmDeduction": "12746.05"
+      },
+      {
+        "id": 25,
+        "symbol": "1000TOSHIUSDT",
+        "riskLimitValue": "300000",
+        "maintenanceMargin": "0.2",
+        "initialMargin": "0.4",
+        "isLowestRisk": 0,
+        "maxLeverage": "2.50",
+        "mmDeduction": "17296.05"
+      },
+      {
+        "id": 26,
+        "symbol": "1000TOSHIUSDT",
+        "riskLimitValue": "350000",
+        "maintenanceMargin": "0.2222",
+        "initialMargin": "0.4444",
+        "isLowestRisk": 0,
+        "maxLeverage": "2.25",
+        "mmDeduction": "23956.05"
+      },
+      {
+        "id": 27,
+        "symbol": "1000TOSHIUSDT",
+        "riskLimitValue": "500000",
+        "maintenanceMargin": "0.25",
+        "initialMargin": "0.5",
+        "isLowestRisk": 0,
+        "maxLeverage": "2.00",
+        "mmDeduction": "33686.05"
+      },
+      {
+        "id": 28,
+        "symbol": "1000TOSHIUSDT",
+        "riskLimitValue": "1000000",
+        "maintenanceMargin": "0.2857",
+        "initialMargin": "0.5714",
+        "isLowestRisk": 0,
+        "maxLeverage": "1.75",
+        "mmDeduction": "51536.05"
+      },
+      {
+        "id": 29,
+        "symbol": "1000TOSHIUSDT",
+        "riskLimitValue": "1750000",
+        "maintenanceMargin": "0.3333",
+        "initialMargin": "0.6667",
+        "isLowestRisk": 0,
+        "maxLeverage": "1.50",
+        "mmDeduction": "99136.05"
+      },
+      {
+        "id": 30,
+        "symbol": "1000TOSHIUSDT",
+        "riskLimitValue": "2500000",
+        "maintenanceMargin": "0.5",
+        "initialMargin": "1",
+        "isLowestRisk": 0,
+        "maxLeverage": "1.00",
+        "mmDeduction": "390861.05"
+      }
+    ],
+    "nextPageCursor": ""
+  }
+}

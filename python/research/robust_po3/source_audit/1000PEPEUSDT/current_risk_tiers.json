@@ -1,0 +1,310 @@
+{
+  "retrieved_utc": "2026-12-11T13:15:31.219172+00:00",
+  "historical": false,
+  "response": {
+    "category": "linear",
+    "list": [
+      {
+        "id": 1,
+        "symbol": "1000PEPEUSDT",
+        "riskLimitValue": "20000",
+        "maintenanceMargin": "0.009",
+        "initialMargin": "0.0133",
+        "isLowestRisk": 1,
+        "maxLeverage": "75.00",
+        "mmDeduction": ""
+      },
+      {
+        "id": 2,
+        "symbol": "1000PEPEUSDT",
+        "riskLimitValue": "200000",
+        "maintenanceMargin": "0.01",
+        "initialMargin": "0.02",
+        "isLowestRisk": 0,
+        "maxLeverage": "50.00",
+        "mmDeduction": "20"
+      },
+      {
+        "id": 3,
+        "symbol": "1000PEPEUSDT",
+        "riskLimitValue": "275000",
+        "maintenanceMargin": "0.0111",
+        "initialMargin": "0.0222",
+        "isLowestRisk": 0,
+        "maxLeverage": "45.00",
+        "mmDeduction": "240"
+      },
+      {
+        "id": 4,
+        "symbol": "1000PEPEUSDT",
+        "riskLimitValue": "380000",
+        "maintenanceMargin": "0.0125",
+        "initialMargin": "0.025",
+        "isLowestRisk": 0,
+        "maxLeverage": "40.00",
+        "mmDeduction": "625"
+      },
+      {
+        "id": 5,
+        "symbol": "1000PEPEUSDT",
+        "riskLimitValue": "525000",
+        "maintenanceMargin": "0.0143",
+        "initialMargin": "0.0286",
+        "isLowestRisk": 0,
+        "maxLeverage": "35.00",
+        "mmDeduction": "1309"
+      },
+      {
+        "id": 6,
+        "symbol": "1000PEPEUSDT",
+        "riskLimitValue": "724000",
+        "maintenanceMargin": "0.0167",
+        "initialMargin": "0.0333",
+        "isLowestRisk": 0,
+        "maxLeverage": "30.00",
+        "mmDeduction": "2569"
+      },
+      {
+        "id": 7,
+        "symbol": "1000PEPEUSDT",
+        "riskLimitValue": "1000000",
+        "maintenanceMargin": "0.02",
+        "initialMargin": "0.04",
+        "isLowestRisk": 0,
+        "maxLeverage": "25.00",
+        "mmDeduction": "4958.2"
+      },
+      {
+        "id": 8,
+        "symbol": "1000PEPEUSDT",
+        "riskLimitValue": "2000000",
+        "maintenanceMargin": "0.025",
+        "initialMargin": "0.05",
+        "isLowestRisk": 0,
+        "maxLeverage": "20.00",
+        "mmDeduction": "9958.2"
+      },
+      {
+        "id": 9,
+        "symbol": "1000PEPEUSDT",
+        "riskLimitValue": "2190000",
+        "maintenanceMargin": "0.0263",
+        "initialMargin": "0.0526",
+        "isLowestRisk": 0,
+        "maxLeverage": "19.00",
+        "mmDeduction": "12558.2"
+      },
+      {
+        "id": 10,
+        "symbol": "1000PEPEUSDT",
+        "riskLimitValue": "2400000",
+        "maintenanceMargin": "0.0278",
+        "initialMargin": "0.0556",
+        "isLowestRisk": 0,
+        "maxLeverage": "18.00",
+        "mmDeduction": "15843.2"
+      },
+      {
+        "id": 11,
+        "symbol": "1000PEPEUSDT",
+        "riskLimitValue": "2630000",
+        "maintenanceMargin": "0.0294",
+        "initialMargin": "0.0588",
+        "isLowestRisk": 0,
+        "maxLeverage": "17.00",
+        "mmDeduction": "19683.2"
+      },
+      {
+        "id": 12,
+        "symbol": "1000PEPEUSDT",
+        "riskLimitValue": "3045000",
+        "maintenanceMargin": "0.0313",
+        "initialMargin": "0.0625",
+        "isLowestRisk": 0,
+        "maxLeverage": "16.00",
+        "mmDeduction": "24680.2"
+      },
+      {
+        "id": 13,
+        "symbol": "1000PEPEUSDT",
+        "riskLimitValue": "3160000",
+        "maintenanceMargin": "0.0333",
+        "initialMargin": "0.0667",
+        "isLowestRisk": 0,
+        "maxLeverage": "15.00",
+        "mmDeduction": "30770.2"
+      },
+      {
+        "id": 14,
+        "symbol": "1000PEPEUSDT",
+        "riskLimitValue": "3465000",
+        "maintenanceMargin": "0.0357",
+        "initialMargin": "0.0714",
+        "isLowestRisk": 0,
+        "maxLeverage": "14.00",
+        "mmDeduction": "38354.2"
+      },
+      {
+        "id": 15,
+        "symbol": "1000PEPEUSDT",
+        "riskLimitValue": "3795000",
+        "maintenanceMargin": "0.0385",
+        "initialMargin": "0.0769",
+        "isLowestRisk": 0,
+        "maxLeverage": "13.00",
+        "mmDeduction": "48056.2"
+      },
+      {
+        "id": 16,
+        "symbol": "1000PEPEUSDT",
+        "riskLimitValue": "4160000",
+        "maintenanceMargin": "0.0417",
+        "initialMargin": "0.0833",
+        "isLowestRisk": 0,
+        "maxLeverage": "12.00",
+        "mmDeduction": "60200.2"
+      },
+      {
+        "id": 17,
+        "symbol": "1000PEPEUSDT",
+        "riskLimitValue": "4560000",
+        "maintenanceMargin": "0.0455",
+        "initialMargin": "0.0909",
+        "isLowestRisk": 0,
+        "maxLeverage": "11.00",
+        "mmDeduction": "76008.2"
+      },
+      {
+        "id": 18,
+        "symbol": "1000PEPEUSDT",
+        "riskLimitValue": "5000000",
+        "maintenanceMargin": "0.05",
+        "initialMargin": "0.1",
+        "isLowestRisk": 0,
+        "maxLeverage": "10.00",
+        "mmDeduction": "96528.2"
+      },
+      {
+        "id": 19,
+        "symbol": "1000PEPEUSDT",
+        "riskLimitValue": "5420000",
+        "maintenanceMargin": "0.0556",
+        "initialMargin": "0.1111",
+        "isLowestRisk": 0,
+        "maxLeverage": "9.00",
+        "mmDeduction": "124528.2"
+      },
+      {
+        "id": 20,
+        "symbol": "1000PEPEUSDT",
+        "riskLimitValue": "5880000",
+        "maintenanceMargin": "0.0625",
+        "initialMargin": "0.125",
+        "isLowestRisk": 0,
+        "maxLeverage": "8.00",
+        "mmDeduction": "161926.2"
+      },
+      {
+        "id": 21,
+        "symbol": "1000PEPEUSDT",
+        "riskLimitValue": "6375000",
+        "maintenanceMargin": "0.0714",
+        "initialMargin": "0.1429",
+        "isLowestRisk": 0,
+        "maxLeverage": "7.00",
+        "mmDeduction": "214258.2"
+      },
+      {
+        "id": 22,
+        "symbol": "1000PEPEUSDT",
+        "riskLimitValue": "6915000",
+        "maintenanceMargin": "0.0833",
+        "initialMargin": "0.1667",
+        "isLowestRisk": 0,
+        "maxLeverage": "6.00",
+        "mmDeduction": "290120.7"
+      },
+      {
+        "id": 23,
+        "symbol": "1000PEPEUSDT",
+        "riskLimitValue": "7500000",
+        "maintenanceMargin": "0.1",
+        "initialMargin": "0.2",
+        "isLowestRisk": 0,
+        "maxLeverage": "5.00",
+        "mmDeduction": "405601.2"
+      },
+      {
+        "id": 24,
+        "symbol": "1000PEPEUSDT",
+        "riskLimitValue": "10000000",
+        "maintenanceMargin": "0.125",
+        "initialMargin": "0.25",
+        "isLowestRisk": 0,
+        "maxLeverage": "4.00",
+        "mmDeduction": "593101.2"
+      },
+      {
+        "id": 25,
+        "symbol": "1000PEPEUSDT",
+        "riskLimitValue": "10570000",
+        "maintenanceMargin": "0.1428",
+        "initialMargin": "0.2857",
+        "isLowestRisk": 0,
+        "maxLeverage": "3.50",
+        "mmDeduction": "771101.2"
+      },
+      {
+        "id": 26,
+        "symbol": "1000PEPEUSDT",
+        "riskLimitValue": "11180000",
+        "maintenanceMargin": "0.1998",
+        "initialMargin": "0.3333",
+        "isLowestRisk": 0,
+        "maxLeverage": "3.00",
+        "mmDeduction": "1373591.2"
+      },
+      {
+        "id": 27,
+        "symbol": "1000PEPEUSDT",
+        "riskLimitValue": "11820000",
+        "maintenanceMargin": "0.2",
+        "initialMargin": "0.4",
+        "isLowestRisk": 0,
+        "maxLeverage": "2.50",
+        "mmDeduction": "1375827.2"
+      },
+      {
+        "id": 28,
+        "symbol": "1000PEPEUSDT",
+        "riskLimitValue": "12500000",
+        "maintenanceMargin": "0.3",
+        "initialMargin": "0.5",
+        "isLowestRisk": 0,
+        "maxLeverage": "2.00",
+        "mmDeduction": "2557827.2"
+      },
+      {
+        "id": 29,
+        "symbol": "1000PEPEUSDT",
+        "riskLimitValue": "13690000",
+        "maintenanceMargin": "0.4002",
+        "initialMargin": "0.6667",
+        "isLowestRisk": 0,
+        "maxLeverage": "1.50",
+        "mmDeduction": "3810327.2"
+      },
+      {
+        "id": 30,
+        "symbol": "1000PEPEUSDT",
+        "riskLimitValue": "15000000",
+        "maintenanceMargin": "0.5",
+        "initialMargin": "1",
+        "isLowestRisk": 0,
+        "maxLeverage": "1.00",
+        "mmDeduction": "5176589.2"
+      }
+    ],
+    "nextPageCursor": ""
+  }
+}

@@ -1,0 +1,310 @@
+{
+  "retrieved_utc": "2026-12-11T13:17:21.852773+00:00",
+  "historical": false,
+  "response": {
+    "category": "linear",
+    "list": [
+      {
+        "id": 1,
+        "symbol": "WIFUSDT",
+        "riskLimitValue": "5000",
+        "maintenanceMargin": "0.01",
+        "initialMargin": "0.02",
+        "isLowestRisk": 1,
+        "maxLeverage": "50.00",
+        "mmDeduction": ""
+      },
+      {
+        "id": 2,
+        "symbol": "WIFUSDT",
+        "riskLimitValue": "10000",
+        "maintenanceMargin": "0.0111",
+        "initialMargin": "0.0222",
+        "isLowestRisk": 0,
+        "maxLeverage": "45.00",
+        "mmDeduction": "5.5"
+      },
+      {
+        "id": 3,
+        "symbol": "WIFUSDT",
+        "riskLimitValue": "20000",
+        "maintenanceMargin": "0.0125",
+        "initialMargin": "0.025",
+        "isLowestRisk": 0,
+        "maxLeverage": "40.00",
+        "mmDeduction": "19.5"
+      },
+      {
+        "id": 4,
+        "symbol": "WIFUSDT",
+        "riskLimitValue": "30000",
+        "maintenanceMargin": "0.0143",
+        "initialMargin": "0.0286",
+        "isLowestRisk": 0,
+        "maxLeverage": "35.00",
+        "mmDeduction": "55.5"
+      },
+      {
+        "id": 5,
+        "symbol": "WIFUSDT",
+        "riskLimitValue": "40000",
+        "maintenanceMargin": "0.0167",
+        "initialMargin": "0.0333",
+        "isLowestRisk": 0,
+        "maxLeverage": "30.00",
+        "mmDeduction": "127.5"
+      },
+      {
+        "id": 6,
+        "symbol": "WIFUSDT",
+        "riskLimitValue": "50000",
+        "maintenanceMargin": "0.02",
+        "initialMargin": "0.04",
+        "isLowestRisk": 0,
+        "maxLeverage": "25.00",
+        "mmDeduction": "259.5"
+      },
+      {
+        "id": 7,
+        "symbol": "WIFUSDT",
+        "riskLimitValue": "100000",
+        "maintenanceMargin": "0.025",
+        "initialMargin": "0.05",
+        "isLowestRisk": 0,
+        "maxLeverage": "20.00",
+        "mmDeduction": "509.5"
+      },
+      {
+        "id": 8,
+        "symbol": "WIFUSDT",
+        "riskLimitValue": "150000",
+        "maintenanceMargin": "0.03",
+        "initialMargin": "0.06",
+        "isLowestRisk": 0,
+        "maxLeverage": "16.67",
+        "mmDeduction": "1009.5"
+      },
+      {
+        "id": 9,
+        "symbol": "WIFUSDT",
+        "riskLimitValue": "200000",
+        "maintenanceMargin": "0.035",
+        "initialMargin": "0.07",
+        "isLowestRisk": 0,
+        "maxLeverage": "14.29",
+        "mmDeduction": "1759.5"
+      },
+      {
+        "id": 10,
+        "symbol": "WIFUSDT",
+        "riskLimitValue": "225000",
+        "maintenanceMargin": "0.04",
+        "initialMargin": "0.08",
+        "isLowestRisk": 0,
+        "maxLeverage": "12.50",
+        "mmDeduction": "2759.5"
+      },
+      {
+        "id": 11,
+        "symbol": "WIFUSDT",
+        "riskLimitValue": "250000",
+        "maintenanceMargin": "0.045",
+        "initialMargin": "0.09",
+        "isLowestRisk": 0,
+        "maxLeverage": "11.11",
+        "mmDeduction": "3884.5"
+      },
+      {
+        "id": 12,
+        "symbol": "WIFUSDT",
+        "riskLimitValue": "275000",
+        "maintenanceMargin": "0.05",
+        "initialMargin": "0.1",
+        "isLowestRisk": 0,
+        "maxLeverage": "10.00",
+        "mmDeduction": "5134.5"
+      },
+      {
+        "id": 13,
+        "symbol": "WIFUSDT",
+        "riskLimitValue": "300000",
+        "maintenanceMargin": "0.055",
+        "initialMargin": "0.11",
+        "isLowestRisk": 0,
+        "maxLeverage": "9.09",
+        "mmDeduction": "6509.5"
+      },
+      {
+        "id": 14,
+        "symbol": "WIFUSDT",
+        "riskLimitValue": "350000",
+        "maintenanceMargin": "0.06",
+        "initialMargin": "0.12",
+        "isLowestRisk": 0,
+        "maxLeverage": "8.33",
+        "mmDeduction": "8009.5"
+      },
+      {
+        "id": 15,
+        "symbol": "WIFUSDT",
+        "riskLimitValue": "375000",
+        "maintenanceMargin": "0.065",
+        "initialMargin": "0.13",
+        "isLowestRisk": 0,
+        "maxLeverage": "7.69",
+        "mmDeduction": "9759.5"
+      },
+      {
+        "id": 16,
+        "symbol": "WIFUSDT",
+        "riskLimitValue": "850000",
+        "maintenanceMargin": "0.07",
+        "initialMargin": "0.14",
+        "isLowestRisk": 0,
+        "maxLeverage": "7.14",
+        "mmDeduction": "11634.5"
+      },
+      {
+        "id": 17,
+        "symbol": "WIFUSDT",
+        "riskLimitValue": "950000",
+        "maintenanceMargin": "0.075",
+        "initialMargin": "0.15",
+        "isLowestRisk": 0,
+        "maxLeverage": "6.67",
+        "mmDeduction": "15884.5"
+      },
+      {
+        "id": 18,
+        "symbol": "WIFUSDT",
+        "riskLimitValue": "1050000",
+        "maintenanceMargin": "0.08",
+        "initialMargin": "0.16",
+        "isLowestRisk": 0,
+        "maxLeverage": "6.25",
+        "mmDeduction": "20634.5"
+      },
+      {
+        "id": 19,
+        "symbol": "WIFUSDT",
+        "riskLimitValue": "1150000",
+        "maintenanceMargin": "0.085",
+        "initialMargin": "0.17",
+        "isLowestRisk": 0,
+        "maxLeverage": "5.88",
+        "mmDeduction": "25884.5"
+      },
+      {
+        "id": 20,
+        "symbol": "WIFUSDT",
+        "riskLimitValue": "1250000",
+        "maintenanceMargin": "0.09",
+        "initialMargin": "0.18",
+        "isLowestRisk": 0,
+        "maxLeverage": "5.56",
+        "mmDeduction": "31634.5"
+      },
+      {
+        "id": 21,
+        "symbol": "WIFUSDT",
+        "riskLimitValue": "1350000",
+        "maintenanceMargin": "0.11",
+        "initialMargin": "0.22",
+        "isLowestRisk": 0,
+        "maxLeverage": "4.55",
+        "mmDeduction": "56634.5"
+      },
+      {
+        "id": 22,
+        "symbol": "WIFUSDT",
+        "riskLimitValue": "1450000",
+        "maintenanceMargin": "0.13",
+        "initialMargin": "0.26",
+        "isLowestRisk": 0,
+        "maxLeverage": "3.85",
+        "mmDeduction": "83634.5"
+      },
+      {
+        "id": 23,
+        "symbol": "WIFUSDT",
+        "riskLimitValue": "1550000",
+        "maintenanceMargin": "0.15",
+        "initialMargin": "0.3",
+        "isLowestRisk": 0,
+        "maxLeverage": "3.33",
+        "mmDeduction": "112634.5"
+      },
+      {
+        "id": 24,
+        "symbol": "WIFUSDT",
+        "riskLimitValue": "1650000",
+        "maintenanceMargin": "0.17",
+        "initialMargin": "0.34",
+        "isLowestRisk": 0,
+        "maxLeverage": "2.94",
+        "mmDeduction": "143634.5"
+      },
+      {
+        "id": 25,
+        "symbol": "WIFUSDT",
+        "riskLimitValue": "1750000",
+        "maintenanceMargin": "0.19",
+        "initialMargin": "0.38",
+        "isLowestRisk": 0,
+        "maxLeverage": "2.63",
+        "mmDeduction": "176634.5"
+      },
+      {
+        "id": 26,
+        "symbol": "WIFUSDT",
+        "riskLimitValue": "1850000",
+        "maintenanceMargin": "0.21",
+        "initialMargin": "0.42",
+        "isLowestRisk": 0,
+        "maxLeverage": "2.38",
+        "mmDeduction": "211634.5"
+      },
+      {
+        "id": 27,
+        "symbol": "WIFUSDT",
+        "riskLimitValue": "1950000",
+        "maintenanceMargin": "0.23",
+        "initialMargin": "0.46",
+        "isLowestRisk": 0,
+        "maxLeverage": "2.17",
+        "mmDeduction": "248634.5"
+      },
+      {
+        "id": 28,
+        "symbol": "WIFUSDT",
+        "riskLimitValue": "2050000",
+        "maintenanceMargin": "0.25",
+        "initialMargin": "0.5",
+        "isLowestRisk": 0,
+        "maxLeverage": "2.00",
+        "mmDeduction": "287634.5"
+      },
+      {
+        "id": 29,
+        "symbol": "WIFUSDT",
+        "riskLimitValue": "2150000",
+        "maintenanceMargin": "0.33",
+        "initialMargin": "0.6667",
+        "isLowestRisk": 0,
+        "maxLeverage": "1.50",
+        "mmDeduction": "451634.5"
+      },
+      {
+        "id": 30,
+        "symbol": "WIFUSDT",
+        "riskLimitValue": "2500000",
+        "maintenanceMargin": "0.6",
+        "initialMargin": "1",
+        "isLowestRisk": 0,
+        "maxLeverage": "1.00",
+        "mmDeduction": "1032134.5"
+      }
+    ],
+    "nextPageCursor": ""
+  }
+}

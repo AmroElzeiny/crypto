@@ -1,0 +1,44 @@
+{
+  "requirements": {
+    "E1": "Six target_rr values, completed before later parameter families",
+    "E2": "Four structural stop_buffer_bps values wired to original PriceConfig",
+    "E3": "Four minimum stop fractions with explicit rejection reason; no stop widening",
+    "E4": "Break-even OFF,1R,1.25R; initial distance trigger, cost-neutral stop at activation",
+    "E5": "Trailing OFF or completed M15 Wilder ATR14 x2; tighten only, next-minute activation",
+    "E6": "M15 only, all 37 complete local contracts, BOTH, fixed reference and other portfolio settings"
+  },
+  "ordered_families": ["target_rr", "stop_buffer_bps", "minimum_stop_fraction", "break_even_r", "trailing_stop"],
+  "configurations": 19,
+  "planned_portfolio_experiments": 190,
+  "verification": {
+    "tests_passed": 202,
+    "tier_normalization_regressions_passed": true,
+    "repaired_all_contract_preflight": {"ready":37,"required":37,"blocked":0},
+    "failed_tests": 0,
+    "independent_worker_review": "not performed; authorized direct implementation",
+    "source_identity_matches_pipeline_at_launch": true,
+    "long_short_management_tests": true,
+    "no_retroactive_stop_activation_tests": true,
+    "ordered_fixed_reference_orchestration_test": true,
+    "real_data_integration_configurations_passed": 19,
+    "real_data_integration_scope": "AAVEUSDT M15 BOTH 2026-07-01 through 2026-10-01 exclusive; not full portfolio",
+    "integration_margin_constraints_passed": true
+  },
+  "operational": {
+    "pipeline_pid_at_launch": 24892,
+    "pipeline_status": "pipeline_status.json",
+    "preserved_source_cache": "../source_audit",
+    "funding_contracts_complete": 37,
+    "mark_contracts_complete_at_audit": 37,
+    "full_portfolio_results_complete": false,
+    "integration_only_results": "../m15_exit_integration/summary.json"
+  },
+  "limitations": [
+    "2026 previously examined, no untouched holdout claim",
+    "Current maintenance tiers provisionally authorized; historical tier parity unverified",
+    "Conservative full-account liquidation model, not Bybit partial-reduction parity",
+    "Historical orderbook slippage unavailable; configured cost assumptions retained",
+    "Future funding after break-even activation can change net realized break-even"
+  ],
+  "production_selection": null
+}

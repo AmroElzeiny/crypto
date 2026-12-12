@@ -1,0 +1,310 @@
+{
+  "retrieved_utc": "2026-12-11T13:10:54.911407+00:00",
+  "historical": false,
+  "response": {
+    "category": "linear",
+    "list": [
+      {
+        "id": 116,
+        "symbol": "ADAUSDT",
+        "riskLimitValue": "200000",
+        "maintenanceMargin": "0.0075",
+        "initialMargin": "0.0133",
+        "isLowestRisk": 1,
+        "maxLeverage": "75.00",
+        "mmDeduction": ""
+      },
+      {
+        "id": 117,
+        "symbol": "ADAUSDT",
+        "riskLimitValue": "300000",
+        "maintenanceMargin": "0.01",
+        "initialMargin": "0.02",
+        "isLowestRisk": 0,
+        "maxLeverage": "50.00",
+        "mmDeduction": "500"
+      },
+      {
+        "id": 118,
+        "symbol": "ADAUSDT",
+        "riskLimitValue": "500000",
+        "maintenanceMargin": "0.015",
+        "initialMargin": "0.03",
+        "isLowestRisk": 0,
+        "maxLeverage": "33.33",
+        "mmDeduction": "2000"
+      },
+      {
+        "id": 119,
+        "symbol": "ADAUSDT",
+        "riskLimitValue": "900000",
+        "maintenanceMargin": "0.02",
+        "initialMargin": "0.04",
+        "isLowestRisk": 0,
+        "maxLeverage": "25.00",
+        "mmDeduction": "4500"
+      },
+      {
+        "id": 120,
+        "symbol": "ADAUSDT",
+        "riskLimitValue": "1300000",
+        "maintenanceMargin": "0.025",
+        "initialMargin": "0.05",
+        "isLowestRisk": 0,
+        "maxLeverage": "20.00",
+        "mmDeduction": "9000"
+      },
+      {
+        "id": 121,
+        "symbol": "ADAUSDT",
+        "riskLimitValue": "1700000",
+        "maintenanceMargin": "0.03",
+        "initialMargin": "0.06",
+        "isLowestRisk": 0,
+        "maxLeverage": "16.67",
+        "mmDeduction": "15500"
+      },
+      {
+        "id": 122,
+        "symbol": "ADAUSDT",
+        "riskLimitValue": "2100000",
+        "maintenanceMargin": "0.035",
+        "initialMargin": "0.07",
+        "isLowestRisk": 0,
+        "maxLeverage": "14.29",
+        "mmDeduction": "24000"
+      },
+      {
+        "id": 123,
+        "symbol": "ADAUSDT",
+        "riskLimitValue": "2500000",
+        "maintenanceMargin": "0.04",
+        "initialMargin": "0.08",
+        "isLowestRisk": 0,
+        "maxLeverage": "12.50",
+        "mmDeduction": "34500"
+      },
+      {
+        "id": 124,
+        "symbol": "ADAUSDT",
+        "riskLimitValue": "2900000",
+        "maintenanceMargin": "0.045",
+        "initialMargin": "0.09",
+        "isLowestRisk": 0,
+        "maxLeverage": "11.11",
+        "mmDeduction": "47000"
+      },
+      {
+        "id": 125,
+        "symbol": "ADAUSDT",
+        "riskLimitValue": "3300000",
+        "maintenanceMargin": "0.05",
+        "initialMargin": "0.1",
+        "isLowestRisk": 0,
+        "maxLeverage": "10.00",
+        "mmDeduction": "61500"
+      },
+      {
+        "id": 126,
+        "symbol": "ADAUSDT",
+        "riskLimitValue": "3700000",
+        "maintenanceMargin": "0.055",
+        "initialMargin": "0.11",
+        "isLowestRisk": 0,
+        "maxLeverage": "9.09",
+        "mmDeduction": "78000"
+      },
+      {
+        "id": 127,
+        "symbol": "ADAUSDT",
+        "riskLimitValue": "4100000",
+        "maintenanceMargin": "0.06",
+        "initialMargin": "0.12",
+        "isLowestRisk": 0,
+        "maxLeverage": "8.33",
+        "mmDeduction": "96500"
+      },
+      {
+        "id": 128,
+        "symbol": "ADAUSDT",
+        "riskLimitValue": "4500000",
+        "maintenanceMargin": "0.065",
+        "initialMargin": "0.13",
+        "isLowestRisk": 0,
+        "maxLeverage": "7.69",
+        "mmDeduction": "117000"
+      },
+      {
+        "id": 129,
+        "symbol": "ADAUSDT",
+        "riskLimitValue": "4900000",
+        "maintenanceMargin": "0.07",
+        "initialMargin": "0.14",
+        "isLowestRisk": 0,
+        "maxLeverage": "7.14",
+        "mmDeduction": "139500"
+      },
+      {
+        "id": 130,
+        "symbol": "ADAUSDT",
+        "riskLimitValue": "5000000",
+        "maintenanceMargin": "0.075",
+        "initialMargin": "0.15",
+        "isLowestRisk": 0,
+        "maxLeverage": "6.67",
+        "mmDeduction": "164000"
+      },
+      {
+        "id": 131,
+        "symbol": "ADAUSDT",
+        "riskLimitValue": "7000000",
+        "maintenanceMargin": "0.08",
+        "initialMargin": "0.16",
+        "isLowestRisk": 0,
+        "maxLeverage": "6.25",
+        "mmDeduction": "189000"
+      },
+      {
+        "id": 132,
+        "symbol": "ADAUSDT",
+        "riskLimitValue": "9000000",
+        "maintenanceMargin": "0.085",
+        "initialMargin": "0.17",
+        "isLowestRisk": 0,
+        "maxLeverage": "5.88",
+        "mmDeduction": "224000"
+      },
+      {
+        "id": 133,
+        "symbol": "ADAUSDT",
+        "riskLimitValue": "11000000",
+        "maintenanceMargin": "0.09",
+        "initialMargin": "0.18",
+        "isLowestRisk": 0,
+        "maxLeverage": "5.56",
+        "mmDeduction": "269000"
+      },
+      {
+        "id": 134,
+        "symbol": "ADAUSDT",
+        "riskLimitValue": "13000000",
+        "maintenanceMargin": "0.095",
+        "initialMargin": "0.19",
+        "isLowestRisk": 0,
+        "maxLeverage": "5.26",
+        "mmDeduction": "324000"
+      },
+      {
+        "id": 135,
+        "symbol": "ADAUSDT",
+        "riskLimitValue": "15000000",
+        "maintenanceMargin": "0.1",
+        "initialMargin": "0.2",
+        "isLowestRisk": 0,
+        "maxLeverage": "5.00",
+        "mmDeduction": "389000"
+      },
+      {
+        "id": 136,
+        "symbol": "ADAUSDT",
+        "riskLimitValue": "17000000",
+        "maintenanceMargin": "0.105",
+        "initialMargin": "0.21",
+        "isLowestRisk": 0,
+        "maxLeverage": "4.76",
+        "mmDeduction": "464000"
+      },
+      {
+        "id": 137,
+        "symbol": "ADAUSDT",
+        "riskLimitValue": "19000000",
+        "maintenanceMargin": "0.11",
+        "initialMargin": "0.22",
+        "isLowestRisk": 0,
+        "maxLeverage": "4.55",
+        "mmDeduction": "549000"
+      },
+      {
+        "id": 138,
+        "symbol": "ADAUSDT",
+        "riskLimitValue": "21000000",
+        "maintenanceMargin": "0.115",
+        "initialMargin": "0.23",
+        "isLowestRisk": 0,
+        "maxLeverage": "4.35",
+        "mmDeduction": "644000"
+      },
+      {
+        "id": 139,
+        "symbol": "ADAUSDT",
+        "riskLimitValue": "23000000",
+        "maintenanceMargin": "0.12",
+        "initialMargin": "0.24",
+        "isLowestRisk": 0,
+        "maxLeverage": "4.17",
+        "mmDeduction": "749000"
+      },
+      {
+        "id": 140,
+        "symbol": "ADAUSDT",
+        "riskLimitValue": "25000000",
+        "maintenanceMargin": "0.125",
+        "initialMargin": "0.25",
+        "isLowestRisk": 0,
+        "maxLeverage": "4.00",
+        "mmDeduction": "864000"
+      },
+      {
+        "id": 141,
+        "symbol": "ADAUSDT",
+        "riskLimitValue": "27000000",
+        "maintenanceMargin": "0.13",
+        "initialMargin": "0.26",
+        "isLowestRisk": 0,
+        "maxLeverage": "3.85",
+        "mmDeduction": "989000"
+      },
+      {
+        "id": 142,
+        "symbol": "ADAUSDT",
+        "riskLimitValue": "29000000",
+        "maintenanceMargin": "0.135",
+        "initialMargin": "0.27",
+        "isLowestRisk": 0,
+        "maxLeverage": "3.70",
+        "mmDeduction": "1124000"
+      },
+      {
+        "id": 143,
+        "symbol": "ADAUSDT",
+        "riskLimitValue": "31000000",
+        "maintenanceMargin": "0.2",
+        "initialMargin": "0.4",
+        "isLowestRisk": 0,
+        "maxLeverage": "2.50",
+        "mmDeduction": "3009000"
+      },
+      {
+        "id": 144,
+        "symbol": "ADAUSDT",
+        "riskLimitValue": "33000000",
+        "maintenanceMargin": "0.4",
+        "initialMargin": "0.7",
+        "isLowestRisk": 0,
+        "maxLeverage": "1.43",
+        "mmDeduction": "9209000"
+      },
+      {
+        "id": 145,
+        "symbol": "ADAUSDT",
+        "riskLimitValue": "35000000",
+        "maintenanceMargin": "0.6",
+        "initialMargin": "1",
+        "isLowestRisk": 0,
+        "maxLeverage": "1.00",
+        "mmDeduction": "15809000"
+      }
+    ],
+    "nextPageCursor": ""
+  }
+}

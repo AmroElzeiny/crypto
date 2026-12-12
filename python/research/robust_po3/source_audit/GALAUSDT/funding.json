@@ -1,0 +1,5147 @@
+[
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0000533",
+    "fundingRateTimestamp": "1767225600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1767254400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1767283200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1767312000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1767340800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1767369600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1767398400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1767427200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1767456000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1767484800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1767513600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1767542400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00008275",
+    "fundingRateTimestamp": "1767571200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00004884",
+    "fundingRateTimestamp": "1767600000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00005837",
+    "fundingRateTimestamp": "1767628800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1767657600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1767686400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1767715200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1767744000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1767772800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00003895",
+    "fundingRateTimestamp": "1767801600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00000194",
+    "fundingRateTimestamp": "1767830400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00000289",
+    "fundingRateTimestamp": "1767859200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00008651",
+    "fundingRateTimestamp": "1767888000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1767916800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1767945600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1767974400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1768003200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00003378",
+    "fundingRateTimestamp": "1768032000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1768060800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1768089600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1768118400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1768147200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00001453",
+    "fundingRateTimestamp": "1768176000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00000508",
+    "fundingRateTimestamp": "1768204800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00007106",
+    "fundingRateTimestamp": "1768233600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.0001111",
+    "fundingRateTimestamp": "1768262400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1768291200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1768320000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1768348800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1768377600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1768406400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1768435200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1768464000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1768492800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00000955",
+    "fundingRateTimestamp": "1768521600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1768550400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00007142",
+    "fundingRateTimestamp": "1768579200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1768608000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1768636800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1768665600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1768694400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00024482",
+    "fundingRateTimestamp": "1768723200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0000021",
+    "fundingRateTimestamp": "1768752000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1768780800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00018017",
+    "fundingRateTimestamp": "1768809600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00019424",
+    "fundingRateTimestamp": "1768838400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00000034",
+    "fundingRateTimestamp": "1768867200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00003999",
+    "fundingRateTimestamp": "1768896000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00013437",
+    "fundingRateTimestamp": "1768924800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00008782",
+    "fundingRateTimestamp": "1768953600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1768982400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1769011200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1769040000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1769068800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1769097600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1769126400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00009792",
+    "fundingRateTimestamp": "1769155200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00000096",
+    "fundingRateTimestamp": "1769184000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00001924",
+    "fundingRateTimestamp": "1769212800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00002794",
+    "fundingRateTimestamp": "1769241600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00008757",
+    "fundingRateTimestamp": "1769270400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00003419",
+    "fundingRateTimestamp": "1769299200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00007337",
+    "fundingRateTimestamp": "1769328000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00008772",
+    "fundingRateTimestamp": "1769356800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00001308",
+    "fundingRateTimestamp": "1769385600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0000275",
+    "fundingRateTimestamp": "1769414400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1769443200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00001166",
+    "fundingRateTimestamp": "1769472000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00014393",
+    "fundingRateTimestamp": "1769500800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00007154",
+    "fundingRateTimestamp": "1769529600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1769558400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00009427",
+    "fundingRateTimestamp": "1769587200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00019048",
+    "fundingRateTimestamp": "1769616000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00009326",
+    "fundingRateTimestamp": "1769644800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00000403",
+    "fundingRateTimestamp": "1769673600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00015927",
+    "fundingRateTimestamp": "1769702400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1769731200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00008204",
+    "fundingRateTimestamp": "1769760000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00002774",
+    "fundingRateTimestamp": "1769788800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1769817600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00000396",
+    "fundingRateTimestamp": "1769846400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00006531",
+    "fundingRateTimestamp": "1769875200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00002714",
+    "fundingRateTimestamp": "1769904000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00005897",
+    "fundingRateTimestamp": "1769932800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1769961600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00006848",
+    "fundingRateTimestamp": "1769990400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1770019200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0000857",
+    "fundingRateTimestamp": "1770048000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1770076800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00009219",
+    "fundingRateTimestamp": "1770105600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00010815",
+    "fundingRateTimestamp": "1770134400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1770163200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1770192000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1770220800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1770249600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1770278400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00006947",
+    "fundingRateTimestamp": "1770307200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1770336000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1770364800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1770393600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1770422400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00009086",
+    "fundingRateTimestamp": "1770451200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1770480000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1770508800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00004329",
+    "fundingRateTimestamp": "1770537600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00001109",
+    "fundingRateTimestamp": "1770566400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.0000588",
+    "fundingRateTimestamp": "1770595200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00008418",
+    "fundingRateTimestamp": "1770624000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00013819",
+    "fundingRateTimestamp": "1770652800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00010305",
+    "fundingRateTimestamp": "1770681600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00005292",
+    "fundingRateTimestamp": "1770710400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00007927",
+    "fundingRateTimestamp": "1770739200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0000728",
+    "fundingRateTimestamp": "1770768000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00002677",
+    "fundingRateTimestamp": "1770796800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00009982",
+    "fundingRateTimestamp": "1770825600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1770854400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00009642",
+    "fundingRateTimestamp": "1770883200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00002033",
+    "fundingRateTimestamp": "1770912000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1770940800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00002377",
+    "fundingRateTimestamp": "1770969600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00009832",
+    "fundingRateTimestamp": "1770998400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00005966",
+    "fundingRateTimestamp": "1771027200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00007617",
+    "fundingRateTimestamp": "1771056000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1771084800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1771113600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1771142400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00002572",
+    "fundingRateTimestamp": "1771171200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00005071",
+    "fundingRateTimestamp": "1771200000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00000979",
+    "fundingRateTimestamp": "1771228800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.0000467",
+    "fundingRateTimestamp": "1771257600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00008685",
+    "fundingRateTimestamp": "1771286400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00003337",
+    "fundingRateTimestamp": "1771315200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00000241",
+    "fundingRateTimestamp": "1771344000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00008901",
+    "fundingRateTimestamp": "1771372800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1771401600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00001612",
+    "fundingRateTimestamp": "1771430400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00009254",
+    "fundingRateTimestamp": "1771459200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00013769",
+    "fundingRateTimestamp": "1771488000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00022709",
+    "fundingRateTimestamp": "1771516800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00005389",
+    "fundingRateTimestamp": "1771545600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00002786",
+    "fundingRateTimestamp": "1771574400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00006756",
+    "fundingRateTimestamp": "1771603200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1771632000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1771660800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1771689600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1771718400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00012845",
+    "fundingRateTimestamp": "1771747200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00024166",
+    "fundingRateTimestamp": "1771776000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00006513",
+    "fundingRateTimestamp": "1771804800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00003435",
+    "fundingRateTimestamp": "1771833600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00005066",
+    "fundingRateTimestamp": "1771862400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00004668",
+    "fundingRateTimestamp": "1771891200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1771920000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00002948",
+    "fundingRateTimestamp": "1771948800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1771977600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00015114",
+    "fundingRateTimestamp": "1772006400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1772035200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1772064000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1772092800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00005979",
+    "fundingRateTimestamp": "1772121600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00008237",
+    "fundingRateTimestamp": "1772150400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1772179200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00005687",
+    "fundingRateTimestamp": "1772208000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00009256",
+    "fundingRateTimestamp": "1772236800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00022423",
+    "fundingRateTimestamp": "1772265600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00002167",
+    "fundingRateTimestamp": "1772294400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1772323200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1772352000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00002618",
+    "fundingRateTimestamp": "1772380800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00008728",
+    "fundingRateTimestamp": "1772409600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00005095",
+    "fundingRateTimestamp": "1772438400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1772467200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00003678",
+    "fundingRateTimestamp": "1772496000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00001405",
+    "fundingRateTimestamp": "1772524800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.000287",
+    "fundingRateTimestamp": "1772553600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1772582400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00005112",
+    "fundingRateTimestamp": "1772611200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1772640000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00005239",
+    "fundingRateTimestamp": "1772668800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.000092",
+    "fundingRateTimestamp": "1772697600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1772726400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00021274",
+    "fundingRateTimestamp": "1772755200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1772784000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00037094",
+    "fundingRateTimestamp": "1772812800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1772841600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.0002932",
+    "fundingRateTimestamp": "1772870400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00005088",
+    "fundingRateTimestamp": "1772899200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00007735",
+    "fundingRateTimestamp": "1772928000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1772956800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1772985600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00000522",
+    "fundingRateTimestamp": "1773014400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00000313",
+    "fundingRateTimestamp": "1773043200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1773072000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1773100800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00000115",
+    "fundingRateTimestamp": "1773129600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1773158400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.000078",
+    "fundingRateTimestamp": "1773187200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00019118",
+    "fundingRateTimestamp": "1773216000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1773244800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00009161",
+    "fundingRateTimestamp": "1773273600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00008803",
+    "fundingRateTimestamp": "1773302400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00025056",
+    "fundingRateTimestamp": "1773331200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00007817",
+    "fundingRateTimestamp": "1773360000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1773388800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1773417600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00002999",
+    "fundingRateTimestamp": "1773446400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1773475200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00010143",
+    "fundingRateTimestamp": "1773504000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00007005",
+    "fundingRateTimestamp": "1773532800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00014499",
+    "fundingRateTimestamp": "1773561600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1773590400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1773619200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1773648000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00004807",
+    "fundingRateTimestamp": "1773676800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1773705600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1773734400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00003696",
+    "fundingRateTimestamp": "1773763200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1773792000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00003066",
+    "fundingRateTimestamp": "1773820800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00037372",
+    "fundingRateTimestamp": "1773849600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00036861",
+    "fundingRateTimestamp": "1773878400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00003866",
+    "fundingRateTimestamp": "1773907200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00006724",
+    "fundingRateTimestamp": "1773936000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00013213",
+    "fundingRateTimestamp": "1773964800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00003512",
+    "fundingRateTimestamp": "1773993600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00006766",
+    "fundingRateTimestamp": "1774022400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00008563",
+    "fundingRateTimestamp": "1774051200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0000522",
+    "fundingRateTimestamp": "1774080000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00009447",
+    "fundingRateTimestamp": "1774108800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00012089",
+    "fundingRateTimestamp": "1774137600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00020168",
+    "fundingRateTimestamp": "1774166400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00031884",
+    "fundingRateTimestamp": "1774195200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00004632",
+    "fundingRateTimestamp": "1774224000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1774252800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1774281600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1774310400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1774339200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00001372",
+    "fundingRateTimestamp": "1774368000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1774396800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00016159",
+    "fundingRateTimestamp": "1774425600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1774454400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00013213",
+    "fundingRateTimestamp": "1774483200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00028102",
+    "fundingRateTimestamp": "1774512000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00010028",
+    "fundingRateTimestamp": "1774540800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00003991",
+    "fundingRateTimestamp": "1774569600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00007181",
+    "fundingRateTimestamp": "1774598400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00005067",
+    "fundingRateTimestamp": "1774627200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00004595",
+    "fundingRateTimestamp": "1774656000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00017807",
+    "fundingRateTimestamp": "1774684800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00010973",
+    "fundingRateTimestamp": "1774713600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00000966",
+    "fundingRateTimestamp": "1774742400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00003798",
+    "fundingRateTimestamp": "1774771200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00004817",
+    "fundingRateTimestamp": "1774800000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00021324",
+    "fundingRateTimestamp": "1774828800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1774857600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1774886400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1774915200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1774944000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1774972800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1775001600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00003805",
+    "fundingRateTimestamp": "1775030400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00006645",
+    "fundingRateTimestamp": "1775059200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00004252",
+    "fundingRateTimestamp": "1775088000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00019039",
+    "fundingRateTimestamp": "1775116800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00001723",
+    "fundingRateTimestamp": "1775145600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00002032",
+    "fundingRateTimestamp": "1775174400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1775203200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1775232000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00002085",
+    "fundingRateTimestamp": "1775260800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1775289600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.0000096",
+    "fundingRateTimestamp": "1775318400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1775347200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00024458",
+    "fundingRateTimestamp": "1775376000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00027364",
+    "fundingRateTimestamp": "1775404800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00002774",
+    "fundingRateTimestamp": "1775433600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1775462400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1775491200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00003201",
+    "fundingRateTimestamp": "1775520000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00025211",
+    "fundingRateTimestamp": "1775548800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00027281",
+    "fundingRateTimestamp": "1775577600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1775606400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1775635200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1775664000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1775692800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1775721600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1775750400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1775779200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1775808000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1775836800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00001707",
+    "fundingRateTimestamp": "1775865600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00005183",
+    "fundingRateTimestamp": "1775894400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00001945",
+    "fundingRateTimestamp": "1775923200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00020538",
+    "fundingRateTimestamp": "1775952000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00056518",
+    "fundingRateTimestamp": "1775980800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00000715",
+    "fundingRateTimestamp": "1776009600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1776038400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00012725",
+    "fundingRateTimestamp": "1776067200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00002312",
+    "fundingRateTimestamp": "1776096000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1776124800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1776153600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1776182400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00017214",
+    "fundingRateTimestamp": "1776211200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1776240000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1776268800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1776297600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1776326400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1776355200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1776384000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1776412800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1776441600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00009838",
+    "fundingRateTimestamp": "1776470400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00006632",
+    "fundingRateTimestamp": "1776499200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00009134",
+    "fundingRateTimestamp": "1776528000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1776556800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00009239",
+    "fundingRateTimestamp": "1776585600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00024047",
+    "fundingRateTimestamp": "1776614400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00031413",
+    "fundingRateTimestamp": "1776643200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00008886",
+    "fundingRateTimestamp": "1776672000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1776700800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00005429",
+    "fundingRateTimestamp": "1776729600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00000329",
+    "fundingRateTimestamp": "1776758400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00002775",
+    "fundingRateTimestamp": "1776787200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00001605",
+    "fundingRateTimestamp": "1776816000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1776844800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1776873600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00002458",
+    "fundingRateTimestamp": "1776902400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00006297",
+    "fundingRateTimestamp": "1776931200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00013502",
+    "fundingRateTimestamp": "1776960000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1776988800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1777017600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1777046400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00003742",
+    "fundingRateTimestamp": "1777075200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1777104000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1777132800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1777161600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1777190400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00002888",
+    "fundingRateTimestamp": "1777219200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.000033",
+    "fundingRateTimestamp": "1777248000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00040875",
+    "fundingRateTimestamp": "1777276800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00005838",
+    "fundingRateTimestamp": "1777305600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1777334400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1777363200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1777392000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00003891",
+    "fundingRateTimestamp": "1777420800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1777449600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00013206",
+    "fundingRateTimestamp": "1777478400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00000718",
+    "fundingRateTimestamp": "1777507200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0000592",
+    "fundingRateTimestamp": "1777536000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00008766",
+    "fundingRateTimestamp": "1777564800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00015936",
+    "fundingRateTimestamp": "1777593600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00006854",
+    "fundingRateTimestamp": "1777622400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00004455",
+    "fundingRateTimestamp": "1777651200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00000044",
+    "fundingRateTimestamp": "1777680000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00022624",
+    "fundingRateTimestamp": "1777708800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00007809",
+    "fundingRateTimestamp": "1777737600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00008675",
+    "fundingRateTimestamp": "1777766400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00016245",
+    "fundingRateTimestamp": "1777795200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00010131",
+    "fundingRateTimestamp": "1777824000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00003978",
+    "fundingRateTimestamp": "1777852800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1777881600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1777910400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1777939200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00002706",
+    "fundingRateTimestamp": "1777968000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00012039",
+    "fundingRateTimestamp": "1777996800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1778025600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1778054400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1778083200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1778112000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1778140800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1778169600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1778198400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1778227200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00029336",
+    "fundingRateTimestamp": "1778256000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1778284800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1778313600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0000742",
+    "fundingRateTimestamp": "1778342400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1778371200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00005784",
+    "fundingRateTimestamp": "1778400000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00003275",
+    "fundingRateTimestamp": "1778428800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1778457600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1778486400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1778515200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1778544000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1778572800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00002979",
+    "fundingRateTimestamp": "1778601600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1778630400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00008435",
+    "fundingRateTimestamp": "1778659200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00008819",
+    "fundingRateTimestamp": "1778688000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1778716800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00007283",
+    "fundingRateTimestamp": "1778745600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00001488",
+    "fundingRateTimestamp": "1778774400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00008738",
+    "fundingRateTimestamp": "1778803200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00009371",
+    "fundingRateTimestamp": "1778832000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00007198",
+    "fundingRateTimestamp": "1778860800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00003901",
+    "fundingRateTimestamp": "1778889600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00022624",
+    "fundingRateTimestamp": "1778918400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00003577",
+    "fundingRateTimestamp": "1778947200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.0001169",
+    "fundingRateTimestamp": "1778976000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.0000028",
+    "fundingRateTimestamp": "1779004800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00005443",
+    "fundingRateTimestamp": "1779033600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00009251",
+    "fundingRateTimestamp": "1779062400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00000751",
+    "fundingRateTimestamp": "1779091200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0000494",
+    "fundingRateTimestamp": "1779120000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00001108",
+    "fundingRateTimestamp": "1779148800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00005986",
+    "fundingRateTimestamp": "1779177600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00029916",
+    "fundingRateTimestamp": "1779206400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00011218",
+    "fundingRateTimestamp": "1779235200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1779264000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1779292800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1779321600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1779350400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1779379200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1779408000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1779436800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00008741",
+    "fundingRateTimestamp": "1779465600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00003549",
+    "fundingRateTimestamp": "1779494400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00022869",
+    "fundingRateTimestamp": "1779523200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00008758",
+    "fundingRateTimestamp": "1779552000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1779580800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1779609600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00013562",
+    "fundingRateTimestamp": "1779638400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00012391",
+    "fundingRateTimestamp": "1779667200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00007207",
+    "fundingRateTimestamp": "1779696000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1779724800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1779753600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1779782400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0000559",
+    "fundingRateTimestamp": "1779811200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00000158",
+    "fundingRateTimestamp": "1779840000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00007535",
+    "fundingRateTimestamp": "1779868800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00001402",
+    "fundingRateTimestamp": "1779897600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00000463",
+    "fundingRateTimestamp": "1779926400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00020201",
+    "fundingRateTimestamp": "1779955200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00006696",
+    "fundingRateTimestamp": "1779984000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00002455",
+    "fundingRateTimestamp": "1780012800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00009767",
+    "fundingRateTimestamp": "1780041600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00008187",
+    "fundingRateTimestamp": "1780070400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1780099200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1780128000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00003745",
+    "fundingRateTimestamp": "1780156800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00004659",
+    "fundingRateTimestamp": "1780185600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00011089",
+    "fundingRateTimestamp": "1780214400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00001835",
+    "fundingRateTimestamp": "1780243200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1780272000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1780300800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1780329600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1780358400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00007686",
+    "fundingRateTimestamp": "1780387200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00011671",
+    "fundingRateTimestamp": "1780416000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00028415",
+    "fundingRateTimestamp": "1780444800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00003015",
+    "fundingRateTimestamp": "1780473600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1780502400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1780531200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00058243",
+    "fundingRateTimestamp": "1780560000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00003456",
+    "fundingRateTimestamp": "1780588800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1780617600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00014818",
+    "fundingRateTimestamp": "1780646400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00006789",
+    "fundingRateTimestamp": "1780675200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1780704000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00007789",
+    "fundingRateTimestamp": "1780732800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1780761600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1780790400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00002103",
+    "fundingRateTimestamp": "1780819200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00002162",
+    "fundingRateTimestamp": "1780848000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00000327",
+    "fundingRateTimestamp": "1780876800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00009498",
+    "fundingRateTimestamp": "1780905600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00005809",
+    "fundingRateTimestamp": "1780934400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0000044",
+    "fundingRateTimestamp": "1780963200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1780992000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00008714",
+    "fundingRateTimestamp": "1781020800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1781049600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1781078400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00005952",
+    "fundingRateTimestamp": "1781107200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00001642",
+    "fundingRateTimestamp": "1781136000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00006777",
+    "fundingRateTimestamp": "1781164800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1781193600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00007868",
+    "fundingRateTimestamp": "1781222400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00000027",
+    "fundingRateTimestamp": "1781251200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00001641",
+    "fundingRateTimestamp": "1781280000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00003243",
+    "fundingRateTimestamp": "1781308800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00006619",
+    "fundingRateTimestamp": "1781337600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00003405",
+    "fundingRateTimestamp": "1781366400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00019737",
+    "fundingRateTimestamp": "1781395200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00003686",
+    "fundingRateTimestamp": "1781424000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.0001129",
+    "fundingRateTimestamp": "1781452800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00009691",
+    "fundingRateTimestamp": "1781481600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1781510400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00007126",
+    "fundingRateTimestamp": "1781539200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00003924",
+    "fundingRateTimestamp": "1781568000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00016449",
+    "fundingRateTimestamp": "1781596800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00005462",
+    "fundingRateTimestamp": "1781625600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00004164",
+    "fundingRateTimestamp": "1781654400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1781683200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00003118",
+    "fundingRateTimestamp": "1781712000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00006866",
+    "fundingRateTimestamp": "1781740800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00003565",
+    "fundingRateTimestamp": "1781769600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00001878",
+    "fundingRateTimestamp": "1781798400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1781827200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1781856000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00004416",
+    "fundingRateTimestamp": "1781884800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00001221",
+    "fundingRateTimestamp": "1781913600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00004441",
+    "fundingRateTimestamp": "1781942400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00004588",
+    "fundingRateTimestamp": "1781971200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00007728",
+    "fundingRateTimestamp": "1782000000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00022618",
+    "fundingRateTimestamp": "1782028800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00004807",
+    "fundingRateTimestamp": "1782057600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1782086400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00001157",
+    "fundingRateTimestamp": "1782115200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00006695",
+    "fundingRateTimestamp": "1782144000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00001955",
+    "fundingRateTimestamp": "1782172800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00004527",
+    "fundingRateTimestamp": "1782201600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.0003185",
+    "fundingRateTimestamp": "1782230400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1782259200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1782288000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00010857",
+    "fundingRateTimestamp": "1782316800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.0000324",
+    "fundingRateTimestamp": "1782345600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1782374400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00003054",
+    "fundingRateTimestamp": "1782403200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0000932",
+    "fundingRateTimestamp": "1782432000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00004221",
+    "fundingRateTimestamp": "1782460800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1782489600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00006295",
+    "fundingRateTimestamp": "1782518400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00003385",
+    "fundingRateTimestamp": "1782547200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00004128",
+    "fundingRateTimestamp": "1782576000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00005446",
+    "fundingRateTimestamp": "1782604800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.0000174",
+    "fundingRateTimestamp": "1782633600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1782662400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1782691200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1782720000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1782748800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1782777600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1782806400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1782835200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1782864000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1782892800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1782921600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00001967",
+    "fundingRateTimestamp": "1782950400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00005341",
+    "fundingRateTimestamp": "1782979200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1783008000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.0000111",
+    "fundingRateTimestamp": "1783036800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1783065600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00000103",
+    "fundingRateTimestamp": "1783094400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1783123200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1783152000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1783180800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1783209600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1783238400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00034362",
+    "fundingRateTimestamp": "1783267200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1783296000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0000294",
+    "fundingRateTimestamp": "1783324800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00019373",
+    "fundingRateTimestamp": "1783353600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00005855",
+    "fundingRateTimestamp": "1783382400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0000748",
+    "fundingRateTimestamp": "1783411200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00007453",
+    "fundingRateTimestamp": "1783440000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00015792",
+    "fundingRateTimestamp": "1783468800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1783497600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00000963",
+    "fundingRateTimestamp": "1783526400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1783555200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00003911",
+    "fundingRateTimestamp": "1783584000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00008664",
+    "fundingRateTimestamp": "1783612800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00005537",
+    "fundingRateTimestamp": "1783641600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00000018",
+    "fundingRateTimestamp": "1783670400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00009831",
+    "fundingRateTimestamp": "1783699200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00005908",
+    "fundingRateTimestamp": "1783728000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00012321",
+    "fundingRateTimestamp": "1783756800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1783785600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1783814400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1783843200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1783872000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1783900800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00000082",
+    "fundingRateTimestamp": "1783929600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1783958400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00009896",
+    "fundingRateTimestamp": "1783987200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00040094",
+    "fundingRateTimestamp": "1784016000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00008122",
+    "fundingRateTimestamp": "1784044800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1784073600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1784102400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1784131200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1784160000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1784188800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1784217600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1784246400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1784275200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1784304000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1784332800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00007112",
+    "fundingRateTimestamp": "1784361600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1784390400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1784419200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1784448000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00005749",
+    "fundingRateTimestamp": "1784476800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00003248",
+    "fundingRateTimestamp": "1784505600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00004371",
+    "fundingRateTimestamp": "1784534400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00000841",
+    "fundingRateTimestamp": "1784563200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00002722",
+    "fundingRateTimestamp": "1784592000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1784620800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1784649600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1784678400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1784707200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1784736000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00007685",
+    "fundingRateTimestamp": "1784764800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1784793600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1784822400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00006818",
+    "fundingRateTimestamp": "1784851200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00002469",
+    "fundingRateTimestamp": "1784880000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00008191",
+    "fundingRateTimestamp": "1784908800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0000159",
+    "fundingRateTimestamp": "1784937600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00027262",
+    "fundingRateTimestamp": "1784966400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00005807",
+    "fundingRateTimestamp": "1784995200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1785024000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1785052800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1785081600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1785110400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1785139200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1785168000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00019294",
+    "fundingRateTimestamp": "1785196800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00003344",
+    "fundingRateTimestamp": "1785225600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1785254400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.0000647",
+    "fundingRateTimestamp": "1785283200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1785312000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00003476",
+    "fundingRateTimestamp": "1785340800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1785369600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1785398400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1785427200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0000386",
+    "fundingRateTimestamp": "1785456000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00006879",
+    "fundingRateTimestamp": "1785484800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1785513600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1785542400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00008301",
+    "fundingRateTimestamp": "1785571200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00003737",
+    "fundingRateTimestamp": "1785600000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00009787",
+    "fundingRateTimestamp": "1785628800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00020405",
+    "fundingRateTimestamp": "1785657600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00004943",
+    "fundingRateTimestamp": "1785686400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1785715200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1785744000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1785772800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1785801600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1785830400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1785859200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1785888000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1785916800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1785945600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00003227",
+    "fundingRateTimestamp": "1785974400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00006344",
+    "fundingRateTimestamp": "1786003200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.000033",
+    "fundingRateTimestamp": "1786032000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1786060800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1786089600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00006695",
+    "fundingRateTimestamp": "1786118400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00000232",
+    "fundingRateTimestamp": "1786147200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1786176000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1786204800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1786233600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00010428",
+    "fundingRateTimestamp": "1786262400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1786291200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1786320000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1786348800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1786377600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1786406400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1786435200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00023911",
+    "fundingRateTimestamp": "1786464000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.0000615",
+    "fundingRateTimestamp": "1786492800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1786521600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.0000714",
+    "fundingRateTimestamp": "1786550400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1786579200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1786608000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1786636800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00005787",
+    "fundingRateTimestamp": "1786665600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1786694400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1786723200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00011725",
+    "fundingRateTimestamp": "1786752000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00010072",
+    "fundingRateTimestamp": "1786780800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1786809600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00003767",
+    "fundingRateTimestamp": "1786838400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00003463",
+    "fundingRateTimestamp": "1786867200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00013205",
+    "fundingRateTimestamp": "1786896000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00000749",
+    "fundingRateTimestamp": "1786924800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00008823",
+    "fundingRateTimestamp": "1786953600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1786982400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00006868",
+    "fundingRateTimestamp": "1787011200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00023194",
+    "fundingRateTimestamp": "1787040000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00002483",
+    "fundingRateTimestamp": "1787068800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.0000582",
+    "fundingRateTimestamp": "1787097600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1787126400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1787155200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1787184000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1787212800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1787241600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1787270400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1787299200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1787328000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1787356800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1787385600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1787414400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1787443200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1787472000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1787500800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1787529600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1787558400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1787587200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1787616000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1787644800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00007293",
+    "fundingRateTimestamp": "1787673600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00019892",
+    "fundingRateTimestamp": "1787702400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1787731200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00004573",
+    "fundingRateTimestamp": "1787760000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00001664",
+    "fundingRateTimestamp": "1787788800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1787817600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1787846400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1787875200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00008686",
+    "fundingRateTimestamp": "1787904000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1787932800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00006299",
+    "fundingRateTimestamp": "1787961600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1787990400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1788019200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00006599",
+    "fundingRateTimestamp": "1788048000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.0000112",
+    "fundingRateTimestamp": "1788076800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1788105600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00003594",
+    "fundingRateTimestamp": "1788134400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1788163200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1788192000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1788220800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1788249600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1788278400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1788307200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1788336000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1788364800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1788393600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1788422400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1788451200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1788480000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1788508800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1788537600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1788566400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1788595200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1788624000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1788652800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00004099",
+    "fundingRateTimestamp": "1788681600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1788710400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1788739200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1788768000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1788796800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1788825600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00007093",
+    "fundingRateTimestamp": "1788854400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1788883200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1788912000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00018817",
+    "fundingRateTimestamp": "1788940800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00004885",
+    "fundingRateTimestamp": "1788969600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1788998400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1789027200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00006506",
+    "fundingRateTimestamp": "1789056000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1789084800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1789113600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.0000598",
+    "fundingRateTimestamp": "1789142400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00006115",
+    "fundingRateTimestamp": "1789171200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1789200000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1789228800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1789257600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00009509",
+    "fundingRateTimestamp": "1789286400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1789315200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00021057",
+    "fundingRateTimestamp": "1789344000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00007254",
+    "fundingRateTimestamp": "1789372800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00004431",
+    "fundingRateTimestamp": "1789401600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00009223",
+    "fundingRateTimestamp": "1789430400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00008092",
+    "fundingRateTimestamp": "1789459200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1789488000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1789516800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00002852",
+    "fundingRateTimestamp": "1789545600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00044485",
+    "fundingRateTimestamp": "1789574400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1789603200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1789632000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1789660800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1789689600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1789718400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1789747200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1789776000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1789804800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1789833600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1789862400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1789891200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1789920000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1789948800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1789977600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1790006400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1790035200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1790064000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1790092800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1790121600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1790150400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1790179200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00000506",
+    "fundingRateTimestamp": "1790208000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1790236800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1790265600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1790294400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1790323200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1790352000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1790380800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1790409600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1790438400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00005308",
+    "fundingRateTimestamp": "1790467200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00009073",
+    "fundingRateTimestamp": "1790496000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00002951",
+    "fundingRateTimestamp": "1790524800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1790553600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1790582400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00008208",
+    "fundingRateTimestamp": "1790611200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1790640000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1790668800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00001599",
+    "fundingRateTimestamp": "1790697600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1790726400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1790755200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00011235",
+    "fundingRateTimestamp": "1790784000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1790812800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00009785",
+    "fundingRateTimestamp": "1790841600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00002142",
+    "fundingRateTimestamp": "1790870400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00002407",
+    "fundingRateTimestamp": "1790899200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1790928000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1790956800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1790985600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1791014400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1791043200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00012702",
+    "fundingRateTimestamp": "1791072000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1791100800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1791129600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1791158400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1791187200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1791216000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1791244800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1791273600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1791302400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1791331200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1791360000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1791388800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1791417600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1791446400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1791475200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1791504000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1791532800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1791561600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1791590400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1791619200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1791648000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00003854",
+    "fundingRateTimestamp": "1791676800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1791705600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1791734400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1791763200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1791792000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1791820800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1791849600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00002199",
+    "fundingRateTimestamp": "1791878400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1791907200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1791936000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1791964800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1791993600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1792022400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.0001133",
+    "fundingRateTimestamp": "1792051200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1792080000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00010604",
+    "fundingRateTimestamp": "1792108800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00016425",
+    "fundingRateTimestamp": "1792137600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00000663",
+    "fundingRateTimestamp": "1792166400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.0000477",
+    "fundingRateTimestamp": "1792195200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00003661",
+    "fundingRateTimestamp": "1792224000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00012357",
+    "fundingRateTimestamp": "1792252800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00008147",
+    "fundingRateTimestamp": "1792281600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00003742",
+    "fundingRateTimestamp": "1792310400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00000057",
+    "fundingRateTimestamp": "1792339200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1792368000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1792396800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1792425600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1792454400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00005911",
+    "fundingRateTimestamp": "1792483200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1792512000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1792540800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1792569600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1792598400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1792627200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00005497",
+    "fundingRateTimestamp": "1792656000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00006806",
+    "fundingRateTimestamp": "1792684800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00002986",
+    "fundingRateTimestamp": "1792713600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00006919",
+    "fundingRateTimestamp": "1792742400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00003791",
+    "fundingRateTimestamp": "1792771200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00009469",
+    "fundingRateTimestamp": "1792800000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00000262",
+    "fundingRateTimestamp": "1792828800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00003145",
+    "fundingRateTimestamp": "1792857600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1792886400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00003571",
+    "fundingRateTimestamp": "1792915200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00009835",
+    "fundingRateTimestamp": "1792944000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00018985",
+    "fundingRateTimestamp": "1792972800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00015753",
+    "fundingRateTimestamp": "1793001600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00020454",
+    "fundingRateTimestamp": "1793030400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00006747",
+    "fundingRateTimestamp": "1793059200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00001581",
+    "fundingRateTimestamp": "1793088000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1793116800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1793145600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1793174400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1793203200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00008857",
+    "fundingRateTimestamp": "1793232000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00021571",
+    "fundingRateTimestamp": "1793260800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1793289600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1793318400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00023801",
+    "fundingRateTimestamp": "1793347200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00007591",
+    "fundingRateTimestamp": "1793376000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1793404800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00013291",
+    "fundingRateTimestamp": "1793433600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1793462400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1793491200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1793520000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1793548800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1793577600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1793606400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1793635200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1793664000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1793692800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1793721600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1793750400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1793779200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1793808000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1793836800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1793865600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1793894400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00005764",
+    "fundingRateTimestamp": "1793923200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1793952000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1793980800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1794009600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1794038400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00002434",
+    "fundingRateTimestamp": "1794067200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1794096000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1794124800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1794153600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00003831",
+    "fundingRateTimestamp": "1794182400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1794211200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00005484",
+    "fundingRateTimestamp": "1794240000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0000529",
+    "fundingRateTimestamp": "1794268800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1794297600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1794326400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1794355200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.0001654",
+    "fundingRateTimestamp": "1794384000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1794412800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00008605",
+    "fundingRateTimestamp": "1794441600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1794470400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1794499200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1794528000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1794556800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00007935",
+    "fundingRateTimestamp": "1794585600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00006947",
+    "fundingRateTimestamp": "1794614400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00007019",
+    "fundingRateTimestamp": "1794643200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00013788",
+    "fundingRateTimestamp": "1794672000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1794700800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00016175",
+    "fundingRateTimestamp": "1794729600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00002017",
+    "fundingRateTimestamp": "1794758400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1794787200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.0001129",
+    "fundingRateTimestamp": "1794816000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00002116",
+    "fundingRateTimestamp": "1794844800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1794873600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00001165",
+    "fundingRateTimestamp": "1794902400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1794931200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1794960000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00007065",
+    "fundingRateTimestamp": "1794988800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00012014",
+    "fundingRateTimestamp": "1795017600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1795046400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1795075200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00000738",
+    "fundingRateTimestamp": "1795104000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00004875",
+    "fundingRateTimestamp": "1795132800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0000664",
+    "fundingRateTimestamp": "1795161600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00012141",
+    "fundingRateTimestamp": "1795190400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1795219200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00004582",
+    "fundingRateTimestamp": "1795248000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00014247",
+    "fundingRateTimestamp": "1795276800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00008861",
+    "fundingRateTimestamp": "1795305600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.0002481",
+    "fundingRateTimestamp": "1795334400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00001766",
+    "fundingRateTimestamp": "1795363200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00002264",
+    "fundingRateTimestamp": "1795392000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00002019",
+    "fundingRateTimestamp": "1795420800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1795449600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1795478400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1795507200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1795536000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1795564800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1795593600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00001632",
+    "fundingRateTimestamp": "1795622400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00007359",
+    "fundingRateTimestamp": "1795651200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.0000181",
+    "fundingRateTimestamp": "1795680000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1795708800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1795737600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1795766400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1795795200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1795824000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1795852800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1795881600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00003822",
+    "fundingRateTimestamp": "1795910400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1795939200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1795968000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1795996800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1796025600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1796054400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1796083200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1796112000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1796140800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1796169600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1796198400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1796227200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1796256000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1796284800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1796313600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1796342400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00002767",
+    "fundingRateTimestamp": "1796371200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1796400000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1796428800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1796457600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1796486400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00004154",
+    "fundingRateTimestamp": "1796515200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.00011864",
+    "fundingRateTimestamp": "1796544000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1796572800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1796601600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1796630400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00001147",
+    "fundingRateTimestamp": "1796659200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00006564",
+    "fundingRateTimestamp": "1796688000000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateTimestamp": "1796716800000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00008316",
+    "fundingRateTimestamp": "1796745600000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "-0.0000201",
+    "fundingRateTimestamp": "1796774400000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00007008",
+    "fundingRateTimestamp": "1796803200000"
+  },
+  {
+    "symbol": "GALAUSDT",
+    "fundingRate": "0.00002697",
+    "fundingRateTimestamp": "1796832000000"
+  }
+]

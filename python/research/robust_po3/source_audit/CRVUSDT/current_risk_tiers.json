@@ -1,0 +1,310 @@
+{
+  "retrieved_utc": "2026-12-11T13:12:51.015544+00:00",
+  "historical": false,
+  "response": {
+    "category": "linear",
+    "list": [
+      {
+        "id": 476,
+        "symbol": "CRVUSDT",
+        "riskLimitValue": "5000",
+        "maintenanceMargin": "0.0067",
+        "initialMargin": "0.013",
+        "isLowestRisk": 1,
+        "maxLeverage": "75.00",
+        "mmDeduction": ""
+      },
+      {
+        "id": 477,
+        "symbol": "CRVUSDT",
+        "riskLimitValue": "25000",
+        "maintenanceMargin": "0.01",
+        "initialMargin": "0.02",
+        "isLowestRisk": 0,
+        "maxLeverage": "50.00",
+        "mmDeduction": "16.5"
+      },
+      {
+        "id": 478,
+        "symbol": "CRVUSDT",
+        "riskLimitValue": "50000",
+        "maintenanceMargin": "0.0111",
+        "initialMargin": "0.022",
+        "isLowestRisk": 0,
+        "maxLeverage": "45.00",
+        "mmDeduction": "44"
+      },
+      {
+        "id": 479,
+        "symbol": "CRVUSDT",
+        "riskLimitValue": "100000",
+        "maintenanceMargin": "0.0125",
+        "initialMargin": "0.025",
+        "isLowestRisk": 0,
+        "maxLeverage": "40.00",
+        "mmDeduction": "114"
+      },
+      {
+        "id": 480,
+        "symbol": "CRVUSDT",
+        "riskLimitValue": "200000",
+        "maintenanceMargin": "0.0143",
+        "initialMargin": "0.029",
+        "isLowestRisk": 0,
+        "maxLeverage": "35.00",
+        "mmDeduction": "294"
+      },
+      {
+        "id": 481,
+        "symbol": "CRVUSDT",
+        "riskLimitValue": "300000",
+        "maintenanceMargin": "0.0167",
+        "initialMargin": "0.033",
+        "isLowestRisk": 0,
+        "maxLeverage": "30.00",
+        "mmDeduction": "774"
+      },
+      {
+        "id": 482,
+        "symbol": "CRVUSDT",
+        "riskLimitValue": "400000",
+        "maintenanceMargin": "0.02",
+        "initialMargin": "0.04",
+        "isLowestRisk": 0,
+        "maxLeverage": "25.00",
+        "mmDeduction": "1764"
+      },
+      {
+        "id": 483,
+        "symbol": "CRVUSDT",
+        "riskLimitValue": "500000",
+        "maintenanceMargin": "0.025",
+        "initialMargin": "0.05",
+        "isLowestRisk": 0,
+        "maxLeverage": "20.00",
+        "mmDeduction": "3764"
+      },
+      {
+        "id": 484,
+        "symbol": "CRVUSDT",
+        "riskLimitValue": "600000",
+        "maintenanceMargin": "0.03",
+        "initialMargin": "0.06",
+        "isLowestRisk": 0,
+        "maxLeverage": "16.70",
+        "mmDeduction": "6264"
+      },
+      {
+        "id": 485,
+        "symbol": "CRVUSDT",
+        "riskLimitValue": "700000",
+        "maintenanceMargin": "0.035",
+        "initialMargin": "0.07",
+        "isLowestRisk": 0,
+        "maxLeverage": "14.30",
+        "mmDeduction": "9264"
+      },
+      {
+        "id": 486,
+        "symbol": "CRVUSDT",
+        "riskLimitValue": "800000",
+        "maintenanceMargin": "0.04",
+        "initialMargin": "0.08",
+        "isLowestRisk": 0,
+        "maxLeverage": "12.50",
+        "mmDeduction": "12764"
+      },
+      {
+        "id": 487,
+        "symbol": "CRVUSDT",
+        "riskLimitValue": "900000",
+        "maintenanceMargin": "0.045",
+        "initialMargin": "0.09",
+        "isLowestRisk": 0,
+        "maxLeverage": "11.10",
+        "mmDeduction": "16764"
+      },
+      {
+        "id": 488,
+        "symbol": "CRVUSDT",
+        "riskLimitValue": "1000000",
+        "maintenanceMargin": "0.05",
+        "initialMargin": "0.1",
+        "isLowestRisk": 0,
+        "maxLeverage": "10.00",
+        "mmDeduction": "21264"
+      },
+      {
+        "id": 489,
+        "symbol": "CRVUSDT",
+        "riskLimitValue": "2000000",
+        "maintenanceMargin": "0.055",
+        "initialMargin": "0.11",
+        "isLowestRisk": 0,
+        "maxLeverage": "9.10",
+        "mmDeduction": "26264"
+      },
+      {
+        "id": 490,
+        "symbol": "CRVUSDT",
+        "riskLimitValue": "3000000",
+        "maintenanceMargin": "0.06",
+        "initialMargin": "0.12",
+        "isLowestRisk": 0,
+        "maxLeverage": "8.30",
+        "mmDeduction": "36264"
+      },
+      {
+        "id": 491,
+        "symbol": "CRVUSDT",
+        "riskLimitValue": "4000000",
+        "maintenanceMargin": "0.065",
+        "initialMargin": "0.13",
+        "isLowestRisk": 0,
+        "maxLeverage": "7.70",
+        "mmDeduction": "51264"
+      },
+      {
+        "id": 492,
+        "symbol": "CRVUSDT",
+        "riskLimitValue": "5000000",
+        "maintenanceMargin": "0.07",
+        "initialMargin": "0.14",
+        "isLowestRisk": 0,
+        "maxLeverage": "7.10",
+        "mmDeduction": "71264"
+      },
+      {
+        "id": 493,
+        "symbol": "CRVUSDT",
+        "riskLimitValue": "6000000",
+        "maintenanceMargin": "0.075",
+        "initialMargin": "0.15",
+        "isLowestRisk": 0,
+        "maxLeverage": "6.70",
+        "mmDeduction": "96264"
+      },
+      {
+        "id": 494,
+        "symbol": "CRVUSDT",
+        "riskLimitValue": "7000000",
+        "maintenanceMargin": "0.08",
+        "initialMargin": "0.16",
+        "isLowestRisk": 0,
+        "maxLeverage": "6.30",
+        "mmDeduction": "126264"
+      },
+      {
+        "id": 495,
+        "symbol": "CRVUSDT",
+        "riskLimitValue": "8000000",
+        "maintenanceMargin": "0.09",
+        "initialMargin": "0.18",
+        "isLowestRisk": 0,
+        "maxLeverage": "5.60",
+        "mmDeduction": "196264"
+      },
+      {
+        "id": 496,
+        "symbol": "CRVUSDT",
+        "riskLimitValue": "9000000",
+        "maintenanceMargin": "0.1",
+        "initialMargin": "0.2",
+        "isLowestRisk": 0,
+        "maxLeverage": "5.00",
+        "mmDeduction": "276264"
+      },
+      {
+        "id": 497,
+        "symbol": "CRVUSDT",
+        "riskLimitValue": "10000000",
+        "maintenanceMargin": "0.125",
+        "initialMargin": "0.25",
+        "isLowestRisk": 0,
+        "maxLeverage": "4.00",
+        "mmDeduction": "501264"
+      },
+      {
+        "id": 498,
+        "symbol": "CRVUSDT",
+        "riskLimitValue": "11000000",
+        "maintenanceMargin": "0.15",
+        "initialMargin": "0.3",
+        "isLowestRisk": 0,
+        "maxLeverage": "3.30",
+        "mmDeduction": "751264"
+      },
+      {
+        "id": 499,
+        "symbol": "CRVUSDT",
+        "riskLimitValue": "12000000",
+        "maintenanceMargin": "0.175",
+        "initialMargin": "0.35",
+        "isLowestRisk": 0,
+        "maxLeverage": "2.90",
+        "mmDeduction": "1026264"
+      },
+      {
+        "id": 500,
+        "symbol": "CRVUSDT",
+        "riskLimitValue": "13000000",
+        "maintenanceMargin": "0.2",
+        "initialMargin": "0.4",
+        "isLowestRisk": 0,
+        "maxLeverage": "2.50",
+        "mmDeduction": "1326264"
+      },
+      {
+        "id": 501,
+        "symbol": "CRVUSDT",
+        "riskLimitValue": "14000000",
+        "maintenanceMargin": "0.25",
+        "initialMargin": "0.5",
+        "isLowestRisk": 0,
+        "maxLeverage": "2.00",
+        "mmDeduction": "1976264"
+      },
+      {
+        "id": 502,
+        "symbol": "CRVUSDT",
+        "riskLimitValue": "15000000",
+        "maintenanceMargin": "0.3",
+        "initialMargin": "0.6",
+        "isLowestRisk": 0,
+        "maxLeverage": "1.70",
+        "mmDeduction": "2676264"
+      },
+      {
+        "id": 503,
+        "symbol": "CRVUSDT",
+        "riskLimitValue": "16000000",
+        "maintenanceMargin": "0.35",
+        "initialMargin": "0.7",
+        "isLowestRisk": 0,
+        "maxLeverage": "1.40",
+        "mmDeduction": "3426264"
+      },
+      {
+        "id": 504,
+        "symbol": "CRVUSDT",
+        "riskLimitValue": "18000000",
+        "maintenanceMargin": "0.4",
+        "initialMargin": "0.8",
+        "isLowestRisk": 0,
+        "maxLeverage": "1.30",
+        "mmDeduction": "4226264"
+      },
+      {
+        "id": 505,
+        "symbol": "CRVUSDT",
+        "riskLimitValue": "20000000",
+        "maintenanceMargin": "0.5",
+        "initialMargin": "1",
+        "isLowestRisk": 0,
+        "maxLeverage": "1.00",
+        "mmDeduction": "6026264"
+      }
+    ],
+    "nextPageCursor": ""
+  }
+}

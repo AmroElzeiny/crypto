@@ -1,0 +1,320 @@
+{
+  "retrieved_utc": "2026-12-11T13:11:11.729091+00:00",
+  "historical": false,
+  "response": {
+    "category": "linear",
+    "list": [
+      {
+        "id": 446,
+        "symbol": "AVAXUSDT",
+        "riskLimitValue": "10000",
+        "maintenanceMargin": "0.0067",
+        "initialMargin": "0.0133",
+        "isLowestRisk": 1,
+        "maxLeverage": "75.00",
+        "mmDeduction": ""
+      },
+      {
+        "id": 447,
+        "symbol": "AVAXUSDT",
+        "riskLimitValue": "15000",
+        "maintenanceMargin": "0.0071",
+        "initialMargin": "0.0143",
+        "isLowestRisk": 0,
+        "maxLeverage": "70.00",
+        "mmDeduction": "4"
+      },
+      {
+        "id": 448,
+        "symbol": "AVAXUSDT",
+        "riskLimitValue": "20000",
+        "maintenanceMargin": "0.0077",
+        "initialMargin": "0.0154",
+        "isLowestRisk": 0,
+        "maxLeverage": "65.00",
+        "mmDeduction": "13"
+      },
+      {
+        "id": 449,
+        "symbol": "AVAXUSDT",
+        "riskLimitValue": "30000",
+        "maintenanceMargin": "0.0091",
+        "initialMargin": "0.0182",
+        "isLowestRisk": 0,
+        "maxLeverage": "55.00",
+        "mmDeduction": "41"
+      },
+      {
+        "id": 450,
+        "symbol": "AVAXUSDT",
+        "riskLimitValue": "50000",
+        "maintenanceMargin": "0.01",
+        "initialMargin": "0.02",
+        "isLowestRisk": 0,
+        "maxLeverage": "50.00",
+        "mmDeduction": "68"
+      },
+      {
+        "id": 451,
+        "symbol": "AVAXUSDT",
+        "riskLimitValue": "100000",
+        "maintenanceMargin": "0.0111",
+        "initialMargin": "0.0222",
+        "isLowestRisk": 0,
+        "maxLeverage": "45.00",
+        "mmDeduction": "123"
+      },
+      {
+        "id": 452,
+        "symbol": "AVAXUSDT",
+        "riskLimitValue": "200000",
+        "maintenanceMargin": "0.0125",
+        "initialMargin": "0.025",
+        "isLowestRisk": 0,
+        "maxLeverage": "40.00",
+        "mmDeduction": "263"
+      },
+      {
+        "id": 453,
+        "symbol": "AVAXUSDT",
+        "riskLimitValue": "300000",
+        "maintenanceMargin": "0.0143",
+        "initialMargin": "0.0286",
+        "isLowestRisk": 0,
+        "maxLeverage": "35.00",
+        "mmDeduction": "623"
+      },
+      {
+        "id": 454,
+        "symbol": "AVAXUSDT",
+        "riskLimitValue": "400000",
+        "maintenanceMargin": "0.0167",
+        "initialMargin": "0.0333",
+        "isLowestRisk": 0,
+        "maxLeverage": "30.00",
+        "mmDeduction": "1343"
+      },
+      {
+        "id": 455,
+        "symbol": "AVAXUSDT",
+        "riskLimitValue": "500000",
+        "maintenanceMargin": "0.02",
+        "initialMargin": "0.04",
+        "isLowestRisk": 0,
+        "maxLeverage": "25.00",
+        "mmDeduction": "2663"
+      },
+      {
+        "id": 456,
+        "symbol": "AVAXUSDT",
+        "riskLimitValue": "1000000",
+        "maintenanceMargin": "0.025",
+        "initialMargin": "0.05",
+        "isLowestRisk": 0,
+        "maxLeverage": "20.00",
+        "mmDeduction": "5163"
+      },
+      {
+        "id": 457,
+        "symbol": "AVAXUSDT",
+        "riskLimitValue": "1100000",
+        "maintenanceMargin": "0.0263",
+        "initialMargin": "0.0526",
+        "isLowestRisk": 0,
+        "maxLeverage": "19.00",
+        "mmDeduction": "6463"
+      },
+      {
+        "id": 458,
+        "symbol": "AVAXUSDT",
+        "riskLimitValue": "1200000",
+        "maintenanceMargin": "0.0278",
+        "initialMargin": "0.0556",
+        "isLowestRisk": 0,
+        "maxLeverage": "18.00",
+        "mmDeduction": "8113"
+      },
+      {
+        "id": 459,
+        "symbol": "AVAXUSDT",
+        "riskLimitValue": "1300000",
+        "maintenanceMargin": "0.0294",
+        "initialMargin": "0.0588",
+        "isLowestRisk": 0,
+        "maxLeverage": "17.00",
+        "mmDeduction": "10033"
+      },
+      {
+        "id": 460,
+        "symbol": "AVAXUSDT",
+        "riskLimitValue": "1400000",
+        "maintenanceMargin": "0.0313",
+        "initialMargin": "0.0625",
+        "isLowestRisk": 0,
+        "maxLeverage": "16.00",
+        "mmDeduction": "12503"
+      },
+      {
+        "id": 461,
+        "symbol": "AVAXUSDT",
+        "riskLimitValue": "1500000",
+        "maintenanceMargin": "0.0333",
+        "initialMargin": "0.0667",
+        "isLowestRisk": 0,
+        "maxLeverage": "15.00",
+        "mmDeduction": "15303"
+      },
+      {
+        "id": 462,
+        "symbol": "AVAXUSDT",
+        "riskLimitValue": "2000000",
+        "maintenanceMargin": "0.0357",
+        "initialMargin": "0.0714",
+        "isLowestRisk": 0,
+        "maxLeverage": "14.00",
+        "mmDeduction": "18903"
+      },
+      {
+        "id": 463,
+        "symbol": "AVAXUSDT",
+        "riskLimitValue": "2500000",
+        "maintenanceMargin": "0.0385",
+        "initialMargin": "0.0769",
+        "isLowestRisk": 0,
+        "maxLeverage": "13.00",
+        "mmDeduction": "24503"
+      },
+      {
+        "id": 464,
+        "symbol": "AVAXUSDT",
+        "riskLimitValue": "3000000",
+        "maintenanceMargin": "0.0417",
+        "initialMargin": "0.0833",
+        "isLowestRisk": 0,
+        "maxLeverage": "12.00",
+        "mmDeduction": "32503"
+      },
+      {
+        "id": 465,
+        "symbol": "AVAXUSDT",
+        "riskLimitValue": "4000000",
+        "maintenanceMargin": "0.0455",
+        "initialMargin": "0.0909",
+        "isLowestRisk": 0,
+        "maxLeverage": "11.00",
+        "mmDeduction": "43903"
+      },
+      {
+        "id": 466,
+        "symbol": "AVAXUSDT",
+        "riskLimitValue": "5000000",
+        "maintenanceMargin": "0.05",
+        "initialMargin": "0.1",
+        "isLowestRisk": 0,
+        "maxLeverage": "10.00",
+        "mmDeduction": "61903"
+      },
+      {
+        "id": 467,
+        "symbol": "AVAXUSDT",
+        "riskLimitValue": "6500000",
+        "maintenanceMargin": "0.0556",
+        "initialMargin": "0.1111",
+        "isLowestRisk": 0,
+        "maxLeverage": "9.00",
+        "mmDeduction": "89903"
+      },
+      {
+        "id": 468,
+        "symbol": "AVAXUSDT",
+        "riskLimitValue": "7500000",
+        "maintenanceMargin": "0.0625",
+        "initialMargin": "0.125",
+        "isLowestRisk": 0,
+        "maxLeverage": "8.00",
+        "mmDeduction": "134753"
+      },
+      {
+        "id": 469,
+        "symbol": "AVAXUSDT",
+        "riskLimitValue": "9000000",
+        "maintenanceMargin": "0.0714",
+        "initialMargin": "0.1429",
+        "isLowestRisk": 0,
+        "maxLeverage": "7.00",
+        "mmDeduction": "201503"
+      },
+      {
+        "id": 470,
+        "symbol": "AVAXUSDT",
+        "riskLimitValue": "10000000",
+        "maintenanceMargin": "0.0833",
+        "initialMargin": "0.1667",
+        "isLowestRisk": 0,
+        "maxLeverage": "6.00",
+        "mmDeduction": "308603"
+      },
+      {
+        "id": 471,
+        "symbol": "AVAXUSDT",
+        "riskLimitValue": "11000000",
+        "maintenanceMargin": "0.1",
+        "initialMargin": "0.2",
+        "isLowestRisk": 0,
+        "maxLeverage": "5.00",
+        "mmDeduction": "475603"
+      },
+      {
+        "id": 472,
+        "symbol": "AVAXUSDT",
+        "riskLimitValue": "12000000",
+        "maintenanceMargin": "0.125",
+        "initialMargin": "0.25",
+        "isLowestRisk": 0,
+        "maxLeverage": "4.00",
+        "mmDeduction": "750603"
+      },
+      {
+        "id": 473,
+        "symbol": "AVAXUSDT",
+        "riskLimitValue": "13500000",
+        "maintenanceMargin": "0.1667",
+        "initialMargin": "0.3333",
+        "isLowestRisk": 0,
+        "maxLeverage": "3.00",
+        "mmDeduction": "1251003"
+      },
+      {
+        "id": 474,
+        "symbol": "AVAXUSDT",
+        "riskLimitValue": "14000000",
+        "maintenanceMargin": "0.25",
+        "initialMargin": "0.5",
+        "isLowestRisk": 0,
+        "maxLeverage": "2.00",
+        "mmDeduction": "2375553"
+      },
+      {
+        "id": 475,
+        "symbol": "AVAXUSDT",
+        "riskLimitValue": "15000000",
+        "maintenanceMargin": "0.3333",
+        "initialMargin": "0.6667",
+        "isLowestRisk": 0,
+        "maxLeverage": "1.50",
+        "mmDeduction": "3541753"
+      },
+      {
+        "id": 476,
+        "symbol": "AVAXUSDT",
+        "riskLimitValue": "17000000",
+        "maintenanceMargin": "0.5",
+        "initialMargin": "1",
+        "isLowestRisk": 0,
+        "maxLeverage": "1.00",
+        "mmDeduction": "6042253"
+      }
+    ],
+    "nextPageCursor": ""
+  }
+}

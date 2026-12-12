@@ -1,0 +1,310 @@
+{
+  "retrieved_utc": "2026-12-11T13:11:03.325230+00:00",
+  "historical": false,
+  "response": {
+    "category": "linear",
+    "list": [
+      {
+        "id": 1,
+        "symbol": "ARBUSDT",
+        "riskLimitValue": "5000",
+        "maintenanceMargin": "0.009",
+        "initialMargin": "0.0133",
+        "isLowestRisk": 1,
+        "maxLeverage": "75.00",
+        "mmDeduction": ""
+      },
+      {
+        "id": 2,
+        "symbol": "ARBUSDT",
+        "riskLimitValue": "20000",
+        "maintenanceMargin": "0.01",
+        "initialMargin": "0.02",
+        "isLowestRisk": 0,
+        "maxLeverage": "50.00",
+        "mmDeduction": "5"
+      },
+      {
+        "id": 3,
+        "symbol": "ARBUSDT",
+        "riskLimitValue": "28500",
+        "maintenanceMargin": "0.0111",
+        "initialMargin": "0.0222",
+        "isLowestRisk": 0,
+        "maxLeverage": "45.00",
+        "mmDeduction": "27"
+      },
+      {
+        "id": 4,
+        "symbol": "ARBUSDT",
+        "riskLimitValue": "41500",
+        "maintenanceMargin": "0.0125",
+        "initialMargin": "0.025",
+        "isLowestRisk": 0,
+        "maxLeverage": "40.00",
+        "mmDeduction": "66.9"
+      },
+      {
+        "id": 5,
+        "symbol": "ARBUSDT",
+        "riskLimitValue": "75500",
+        "maintenanceMargin": "0.0143",
+        "initialMargin": "0.0286",
+        "isLowestRisk": 0,
+        "maxLeverage": "35.00",
+        "mmDeduction": "141.6"
+      },
+      {
+        "id": 6,
+        "symbol": "ARBUSDT",
+        "riskLimitValue": "87000",
+        "maintenanceMargin": "0.0167",
+        "initialMargin": "0.0333",
+        "isLowestRisk": 0,
+        "maxLeverage": "30.00",
+        "mmDeduction": "322.8"
+      },
+      {
+        "id": 7,
+        "symbol": "ARBUSDT",
+        "riskLimitValue": "125000",
+        "maintenanceMargin": "0.02",
+        "initialMargin": "0.04",
+        "isLowestRisk": 0,
+        "maxLeverage": "25.00",
+        "mmDeduction": "609.9"
+      },
+      {
+        "id": 8,
+        "symbol": "ARBUSDT",
+        "riskLimitValue": "200000",
+        "maintenanceMargin": "0.025",
+        "initialMargin": "0.05",
+        "isLowestRisk": 0,
+        "maxLeverage": "20.00",
+        "mmDeduction": "1234.9"
+      },
+      {
+        "id": 9,
+        "symbol": "ARBUSDT",
+        "riskLimitValue": "234000",
+        "maintenanceMargin": "0.0263",
+        "initialMargin": "0.0526",
+        "isLowestRisk": 0,
+        "maxLeverage": "19.00",
+        "mmDeduction": "1494.9"
+      },
+      {
+        "id": 10,
+        "symbol": "ARBUSDT",
+        "riskLimitValue": "275000",
+        "maintenanceMargin": "0.0278",
+        "initialMargin": "0.0556",
+        "isLowestRisk": 0,
+        "maxLeverage": "18.00",
+        "mmDeduction": "1845.9"
+      },
+      {
+        "id": 11,
+        "symbol": "ARBUSDT",
+        "riskLimitValue": "324000",
+        "maintenanceMargin": "0.0294",
+        "initialMargin": "0.0588",
+        "isLowestRisk": 0,
+        "maxLeverage": "17.00",
+        "mmDeduction": "2285.9"
+      },
+      {
+        "id": 12,
+        "symbol": "ARBUSDT",
+        "riskLimitValue": "380000",
+        "maintenanceMargin": "0.0313",
+        "initialMargin": "0.0625",
+        "isLowestRisk": 0,
+        "maxLeverage": "16.00",
+        "mmDeduction": "2901.5"
+      },
+      {
+        "id": 13,
+        "symbol": "ARBUSDT",
+        "riskLimitValue": "447000",
+        "maintenanceMargin": "0.0333",
+        "initialMargin": "0.0667",
+        "isLowestRisk": 0,
+        "maxLeverage": "15.00",
+        "mmDeduction": "3661.5"
+      },
+      {
+        "id": 14,
+        "symbol": "ARBUSDT",
+        "riskLimitValue": "757000",
+        "maintenanceMargin": "0.0357",
+        "initialMargin": "0.0714",
+        "isLowestRisk": 0,
+        "maxLeverage": "14.00",
+        "mmDeduction": "4734.3"
+      },
+      {
+        "id": 15,
+        "symbol": "ARBUSDT",
+        "riskLimitValue": "812000",
+        "maintenanceMargin": "0.0385",
+        "initialMargin": "0.0769",
+        "isLowestRisk": 0,
+        "maxLeverage": "13.00",
+        "mmDeduction": "6853.9"
+      },
+      {
+        "id": 16,
+        "symbol": "ARBUSDT",
+        "riskLimitValue": "870000",
+        "maintenanceMargin": "0.0417",
+        "initialMargin": "0.0833",
+        "isLowestRisk": 0,
+        "maxLeverage": "12.00",
+        "mmDeduction": "9452.3"
+      },
+      {
+        "id": 17,
+        "symbol": "ARBUSDT",
+        "riskLimitValue": "933000",
+        "maintenanceMargin": "0.0455",
+        "initialMargin": "0.0909",
+        "isLowestRisk": 0,
+        "maxLeverage": "11.00",
+        "mmDeduction": "12758.3"
+      },
+      {
+        "id": 18,
+        "symbol": "ARBUSDT",
+        "riskLimitValue": "1000000",
+        "maintenanceMargin": "0.05",
+        "initialMargin": "0.1",
+        "isLowestRisk": 0,
+        "maxLeverage": "10.00",
+        "mmDeduction": "16956.8"
+      },
+      {
+        "id": 19,
+        "symbol": "ARBUSDT",
+        "riskLimitValue": "1145000",
+        "maintenanceMargin": "0.0556",
+        "initialMargin": "0.1111",
+        "isLowestRisk": 0,
+        "maxLeverage": "9.00",
+        "mmDeduction": "22556.8"
+      },
+      {
+        "id": 20,
+        "symbol": "ARBUSDT",
+        "riskLimitValue": "1315000",
+        "maintenanceMargin": "0.0625",
+        "initialMargin": "0.125",
+        "isLowestRisk": 0,
+        "maxLeverage": "8.00",
+        "mmDeduction": "30457.3"
+      },
+      {
+        "id": 21,
+        "symbol": "ARBUSDT",
+        "riskLimitValue": "1515000",
+        "maintenanceMargin": "0.0714",
+        "initialMargin": "0.1429",
+        "isLowestRisk": 0,
+        "maxLeverage": "7.00",
+        "mmDeduction": "42160.8"
+      },
+      {
+        "id": 22,
+        "symbol": "ARBUSDT",
+        "riskLimitValue": "1740000",
+        "maintenanceMargin": "0.0833",
+        "initialMargin": "0.1667",
+        "isLowestRisk": 0,
+        "maxLeverage": "6.00",
+        "mmDeduction": "60189.3"
+      },
+      {
+        "id": 23,
+        "symbol": "ARBUSDT",
+        "riskLimitValue": "2000000",
+        "maintenanceMargin": "0.1",
+        "initialMargin": "0.2",
+        "isLowestRisk": 0,
+        "maxLeverage": "5.00",
+        "mmDeduction": "89247.3"
+      },
+      {
+        "id": 24,
+        "symbol": "ARBUSDT",
+        "riskLimitValue": "2500000",
+        "maintenanceMargin": "0.125",
+        "initialMargin": "0.25",
+        "isLowestRisk": 0,
+        "maxLeverage": "4.00",
+        "mmDeduction": "139247.3"
+      },
+      {
+        "id": 25,
+        "symbol": "ARBUSDT",
+        "riskLimitValue": "3060000",
+        "maintenanceMargin": "0.1428",
+        "initialMargin": "0.2857",
+        "isLowestRisk": 0,
+        "maxLeverage": "3.50",
+        "mmDeduction": "183747.3"
+      },
+      {
+        "id": 26,
+        "symbol": "ARBUSDT",
+        "riskLimitValue": "3750000",
+        "maintenanceMargin": "0.1998",
+        "initialMargin": "0.3333",
+        "isLowestRisk": 0,
+        "maxLeverage": "3.00",
+        "mmDeduction": "358167.3"
+      },
+      {
+        "id": 27,
+        "symbol": "ARBUSDT",
+        "riskLimitValue": "4330000",
+        "maintenanceMargin": "0.2",
+        "initialMargin": "0.4",
+        "isLowestRisk": 0,
+        "maxLeverage": "2.50",
+        "mmDeduction": "358917.3"
+      },
+      {
+        "id": 28,
+        "symbol": "ARBUSDT",
+        "riskLimitValue": "5000000",
+        "maintenanceMargin": "0.3",
+        "initialMargin": "0.5",
+        "isLowestRisk": 0,
+        "maxLeverage": "2.00",
+        "mmDeduction": "791917.3"
+      },
+      {
+        "id": 29,
+        "symbol": "ARBUSDT",
+        "riskLimitValue": "5475000",
+        "maintenanceMargin": "0.4002",
+        "initialMargin": "0.6667",
+        "isLowestRisk": 0,
+        "maxLeverage": "1.50",
+        "mmDeduction": "1292917.3"
+      },
+      {
+        "id": 30,
+        "symbol": "ARBUSDT",
+        "riskLimitValue": "9000000",
+        "maintenanceMargin": "0.5",
+        "initialMargin": "1",
+        "isLowestRisk": 0,
+        "maxLeverage": "1.00",
+        "mmDeduction": "1839322.3"
+      }
+    ],
+    "nextPageCursor": ""
+  }
+}

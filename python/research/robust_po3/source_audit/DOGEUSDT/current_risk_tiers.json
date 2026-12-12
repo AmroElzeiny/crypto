@@ -1,0 +1,310 @@
+{
+  "retrieved_utc": "2026-12-11T13:12:59.448702+00:00",
+  "historical": false,
+  "response": {
+    "category": "linear",
+    "list": [
+      {
+        "id": 206,
+        "symbol": "DOGEUSDT",
+        "riskLimitValue": "250000",
+        "maintenanceMargin": "0.0075",
+        "initialMargin": "0.0133",
+        "isLowestRisk": 1,
+        "maxLeverage": "75.00",
+        "mmDeduction": ""
+      },
+      {
+        "id": 207,
+        "symbol": "DOGEUSDT",
+        "riskLimitValue": "500000",
+        "maintenanceMargin": "0.01",
+        "initialMargin": "0.02",
+        "isLowestRisk": 0,
+        "maxLeverage": "50.00",
+        "mmDeduction": "625"
+      },
+      {
+        "id": 208,
+        "symbol": "DOGEUSDT",
+        "riskLimitValue": "750000",
+        "maintenanceMargin": "0.015",
+        "initialMargin": "0.03",
+        "isLowestRisk": 0,
+        "maxLeverage": "33.33",
+        "mmDeduction": "3125"
+      },
+      {
+        "id": 209,
+        "symbol": "DOGEUSDT",
+        "riskLimitValue": "1500000",
+        "maintenanceMargin": "0.02",
+        "initialMargin": "0.04",
+        "isLowestRisk": 0,
+        "maxLeverage": "25.00",
+        "mmDeduction": "6875"
+      },
+      {
+        "id": 210,
+        "symbol": "DOGEUSDT",
+        "riskLimitValue": "3000000",
+        "maintenanceMargin": "0.025",
+        "initialMargin": "0.05",
+        "isLowestRisk": 0,
+        "maxLeverage": "20.00",
+        "mmDeduction": "14375"
+      },
+      {
+        "id": 211,
+        "symbol": "DOGEUSDT",
+        "riskLimitValue": "5000000",
+        "maintenanceMargin": "0.03",
+        "initialMargin": "0.06",
+        "isLowestRisk": 0,
+        "maxLeverage": "16.67",
+        "mmDeduction": "29375"
+      },
+      {
+        "id": 212,
+        "symbol": "DOGEUSDT",
+        "riskLimitValue": "7000000",
+        "maintenanceMargin": "0.035",
+        "initialMargin": "0.07",
+        "isLowestRisk": 0,
+        "maxLeverage": "14.29",
+        "mmDeduction": "54375"
+      },
+      {
+        "id": 213,
+        "symbol": "DOGEUSDT",
+        "riskLimitValue": "10000000",
+        "maintenanceMargin": "0.04",
+        "initialMargin": "0.08",
+        "isLowestRisk": 0,
+        "maxLeverage": "12.50",
+        "mmDeduction": "89375"
+      },
+      {
+        "id": 214,
+        "symbol": "DOGEUSDT",
+        "riskLimitValue": "12000000",
+        "maintenanceMargin": "0.045",
+        "initialMargin": "0.09",
+        "isLowestRisk": 0,
+        "maxLeverage": "11.11",
+        "mmDeduction": "139375"
+      },
+      {
+        "id": 215,
+        "symbol": "DOGEUSDT",
+        "riskLimitValue": "15000000",
+        "maintenanceMargin": "0.05",
+        "initialMargin": "0.1",
+        "isLowestRisk": 0,
+        "maxLeverage": "10.00",
+        "mmDeduction": "199375"
+      },
+      {
+        "id": 216,
+        "symbol": "DOGEUSDT",
+        "riskLimitValue": "16000000",
+        "maintenanceMargin": "0.055",
+        "initialMargin": "0.11",
+        "isLowestRisk": 0,
+        "maxLeverage": "9.09",
+        "mmDeduction": "274375"
+      },
+      {
+        "id": 217,
+        "symbol": "DOGEUSDT",
+        "riskLimitValue": "18000000",
+        "maintenanceMargin": "0.06",
+        "initialMargin": "0.12",
+        "isLowestRisk": 0,
+        "maxLeverage": "8.33",
+        "mmDeduction": "354375"
+      },
+      {
+        "id": 218,
+        "symbol": "DOGEUSDT",
+        "riskLimitValue": "19000000",
+        "maintenanceMargin": "0.065",
+        "initialMargin": "0.13",
+        "isLowestRisk": 0,
+        "maxLeverage": "7.69",
+        "mmDeduction": "444375"
+      },
+      {
+        "id": 219,
+        "symbol": "DOGEUSDT",
+        "riskLimitValue": "21000000",
+        "maintenanceMargin": "0.07",
+        "initialMargin": "0.14",
+        "isLowestRisk": 0,
+        "maxLeverage": "7.14",
+        "mmDeduction": "539375"
+      },
+      {
+        "id": 220,
+        "symbol": "DOGEUSDT",
+        "riskLimitValue": "22000000",
+        "maintenanceMargin": "0.075",
+        "initialMargin": "0.15",
+        "isLowestRisk": 0,
+        "maxLeverage": "6.67",
+        "mmDeduction": "644375"
+      },
+      {
+        "id": 221,
+        "symbol": "DOGEUSDT",
+        "riskLimitValue": "24000000",
+        "maintenanceMargin": "0.08",
+        "initialMargin": "0.16",
+        "isLowestRisk": 0,
+        "maxLeverage": "6.25",
+        "mmDeduction": "754375"
+      },
+      {
+        "id": 222,
+        "symbol": "DOGEUSDT",
+        "riskLimitValue": "25000000",
+        "maintenanceMargin": "0.085",
+        "initialMargin": "0.17",
+        "isLowestRisk": 0,
+        "maxLeverage": "5.88",
+        "mmDeduction": "874375"
+      },
+      {
+        "id": 223,
+        "symbol": "DOGEUSDT",
+        "riskLimitValue": "27000000",
+        "maintenanceMargin": "0.09",
+        "initialMargin": "0.18",
+        "isLowestRisk": 0,
+        "maxLeverage": "5.56",
+        "mmDeduction": "999375"
+      },
+      {
+        "id": 224,
+        "symbol": "DOGEUSDT",
+        "riskLimitValue": "28000000",
+        "maintenanceMargin": "0.095",
+        "initialMargin": "0.19",
+        "isLowestRisk": 0,
+        "maxLeverage": "5.26",
+        "mmDeduction": "1134375"
+      },
+      {
+        "id": 225,
+        "symbol": "DOGEUSDT",
+        "riskLimitValue": "30000000",
+        "maintenanceMargin": "0.1",
+        "initialMargin": "0.2",
+        "isLowestRisk": 0,
+        "maxLeverage": "5.00",
+        "mmDeduction": "1274375"
+      },
+      {
+        "id": 226,
+        "symbol": "DOGEUSDT",
+        "riskLimitValue": "35000000",
+        "maintenanceMargin": "0.105",
+        "initialMargin": "0.21",
+        "isLowestRisk": 0,
+        "maxLeverage": "4.76",
+        "mmDeduction": "1424375"
+      },
+      {
+        "id": 227,
+        "symbol": "DOGEUSDT",
+        "riskLimitValue": "40000000",
+        "maintenanceMargin": "0.11",
+        "initialMargin": "0.22",
+        "isLowestRisk": 0,
+        "maxLeverage": "4.55",
+        "mmDeduction": "1599375"
+      },
+      {
+        "id": 228,
+        "symbol": "DOGEUSDT",
+        "riskLimitValue": "45000000",
+        "maintenanceMargin": "0.115",
+        "initialMargin": "0.23",
+        "isLowestRisk": 0,
+        "maxLeverage": "4.35",
+        "mmDeduction": "1799375"
+      },
+      {
+        "id": 229,
+        "symbol": "DOGEUSDT",
+        "riskLimitValue": "50000000",
+        "maintenanceMargin": "0.12",
+        "initialMargin": "0.24",
+        "isLowestRisk": 0,
+        "maxLeverage": "4.17",
+        "mmDeduction": "2024375"
+      },
+      {
+        "id": 230,
+        "symbol": "DOGEUSDT",
+        "riskLimitValue": "55000000",
+        "maintenanceMargin": "0.125",
+        "initialMargin": "0.25",
+        "isLowestRisk": 0,
+        "maxLeverage": "4.00",
+        "mmDeduction": "2274375"
+      },
+      {
+        "id": 231,
+        "symbol": "DOGEUSDT",
+        "riskLimitValue": "60000000",
+        "maintenanceMargin": "0.13",
+        "initialMargin": "0.26",
+        "isLowestRisk": 0,
+        "maxLeverage": "3.85",
+        "mmDeduction": "2549375"
+      },
+      {
+        "id": 232,
+        "symbol": "DOGEUSDT",
+        "riskLimitValue": "65000000",
+        "maintenanceMargin": "0.135",
+        "initialMargin": "0.27",
+        "isLowestRisk": 0,
+        "maxLeverage": "3.70",
+        "mmDeduction": "2849375"
+      },
+      {
+        "id": 233,
+        "symbol": "DOGEUSDT",
+        "riskLimitValue": "70000000",
+        "maintenanceMargin": "0.2",
+        "initialMargin": "0.4",
+        "isLowestRisk": 0,
+        "maxLeverage": "2.50",
+        "mmDeduction": "7074375"
+      },
+      {
+        "id": 234,
+        "symbol": "DOGEUSDT",
+        "riskLimitValue": "75000000",
+        "maintenanceMargin": "0.4",
+        "initialMargin": "0.7",
+        "isLowestRisk": 0,
+        "maxLeverage": "1.43",
+        "mmDeduction": "21074375"
+      },
+      {
+        "id": 235,
+        "symbol": "DOGEUSDT",
+        "riskLimitValue": "80000000",
+        "maintenanceMargin": "0.6",
+        "initialMargin": "1",
+        "isLowestRisk": 0,
+        "maxLeverage": "1.00",
+        "mmDeduction": "36074375"
+      }
+    ],
+    "nextPageCursor": ""
+  }
+}
