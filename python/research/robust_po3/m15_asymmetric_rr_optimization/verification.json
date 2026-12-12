@@ -1,0 +1,10 @@
+{
+  "study_complete": false,
+  "verified": 13,
+  "artifacts_verified": true,
+  "minute_equity_recomputed_for_primary_both_arms": true,
+  "counts": {
+    "OFF:parameter": 6,
+    "WALK_FORWARD_LOGISTIC:parameter": 7
+  }
+}

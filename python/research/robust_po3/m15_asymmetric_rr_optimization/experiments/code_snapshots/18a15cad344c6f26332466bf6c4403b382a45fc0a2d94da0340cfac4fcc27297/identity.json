@@ -1,0 +1,22 @@
+{
+  "commit": "93fce067e8c800cac10b88aa70a3cbc6546267fb",
+  "python": "3.11.0",
+  "numpy": "2.2.6",
+  "source_hashes": {
+    "python\\po3_fvg_replay_validator.py": "d1f1a1e1de67acc7f42651bb94ff01a42b101047cc06971e77bcb2e7a3931f0d",
+    "python\\bybit_spot\\po3_research.py": "ccb66ae43142327c9c93a4ed3fece54cdadde9be23c2fea83187a5727a8890cc",
+    "python\\bybit_spot\\stage_volume.py": "b6d2572deae50f1e5b53143fa0975865e0e7ad738dad32c32b45a653ffd22701",
+    "python\\bybit_spot\\backtesting\\requirements.txt": "56a1756d01b12a7a63c2bfed9c6173f8b74f7500f89239d6a847387e0f28584f",
+    "python\\bybit_spot\\backtesting\\robust_asymmetric.py": "21c43ad854ef619d4785a0fa6c347b1028c3f9e2eafde4e9c7a7ec72b3c7c27f",
+    "python\\bybit_spot\\backtesting\\robust_asymmetric_ai.py": "295d96b88b0eba83b1c1d431f3a7922121d7036d61c07168f3d433b7a418f221",
+    "python\\bybit_spot\\backtesting\\robust_config.py": "aa9d5c2facfffd7083353ba7e2e7a6c70f0cdd343706e79b8fa8160e7ece1938",
+    "python\\bybit_spot\\backtesting\\robust_data.py": "806996da03716420769e9ee5191330e02993a8185e91c80a7d4965eafe3a7ff8",
+    "python\\bybit_spot\\backtesting\\robust_exit_sweeps.py": "071f4f46c98d8eeed50829df42b8ae2163084be03f01558b73d1bb6f6ed23c0a",
+    "python\\bybit_spot\\backtesting\\robust_pipeline.py": "ccd592f6bed99acefded410f1fc6dc9a475a5fb3a083510c3462dd6fadd1d5df",
+    "python\\bybit_spot\\backtesting\\robust_portfolio.py": "10c91da642725abffee341f9e64a91a2eade05a4ce25b00161c3f0ab0361020e",
+    "python\\bybit_spot\\backtesting\\robust_report.py": "00ede3158c4af27fcfecbabda8c9fb70b7f8d9b3575532192bee9d7663f02ad3",
+    "python\\bybit_spot\\backtesting\\robust_research.py": "17683b3b0160a706d91f6ffbd6c8b211eadb57dcb3c04535fe3e409bd58adae6",
+    "python\\bybit_spot\\backtesting\\robust_signals.py": "ba836c320f78eaaa31a6162904987efc96a88c017dc8c584651caaed5f5bf65a",
+    "python\\bybit_spot\\backtesting\\robust_validation.py": "f267c917d96f2baa129be58249bb95e1e2d7e7ed09ab4040d32df33d6fdd183f"
+  }
+}
