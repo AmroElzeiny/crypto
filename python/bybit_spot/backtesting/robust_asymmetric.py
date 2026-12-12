@@ -18,7 +18,8 @@ import sklearn
 from ..io import atomic_write_json
 from . import robust_research as research
 from .robust_asymmetric_ai import dynamic_universe, infer_decisions, monthly_boundaries, outcomes
-from .robust_config import ResearchConfig, code_identity, file_hash, fingerprint, save_code_snapshot
+from .robust_config import (ResearchConfig, code_identity, file_hash, fingerprint, read_compressed_json,
+                            save_code_snapshot, write_compressed_json)
 from .robust_portfolio import Asset, replay_portfolio
 from .robust_signals import prepare_signals, select_universe
 from .robust_validation import SPLITS
@@ -355,7 +356,7 @@ def run(args):
         "production_selection": None,
     })
     save_code_snapshot(code, args.output/"experiments"/"code_snapshots")
-    worker_data = args.output/"worker_data"
+    worker_data = args.output/"worker_data"/("assets-"+fingerprint(code)[:12])
     worker_data.mkdir(exist_ok=True)
     asset_rows = []
     for symbol, a in assets.items():
@@ -368,6 +369,9 @@ def run(args):
     del assets, a
     atomic_write_json(status, {"stage": "signal_scan", "complete": False})
     signal_configs = {fingerprint(config.strategy_inputs()): config for config in VARIANTS.values()}
+    if args.reuse_signal_code:
+        old = json.loads(args.reuse_signal_code.read_text())
+        import_signal_caches(args.output/"signal_cache", selected, signal_configs.values(), old, code)
     with ProcessPoolExecutor(max_workers=args.workers) as scanners:
         scan_futures = []
         for config in signal_configs.values():
@@ -460,15 +464,56 @@ def scan_one(history, symbol, period, config, cache):
     return len(prepare_signals(history, symbol, period, config, cache)["signals"])
 
 
+def import_signal_caches(cache, selected, configs, old_code, new_code):
+    """Re-key verified raw signals across changes limited to portfolio or study code."""
+    downstream = {"robust_portfolio.py", "robust_asymmetric.py", "robust_asymmetric_ai.py"}
+    def upstream(code):
+        return {k: v for k, v in code["source_hashes"].items() if Path(k).name not in downstream}
+    if upstream(old_code) != upstream(new_code) or any(
+        old_code.get(key) != new_code.get(key) for key in ("python", "numpy")
+    ):
+        raise ValueError("cannot reuse signals across different signal source or runtime versions")
+    copied = 0
+    for config in configs:
+        for _, row, period, _ in selected:
+            identity = {"schema": 1, "code": old_code, "dataset": row["history"]["history_sha256"],
+                        "strategy": config.strategy_inputs(), "period": period, "symbol": row["contract"]}
+            old_key = fingerprint(identity)
+            source = cache/old_key/"signals.json.gz"
+            if not source.exists():
+                continue
+            payload = read_compressed_json(source)
+            if payload["fingerprint"] != old_key or payload["identity"] != identity or (
+                payload["rows_hash"] != fingerprint(payload["signals"])
+            ):
+                raise ValueError(f"prior raw signal cache failed integrity verification: {source}")
+            identity["code"] = new_code
+            new_key = fingerprint(identity)
+            target = cache/new_key/"signals.json.gz"
+            if target.exists():
+                continue
+            for signal in payload["signals"]:
+                signal["signal_fingerprint"] = new_key
+            write_compressed_json(target, {
+                "identity": identity, "fingerprint": new_key, "signals": payload["signals"],
+                "rows_hash": fingerprint(payload["signals"]),
+            })
+            copied += 1
+    print("Verified raw signal cache imports:", copied, flush=True)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--history", type=Path, default=Path("research/year2026_39_perpetual_rvol1"))
     parser.add_argument("--sources", type=Path, default=DEFAULT_PARENT/"source_audit")
     parser.add_argument("--output", type=Path, default=DEFAULT_PARENT/"m15_asymmetric_rr_optimization")
     parser.add_argument("--workers", type=int, default=2)
+    parser.add_argument("--reuse-signal-code", type=Path)
     args = parser.parse_args(argv)
     for name in ("history", "sources", "output"):
         setattr(args, name, getattr(args, name).resolve())
+    if os.name == "nt" and not str(args.output).startswith("\\\\?\\"):
+        args.output = Path("\\\\?\\" + str(args.output))
     if args.workers < 1:
         parser.error("--workers must be positive")
     run(args)

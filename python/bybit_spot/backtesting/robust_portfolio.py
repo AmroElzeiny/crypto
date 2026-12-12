@@ -137,8 +137,29 @@ def correlation_clusters(assets: dict[str, Asset], stamp: int, config: ResearchC
             s = parent[s]
         return s
 
+    matrix = np.asarray(list(returns.values()))
+    common = np.isfinite(matrix[0])
+    aligned = np.all(np.isfinite(matrix) == common)
+    sample_count = np.count_nonzero(common)
+    if aligned and sample_count < min(20, config.correlation_days):
+        result = dict.fromkeys(symbols, symbols[0])
+        _CLUSTER_CACHE[identity] = result
+        return result
+    correlations, nonconstant = None, None
+    if aligned and len(symbols) > 1:
+        aligned_returns = matrix[:, common]
+        nonconstant = np.std(aligned_returns, axis=1) > 0
+        with np.errstate(divide="ignore", invalid="ignore"):
+            correlations = np.corrcoef(aligned_returns)
+
     for i, left in enumerate(symbols):
-        for right in symbols[i+1:]:
+        for j, right in enumerate(symbols[i+1:], i+1):
+            if correlations is not None:
+                correlation = float(correlations[i, j]) if nonconstant[i] and nonconstant[j] else 1.0
+                if abs(abs(correlation)-config.correlation_threshold) > 1e-12:
+                    if abs(correlation) >= config.correlation_threshold:
+                        parent[root(right)] = root(left)
+                    continue
             mask = np.isfinite(returns[left]) & np.isfinite(returns[right])
             # Unknown correlations are conservatively grouped together.
             if np.count_nonzero(mask) < min(20, config.correlation_days):
@@ -203,6 +224,13 @@ def replay_portfolio(assets: dict[str, Asset], signals: list[dict], config: Rese
                 raise ValueError("invalid/missing trade or mark data")
         if len(asset.trade) != len(asset.mark):
             raise ValueError("trade/mark alignment mismatch")
+    # Strip the memmap subclass from local views. It retains the mapping while
+    # avoiding a new memmap object for each one-minute row access.
+    trade_data = {s: np.asarray(a.trade) for s, a in assets.items()}
+    mark_data = {s: np.asarray(a.mark) for s, a in assets.items()}
+    asset_starts = {s: a.start for s, a in assets.items()}
+    initial_margin_rate = 1/config.max_leverage
+    adjust_stops = config.break_even_r is not None or config.trailing_stop != "OFF"
     volume_config, volume_rules = config.volume()
     atr_values = {s: trailing_atr_series(a, config.trailing_atr_period) for s, a in assets.items()} if config.trailing_stop == "ATR" else {}
     identity = {"schema": 1, "code": code_identity(), "parameters": asdict(config),
@@ -258,7 +286,7 @@ def replay_portfolio(assets: dict[str, Asset], signals: list[dict], config: Rese
     equity_path = output/"equity.csv.gz"
 
     def marks(stamp, column):
-        return {s: float(assets[s].row(stamp)[1][column]) for s in open_trades}
+        return {s: float(mark_data[s][(stamp-asset_starts[s])//60, column]) for s in open_trades}
 
     def account(prices):
         equity = cash+math.fsum(t.pnl(prices[s]) for s, t in open_trades.items())
@@ -274,8 +302,8 @@ def replay_portfolio(assets: dict[str, Asset], signals: list[dict], config: Rese
                 exchange_limit_observations.add((s, stamp))
                 initial = float("inf")
             else:
-                initial += notionals[s]*max(1/config.max_leverage, float(tier["initialMargin"]))+notionals[s]*fee
-            maintenance += assets[s].maintenance(t.quantity, prices[s], stamp)+notionals[s]*fee
+                initial += notionals[s]*max(initial_margin_rate, float(tier["initialMargin"]))+notionals[s]*fee
+            maintenance += max(0, notionals[s]*float(tier["maintenanceMargin"])-float(tier["mmDeduction"]))+notionals[s]*fee
             directional[t.signal["side"]] += notionals[s]
             clustered[clusters.get(s, s)] += notionals[s]
         return equity, sum(notionals.values()), risk, initial, maintenance, directional, clustered
@@ -376,12 +404,14 @@ def replay_portfolio(assets: dict[str, Asset], signals: list[dict], config: Rese
             if open_trades and state[0] <= state[4]:
                 liquidations += 1
                 for symbol in list(open_trades):
-                    exit_trade(symbol, float(assets[symbol].row(stamp)[0][0]), stamp, "liquidation")
+                    exit_trade(symbol, float(trade_data[symbol][(stamp-asset_starts[symbol])//60, 0]), stamp, "liquidation")
+                state = account({})
             # Dynamic caps are enforced through complete position reductions.
-            while open_trades and breaches(account(marks(stamp, 0))):
+            while open_trades and breaches(state):
                 symbol = max(open_trades, key=lambda s: open_trades[s].quantity*prices[s])
-                exit_trade(symbol, float(assets[symbol].row(stamp)[0][0]), stamp, "portfolio_risk_reduction")
+                exit_trade(symbol, float(trade_data[symbol][(stamp-asset_starts[symbol])//60, 0]), stamp, "portfolio_risk_reduction")
                 counters["portfolio_risk_reduction"] += 1
+                state = account(marks(stamp, 0))
             for signal in sorted(by_time.get(stamp, []), key=lambda s: (-s["score"], s["id"])):
                 symbol = signal["symbol"]
                 if signal["rejection"]:
@@ -460,23 +490,25 @@ def replay_portfolio(assets: dict[str, Asset], signals: list[dict], config: Rese
                                   initial_stop=stop, trail_extreme=opening)
                 cash -= entry_fee
                 open_trades[symbol] = trade
-                if breaches(account(marks(stamp, 0))) or account(marks(stamp, 0))[0] <= account(marks(stamp, 0))[4]:
+                state = account(marks(stamp, 0))
+                if breaches(state) or state[0] <= state[4]:
                     del open_trades[symbol]
                     cash += entry_fee
                     reject(signal, "post_cost_margin_or_risk")
                     continue
                 seen.add(signal["id"])
-                observe(account(marks(stamp, 0)))
+                observe(state)
             # Conservative simultaneous adverse mark bounds can overestimate account liquidation.
-            adverse_marks = {s: float(assets[s].row(stamp)[1][2 if t.sign == 1 else 1])
+            adverse_marks = {s: float(mark_data[s][(stamp-asset_starts[s])//60, 2 if t.sign == 1 else 1])
                              for s, t in open_trades.items()}
-            if open_trades and account(adverse_marks)[0] <= account(adverse_marks)[4]:
+            adverse_state = account(adverse_marks) if open_trades else None
+            if adverse_state is not None and adverse_state[0] <= adverse_state[4]:
                 liquidations += 1
                 for symbol, trade in list(open_trades.items()):
-                    raw = float(assets[symbol].row(stamp)[0][2 if trade.sign == 1 else 1])
+                    raw = float(trade_data[symbol][(stamp-asset_starts[symbol])//60, 2 if trade.sign == 1 else 1])
                     exit_trade(symbol, raw, stamp, "liquidation")
             for symbol, trade in list(open_trades.items()):
-                o, high, low, close = map(float, assets[symbol].row(stamp)[0])
+                o, high, low, close = map(float, trade_data[symbol][(stamp-asset_starts[symbol])//60])
                 stopped = low <= trade.stop if trade.sign == 1 else high >= trade.stop
                 target_hit = high >= trade.target if trade.sign == 1 else low <= trade.target
                 if stopped:
@@ -493,6 +525,8 @@ def replay_portfolio(assets: dict[str, Asset], signals: list[dict], config: Rese
                     adverse = low if trade.sign == 1 else high
                     trade.mfe = max(trade.mfe, trade.pnl(favorable))
                     trade.mae = min(trade.mae, trade.pnl(adverse))
+                    if not adjust_stops:
+                        continue
                     # The old stop/target always resolve this minute first. A stop
                     # calculated from its observations becomes active next minute.
                     trade.trail_extreme = (max(trade.trail_extreme, high) if trade.sign == 1
@@ -523,15 +557,16 @@ def replay_portfolio(assets: dict[str, Asset], signals: list[dict], config: Rese
                             trade.stop, trade.stop_kind = proposed, kind
             if stamp+60 == end:
                 for symbol in list(open_trades):
-                    exit_trade(symbol, float(assets[symbol].row(stamp)[0][3]), end, "window_end")
+                    exit_trade(symbol, float(trade_data[symbol][(stamp-asset_starts[symbol])//60, 3]), end, "window_end")
             prices = marks(stamp, 3)
             # Close-based dynamic exposure control also respects cash costs.
-            while open_trades and breaches(account(prices)):
+            state = account(prices)
+            while open_trades and breaches(state):
                 symbol = max(open_trades, key=lambda s: open_trades[s].quantity*prices[s])
-                exit_trade(symbol, float(assets[symbol].row(stamp)[0][3]), stamp+60, "portfolio_risk_reduction")
+                exit_trade(symbol, float(trade_data[symbol][(stamp-asset_starts[symbol])//60, 3]), stamp+60, "portfolio_risk_reduction")
                 prices = marks(stamp, 3)
                 counters["portfolio_risk_reduction"] += 1
-            state = account(prices)
+                state = account(prices)
             equity, gross, risk, initial, maintenance, _, _ = state
             observe_equity(stamp+60, equity)
             observe(state)
