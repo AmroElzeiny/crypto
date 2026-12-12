@@ -20,7 +20,7 @@ from ..stage_volume import Baseline, Mode, Rule, STAGE_NAMES, VolumeConfig
 def write_compressed_json(path: Path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_suffix(".tmp")
-    with gzip.open(temporary, "wt", encoding="utf-8") as stream:
+    with gzip.open(temporary, "wt", encoding="utf-8", compresslevel=5) as stream:
         json.dump(value, stream, allow_nan=False, separators=(",", ":"), sort_keys=True)
     temporary.replace(path)
 
@@ -66,6 +66,9 @@ class ResearchConfig:
     volatility_maximum: float = 0.10
     cost_multiplier: float = 1
     correlation_stress: bool = False
+    long_target_rr: float | None = None
+    short_target_rr: float | None = None
+    ai_filter: str = "OFF"
 
     def __post_init__(self):
         for field in fields(self):
@@ -96,6 +99,11 @@ class ResearchConfig:
             raise ValueError("invalid volatility band")
         if not 0 <= self.minimum_stop_fraction < 1:
             raise ValueError("invalid minimum stop fraction")
+        for value in (self.long_target_rr, self.short_target_rr):
+            if value is not None and (isinstance(value, bool) or value <= 0):
+                raise ValueError("directional reward-to-risk targets must be positive")
+        if self.ai_filter not in ("OFF", "WALK_FORWARD_LOGISTIC"):
+            raise ValueError("unknown research AI filter")
         if self.break_even_r is not None and (isinstance(self.break_even_r, bool) or self.break_even_r <= 0):
             raise ValueError("break-even trigger must be positive or None")
         if self.trailing_stop not in ("OFF", "ATR"):
@@ -110,6 +118,10 @@ class ResearchConfig:
                            stop_buffer_bps=self.stop_buffer_bps,
                            max_setup_bars=self.setup_bars, minimum_displacement_atr=self.displacement_atr,
                            minimum_displacement_body=self.displacement_body)
+
+    def reward_to_risk(self, side: str) -> float:
+        override = {"long": self.long_target_rr, "short": self.short_target_rr}[side]
+        return self.target_rr if override is None else override
 
     def volume(self):
         return VolumeConfig(lookback=self.volume_lookback, minimum=30,

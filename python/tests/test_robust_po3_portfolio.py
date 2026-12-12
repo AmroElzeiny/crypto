@@ -75,6 +75,32 @@ def test_stop_first_on_ambiguous_minute(tmp_path):
     assert result["net_return"] < 0
 
 
+def test_asymmetric_targets_and_identity(tmp_path):
+    assets = {s: asset(s, [[100,107,99,105]] if s == "AAA" else [[100,101,95,96]])
+              for s in ("AAA", "BBB")}
+    signals = [signal("AAA"), signal("BBB", side="short")]
+    config = ResearchConfig(fee_bps=0, slippage_bps=0, long_target_rr=3, short_target_rr=2,
+                            minimum_stop_fraction=.02)
+    original = run(tmp_path/"original", assets, signals, config)
+    ledger = read_compressed_json(tmp_path/"original/run/trades.json.gz")
+    assert {t["side"]: t["target"] for t in ledger} == {"long": 106, "short": 96}
+    for field in ("short_target_rr", "long_target_rr"):
+        changed = run(tmp_path/field, assets, signals, replace(config, **{field: 2.5}))
+        assert changed["experiment"] != original["experiment"]
+    rejected = run(tmp_path/"distance", assets, signals, replace(config, minimum_stop_fraction=.0201))
+    assert rejected["trades"] == 0 and rejected["rejections"] == {"minimum_stop_distance": 2}
+
+
+def test_model_training_and_dynamic_selection_exclude_unmatured_labels():
+    from bybit_spot.backtesting.robust_asymmetric_ai import dynamic_universe, train_model
+
+    raw = [(signal(stamp=START), START+60, 2), (signal(stamp=START+60), START+120, -100)]
+    _, model = train_model(raw, START+60)
+    assert model["training_trades"] == 1
+    result = dynamic_universe(raw, START+60, ["BTCUSDT"])["BTCUSDT"]
+    assert result["expectancy_r"] == 2 and result["trades"] == 1 and not result["selected"]
+
+
 def test_mark_liquidation_blocks_profitable_trade_price_outcome(tmp_path):
     a = asset()
     a.mark[0] = [100,100,1,1]

@@ -110,13 +110,15 @@ def trailing_atr_series(asset: Asset, period: int):
     return result
 
 
-def correlation_clusters(assets: dict[str, Asset], stamp: int, config: ResearchConfig):
+def correlation_clusters(assets: dict[str, Asset], stamp: int, config: ResearchConfig, dataset_key=None):
     """Connected components from preceding complete UTC daily returns only."""
     symbols = sorted(assets)
     if config.correlation_stress:
         return {symbol: "all" for symbol in symbols}
     boundary = stamp//86400*86400
-    identity = (tuple((s, fingerprint(a.provenance)) for s, a in sorted(assets.items())),
+    if dataset_key is None:
+        dataset_key = tuple((s, fingerprint(a.provenance)) for s, a in sorted(assets.items()))
+    identity = (dataset_key,
                 boundary, config.correlation_threshold, config.correlation_days)
     if identity in _CLUSTER_CACHE:
         return _CLUSTER_CACHE[identity]
@@ -151,12 +153,48 @@ def correlation_clusters(assets: dict[str, Asset], stamp: int, config: ResearchC
     return result
 
 
+def entry_protection(signal, asset, raw_entry, config):
+    sign = 1 if signal["side"] == "long" else -1
+    slip = config.slippage_bps*config.cost_multiplier/10000
+    opening = raw_entry*(1+sign*slip)
+    stop = _round_increment(signal["stop"], asset.tick, ROUND_FLOOR if sign == 1 else ROUND_CEILING)
+    distance = sign*(opening-stop)
+    target = _round_increment(opening+sign*config.reward_to_risk(signal["side"])*distance, asset.tick,
+                              ROUND_CEILING if sign == 1 else ROUND_FLOOR)
+    return sign, opening, stop, distance, target
+
+
+def trade_metrics(trades):
+    gains = [t["net_pnl"] for t in trades if t["net_pnl"] > 0]
+    losses = [-t["net_pnl"] for t in trades if t["net_pnl"] < 0]
+    net = math.fsum(t["net_pnl"] for t in trades)
+    risk_returns = [t["net_pnl"]/t["entry_stop_risk"] for t in trades]
+    win_r = [r for r in risk_returns if r > 0]
+    loss_r = [-r for r in risk_returns if r < 0]
+    return {
+        "trades": len(trades), "net_pnl": net,
+        "gross_pnl": math.fsum(t["gross_pnl_before_slippage"] for t in trades),
+        "profit_factor": math.fsum(gains)/math.fsum(losses) if losses else None,
+        "win_rate": len(gains)/len(trades) if trades else None,
+        "average_realized_rr": (math.fsum(win_r)/len(win_r))/(math.fsum(loss_r)/len(loss_r))
+            if win_r and loss_r else None,
+        "expectancy": net/len(trades) if trades else None,
+        "expectancy_r": math.fsum(risk_returns)/len(risk_returns) if trades else None,
+        "commissions": math.fsum(t["entry_commission"]+t["exit_commission"]+t["liquidation_fee"] for t in trades),
+        "slippage_cost": math.fsum(t["slippage_cost"] for t in trades),
+        "funding_cost": math.fsum(t["funding_cost"] for t in trades),
+    }
+
+
 def replay_portfolio(assets: dict[str, Asset], signals: list[dict], config: ResearchConfig,
-                     start: int, end: int, output: Path, split: dict, allow_current_tiers=False):
+                     start: int, end: int, output: Path, split: dict, allow_current_tiers=False, *,
+                     ai_decisions=None, universe_schedule=None):
     if not assets or start >= end or start % 60 or end % 60:
         raise ValueError("invalid portfolio inputs")
     if any(not a.historical_tiers for a in assets.values()) and not allow_current_tiers:
         raise ValueError("Historical maintenance tiers unverified; verified experiment refused")
+    if (config.ai_filter == "OFF") != (ai_decisions is None):
+        raise ValueError("research AI mode and decision evidence disagree")
     for asset in assets.values():
         if start < asset.start or end > asset.start+len(asset.trade)*60:
             raise ValueError("incomplete asset coverage")
@@ -173,7 +211,9 @@ def replay_portfolio(assets: dict[str, Asset], signals: list[dict], config: Rese
                 "resolved_volume_rules": {name: asdict(rule) for name, rule in volume_rules.items()},
                 "split": split,
                 "start": start, "end": end, "assets": {s: a.provenance for s, a in sorted(assets.items())},
-                "signals": fingerprint(signals), "allow_current_tiers": allow_current_tiers}
+                "signals": fingerprint(signals), "ai_decisions": fingerprint(ai_decisions),
+                "universe_schedule": fingerprint(universe_schedule),
+                "allow_current_tiers": allow_current_tiers}
     experiment_id = fingerprint(identity)
     save_code_snapshot(identity["code"], output.parent/"code_snapshots")
     if output.exists():
@@ -193,6 +233,8 @@ def replay_portfolio(assets: dict[str, Asset], signals: list[dict], config: Rese
         raise ValueError("incomplete experiment directory; preserve and use a new output directory")
     output.mkdir(parents=True)
     atomic_write_json(output/"manifest.json", {"fingerprint": experiment_id, **identity})
+    if universe_schedule is not None:
+        atomic_write_json(output/"universe_schedule.json", universe_schedule)
     by_time = defaultdict(list)
     for signal in signals:
         if signal["symbol"] in assets and start <= signal["time"] < end:
@@ -200,6 +242,8 @@ def replay_portfolio(assets: dict[str, Asset], signals: list[dict], config: Rese
     fee = config.fee_bps*config.cost_multiplier/10000
     slip = config.slippage_bps*config.cost_multiplier/10000
     cash, peak, max_dd = config.capital, config.capital, 0.0
+    cash_peak, realized_dd = config.capital, 0.0
+    high_water_time, recovery_seconds = start, 0
     open_trades, seen, ledger, rejected = {}, set(), [], []
     counters = Counter()
     exchange_limit_observations = set()
@@ -207,6 +251,10 @@ def replay_portfolio(assets: dict[str, Asset], signals: list[dict], config: Rese
     liquidations = 0
     daily_equity, monthly_equity = {}, {}
     clusters, last_day = {}, None
+    schedules = iter(sorted((int(s), set(names)) for s, names in (universe_schedule or {}).items()))
+    next_schedule = next(schedules, None)
+    eligible_symbols = set(assets) if universe_schedule is None else set()
+    dataset_key = tuple((s, fingerprint(a.provenance)) for s, a in sorted(assets.items()))
     equity_path = output/"equity.csv.gz"
 
     def marks(stamp, column):
@@ -247,6 +295,8 @@ def replay_portfolio(assets: dict[str, Asset], signals: list[dict], config: Rese
             "initial_stop": trade.initial_stop, "exit_stop_kind": trade.stop_kind,
             "break_even_activated": trade.break_even_activated, "stop_updates": trade.stop_updates,
             "quantity": trade.quantity, "stop_distance": abs(trade.entry-trade.initial_stop),
+            "stop_distance_fraction": abs(trade.entry-trade.initial_stop)/trade.entry,
+            "configured_rr": config.reward_to_risk(trade.signal["side"]),
             "entry_stop_risk": trade.stop_risk, "gross_pnl": gross,
             "gross_pnl_before_slippage": gross+trade.entry_slippage+trade.quantity*abs(raw_price-closing),
             "entry_commission": trade.entry_fee, "exit_commission": exit_fee, "liquidation_fee": extra_fee,
@@ -274,15 +324,44 @@ def replay_portfolio(assets: dict[str, Asset], signals: list[dict], config: Rese
         max_effective_leverage = max(max_effective_leverage, gross/equity if equity > 0 else 0)
         max_concurrency = max(max_concurrency, len(open_trades))
 
-    with gzip.open(equity_path, "wt", newline="") as stream:
+    def observe_equity(stamp, equity):
+        nonlocal peak, max_dd, cash_peak, realized_dd, high_water_time, recovery_seconds
+        if equity >= peak:
+            if high_water_time < stamp-60:
+                recovery_seconds = max(recovery_seconds, stamp-high_water_time)
+            high_water_time = stamp
+        peak = max(peak, equity)
+        cash_peak = max(cash_peak, cash)
+        max_dd = max(max_dd, (peak-equity)/peak)
+        realized_dd = max(realized_dd, (cash_peak-cash)/cash_peak)
+
+    with gzip.open(equity_path, "wt", newline="", compresslevel=4) as stream:
         writer = csv.writer(stream)
         writer.writerow(("time", "equity", "cash", "open_pnl", "stop_risk", "effective_leverage",
                          "initial_margin", "maintenance_margin", "positions", "cumulative_funding"))
         cumulative_funding = 0.0
+        flat_state, flat_fields = None, ""
         for stamp in range(start, end, 60):
+            if next_schedule is not None and stamp >= next_schedule[0]:
+                eligible_symbols = next_schedule[1]
+                next_schedule = next(schedules, None)
+            if not open_trades and stamp not in by_time:
+                # Identical mark/cash state until the next opportunity. Keep every minute in the export.
+                equity_key = (cash, cumulative_funding)
+                if equity_key != flat_state:
+                    flat_state = equity_key
+                    flat_fields = f",{cash},{cash},0.0,0.0,0.0,0.0,0.0,0,{cumulative_funding}\r\n"
+                if cash >= peak:
+                    observe_equity(stamp+60, cash)
+                stream.write(f"{stamp+60}{flat_fields}")
+                if (stamp+60) % 86400 == 0 or stamp+60 == end:
+                    day_key = datetime.fromtimestamp(stamp, UTC).date().isoformat()
+                    daily_equity[day_key] = cash
+                    monthly_equity[day_key[:7]] = cash
+                continue
             day = stamp//86400
             if day != last_day:
-                clusters = correlation_clusters(assets, stamp, config)
+                clusters = correlation_clusters(assets, stamp, config, dataset_key)
                 last_day = day
             # Funding at the boundary belongs to positions held before new entries.
             prices = marks(stamp, 0)
@@ -308,6 +387,17 @@ def replay_portfolio(assets: dict[str, Asset], signals: list[dict], config: Rese
                 if signal["rejection"]:
                     reject(signal, signal["rejection"])
                     continue
+                if symbol not in eligible_symbols:
+                    reject(signal, "dynamic_universe_exclusion")
+                    continue
+                if ai_decisions is not None:
+                    decision = ai_decisions.get(f"{signal['id']}@{signal['time']}")
+                    if decision is None:
+                        raise ValueError(f"missing historical AI decision for {signal['id']}")
+                    signal = {**signal, "ai_decision": decision}
+                    if not decision["allow"]:
+                        reject(signal, "research_ai_veto")
+                        continue
                 if signal["id"] in seen:
                     reject(signal, "duplicate_setup")
                     continue
@@ -324,12 +414,7 @@ def replay_portfolio(assets: dict[str, Asset], signals: list[dict], config: Rese
                     continue
                 asset = assets[symbol]
                 ohlc, mark = asset.row(stamp)
-                sign = 1 if signal["side"] == "long" else -1
-                opening = float(ohlc[0])*(1+sign*slip)
-                stop = _round_increment(signal["stop"], asset.tick, ROUND_FLOOR if sign == 1 else ROUND_CEILING)
-                distance = sign*(opening-stop)
-                target = _round_increment(opening+sign*config.target_rr*distance, asset.tick,
-                                          ROUND_CEILING if sign == 1 else ROUND_FLOOR)
+                sign, opening, stop, distance, target = entry_protection(signal, asset, float(ohlc[0]), config)
                 if distance <= 0 or stop <= 0 or target <= 0:
                     reject(signal, "invalid_protection")
                     continue
@@ -448,8 +533,7 @@ def replay_portfolio(assets: dict[str, Asset], signals: list[dict], config: Rese
                 counters["portfolio_risk_reduction"] += 1
             state = account(prices)
             equity, gross, risk, initial, maintenance, _, _ = state
-            peak = max(peak, equity)
-            max_dd = max(max_dd, (peak-equity)/peak)
+            observe_equity(stamp+60, equity)
             observe(state)
             writer.writerow((stamp+60, equity, cash, equity-cash, risk, gross/equity if equity > 0 else 0,
                              initial, maintenance, len(open_trades), cumulative_funding))
@@ -469,6 +553,14 @@ def replay_portfolio(assets: dict[str, Asset], signals: list[dict], config: Rese
                         "return": equity/previous-1 if previous > 0 else None})
         previous = equity
     atomic_write_json(output/"monthly.json", monthly)
+    quarters = {}
+    for row in monthly:
+        year, month = row["month"].split("-")
+        key = f"{year}-Q{(int(month)-1)//3+1}"
+        quarter = quarters.setdefault(key, {"quarter": key, "start_equity": row["equity"]-row["pnl"]})
+        quarter.update(equity=row["equity"], pnl=row["equity"]-quarter["start_equity"],
+                       returns=row["equity"]/quarter["start_equity"]-1 if quarter["start_equity"] > 0 else None)
+    atomic_write_json(output/"quarterly.json", list(quarters.values()))
     previous = config.capital
     returns = []
     for equity in daily_equity.values():
@@ -483,16 +575,27 @@ def replay_portfolio(assets: dict[str, Asset], signals: list[dict], config: Rese
     if end-start >= 30*86400:
         annualized = math.expm1(math.log(cash/config.capital)*365*86400/(end-start)) if cash > 0 else -1
     grouped = {}
-    for dimension in ("symbol", "period", "side", "htf_trend", "market_structure"):
-        totals = defaultdict(lambda: {"trades": 0, "net_pnl": 0.0})
+    for dimension in ("symbol", "period", "side", "symbol_side", "htf_trend", "market_structure"):
+        totals = defaultdict(list)
         for trade in ledger:
-            group = totals[str(trade.get(dimension, "unknown"))]
-            group["trades"] += 1
-            group["net_pnl"] += trade["net_pnl"]
-        grouped[dimension] = dict(totals)
+            key = f"{trade['symbol']}|{trade['side']}" if dimension == "symbol_side" else str(trade.get(dimension, "unknown"))
+            totals[key].append(trade)
+        grouped[dimension] = {key: trade_metrics(values) for key, values in totals.items()}
+    metrics = trade_metrics(ledger)
+    streak = longest_streak = 0
+    for trade in ledger:
+        streak = streak+1 if trade["net_pnl"] < 0 else 0
+        longest_streak = max(longest_streak, streak)
     summary = {
+        **metrics,
         "experiment": experiment_id, "trades": len(ledger), "final_equity": cash, "net_return": growth,
         "max_equity_drawdown": max_dd, "profit_factor": win/loss if loss else None,
+        "gross_return": metrics["gross_pnl"]/config.capital,
+        "max_realized_drawdown": realized_dd,
+        "max_drawdown_recovery_days": max(recovery_seconds, end-high_water_time)/86400,
+        "drawdown_unrecovered_at_end": cash < peak,
+        "longest_losing_trade_streak": longest_streak,
+        "average_trades_per_week": len(ledger)*604800/(end-start),
         "expectancy": (win-loss)/len(ledger) if ledger else None,
         "sharpe": math.sqrt(365)*mu/sigma if sigma else None,
         "sortino": math.sqrt(365)*mu/downside if downside else None,

@@ -136,6 +136,8 @@ def prepare_signals(history: Path, symbol: str, period: str, config: ResearchCon
         sweep = candidate.windows["liquidity_sweep"].first
         duration_bars = candidate.bar_index-sweep+1
         rejection = evidence["hard_rejection"]
+        if not rejection and candidate.score+evidence["score_delta"] < config.price().score_floor:
+            rejection = "price_score_floor"
         structure_direction = "unknown"
         if i >= 20 and all(bar is not None for bar in market.timeframe_bars[i-20:i]):
             prior = market.timeframe_bars[i-20:i]
