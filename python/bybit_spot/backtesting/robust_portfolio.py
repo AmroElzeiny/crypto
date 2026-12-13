@@ -7,7 +7,7 @@ import gzip
 import json
 import math
 from collections import Counter, defaultdict
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from datetime import UTC, datetime
 from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR
 from pathlib import Path
@@ -209,13 +209,16 @@ def trade_metrics(trades):
 
 def replay_portfolio(assets: dict[str, Asset], signals: list[dict], config: ResearchConfig,
                      start: int, end: int, output: Path, split: dict, allow_current_tiers=False, *,
-                     ai_decisions=None, universe_schedule=None):
+                     ai_decisions=None, universe_schedule=None, risk_policy=None):
     if not assets or start >= end or start % 60 or end % 60:
         raise ValueError("invalid portfolio inputs")
     if any(not a.historical_tiers for a in assets.values()) and not allow_current_tiers:
         raise ValueError("Historical maintenance tiers unverified; verified experiment refused")
     if (config.ai_filter == "OFF") != (ai_decisions is None):
         raise ValueError("research AI mode and decision evidence disagree")
+    if risk_policy not in (None, "entry_reserved", "soft_emergency", "partial", "headroom"):
+        raise ValueError("unknown portfolio risk research policy")
+    admission_fraction = config.open_risk_fraction * {"soft_emergency": .8, "headroom": .9}.get(risk_policy, 1)
     for asset in assets.values():
         if start < asset.start or end > asset.start+len(asset.trade)*60:
             raise ValueError("incomplete asset coverage")
@@ -242,6 +245,10 @@ def replay_portfolio(assets: dict[str, Asset], signals: list[dict], config: Rese
                 "signals": fingerprint(signals), "ai_decisions": fingerprint(ai_decisions),
                 "universe_schedule": fingerprint(universe_schedule),
                 "allow_current_tiers": allow_current_tiers}
+    if risk_policy is not None:
+        identity["risk_policy"] = {"name": risk_policy, "admission_fraction": admission_fraction,
+                                   "emergency_fraction": config.open_risk_fraction,
+                                   "partial_reduction_fraction": .25 if risk_policy == "partial" else None}
     experiment_id = fingerprint(identity)
     save_code_snapshot(identity["code"], output.parent/"code_snapshots")
     if output.exists():
@@ -308,9 +315,18 @@ def replay_portfolio(assets: dict[str, Asset], signals: list[dict], config: Rese
             clustered[clusters.get(s, s)] += notionals[s]
         return equity, sum(notionals.values()), risk, initial, maintenance, directional, clustered
 
-    def exit_trade(symbol, raw_price, stamp, reason):
+    def exit_trade(symbol, raw_price, stamp, reason, quantity=None):
         nonlocal cash
         trade = open_trades.pop(symbol)
+        if quantity is not None and quantity < trade.quantity:
+            ratio = quantity/trade.quantity
+            def proportional(position, amount, share):
+                return replace(position, quantity=amount, entry_fee=position.entry_fee*share,
+                               entry_slippage=position.entry_slippage*share, stop_risk=position.stop_risk*share,
+                               funding_cost=position.funding_cost*share, mfe=position.mfe*share, mae=position.mae*share)
+            remainder = float(Decimal(str(trade.quantity))-Decimal(str(quantity)))
+            open_trades[symbol] = proportional(trade, remainder, 1-ratio)
+            trade = proportional(trade, quantity, ratio)
         closing = raw_price*(1-trade.sign*slip)
         exit_fee = trade.quantity*closing*fee
         extra_fee = trade.quantity*closing*config.liquidation_fee_bps/10000 if reason == "liquidation" else 0
@@ -337,13 +353,39 @@ def replay_portfolio(assets: dict[str, Asset], signals: list[dict], config: Rese
         counters[reason] += 1
         rejected.append({**signal, "experiment": experiment_id, "reason": reason})
 
-    def breaches(state):
+    def budgeted_risk(mark_risk):
+        if risk_policy == "entry_reserved":
+            return math.fsum(t.stop_risk for t in open_trades.values())
+        return mark_risk
+
+    def breaches(state, admission=False):
         equity, gross, risk, initial, maintenance, directional, clustered = state
-        return (equity <= 0 or risk > equity*config.open_risk_fraction+1e-6 or
+        cap = admission_fraction if admission else config.open_risk_fraction
+        return (equity <= 0 or budgeted_risk(risk) > equity*cap+1e-6 or
                 gross > equity*config.max_leverage+1e-6 or initial > equity+1e-6 or
                 max(directional.values(), default=0) > equity*config.directional_leverage+1e-6 or
                 max(clustered.values(), default=0) > equity*config.cluster_leverage+1e-6 or
                 len(open_trades) > config.max_positions)
+
+    def reduce_risk(prices, column, closing_time, state):
+        while open_trades and breaches(state):
+            symbol = max(open_trades, key=lambda s: open_trades[s].quantity*prices[s])
+            raw = float(trade_data[symbol][(stamp-asset_starts[symbol])//60, column])
+            reason, cut = "portfolio_risk_reduction", None
+            if risk_policy == "partial":
+                trade, asset = open_trades[symbol], assets[symbol]
+                cut = _round_increment(max(.25*trade.quantity, asset.minimum_quantity, asset.minimum_value/raw),
+                                       asset.step, ROUND_CEILING)
+                if (trade.quantity-cut >= asset.minimum_quantity and
+                        (trade.quantity-cut)*raw >= asset.minimum_value):
+                    reason = "portfolio_partial_risk_reduction"
+                else:
+                    cut = None
+            exit_trade(symbol, raw, closing_time, reason, cut)
+            counters[reason] += 1
+            prices = marks(stamp, column)
+            state = account(prices)
+        return state
 
     def observe(state):
         nonlocal max_open_risk, max_effective_leverage, max_concurrency
@@ -407,11 +449,7 @@ def replay_portfolio(assets: dict[str, Asset], signals: list[dict], config: Rese
                     exit_trade(symbol, float(trade_data[symbol][(stamp-asset_starts[symbol])//60, 0]), stamp, "liquidation")
                 state = account({})
             # Dynamic caps are enforced through complete position reductions.
-            while open_trades and breaches(state):
-                symbol = max(open_trades, key=lambda s: open_trades[s].quantity*prices[s])
-                exit_trade(symbol, float(trade_data[symbol][(stamp-asset_starts[symbol])//60, 0]), stamp, "portfolio_risk_reduction")
-                counters["portfolio_risk_reduction"] += 1
-                state = account(marks(stamp, 0))
+            state = reduce_risk(prices, 0, stamp, state)
             for signal in sorted(by_time.get(stamp, []), key=lambda s: (-s["score"], s["id"])):
                 symbol = signal["symbol"]
                 if signal["rejection"]:
@@ -466,7 +504,11 @@ def replay_portfolio(assets: dict[str, Asset], signals: list[dict], config: Rese
                 # Entry+exit fees and adverse stop execution are part of the risk budget.
                 adverse_stop = stop*(1-sign*slip)
                 unit_loss = sign*(opening-adverse_stop)+(opening+adverse_stop)*fee
-                budget = min(equity*config.risk_fraction, equity*config.open_risk_fraction-risk)
+                remaining_budget = equity*admission_fraction-budgeted_risk(risk)
+                if risk_policy == "headroom" and remaining_budget < equity*config.risk_fraction:
+                    reject(signal, "portfolio_risk_headroom")
+                    continue
+                budget = min(equity*config.risk_fraction, remaining_budget)
                 if unit_loss <= 0 or budget <= 0:
                     reject(signal, "portfolio_open_risk")
                     continue
@@ -491,7 +533,7 @@ def replay_portfolio(assets: dict[str, Asset], signals: list[dict], config: Rese
                 cash -= entry_fee
                 open_trades[symbol] = trade
                 state = account(marks(stamp, 0))
-                if breaches(state) or state[0] <= state[4]:
+                if breaches(state, admission=True) or state[0] <= state[4]:
                     del open_trades[symbol]
                     cash += entry_fee
                     reject(signal, "post_cost_margin_or_risk")
@@ -561,12 +603,7 @@ def replay_portfolio(assets: dict[str, Asset], signals: list[dict], config: Rese
             prices = marks(stamp, 3)
             # Close-based dynamic exposure control also respects cash costs.
             state = account(prices)
-            while open_trades and breaches(state):
-                symbol = max(open_trades, key=lambda s: open_trades[s].quantity*prices[s])
-                exit_trade(symbol, float(trade_data[symbol][(stamp-asset_starts[symbol])//60, 3]), stamp+60, "portfolio_risk_reduction")
-                prices = marks(stamp, 3)
-                counters["portfolio_risk_reduction"] += 1
-                state = account(prices)
+            state = reduce_risk(prices, 3, stamp+60, state)
             equity, gross, risk, initial, maintenance, _, _ = state
             observe_equity(stamp+60, equity)
             observe(state)

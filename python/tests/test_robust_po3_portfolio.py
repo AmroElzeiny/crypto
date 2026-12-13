@@ -111,6 +111,23 @@ def test_mark_liquidation_blocks_profitable_trade_price_outcome(tmp_path):
     assert not result["research_constraints_pass"] and not result["production_eligible"]
 
 
+def test_partial_risk_reduction_keeps_residual_and_reconciles_entry_costs(tmp_path):
+    a = asset(prices=[[100, 100.1, 99.9, 100], [100, 101.1, 100, 101], [101, 120.1, 101, 120]],
+              funding={START+60: .0001, START+120: .0001})
+    config = ResearchConfig(fee_bps=5.5, slippage_bps=3, risk_fraction=.0025, open_risk_fraction=.003,
+                            long_target_rr=5)
+    result = run(tmp_path/'partial', {'BTCUSDT': a}, [signal()], config, risk_policy='partial')
+    rows = read_compressed_json(tmp_path/'partial/run/trades.json.gz')
+    assert {r['id'] for r in rows} == {signal()['id']}
+    partial = [r for r in rows if r['reason'] == 'portfolio_partial_risk_reduction']
+    assert partial and rows[-1]['reason'] == 'target'
+    assert sum(r['entry_commission'] for r in rows) == pytest.approx(sum(r['quantity'] for r in rows)*rows[0]['entry']*.00055)
+    assert sum(r['funding_cost'] for r in rows) == pytest.approx(
+        sum(r['quantity'] for r in rows)*100*.0001+rows[-1]['quantity']*101*.0001)
+    assert result['final_equity']-config.capital == pytest.approx(sum(r['net_pnl'] for r in rows))
+    assert result['maximum_open_risk_fraction'] <= config.open_risk_fraction+1e-8
+
+
 def test_mark_to_market_equity_sizes_next_entry(tmp_path):
     a = asset("AAA", [[100,100.1,99.9,100],[100,103.1,100,103],[103,103.1,102.9,103]])
     b = asset("BBB", [[100,100.1,99.9,100]]*3)
