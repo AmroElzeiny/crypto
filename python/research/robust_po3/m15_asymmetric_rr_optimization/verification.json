@@ -1,10 +1,27 @@
 {
-  "study_complete": false,
-  "verified": 13,
+  "study_complete": true,
+  "verified": 341,
   "artifacts_verified": true,
   "minute_equity_recomputed_for_primary_both_arms": true,
   "counts": {
-    "OFF:parameter": 6,
-    "WALK_FORWARD_LOGISTIC:parameter": 7
-  }
+    "OFF:parameter": 15,
+    "WALK_FORWARD_LOGISTIC:parameter": 15,
+    "OFF:universe": 15,
+    "WALK_FORWARD_LOGISTIC:universe": 15,
+    "OFF:selection": 104,
+    "WALK_FORWARD_LOGISTIC:selection": 105,
+    "OFF:fixed": 3,
+    "WALK_FORWARD_LOGISTIC:fixed": 3,
+    "OFF:cost": 12,
+    "OFF:risk": 18,
+    "WALK_FORWARD_LOGISTIC:cost": 12,
+    "WALK_FORWARD_LOGISTIC:risk": 18,
+    "OFF:universe_oos_comparison": 3,
+    "WALK_FORWARD_LOGISTIC:universe_oos_comparison": 3
+  },
+  "source_snapshot_verified": true,
+  "validated_walk_forward_selection": true,
+  "verified_dataset_provenance_by_experiment": true,
+  "walk_forward_static_dynamic_pairs_verified": 6,
+  "contracts_verified": 37
 }
